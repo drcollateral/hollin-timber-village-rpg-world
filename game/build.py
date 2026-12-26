@@ -3,7 +3,7 @@ import json
 import secrets
 import zlib
 
-from . import carry, config, shop, sim, social
+from . import carry, config, parts, shop, sim, social
 from .db import SCHEMA, World
 
 J = json.dumps
@@ -87,6 +87,7 @@ def _fill(w, s, seed_value):
     w.makers()
     carry.arrange(w)
     shop.upgrade(w)
+    parts.upgrade(w)
     sim.plan_day(w, 0)
     sim.week(w)
     sim.move_people(w, None)

@@ -6,7 +6,7 @@ Your skill sets how high you can go: excellent work needs a skilled hand, superb
 A thing made of several parts has a roll for each, and then one for fitting them together. It is perfect only if every one of those is."""
 import json
 
-from . import gear, manifest, rules, social
+from . import gear, manifest, mastery, rules, social
 
 TIERS = ("crude", "poor", "plain", "good", "fine", "excellent", "superb", "masterwork", "perfect")
 MASTERWORK, PERFECT = 7, 8
@@ -110,7 +110,7 @@ def right(w, j):
 # ------------------------------------------------------------ the finish
 def tier(level, natural, margin, all_right):
     """level: woodwork. natural: the two dice alone, 2 to 20."""
-    best = MASTERWORK if level >= MASTER else 6 if level >= EXPERT else 5 if level >= SKILLED else 4  # as high as these hands can go
+    best = best_of(level)
     if natural == 20:
         return PERFECT if level >= MASTER and all_right else best
     t = sum(margin >= m for m in (-6, 0, 6, 11, 14, 17))
@@ -199,30 +199,79 @@ def parts_of(w, it):
 
 # ------------------------------------------------------------ other people's work
 CRAFTS = dict(  # what each craft turns out: name, kind, tags, material, plain price in copper
-    smith=(("knife", "tool", ["cut", "carve"], "steel and ash", 110), ("drawknife", "tool", ["shape"], "steel and ash", 160), ("chisel", "tool", ["chisel"], "steel and ash", 90)),
+    smith=(("knife", "tool", ["cut", "carve"], "steel and ash", 110), ("drawknife", "tool", ["shape"], "steel and ash", 160), ("chisel", "tool", ["chisel"], "steel and ash", 90),
+           ("knife blade", "part", [], "steel", 60), ("axe head", "part", ["head", "axehead"], "steel", 70), ("spear head", "part", ["head", "spearhead"], "steel", 55)),
     woodwright=(("small box", "container", [], "pear", 80), ("bowl", "tool", [], "sycamore", 40), ("stool", "tool", [], "larch and ash", 90)),
     basketmaker=(("basket", "container", [], "willow", 50),), weaver=(("wool blanket", "clothing", ["warm"], "wool", 220),))
-LIKE = dict(smith="smith", wright="woodwright", carpenter="woodwright", joiner="woodwright", basket="basketmaker", weaver="weaver")
+LIKE = dict(smith="smith", wright="woodwright", carpenter="woodwright", joiner="woodwright", cooper="woodwright", turner="woodwright", bowyer="woodwright", basket="basketmaker", weaver="weaver")
 
 
-def maker(w, n):
-    """(craft, level) for somebody who makes things, or None. A level not given is settled once, by dice and years."""
+def craft_of(n):
     roles = json.loads(n["roles"] or "[]")
     craft = next((r for r in roles if r in CRAFTS), None)
     if not craft and not roles and n["age"] >= 18:
         craft = next((c for word, c in LIKE.items() if word in n["trade"].lower()), None)
+    return craft
+
+
+def maker(w, n):
+    """(craft, level) for somebody who makes things, or None. A level not given comes of the life they have led (mastery.py)."""
+    craft = craft_of(n)
     if not craft:
         return None
+    return craft, _level(w, n, craft)
+
+
+def _level(w, n, craft):
     known = w.get("makers", {})
     if n["id"] not in known:
-        known[n["id"]] = max(1, min(TOP, 2 + min(30, n["age"] - 14) // 6 + rules.rng(w, "maker", n["id"]).choice((-1, 0, 0, 1, 2))))
+        known[n["id"]] = mastery.begin(w, n, craft)
         w.set("makers", known)
-    return craft, known[n["id"]]
+    return known[n["id"]]
 
 
-def others_piece(w, r, level, name, dc):
-    """A piece of somebody else's work, by the same rules as the player's own: a roll for every part and for the fitting. (tier, parts)"""
-    right, parts = r.randint(2, len(RIGHT)), {}
+def hand(w, n):
+    """How good somebody's hands are at the one thing they can do, whatever that is, or None."""
+    m = maker(w, n)
+    return m[1] if m else _level(w, n, "their own") if w.get("skilled", {}).get(n["id"]) else None
+
+
+def best_of(level):
+    return MASTERWORK if level >= MASTER else 6 if level >= EXPERT else 5 if level >= SKILLED else 4  # as high as these hands can go
+
+
+def lives_led(w):
+    """Give every maker a working life. A level the player may have met with stands; the rest are what their lives have made them."""
+    from . import build
+    settled = build.load_seed()["makers"]
+    for nid, level in w.get("makers", {}).items():
+        n = w.npc(nid)
+        if not n or nid in w.get("working", {}):
+            continue
+        craft, met = craft_of(n) or "their own", nid in settled or n["known_name"] or n["knows_player"]
+        now = mastery.begin(w, n, craft, level if met else None)
+        if met:
+            continue
+        w.set("makers", {**w.get("makers", {}), nid: now})
+        for i in w.all("SELECT * FROM items WHERE owner=? AND holder_type='npc' AND holder_id=? AND notes LIKE ?", nid, nid, f"% work, by {n['name']}"):
+            if quality(w, i) > best_of(now):  # nobody has seen it, and those hands could not have made it
+                w.x("DELETE FROM items WHERE id=?", i["id"])
+                w.x("DELETE FROM memories WHERE npc_id=? AND kind='past' AND text LIKE 'You made a % that came out %'", nid)
+                w.x("DELETE FROM facts WHERE text LIKE ? AND (SELECT COUNT(*) FROM fact_holders WHERE fact_id=facts.id)<2", f"{n['name']} has made a % as good as anybody has ever seen.")
+        years_past(w, nid)
+
+
+def others_piece(w, r, level, name, dc, tries=0):
+    """A piece of somebody else's work, by the same rules as the player's own: a roll for every part and for the fitting. (tier, parts)
+    Everyday work is never perfect. tries: how often they may begin again on one piece they have agreed to give everything they have."""
+    if tries:
+        return max((_piece(w, r, level, name, dc, len(RIGHT)) for _ in range(tries)), key=lambda x: x[0])
+    t, parts = _piece(w, r, level, name, dc, r.randint(2, len(RIGHT)))
+    return min(t, MASTERWORK), {p: min(q, MASTERWORK) for p, q in parts.items()}
+
+
+def _piece(w, r, level, name, dc, right):
+    parts = {}
     for p in parts_for(w, "", name) or ("",):
         natural = r.randint(1, 10) + r.randint(1, 10)
         parts[p] = tier(level, natural, natural + level + right - dc, right == len(RIGHT))
@@ -242,7 +291,7 @@ def _keep(w, n, t, what, parts):
     name, kind, tags, material, plain = what
     iid = w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,notes) VALUES(?,?,?,'npc',?,'pack',?,?,?)",
               named(t, name), kind, json.dumps(tags), n["id"], n["id"], material, f"{TIERS[t]} work, by {n['name']}").lastrowid
-    w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=name, plain=plain, parts=parts)})
+    w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=name, plain=plain, parts=parts, maker=n["name"])})
     gear.forge(w, iid, name, t, material, metal_made=True, parts=parts)
     w.x("INSERT INTO memories(npc_id,minute,kind,text) VALUES(?,?,'past',?)", n["id"], w.minute,
         f"You made a {name} that came out {TIERS[t]}, far better than your everyday work, and you have it by you still. A plain one goes for {rules.money(plain)}. What you would take for this one is up to you.")
@@ -256,6 +305,7 @@ def _has_one(w, n):
 
 def makers_week(w):
     """Everyday work is on the shelves already. Now and then a maker turns out something too good for the shelf, and keeps it by them."""
+    mastery.week(w)
     for n in w.all("SELECT * FROM npcs WHERE place<>'' AND doing<>'dead' ORDER BY id"):
         if maker(w, n) and not _has_one(w, n):
             t, what, parts = _best_try(w, n, w.minute // 10080)
@@ -280,7 +330,7 @@ def plain_price(w, j):
     return w.val("SELECT sell FROM recipes WHERE id=?", j["recipe"]) or 10 * j["hours"]
 
 
-HAS_QUALITY = {"tool", "clothing", "container", "fixture"}
+HAS_QUALITY = {"part", "tool", "clothing", "container", "fixture"}
 
 
 def quality(w, it):
@@ -290,7 +340,7 @@ def quality(w, it):
     m = w.get("worth", {}).get(str(it["id"]))
     if m:
         return m["tier"]
-    if it["kind"] not in HAS_QUALITY:
+    if it["kind"] not in HAS_QUALITY and not (it["kind"] == "material" and _part(it)):
         return None
     seen = w.get("graded", {})
     if str(it["id"]) in seen:
@@ -300,6 +350,11 @@ def quality(w, it):
         t = max(t, 2)
     w.set("graded", {**seen, str(it["id"]): t})
     return t
+
+
+def _part(it):
+    from . import parts
+    return parts.split(it["name"])
 
 
 def edge_word(w, it):
@@ -392,6 +447,9 @@ def ready(w, rec):
 
 
 def can_teach(w, npc, rec):
+    if rec["id"].startswith("fit-"):  # whoever makes such a thing knows how it goes together
+        from . import people
+        return people.can_make(w, npc, rec["id"][4:]) is not None
     return npc["id"] in json.loads(rec["teachers"]) or same(w.get("skilled", {}).get(npc["id"], ""), rec)
 
 

@@ -19,6 +19,7 @@ def _f(words, base, reach, skill, how, cap, **names):
 
 FORMS = dict(
     knife=_f("knife dagger blade chisel", 1, 0, "fighting", "edge", 5, hit="balance", guard="handling", force="bite", keeps="edge", tough="toughness", grip="grip"),
+    sword=_f("sword", 3, 1, "fighting", "edge", 5, hit="balance", guard="handling", force="bite", keeps="edge", tough="toughness", grip="grip"),
     spear=_f("spear pike pitchfork javelin", 2, 2, "fighting", "edge", 5, hit="balance", guard="handling", force="point", keeps="edge", tough="shaft", grip="grip"),
     axe=_f("axe hatchet adze billhook", 3, 1, "fighting", "edge", 5, hit="balance", guard="handling", force="bite", keeps="edge", tough="haft", grip="grip"),
     staff=_f("staff stick pole", 1, 2, "fighting", "blunt", 4, hit="balance", guard="handling", force="weight", tough="toughness", grip="grip"),
@@ -32,7 +33,7 @@ FORMS = dict(
 )
 SHOTS = dict(bow="arrow", blowpipe="dart")               # what each one throws
 RANGE = dict(bow=50, blowpipe=18, sling=30)
-METAL = {"knife": 2, "axe": 2, "spear": 1, "arrow": 1}   # what an all-wood one lacks in bite
+METAL = {"sword": 2, "knife": 2, "axe": 2, "spear": 1, "arrow": 1}   # what an all-wood one lacks in bite
 BATCH = {"dart": 12, "arrow": 12}
 FAMILY = dict(tube={"blowpipe"}, long={"spear", "staff", "bow", "axe", "arrow"}, heavy={"club", "staff"}, all=set(FORMS))
 WOODS = dict(pear=[("tube", dict(hit=1, force=1))], ash=[("long", dict(tough=1, guard=1))], yew=[("long", dict(force=1, range=1))], oak=[("heavy", dict(force=1, tough=1))],
@@ -49,6 +50,8 @@ def words(name):
 
 
 def form_of(name):
+    if re.search(r"\b(haft|shaft|handle|grip|guard|pommel|stave)s?$", name.lower()):  # part of a weapon is not that weapon
+        return "staff" if re.search(r"\b(haft|shaft|stave)$", name.lower()) else None
     for x in reversed(words(name)):
         for f, d in FORMS.items():
             if x in d["words"]:

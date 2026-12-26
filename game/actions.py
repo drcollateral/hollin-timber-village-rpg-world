@@ -16,6 +16,7 @@ class Ctx:
     def __init__(self, world):
         self.w, self.facts, self.rolls, self.minutes = world, [], [], 0
         self.seen, self.spoke, self.arrived, self.addressed, self.did = sim.Seen(), False, False, [], False
+        self.became = {}  # one taken off a stack is a new thing, and is meant by the same id for the rest of the turn
 
     def fact(self, s):
         self.facts.append(s)
@@ -117,6 +118,8 @@ def owner_name(w, it):
 # ------------------------------------------------------------ the acts
 def perform(w, act, c):
     fn = globals()["do_" + act.verb]
+    if act.verb != "take":
+        act = act.model_copy(update={k: c.became.get(getattr(act, k), getattr(act, k)) for k in ("target", "weapon")})
     c.did = True
     fn(w, act, c)
     if act.verb not in ("say", "go") and act.outward.strip() and not c.seen.cut:
@@ -322,6 +325,7 @@ def do_take(w, a, c):
         c.fact(f"You cannot lift the {it['name']} on top of all you are carrying." if carry.too_much(w, it, a.quantity if a.quantity >= 1 else 1) else
                f"The {it['name']} takes both hands, and yours are not free." if carry.size(it) == carry.HUGE else f"Your hands are full and there is nowhere to put it; the {it['name']} stays where it is.")
         return
+    c.became[a.target] = f"i{got}"
     if not it["owner"]:  # nobody's until now
         w.x("UPDATE items SET owner='player' WHERE id=?", got)
     o = owner_name(w, it)
@@ -361,7 +365,7 @@ def do_hold(w, a, c):
     if not slot:
         c.fact(f"The {it['name']} takes both hands, and yours are not free." if carry.size(it) == carry.HUGE else "Both your hands are full.")
         return
-    move_item(w, it, "player", "player", slot, 1)
+    c.became[a.target] = f"i{move_item(w, it, 'player', 'player', slot, 1)}"
     c.fact(f"You are holding the {it['name']}.")
 
 
@@ -381,7 +385,7 @@ def do_stow(w, a, c):
             c.fact(f"The {it['name']} will not go into the {box['name']}" + (": there is not the room left." if carry.size(it) < carry.LARGE and box["id"] != it["id"] else "."))
         else:
             carry.open_up(w, box["id"])
-            move_item(w, it, box["holder_type"], box["holder_id"], "pack" if box["holder_type"] == "player" else "", n, box["id"])
+            c.became[a.target] = "i%d" % move_item(w, it, box["holder_type"], box["holder_id"], "pack" if box["holder_type"] == "player" else "", n, box["id"])
             c.fact(f"You put the {it['name']} into the {box['name']}.")
             c.pass_time(1)
         return
@@ -403,7 +407,7 @@ def do_stow(w, a, c):
                 return
         else:
             slot, where = "pack", f"in the {w.one('SELECT name FROM items WHERE id=?', inside)['name']}" if inside else "in a pocket"
-    move_item(w, it, "player", "player", slot, n, inside)
+    c.became[a.target] = f"i{move_item(w, it, 'player', 'player', slot, n, inside)}"
     c.fact(f"You put the {it['name']} away {where}.")
 
 

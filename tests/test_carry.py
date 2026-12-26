@@ -156,3 +156,13 @@ def test_a_bag_sold_is_emptied_first_and_a_bag_given_is_not(bare):
     bag, spoon = thing(bare, "canvas bag", "container"), get(bare, spoon)["id"]
     act(bare, "wear", f"i{bag}"); act(bare, "stow", f"i{spoon}", f"i{bag}"); act(bare, "give", f"i{bag}", who)
     assert get(bare, spoon)["holder_id"] == "odrun" == get(bare, spoon)["owner"]
+
+
+def test_one_taken_off_a_stack_is_the_one_put_away(bare, play):
+    bag, stubs = thing(bare, "canvas bag", "container"), thing(bare, "candle stub", n=2)
+    act(bare, "wear", f"i{bag}")
+    c = actions.Ctx(bare)
+    for verb, to in (("take", ""), ("stow", f"i{bag}")):
+        actions.perform(bare, Act(verb=verb, target=f"i{stubs}", to=to, quantity=1, minutes=0, copper=0, speech="", quiet=False, skill="none", difficulty="easy", detail="", hours=0, materials=[], tools=[], careful=False, outward=""), c)
+    assert get(bare, stubs)["qty"] == 1 and get(bare, stubs)["holder_type"] == "place"
+    assert [i["name"] for i in carry.within(bare, bag)] == ["candle stub"] and not any("hand" in i["slot"] for i in carry.on(bare))

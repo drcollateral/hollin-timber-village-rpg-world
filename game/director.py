@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, config, prompts, rules, sim, social, vectors, view
+from . import actions, config, lives, prompts, rules, sim, social, table, vectors, view
 from .actions import record
 from .db import asleep
 from .llm import Declined, TurnError
@@ -10,13 +10,50 @@ from .schemas import Chronicle, Reaction, Ruling
 
 
 class Director:
-    def __init__(self, world, llm):
-        self.w, self.llm = world, llm
+    def __init__(self, world, llm, box=None):
+        self.w, self.llm, self.box = world, llm, box
+
+    def table_talk(self):
+        """Take in whatever the round table has made ready since last time. Only ever adds to places nobody has found."""
+        if self.box and self.w.get("begun"):
+            self.w.begin()
+            try:
+                table.apply_ready(self.w, self.box)
+                self.w.commit()
+            except BaseException:
+                self.w.rollback()
+                raise
+
+    async def new_life(self, name, pronouns, trade, where, emit):
+        """Somebody new, after a death. All or nothing, like a turn."""
+        w = self.w
+        if not w.get("dead"):
+            raise TurnError("There is somebody living this life already.")
+        if where not in [s["id"] for s in lives.starts(w)] or pronouns not in ("she/her", "he/him", "they/them"):
+            raise TurnError(lives.how_to(w))
+        w.begin()
+        try:
+            if where == "new":
+                await emit("busy", text="The round table is making ready a place nobody has been.")
+                box = self.box or table.Box(":memory:")
+                where = await table.make_ready(w, self.llm, box)
+            w.set("turn", w.turn + 1)
+            lives.begin(w, name, pronouns, trade, where)
+            self.llm.drain(w)
+            w.commit()
+        except BaseException:
+            w.rollback()
+            raise
+        return True
 
     async def turn(self, text, emit):
         w = self.w
+        self.table_talk()
         if w.get("dead"):
-            raise TurnError("This story has ended. You can step back with: python play.py rewind")
+            who = lives.parse(w, text)
+            if not who:
+                raise TurnError(lives.how_to(w))
+            return await self.new_life(who["name"], who["pronouns"], who["trade"], who["where"], emit)
         w.begin()
         try:
             committed = await self._turn(text.strip()[:4000], emit)
@@ -65,7 +102,10 @@ class Director:
             if react and not react.done():
                 react.cancel()
 
-        if not c.seen.dead:
+        if c.seen.dead or w.get("dead"):
+            await emit("state", state=view.state(w))
+            await lives.end(w, self.llm, emit)
+        else:
             if w.minute - start >= 240:
                 await emit("busy", text="Elsewhere, the day goes on.")
                 await self._offscreen(start, w.minute)
@@ -113,7 +153,7 @@ class Director:
         for round_ in range(max(1, config.ROUNDS)):
             queue = []
             for nid, r in reactions.items():
-                if r is None:
+                if r is None or c.seen.dead or w.npc(nid)["place"] != w.here:
                     continue
                 n = by_id[nid]
                 w.x("INSERT INTO inner_life(npc_id,turn,minute,text) VALUES(?,?,?,?)", nid, w.turn, w.minute, r.thought)
@@ -130,20 +170,29 @@ class Director:
                     if p["kind"] == "village":
                         w.x("UPDATE npcs SET place=?, doing='keeping out of the way', held_until=? WHERE id=?", out, w.minute + 40, nid)
                 if not talks and r.deed not in ("none", "tell_of_someone"):
-                    line, _ = actions.deed(w, n, r)
+                    line, _ = actions.deed(w, n, r, c)
                     if line:
                         await self._deed_line(n, line, emit, visible)
             queue.sort(reverse=True)
             answered = []
             for _, nid in queue[:config.MAX_SPEAKERS]:
-                line, note = actions.deed(w, by_id[nid], reactions[nid])
+                if c.seen.dead or w.npc(nid)["place"] != w.here or asleep(w.npc(nid)):
+                    continue
+                line, note = actions.deed(w, by_id[nid], reactions[nid], c)
                 if line:
                     await self._deed_line(by_id[nid], line, emit, visible)
                 await self._voice(by_id[nid], reactions[nid], note, bool(spoken), emit, visible)
                 spoken.append(nid)
                 answered.append(reactions[nid].addressing.strip().lower())
+            if c.seen.dead:
+                await self._deed_line(None, c.seen.dead, emit, visible)
+                return
             if queue:
+                c.seen.cut = None
                 sim.advance(w, min(6, 1 + len(queue)), "idle", seen=c.seen)
+                if c.seen.cut in ("dead", "rescued"):
+                    await self._deed_line(None, c.seen.dead or c.seen.lines[-1], emit, visible)
+                    return
             # another round only if somebody spoke to a villager who has not yet answered
             named = [n for n in folk if w.npc(n["id"])["place"] == w.here and n["id"] not in spoken
                      and any(a and a not in ("player", "room") and (a in n["name"].lower() or n["name"].lower() in a) for a in answered)]
@@ -195,17 +244,20 @@ class Director:
         for e in w.all("SELECT entry_id,keywords FROM lore WHERE discovered_by_player=0 AND hollin_common_knowledge<>''"):
             if re.search(rf"\b{re.escape(json.loads(e['keywords'])[0].lower())}\b", text):
                 w.x("UPDATE lore SET discovered_by_player=1 WHERE entry_id=?", e["entry_id"])
+        for e in w.all("SELECT id,title FROM encyclopedia WHERE known=0"):
+            if re.search(rf"\b{re.escape(e['title'].lower().removeprefix('the '))}s?\b", text):
+                w.x("UPDATE encyclopedia SET known=1 WHERE id=?", e["id"])
 
     async def _chronicle(self, visible, present):
         """The notebook writer is shown only what the player was shown, so it cannot leak."""
         w = self.w
         try:
-            ch = await self.llm.ask(Chronicle, config.REFEREE_MODEL, *prompts.chronicle_messages(w, visible, present, w.all("SELECT title,body FROM journal ORDER BY id DESC LIMIT 60")), effort="low")
+            ch = await self.llm.ask(Chronicle, config.REFEREE_MODEL, *prompts.chronicle_messages(w, visible, present, w.all("SELECT title,body FROM journal WHERE tab NOT LIKE '%@%' ORDER BY id DESC LIMIT 60")), effort="low")
         except (Declined, TurnError):
             return  # a missing note is not worth losing a turn over
         for tab in ("people", "places", "prices", "timber", "hearsay"):
             for n in getattr(ch, tab)[:4]:
-                if n.title.strip() and n.note.strip() and not w.val("SELECT 1 FROM journal WHERE lower(title)=lower(?) AND body=?", n.title.strip(), n.note.strip()):
+                if n.title.strip() and n.note.strip() and not w.val("SELECT 1 FROM journal WHERE lower(title)=lower(?) AND body=? AND tab NOT LIKE '%@%'", n.title.strip(), n.note.strip()):
                     w.x("INSERT INTO journal(tab,title,body,minute) VALUES(?,?,?,?)", tab, n.title.strip(), n.note.strip(), w.minute)
         folk = [n["id"] for n in w.present() if n["is_local"]]
         if folk:

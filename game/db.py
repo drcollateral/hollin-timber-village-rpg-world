@@ -38,6 +38,14 @@ CREATE TABLE events(id TEXT PRIMARY KEY, spec TEXT, last_day INT DEFAULT -99);
 CREATE TABLE planned(id INTEGER PRIMARY KEY, event_id TEXT, minute INT, tries INT DEFAULT 0, done INT DEFAULT 0);
 CREATE TABLE usage(model TEXT PRIMARY KEY, calls INT, input INT, cache_write INT, cache_read INT, output INT);
 """
+# Added since the first version. An older saved world gets them the first time it is opened.
+ADDED = """
+CREATE TABLE IF NOT EXISTS beasts(id TEXT PRIMARY KEY, name TEXT, size INT, tags TEXT, wary INT, fierce INT, meat INT, hide TEXT, hours TEXT, known INT, area TEXT);
+CREATE TABLE IF NOT EXISTS plants(id TEXT PRIMARY KEY, name TEXT, looks TEXT, tags TEXT, months TEXT, dc INT, use TEXT, power INT, known INT, area TEXT);
+CREATE TABLE IF NOT EXISTS area_lore(id INTEGER PRIMARY KEY, place_id TEXT, text TEXT);
+CREATE TABLE IF NOT EXISTS encyclopedia(id INTEGER PRIMARY KEY, title TEXT, kind TEXT, text TEXT, place_id TEXT, known INT DEFAULT 0);
+CREATE TABLE IF NOT EXISTS packet_rows(packet INT, tab TEXT, row_id INT);
+"""
 
 
 class World:
@@ -59,6 +67,31 @@ class World:
             self.has_vec = True
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
+        if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player") and not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'"):
+            self.begin()
+            try:
+                self.upgrade()
+                self.commit()
+            except BaseException:
+                self.rollback()
+                raise
+
+    def upgrade(self):
+        """Bring a world up to the present rules without changing anything that has happened in it."""
+        from . import build, lives, wild
+        for q in ADDED.split(";"):
+            if q.strip():
+                self.x(q)
+        wild.base(self)
+        me = self.me
+        me["skills"] = {**{k: 0 for k in lives.SKILLS}, **me["skills"]}
+        if not self.get("begun") and self.turn == 0:
+            me["pronouns"] = "she/her"
+        self.set("player", me)
+        self.set("public_prices", [p["id"] for p in build.load_seed()["prices"] if p["known"]])
+        self.set("shop_hand", True)
+        for nid, looks in lives.STRANGERS.items():
+            self.x("UPDATE npcs SET epithet=? WHERE id=? AND epithet=''", looks, nid)
 
     def x(self, sql, *a):
         return self.con.execute(sql, a)
@@ -124,4 +157,4 @@ class World:
 
 
 def asleep(npc):
-    return (npc["doing"] or "").startswith(("asleep", "in bed", "dozing"))
+    return (npc["doing"] or "").startswith(("asleep", "in bed", "dozing", "lying senseless", "dead"))

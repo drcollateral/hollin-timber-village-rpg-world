@@ -21,6 +21,7 @@ _e = os.environ.get
 
 WORLD_DB = Path(_e("HOLLIN_DB", ROOT / "world.db"))
 SEED_FILE = ROOT / "game" / "seed.bin"
+PACKETS_FILE = ROOT / "game" / "packets.bin"
 MODEL_DIR = Path(_e("HOLLIN_EMBED_DIR", ROOT / ".embed"))
 WEB_DIR = ROOT / "web"
 HOST = "127.0.0.1"

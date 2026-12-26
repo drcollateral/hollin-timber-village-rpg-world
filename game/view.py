@@ -5,9 +5,9 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 """
 import json
 
-from . import craft, llm, manifest, rules, sim
+from . import craft, harm, lives, llm, manifest, rules, sim, wild
 
-TABS = [("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge")]
+TABS = [("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
 
 
 def cap(s):
@@ -18,14 +18,14 @@ def state(w):
     me, now, p, we = w.me, w.minute, w.place(w.here), w.get("weather")
     npcs = w.present(awake=False)
     return dict(
-        begun=w.get("begun"), dead=w.get("dead"), turn=w.turn, calls=llm.calls(w),
+        begun=w.get("begun"), dead=dict(how=w.get("dead"), life=lives.past(w)[-1] if lives.past(w) else None, trades=list(lives.TRADES), starts=lives.starts(w)) if w.get("dead") else None, turn=w.turn, calls=llm.calls(w),
         when=rules.stamp(w, now), rest_day=rules.is_rest(now), light=rules.light(w, now), weather=cap(rules.weather_words(w, now, we)),
         place=dict(name=cap(p["name"]), indoor=bool(p["indoor"])),
-        me=dict(name=me["name"], coin=rules.money(me["coin"]), body=manifest.body_words(me), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
+        me=dict(name=me["name"], coin=rules.money(me["coin"]), body=manifest.body_words(me) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
         hands=[dict(where=i["slot"], name=manifest.qty(i)) for i in manifest.carried(w) if "hand" in i["slot"]],
         belt=[manifest.qty(i) for i in manifest.carried(w, "belt")], worn=[manifest.qty(i) for i in manifest.carried(w, "worn")], bag=[manifest.qty(i) for i in manifest.carried(w, "pack")],
         present=[dict(name=sim.label(n), doing=n["doing"]) for n in npcs],
-        here=[manifest.qty(i) for i in manifest.items_at(w, w.here)],
+        here=[manifest.qty(i) for i in manifest.items_at(w, w.here)] + ([f"{wild.quarry(w)['name']}, about {wild.quarry(w)['paces']} paces off"] if wild.quarry(w) else []),
         ways=[dict(name=e["name"], minutes=e["minutes"]) for e in manifest.exits(w)],
         work=[dict(name=j["name"], done=round(100 * j["done"] / j["hours"]), left=round(j["hours"] - j["done"], 1)) for j in w.all("SELECT name,done,hours FROM projects WHERE status='open'")],
         skills=craft.skills(w), journal=journal(w), map=map_(w))
@@ -48,6 +48,12 @@ def journal(w):
     out["prices"] = seen_prices + out["prices"]
     for e in w.all("SELECT category,title,hollin_common_knowledge AS text FROM lore WHERE discovered_by_player=1 AND hollin_common_knowledge<>'' ORDER BY category,entry_id"):
         out["known"].append(dict(title=e["title"], sub=e["category"], body=e["text"], notes=[]))
+    for e in w.all("SELECT title,kind,text FROM encyclopedia WHERE known=1 ORDER BY kind,title"):
+        out["book"].append(dict(title=cap(e["title"]), sub=e["kind"], body=e["text"], notes=[]))
+    for p in w.all("SELECT * FROM plants WHERE known=1 ORDER BY name"):
+        out["book"].append(dict(title=cap(p["name"]), sub="plant", body=f"{cap(p['looks'])}, {wild.USE[p['use']]}.", notes=[]))
+    for x in lives.past(w):
+        out["before"].append(dict(title=x["name"], sub=f"died {x['died']}", body=x["account"], notes=x["stats"]))
     made, half = w.get("made", {}), w.get("learning", {})
     for r in w.all("SELECT * FROM recipes ORDER BY hours, name"):
         if r["known"] or r["id"] in half or r["id"] in w.get("lessons", {}):  # never that a method exists which the player has not begun on
@@ -65,7 +71,7 @@ def map_(w):
 
 
 def log(w, limit=400):
-    rows = w.all("SELECT speaker,kind,text,minute FROM lines WHERE visible=1 ORDER BY id DESC LIMIT ?", limit)[::-1]
+    rows = w.all("SELECT speaker,kind,text,minute FROM lines WHERE visible=1 AND id>? ORDER BY id DESC LIMIT ?", lives.since(w), limit)[::-1]
     return [dict(speaker=r["speaker"], kind=r["kind"], text=r["text"]) for r in rows]
 
 

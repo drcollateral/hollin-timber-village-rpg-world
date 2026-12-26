@@ -3,7 +3,7 @@
 
     python play.py            start the game
     python play.py rewind     list saved turns
-    python play.py rewind 3   go back three turns
+    python play.py rewind 3   go back three turns, but never past a death
     python play.py new        put the current world aside and start again
 """
 import os
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
-def bootstrap():
+def bootstrap(script=None):
     """Run inside a private virtual environment, making it the first time."""
     if sys.version_info < (3, 11):
         sys.exit("Hollin needs Python 3.11 or newer.")
@@ -33,7 +33,7 @@ def bootstrap():
         subprocess.check_call([str(py), "-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", str(ROOT / "requirements.txt")])
         stamp.write_text(want)
     try:
-        sys.exit(subprocess.call([str(py), str(ROOT / "play.py"), *sys.argv[1:]]))
+        sys.exit(subprocess.call([str(py), str(script or ROOT / "play.py"), *sys.argv[1:]]))
     except KeyboardInterrupt:
         sys.exit(0)
 
@@ -51,7 +51,10 @@ def main():
             for i, (_, what) in enumerate(backup.turns()):
                 print(f"  {'now' if i == 0 else i:>4}  {what}")
             return
-        print("Now at", backup.rewind(int(sys.argv[2])))
+        try:
+            print("Now at", backup.rewind(int(sys.argv[2])))
+        except RuntimeError as e:
+            sys.exit(str(e))
         return
     if cmd == "new":
         if config.WORLD_DB.exists():
@@ -72,7 +75,10 @@ def main():
     import uvicorn
     from game.llm import Claude, trouble as check
     from game.server import create_app
-    world, llm = World(config.WORLD_DB), Claude()
+    from game.director import Director
+    from game.table import Box
+    world, llm, box = World(config.WORLD_DB), Claude(), Box()
+    Director(world, llm, box).table_talk()
     trouble = check()
     url = f"http://localhost:{config.PORT}"
     print(f"\n{url}\n\n{world.get('almanac')}")
@@ -80,7 +86,7 @@ def main():
         print(f"\nBefore you can play: {trouble}")
     if not os.environ.get("HOLLIN_NO_BROWSER"):
         threading.Timer(1.0, webbrowser.open, [url]).start()
-    uvicorn.run(create_app(world, llm, trouble=trouble), host=config.HOST, port=config.PORT, log_level="warning")
+    uvicorn.run(create_app(world, llm, trouble=trouble, box=box), host=config.HOST, port=config.PORT, log_level="warning")
 
 
 if __name__ == "__main__":

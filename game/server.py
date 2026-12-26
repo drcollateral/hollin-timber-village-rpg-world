@@ -12,12 +12,12 @@ from . import backup, config, rules, view
 from .director import Director
 from .llm import TurnError
 
-PRONOUNS = ("they/them", "she/her", "he/him")
+PRONOUNS = ("she/her", "they/them", "he/him")
 
 
-def create_app(world, llm, saves=True, trouble=None):
+def create_app(world, llm, saves=True, trouble=None, box=None):
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    director, lock, sockets = Director(world, llm), asyncio.Lock(), set()
+    director, lock, sockets = Director(world, llm, box), asyncio.Lock(), set()
     saves = saves and backup.available()
     status = {"trouble": trouble}
 
@@ -35,12 +35,15 @@ def create_app(world, llm, saves=True, trouble=None):
             except Exception as e:
                 await emit("notice", text=f"The turn is kept, but the git backup failed: {e}")
 
-    async def play(text):
+    async def play(text, new=None):
         async with lock:
             await emit("begin_turn", text=text)
+            was_dead = bool(world.get("dead"))
             try:
-                if await director.turn(text, emit):
+                if await (director.new_life(*new, emit) if new else director.turn(text, emit)):
                     await save()
+                    if was_dead and not world.get("dead"):
+                        await emit("fresh", log=view.log(world))
                     await emit("state", state=view.state(world))
                     await emit("open")
                 else:
@@ -59,9 +62,10 @@ def create_app(world, llm, saves=True, trouble=None):
                 return
             me = world.me
             me["name"] = "".join(ch for ch in name if ch.isalpha() or ch in " -'").strip()[:30] or "Clev"
-            me["pronouns"] = pronouns if pronouns in PRONOUNS else "they/them"
+            me["pronouns"] = pronouns if pronouns in PRONOUNS else "she/her"
             world.set("player", me)
             world.set("begun", True)
+            director.table_talk()
             await save()
             await emit("state", state=view.state(world))
 
@@ -80,8 +84,11 @@ def create_app(world, llm, saves=True, trouble=None):
                 m = await s.receive_json()
                 if m.get("type") == "begin":
                     await begin(str(m.get("name", "")), str(m.get("pronouns", "")))
-                elif m.get("type") == "act" and str(m.get("text", "")).strip() and world.get("begun"):
-                    t = asyncio.create_task(play(str(m["text"])))
+                elif m.get("type") in ("act", "new_life") and world.get("begun"):
+                    new = [str(m.get(k, "")) for k in ("name", "pronouns", "trade", "where")] if m["type"] == "new_life" else None
+                    if not new and not str(m.get("text", "")).strip():
+                        continue
+                    t = asyncio.create_task(play(f"{new[0][:30]} sets out." if new else str(m["text"]), new))
                     tasks.add(t)
                     app.state.tasks.add(t)
                     t.add_done_callback(app.state.tasks.discard)

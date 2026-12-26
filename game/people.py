@@ -2,7 +2,9 @@
 
 Nothing here decides that anyone is wanted or where. A villager who honestly knows of a person says so, and from then on that person is
 really there, with their own purse and their own mind. A villager who is lying or guessing only talks, and then there is nobody."""
-from . import rules
+import re
+
+from . import craft, gear, rules
 
 SPARE = ("Merrin Holt", "Avery Lund", "Robin Sayle", "Jocelyn Marsh", "Linnet Crane", "Ellis Thorne", "Marlow Pike", "Sorrel Venn", "Hollis Wray", "Wren Aldous")
 
@@ -51,3 +53,47 @@ def depart(w):
         del left[n]
     if gone:
         w.set("leaving", left)
+
+
+# ------------------------------------------------------------ things made to order
+
+def can_make(w, npc, thing):
+    """How good this person is at making such a thing, or None if they could not."""
+    ws, trade = set(gear.words(thing)), npc["trade"].lower() + npc["roles"]
+    metal = bool(ws & {"head", "blade", "nail", "hinge", "iron", "steel", "point", "hook", "pot", "tip"}) or gear.form_of(thing) in ("knife", "axe")
+    if metal:
+        return 7 if "smith" in trade else None
+    if any(x in trade for x in ("woodwright", "joiner", "carpenter", "wheelwright", "cooper", "turner", "bowyer")):
+        return 5 if "apprentice" in trade else 8
+    skill = w.get("skilled", {}).get(npc["id"], "")
+    return 6 if skill and ws & set(gear.words(skill)) else None
+
+
+def take_order(w, npc, thing, pence):
+    thing = " ".join(re.sub(r"[^a-z' -]", "", thing.lower()).split())[:40]
+    level = can_make(w, npc, thing) if thing else None
+    if level is None or not 0 < pence <= 2400:
+        return "", "That is not something you can make for them. Say so."
+    days = 2 + rules.rng(w, "order", npc["id"], w.minute).randint(0, 4)
+    w.set("orders", w.get("orders", []) + [dict(npc=npc["id"], thing=thing, pence=pence, ready=w.minute + days * 1440, level=level)])
+    return f"{npc['name'] if npc['known_name'] else 'The ' + npc['epithet'].split(' ', 1)[-1]} will make you a {thing} for {rules.money(pence)}, ready in about {days} days.", f"You have agreed to make a {thing} for {rules.money(pence)}, ready in about {days} days, to be paid when it is handed over."
+
+
+def finish_orders(w):
+    from .actions import make_item
+    left = []
+    for o in w.get("orders", []):
+        n = w.npc(o["npc"])
+        if n["doing"] == "dead":
+            continue
+        if w.minute < o["ready"]:
+            left.append(o)
+            continue
+        r = rules.roll(w, "order", o["level"], 13)
+        t = craft.tier(o["level"], sum(r["dice"]), r["margin"], False)
+        head = bool(set(gear.words(o["thing"])) & {"head", "blade", "tip", "point"})
+        tags = ["head", o["thing"].replace(" ", "")] if head else ["cut", "carve"] if gear.form_of(o["thing"]) == "knife" else ["cut", "split"] if gear.form_of(o["thing"]) == "axe" else []
+        i = make_item(w, craft.named(t, o["thing"]), "material" if head else "tool", tags, "npc", n["id"], "pack", "steel", n["id"], f"{craft.TIERS[t]} work, by {n['name'] if n['known_name'] else 'a stranger'}")
+        gear.forge(w, i, o["thing"], t, "", metal_made=True)
+        w.x("INSERT INTO offers(npc_id,ref,label,pence,minute) VALUES(?,?,?,?,?)", n["id"], f"i{i}", craft.named(t, o["thing"]), o["pence"], w.minute)
+    w.set("orders", left)

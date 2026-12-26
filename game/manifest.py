@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import rules, sim
+from . import gear, harm, rules, sim, wild
 from .db import asleep
 
 
@@ -60,14 +60,22 @@ def scene(world, viewer="player"):
         L.append(f"On the ground: {hz[1]['sight'][str(hz[2])]}")
     hands = [f"{qty(i)} in {i['slot']}" for i in carried(world) if "hand" in i["slot"]]
     worn = [qty(i) for i in carried(world, "worn")] + [f"{qty(i)} at the belt" for i in carried(world, "belt")]
-    L.append(f"{me['name']} (the player, {me['pronouns']}): hands: {', '.join(hands) or 'empty'}; wearing {', '.join(worn) or 'nothing of note'}.")
+    seen_by = world.npc(viewer) if viewer != "player" else None
+    called = me["name"] if not seen_by or seen_by["knows_player"] else "The stranger"
+    L.append(f"{called} (the player, {me['pronouns']}): hands: {', '.join(hands) or 'empty'}; wearing {', '.join(worn) or 'nothing of note'}.")
     if viewer == "player":
-        L.append(f"  in the bag: {', '.join(qty(i) for i in carried(world, 'pack')) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me)) or 'well enough'}.")
+        L.append(f"  in the bag: {', '.join(qty(i) for i in carried(world, 'pack')) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me) + harm.words(world)) or 'well enough'}.")
+        k = wild.quarry(world)
+        if k:
+            L.append(f"In sight: a {k['name']}, about {k['paces']} paces off{', hurt' if k['depth'] else ''}.")
+    elif harm.words(world):
+        L.append(f"  {called} is hurt: {', '.join(harm.words(world))}.")
     v = world.npc(viewer) if viewer != "player" else None
     for n in world.present(awake=False):
         who = "You" if n["id"] == viewer else (sim.label(n) if v is None else n["name"]) + f" ({n['pronouns']})"
         its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
-        L.append(f"{who}: {n['doing']}. Has: {', '.join(its) or 'nothing in hand'}.")
+        hurt = harm.words(world, n["id"])
+        L.append(f"{who}: {n['doing']}. Has: {', '.join(its) or 'nothing in hand'}.{' Hurt: ' + ', '.join(hurt) + '.' if hurt else ''}")
     here = items_at(world, p["id"])
     if here:
         L.append("Things here: " + "; ".join(qty(i) + (f" [{world.npc(i['owner'])['name']}'s]" if i["owner"] and world.npc(i["owner"]) and (v or world.npc(i["owner"])["known_name"]) else "") for i in here) + ".")
@@ -86,6 +94,10 @@ def referee_view(world):
         L.append(f"i{i['id']} = {qty(i)}, player's {i['slot']} {J(i['tags'])}")
     for i in items_at(world, here):
         L.append(f"i{i['id']} = {qty(i)}, here ({i['kind']}) {J(i['tags'])}")
+    if wild.quarry(world):
+        L.append(f"q = the {wild.quarry(world)['name']} in sight")
+    elif (world.get("trail") or {}).get("place") == here:
+        L.append(f"There is a blood trail here from a wounded {world.get('trail')['name']}; hunt follows it.")
     L.append("\n[WAYS OUT]")
     L += [f"{e['id']} = {e['name']} ({e['kind']}, about {e['minutes']} min)" for e in exits(world)]
     L.append("\n[OTHER PLACES THE PLAYER KNOWS]")
@@ -95,7 +107,7 @@ def referee_view(world):
         L.append(f"p:{p['id']} = {p['name']}, {rules.money(p['pence'])}")
     for o in world.all("SELECT o.* FROM offers o JOIN npcs n ON n.id=o.npc_id WHERE o.open=1 AND n.place=?", here):
         L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['pence'])}")
-    L.append("\n[WORK]\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop")
+    L.append("\n[WORK]" + ("\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop" if world.get("shop_hand", True) else ""))
     L += [f"j{j['id']} = unfinished {j['name']}, {j['done']:g} of {j['hours']:g} hours, at {world.place(j['place'])['name']}" for j in world.all("SELECT * FROM projects WHERE status='open'")]
     L += [f"r:{r['id']} = make {r['name']} ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})" for r in world.all("SELECT * FROM recipes WHERE known=1")]
     for r in world.all("SELECT * FROM recipes WHERE known=0"):  # only what the player has begun on or been promised; never that a method exists
@@ -104,7 +116,7 @@ def referee_view(world):
     tags = sorted({t for i in carried(world) + items_at(world, here) for t in J(i["tags"])})
     L.append(f"tool and material tags within reach: {tags}")
     L.append(f"\n[SKILLS] {me['skills']}")
-    recent = world.all("SELECT speaker,kind,text FROM lines WHERE visible=1 ORDER BY id DESC LIMIT 14")[::-1]
+    recent = world.all("SELECT speaker,kind,text FROM lines WHERE visible=1 AND id>? ORDER BY id DESC LIMIT 14", world.get("life_from", 0))[::-1]
     L.append("\n[JUST BEFORE]")
     L += [f"{r['speaker'] or r['kind']}: {r['text']}" for r in recent]
     return "\n".join(L)

@@ -4,6 +4,8 @@
 __pycache__/
 .pytest_cache/
 world-*.db
+packets.db
+packets.db-journal
 *.building
 *.db-journal
 *.index

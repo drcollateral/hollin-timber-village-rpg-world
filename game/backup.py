@@ -1,4 +1,7 @@
-"""One git commit per turn, so any turn can be gone back to."""
+"""One git commit per turn, so any turn can be gone back to, except past a death."""
+import json
+import re
+import sqlite3
 import subprocess
 
 from . import config
@@ -48,6 +51,23 @@ def rewind(n):
     if len(past) <= n:
         raise RuntimeError(f"There are only {max(0, len(past) - 1)} saved turns to go back through.")
     ref, what = past[n]
-    git("checkout", ref, "--", config.WORLD_DB.name)
+    now = sqlite3.connect(config.WORLD_DB)
+    try:
+        row = now.execute("SELECT value FROM meta WHERE key='lives'").fetchone()
+        ended = json.loads(row[0])[-1] if row and row[0] != "[]" else None
+        turn = re.search(r"turn (\d+)", what)
+        if ended and int(turn[1] if turn else 0) < ended["turn"]:
+            raise RuntimeError(f"{ended['name']} is dead, and that cannot be taken back. You can go back no further than that turn.")
+        # written through SQLite, not over the file, so that it works on Windows while something has the world open
+        old = config.WORLD_DB.with_suffix(".building")
+        old.write_bytes(subprocess.run(["git", "show", f"{ref}:./{config.WORLD_DB.name}"], cwd=config.ROOT, capture_output=True, check=True).stdout)
+        src = sqlite3.connect(old)
+        try:
+            src.backup(now)
+        finally:
+            src.close()
+            old.unlink()
+    finally:
+        now.close()
     git("commit", "-q", "-m", f"back to {what}", "--", config.WORLD_DB.name, check=False)
     return what

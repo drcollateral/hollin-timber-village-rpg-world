@@ -2,7 +2,7 @@
 
 A text roleplay you play in your browser, on your own computer. The world, its clock and its rules run in Python. The 21 villagers and the narrator are played by Claude.
 
-**Don't open `world.db` or `game/seed.bin` if you want to stay unspoiled.** Everything hidden is in those two files.
+**Don't open `world.db`, `packets.db`, `game/seed.bin` or `game/packets.bin` if you want to stay unspoiled.** Everything hidden is in those files.
 
 ## Start
 
@@ -38,12 +38,39 @@ You start as a beginner who can make a few simple things. Everything past that i
 
 The Craft page of the Journal lists what you can make and what you are part way to learning.
 
+## Weapons, tools and wounds
+
+- **Every weapon has its own qualities.** A spear has balance, point, shaft and grip; a bow has trueness, draw, cast and carry; a blowpipe has bore, trueness, seal and breath. How well it was made sets them, the wood changes them, and a bought or forged head counts by itself. Only a perfect one has no weak point.
+- **You are told in words**, and only as you find out: by using it, or by showing it to somebody who knows.
+- **Edges dull, weak things break, arrows get lost.** Better tools make better work.
+- **Fights are short and dangerous.** One blow or shot a turn, 2d10 plus skill plus the weapon's aim. Wounds bleed, can go bad, and take days or weeks to heal. Most people would sooner shout, run or give in. They remember who struck whom, they can be killed, and dead people stay dead.
+- **Hunting** is finding sign, creeping closer, the shot, and following blood. A dart kills a bird, not a boar. Skins and meat are worth what somebody will give.
+- **Plants** you don't know are only what they look like, until somebody who knows them tells you. Some heal, some do nothing, some are poison.
+- A smith or woodwright may make you something to order, if they agree to.
+
+## Death
+
+There is no undo. When your character dies, their life is written down and kept in the Journal under "Those before". Then you make somebody new: a name, what they were, and where they begin, either somewhere an earlier character has been, or somewhere nobody has. A few days have passed. The new one knows nothing the last one learned, but the world does: people remember, belongings lie where they fell, and there is a grave.
+
+Without the form, type it: `Maren, she/her, hunter, somewhere new`.
+
+## The Round Table
+
+    python expand.py               fill in five more places nobody has found
+    python expand.py --packets 12  or as many as you like
+    python expand.py --status      how much there is
+    python expand.py --undo 7      take packet 7 out, if nobody has been there
+
+It writes people, goods, happenings, beasts, plants and encyclopedia entries for places you have not found, nearest first. One seat writes, another looks for faults, and the program checks every row. It never touches a place you know or anybody in Hollin. It prints counts and reasons, never names. You can run it while you play. Each packet takes two to four Claude calls on your plan, and one to three minutes.
+
+The Encyclopedia page of the Journal opens an entry only once you have met with the thing it is about.
+
 ## Saves
 
-Every turn is a git commit. The search index (`world.index`) is left out because the game can rebuild it. Stop the game (Ctrl+C) first, then:
+Every turn is a git commit. The search index (`world.index`) is left out because the game can rebuild it. `rewind` is for when something breaks:
 
     python play.py rewind      list saved turns
-    python play.py rewind 3    go back three turns
+    python play.py rewind 3    go back three turns, but never past a death
     python play.py new         put this world aside and start again
 
 ## Your plan

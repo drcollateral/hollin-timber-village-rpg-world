@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import people, rules, social, vectors
+from . import harm, people, rules, social, vectors
 from .db import asleep
 
 STEP = 10  # minutes
@@ -58,7 +58,7 @@ def settle_tools(world, npc, tool):
 def move_people(world, seen):
     now, here = world.minute, world.here
     awake_player = not world.get("asleep", False)
-    level = _worst_level(world)
+    level, hurt = _worst_level(world), world.get("hurt", {})
     for n in world.all("SELECT * FROM npcs ORDER BY id"):
         if n["held_until"] > now:
             continue
@@ -67,6 +67,8 @@ def move_people(world, seen):
             p = world.place(place)
             if set(p["tags"]) & level["tags"] and not p["indoor"] and rules.light(world, now) != "daylight":
                 place, doing, tool = n["home"], "indoors with the door shut", None
+        if n["is_local"] and n["id"] in hurt and harm.penalty(world, n["id"]) >= 2:
+            place, doing, tool = n["home"], "lying up, hurt", None
         if place == n["place"] and doing == n["doing"]:
             continue
         if place != n["place"] and awake_player and here in (place, n["place"]) and seen is not None:
@@ -163,33 +165,42 @@ def expose(world, minutes, seen, resting):
     if stage > stage0:
         s = r["stages"][stage]
         if s.get("death") or s.get("collapse"):
-            _collapse(world, seen)
+            collapse(world, seen)
         elif not world.get("asleep", False):
             seen.add(s["text"])
             seen.cut = seen.cut or "body"
         # someone asleep is not woken by it
 
 
-def _collapse(world, seen):
-    """Somebody may come by. In the woods, nobody does."""
+def collapse(world, seen, cause=None):
+    """Somebody may come by. In the woods, nobody does. cause: words like 'of cold'; None for somebody who simply does not wake."""
     now, me, p = world.minute, world.me, world.place(world.here)
-    saviours = [n for n in world.all("SELECT * FROM npcs WHERE is_local=1 AND place=?", world.here) if not asleep(n)]
+    foe = (world.get("foe") or {}).get("npc") if (world.get("foe") or {}).get("kill") else None
+    saviours = [n for n in world.all("SELECT * FROM npcs WHERE place=? ORDER BY is_local DESC, id", world.here) if not asleep(n) and n["id"] != foe]
     h = rules.tod(now) / 60
     if not saviours and p["kind"] == "village" and 5 <= h <= 22.5 and rules.rng(world, "found", now).random() < .7:
         saviours = [n for n in world.all("SELECT * FROM npcs WHERE is_local=1 AND age BETWEEN 15 AND 62") if not asleep(n)][:1]
     if saviours:
         who = saviours[0]
-        me.update(exposure=0, stage=-1, fog_mod=-1, fatigue=60)
+        me.update(exposure=0, stage=-1, fog_mod=-1, fatigue=60, cold=0, poison=[], blood=min(me.get("blood", 0), 50), fever=min(me.get("fever", 0), 60))
+        for x in me.get("wounds", []):
+            x.update(dressed=True, care=max(x["care"], 3))
         world.set("player", me)
-        world.set("place", "pegs")
+        up_the_lane = who["is_local"] and p["kind"] == "village" and world.npc("peg")["doing"] != "dead"
+        if up_the_lane:
+            world.set("place", "pegs")
         world.set("asleep", False)
         jump(world, 360)
-        seen.add(f"You do not remember the next part. You wake on a pallet in Peg Arrow's cottage with a splitting head and hours gone. {who['name']} carried you up the lane.")
-        vectors.remember(world, who["id"], f"You found {me['name']} lying senseless and carried them up to Peg's.", "event")
-        social.add_fact(world, f"{me['name']} was found lying senseless and carried up to Peg's.", 0, [who["id"], "peg"])
+        if up_the_lane:
+            seen.add(f"You do not remember the next part. You wake on a pallet in {label(world.npc('peg'))+"'s" if world.npc('peg')['known_name'] else 'somebody\'s'} cottage with {'your wounds bound' if me.get('wounds') else 'a splitting head'} and hours gone. {label(who)} carried you up the lane.")
+            vectors.remember(world, who["id"], f"You found {me['name']} lying senseless and carried them up to Peg's.", "event")
+            social.add_fact(world, f"{me['name']} was found lying senseless and carried up to Peg's.", 0, [who["id"], "peg"])
+        else:
+            seen.add(f"You do not remember the next part. You come round where you fell, with a blanket under you and hours gone. {label(who)} is beside you{', and your wounds are bound' if me.get('wounds') else ''}.")
+            vectors.remember(world, who["id"], f"You found {me['name'] if who['knows_player'] else 'a stranger'} lying senseless and looked after them until they came round.", "event")
         seen.cut = "rescued"
     else:
-        seen.dead = "You were found asleep, and could not be woken."
+        seen.dead = f"{me['name']} died {cause}, with nobody by." if cause else "You were found asleep, and could not be woken."
         seen.cut = "dead"
         world.set("dead", seen.dead)
 
@@ -200,6 +211,8 @@ def plan_day(world, d):
     pool = []
     for e in world.all("SELECT * FROM events"):
         s = json.loads(e["spec"])
+        if s.get("area"):
+            continue
         if s["day"] is not None:
             if s["day"] == d:
                 world.x("INSERT INTO planned(event_id,minute) VALUES(?,?)", e["id"], d * 1440 + s["at"])
@@ -216,12 +229,28 @@ def plan_day(world, d):
         at = r.randrange(s["hours"][0] * 60, s["hours"][1] * 60)
         world.x("INSERT INTO planned(event_id,minute) VALUES(?,?)", eid, d * 1440 + at)
         world.x("UPDATE events SET last_day=? WHERE id=?", d, eid)
+    _plan_area(world, d)
+
+
+def _plan_area(world, d):
+    """Happenings in the country the player is in, drawn apart so that they never crowd out Hollin's own."""
+    p = world.place(world.here)
+    near = {q["id"] for q in world.all("SELECT id,x,y FROM places") if (q["x"] - p["x"]) ** 2 + (q["y"] - p["y"]) ** 2 <= 25}
+    pool = [(e["id"], s) for e in world.all("SELECT * FROM events") for s in [json.loads(e["spec"])] if s.get("area") in near and d - e["last_day"] >= s["gap"]]
+    r = rules.rng(world, "area", d)
+    for eid, s in r.sample(pool, min(len(pool), r.choice([1, 1, 2]))):
+        world.x("INSERT INTO planned(event_id,minute) VALUES(?,?)", eid, d * 1440 + r.randrange(s["hours"][0] * 60, s["hours"][1] * 60))
+        world.x("UPDATE events SET last_day=? WHERE id=?", d, eid)
 
 
 def run_events(world, seen):
     now, name = world.minute, world.me["name"]
     for p in world.all("SELECT * FROM planned WHERE done=0 AND minute<=? ORDER BY minute", now):
-        s = json.loads(world.val("SELECT spec FROM events WHERE id=?", p["event_id"]))
+        spec = world.val("SELECT spec FROM events WHERE id=?", p["event_id"])
+        if not spec:
+            world.x("UPDATE planned SET done=1 WHERE id=?", p["id"])
+            continue
+        s = json.loads(spec)
         at_place = [n for n in s["memories"] if world.val("SELECT place FROM npcs WHERE id=?", n) == s["place"]]
         if s["memories"] and not at_place and s["day"] is None:
             # the people it happens to are not there; try again a little later, then let it go
@@ -270,7 +299,7 @@ def body(world, minutes, seen, activity):
                 told.remove(flag)
     world.set("player", me)
     if me["cold"] >= 100 and not seen.dead:
-        _collapse(world, seen)
+        collapse(world, seen, "of cold")
 
 
 def _shop_wood(world):
@@ -318,11 +347,17 @@ def _step(world, minutes, seen, activity, resting):
     if rules.day(new) != rules.day(old):
         plan_day(world, rules.day(new))
         people.depart(world)
+        people.finish_orders(world)
+        world.set("taken", {k: v - 1 for k, v in world.get("taken", {}).items() if v > 1})
         if rules.day(new) % 7 == 0 or not world.get("base"):
             week(world)
     tick_hazards(world, minutes)
     move_people(world, seen)
+    harm.find_bodies(world)
     run_events(world, seen)
+    harm.tick(world, minutes, seen, activity != "none")
+    if seen.cut in ("dead", "rescued"):
+        return
     if activity != "none":
         body(world, minutes, seen, activity)
         pay_wages(world, seen)

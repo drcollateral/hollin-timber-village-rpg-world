@@ -9,8 +9,15 @@ function voice(name, text = "") { const d = el("div", "voice"); d.append(el("b",
 function drawLog(rows) {
   story.replaceChildren();
   for (const r of rows) put(r.kind === "voice_seen" ? voice(r.speaker, r.text) : el("div", { you: "you", roll: "roll", act: "deed" }[r.kind] || "narration", r.text));
-  if (!rows.length) put(el("div", "empty", "It is early. You are in the loft over the woodshop, and the village is getting up. Type what you do, in your own words: go down the ladder, say good morning to Odrun, look out of the window."));
+  if (!rows.length && !state?.dead) put(el("div", "empty", "It is early. You are in the loft over the woodshop, and the village is getting up. Type what you do, in your own words: go down the ladder, say good morning to Odrun, look out of the window."));
   story.scrollTop = story.scrollHeight;
+}
+function ended(d) { // the life just finished, and the way into the next
+  story.querySelector(".life")?.remove();
+  const n = put(el("div", "life")), b = el("button", "", "Somebody new"), fill = (s, rows) => $(s).replaceChildren(...rows.map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; }));
+  n.append(el("h2", "", d.life.name), el("p", "", d.life.account), el("small", "", d.life.stats.join(". ") + "."), b);
+  $("#lost").textContent = d.life.name; fill("#trade2", d.trades.map(t => [t, t])); fill("#where2", d.starts.map(s => [s.id, s.name]));
+  b.onclick = () => $("#again").showModal(); n.scrollIntoView({ block: "start" });
 }
 function setBusy(b, why) {
   busy = b; $("#go").disabled = b;
@@ -19,7 +26,9 @@ function setBusy(b, why) {
 }
 
 const on = {
-  hello(m) { almanac = m.almanac; drawLog(m.log); draw(m.state); if (m.trouble) put(el("div", "notice", "Before you can play: " + m.trouble)); setBusy(m.busy); if (!m.state.begun) $("#start").showModal(); },
+  hello(m) { almanac = m.almanac; drawLog(m.log); draw(m.state); if (m.trouble) put(el("div", "notice", "Before you can play: " + m.trouble)); setBusy(m.busy); if (!m.state.begun) $("#start").showModal(); if (m.state.dead?.life) ended(m.state.dead); },
+  epitaph_start(m) { quiet(); const d = put(el("div", "life")); d.append(el("h2", "", m.name)); live = el("p", "wait"); d.append(live); },
+  fresh(m) { drawLog(m.log); },
   begin_turn(m) { story.querySelector(".empty")?.remove(); put(el("div", "you", m.text)); setBusy(true); story.scrollTop = story.scrollHeight; },
   narration_start() { quiet(); live = put(el("div", "narration wait")); },
   voice_start(m) { quiet(); const v = put(voice(m.name)); live = v.lastChild; live.classList.add("wait"); },
@@ -31,9 +40,9 @@ const on = {
   aside(m) { quiet(); put(el("div", "aside", m.text)); setBusy(true); },
   busy(m) { setBusy(true, m.text + " "); },
   notice(m) { put(el("div", "notice", m.text)); },
-  open() { setBusy(false); say.focus(); },
+  open() { setBusy(false); if (state.dead?.life) return ended(state.dead); say.focus(); },
   unsaid() { setBusy(false); },
-  void(m) { const typed = [...story.querySelectorAll(".you")].pop()?.textContent; live = null; drawLog(m.log); put(el("div", "notice", m.text)); setBusy(false); if (typed && !say.value) say.value = typed; },
+  void(m) { const typed = [...story.querySelectorAll(".you")].pop()?.textContent; live = null; drawLog(m.log); put(el("div", "notice", m.text)); setBusy(false); if (state.dead?.life) return ended(state.dead); if (typed && !say.value) say.value = typed; },
   state(m) { draw(m.state); },
 };
 const quiet = () => document.querySelectorAll(".waiting").forEach(e => e.remove());
@@ -113,6 +122,7 @@ document.querySelectorAll("[data-scale]").forEach(b => b.onclick = () => { scale
 document.addEventListener("click", e => { if (!e.target.closest("#scene")) $("#scene").classList.remove("open"); });
 $("#start").addEventListener("cancel", e => e.preventDefault());
 $("#start form").onsubmit = () => { ws.send(JSON.stringify({ type: "begin", name: $("#name").value, pronouns: $("#pron").value })); say.focus(); };
+$("#again form").onsubmit = () => { busy = true; ws.send(JSON.stringify({ type: "new_life", name: $("#name2").value, pronouns: $("#pron2").value, trade: $("#trade2").value, where: $("#where2").value })); };
 const grow = () => { say.style.height = "auto"; say.style.height = say.scrollHeight + 2 + "px"; };
 say.oninput = grow;
 say.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#bar").requestSubmit(); } };

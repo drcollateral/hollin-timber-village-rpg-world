@@ -5,7 +5,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 """
 import json
 
-from . import actions, config, craft, manifest, people, rules, sim, social, vectors
+from . import actions, config, craft, gear, harm, manifest, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -26,12 +26,13 @@ How to be this person:
 def _roster(world):
     L = ["[EVERYBODY IN HOLLIN, AS ANYONE KNOWS THEM]"]
     for n in world.all("SELECT * FROM npcs WHERE is_local=1 ORDER BY id"):
-        L.append(f"- {n['name']}, {n['age']}, {n['pronouns']}: {n['trade']}.")
+        g = world.get("gone", {}).get(n["id"])
+        L.append(f"- {n['name']}, {n['age']}, {n['pronouns']}: {n['trade']}." + ("" if not g else f" Dead, {g['cause']}." if g["found"] else " Has not been seen lately."))
     return "\n".join(L)
 
 
 def _prices(world):
-    rows = world.all("SELECT p.name, p.pence, n.name AS seller, l.name AS place FROM prices p JOIN npcs n ON n.id=p.seller JOIN places l ON l.id=p.place WHERE p.known=1 ORDER BY l.name, p.id")
+    rows = world.all("SELECT p.name, p.pence, n.name AS seller, l.name AS place FROM prices p JOIN npcs n ON n.id=p.seller JOIN places l ON l.id=p.place WHERE p.id IN (SELECT value FROM json_each(?)) ORDER BY l.name, p.id", json.dumps(world.get("public_prices", [])))
     return "[WHAT THINGS COST, AND THE ONE PLACE EACH IS SOLD. Everyone knows these]\n" + "\n".join(f"- {r['name']}: {rules.money(r['pence'])}, from {r['seller']} at {r['place']}" for r in rows)
 
 
@@ -57,6 +58,15 @@ def persona_block(world, npc):
     for r in world.all("SELECT r.*, n.name FROM relations r JOIN npcs n ON n.id=r.b WHERE r.a=? ORDER BY r.b", npc["id"]):
         L.append(f"- {r['name']}: {r['note'] or 'no strong view'}." + (f" You owe them {rules.money(r['debt'])}." if r["debt"] else ""))
     if npc["is_local"]:
+        for x in world.get("lives", []):
+            L.append(f"- {x['name']}: " + ("nine years a neighbour over the woodshop, and now dead or gone." if x["origin"] == "hollin" else "a stranger who came by the road, and is dead or gone.") + " You remember what you saw of them.")
+    else:
+        area = world.all("SELECT text FROM area_lore WHERE place_id=? ORDER BY id", npc["home"])
+        if area:
+            L += ["", "[WHAT EVERYBODY WHERE YOU LIVE KNOWS]"] + [f"- {a['text']}" for a in area]
+    if npc["is_local"] and world.get("origin", "hollin") != "hollin":
+        L.append(f"- {me['name'] if npc['knows_player'] else 'The stranger'} ({me['pronouns']}): somebody who came in off the road not long ago. You know nothing of them but what you have seen and heard since.")
+    elif npc["is_local"]:
         L.append(f"- {me['name']} ({me['pronouns']}), who lives in the loft over the woodshop: nine years a neighbour. You know them by sight, by their work and by ordinary dealings, no more. "
                  "What sort of person they are is for them to show you. Do not invent shared history, habits or opinions for them.")
     return "\n".join(L)
@@ -168,8 +178,31 @@ def react_ask(world, npc, addressed):
                  "and they may well turn out not to want it or not to pay. This is the one case where you may add to your own past somebody you have not been told of here. If you are guessing, boasting or lying, do not use it: just talk. Do not name anybody you have not told of this way or did not already know. "
                  f"Where they could be: {', '.join(p['name'] for p in people.places(world))}.")
     if it:
-        worth = craft.seen_as(world, it)
+        worth = craft.seen_as(world, it, npc)
         L.append(f"You have been offered the {it['name']} ({it['notes'] or it['material']}){' for ' + rules.money(sale['pence']) if sale.get('pence') else ', no price named'}. {worth}To accept, use buy_item with that price. To haggle, just say so.")
+    hurt = harm.words(world, npc["id"])
+    if hurt:
+        L.append(f"You are hurt: {', '.join(hurt)}. It is hard to think about much else.")
+    sh = world.get("shown") or {}
+    if sh.get("npc") == npc["id"] and world.turn - sh.get("turn", -9) <= 1:
+        thing = world.one("SELECT * FROM items WHERE id=?", sh["item"])
+        x = wild.plant_of(world, thing) if thing else None
+        if x and wild.knows_plants(npc):
+            L.append(f"You know this plant: {x['name']}, {wild.USE[x['use']]}. To tell them, use name_plant; or keep it to yourself if you would.")
+        elif x and not x["known"]:
+            L.append("You do not know what this plant is.")
+        elif thing and str(thing["id"]) in world.get("gear", {}):
+            L.append("You have been shown a thing they made or carry. " + craft.seen_as(world, thing, npc))
+    if npc["id"] in addressed and people.can_make(world, npc, "axe head" if "smith" in npc["roles"] else "stool") is not None:
+        L.append("If they ask you to make something of your own trade for them and you agree, use take_order with its plain name and your price; it is made over the next days and paid for when you hand it over.")
+    mine = [o for o in world.get("orders", []) if o["npc"] == npc["id"]]
+    if mine:
+        L.append("You have work in hand for them, not finished: " + "; ".join(f"{o['thing']} for {rules.money(o['pence'])}" for o in mine) + ".")
+    if npc["id"] == "odrun" and not world.get("shop_hand", True):
+        L.append("They do not work for you. If they ask for work and you would truly have them, use take_on. You have a living to make and have been let down before.")
+    if harm.words(world):
+        L.append("They are hurt. If you would see to it, use tend_wound.")
+    L.append("If it has truly come to blows, or you would start it, strike (to hurt or drive off) or strike_to_kill, with deed_to the person and deed_ref what you strike with, if anything. Nearly everybody, nearly always, would shout, back off, run (stance leave), give in or fetch help sooner. The rules decide whether you hit.")
     L.append("Use a deed only if you would really do it now. Otherwise 'none'.")
     return "\n".join(L)
 
@@ -196,11 +229,12 @@ You are given facts decided by the game's rules and a manifest of the scene. You
 - Never decide what the player thinks, feels, wants, remembers or does next, beyond bodily facts you are given. Never end with a question or a suggestion.
 - Refer to people exactly as the manifest names them, with the pronouns it gives in brackets. Never write the brackets.
 - Length follows weight: a small act gets one or two sentences; a new place or a long stretch of work gets a short paragraph, at most two. Never more than 130 words.
+- Wounds and killing are told in a few plain words, exactly as deep as the fact says and no deeper. No relish. Never say how good or bad a thing is beyond what a fact says.
 - Plain, exact, unhurried. No purple prose, no stacked adjectives, no foreboding, no "as if" flourishes. Do not repeat a description the player has just read."""
 
 
 def narrator_messages(world, facts, seen, player_text):
-    before = world.all("SELECT kind,text FROM lines WHERE visible=1 AND kind='narration' ORDER BY id DESC LIMIT 4")[::-1]
+    before = world.all("SELECT kind,text FROM lines WHERE visible=1 AND kind='narration' AND id>? ORDER BY id DESC LIMIT 4", world.get("life_from", 0))[::-1]
     t = ["[YOUR LAST FEW PASSAGES, so as not to repeat them]"] + [b["text"] for b in before] if before else []
     t += ["", "[SCENE MANIFEST, after what happened]", manifest.scene(world), "", f"[WHAT THE PLAYER TYPED]\n{player_text}", "", "[WHAT HAPPENED, as decided. In order]"]
     t += [f"- {f}" for f in facts] + [f"- Meanwhile: {s}" for s in seen]
@@ -218,6 +252,10 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - work: use an existing project id, a recipe id, 'shop' for ordinary shop work, or leave target empty and describe a new thing in detail, hours, materials and tools. 'detail' is only the plain name of the thing, such as stool. Judge hours and difficulty honestly for one competent person who knows how. Never refuse a making because the player has not been taught it: let them try, and the engine will see to how it goes.
 - Wanting to learn or be shown how is a say act to the person asked. The learning itself is then work on that thing with them there.
 - sharpen: putting an edge on tools. One act does all of them. Leave it out unless the player says it.
+- attack: one blow or one shot, at a person or at q. weapon is the id of what is used. One attack act for each the player describes, and never more than one unless they say so. to_kill only if they plainly mean to kill. detail is the part of the body they aim at, if they name one, e.g. head, arm.
+- Fitting a bought or forged head to a shaft or weapon the player already has is work on something new: its name (e.g. ash spear), about 1 hour, materials the tags of both parts.
+- hunt: looking for game, creeping nearer to what is in sight, or following a blood trail; the engine knows which. detail is the kind of beast, if they name one. gather: looking for plants; detail is the plant, if named. butcher skins and cuts up a dead beast; cook needs a fire.
+- tend: cleaning and binding a wound. target is the person, or empty for the player's own; weapon is what is put on it. coat: smearing a plant on a blade, dart or arrow; target is the plant, weapon the thing it goes on.
 - search is a slow deliberate look for what is hidden, twenty minutes or more. look is a glance or a closer look at one thing.
 - hold_flame_low is for holding a lit candle or lamp down near the ground.
 - Doing nothing, listening or letting others talk is wait, five to ten minutes unless they say longer.

@@ -5,7 +5,7 @@ Finishing a piece always gives you the piece. One roll, when it is finished, say
 Being a master (woodwork 8) opens masterwork. A natural 20 with everything right is the only way to perfect."""
 import json
 
-from . import rules, social
+from . import gear, manifest, rules, social
 
 TIERS = ("crude", "poor", "plain", "good", "fine", "masterwork", "perfect")
 WAGE = (.5, .8, 1, 1.1, 1.2, 1.4, 1.4)       # what the shop allows you for a piece made from its own stock
@@ -118,8 +118,12 @@ def tier(level, natural, margin, all_right):
 
 def finish(w, j, rec, went, c):
     good, fault = right(w, j)
+    made_tools = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if str(i["id"]) in w.get("gear", {}) and set(json.loads(i["tags"])) & set(json.loads(j["tools"]))]
+    tools = gear.helps(w, made_tools)
+    for i in made_tools:
+        gear.used(w, i)
     level = w.me["skills"]["woodwork"]
-    r = c.roll("finish", "woodwork", j["dc"], f"The finish of the {j['output']}", len(good) + fault + max(-2, min(2, went)), False)
+    r = c.roll("finish", "woodwork", j["dc"], f"The finish of the {j['output']}", len(good) + fault + max(-2, min(2, went)) + tools, False)
     natural = sum(r["dice"])
     t = tier(level, natural, r["margin"], len(good) == len(RIGHT))
     if not rec["known"]:  # you cannot do better than you understand
@@ -143,14 +147,15 @@ def plain_price(w, j):
     return w.val("SELECT sell FROM recipes WHERE id=?", j["recipe"]) or j["hours"]
 
 
-def seen_as(w, it):
+def seen_as(w, it, npc=None):
     """What anyone can see of a made thing. What it is worth is for each person to decide; no rule here says who wants what."""
     m = w.get("worth", {}).get(str(it["id"]))
     if not m:
         return ""
     look = ("It is crude: it barely does its job.", "It is poor work, and it shows.", "It is plain, sound work.", "It is good work, better than most.", "It is fine work.",
             "It is a masterwork. You may never have held a better one.", "It is perfect. There is no fault in it anywhere, and you have never seen that before.")[m["tier"]]
-    return (f"A plain {m['kind']} goes for about {rules.money(m['plain'])}. {look} What it is worth to you is your own affair: whether you have any use for one, whether you are somebody who cares about such a thing, "
+    feel = gear.tell(w, it, True) + " " if npc and any(x in npc["trade"].lower() + npc["roles"] for x in ("smith", "woodwright", "hunter", "bowyer", "soldier", "trapper", "carpenter")) else ""
+    return (f"{feel}A plain {m['kind']} goes for about {rules.money(m['plain'])}. {look} What it is worth to you is your own affair: whether you have any use for one, whether you are somebody who cares about such a thing, "
             "and what else that money has to do. Most people want what does the job, and pay what the job is worth, however well a thing is made. ")
 
 

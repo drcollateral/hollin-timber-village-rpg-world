@@ -4,7 +4,8 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
-               "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture"]
+               "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture",
+               "attack", "hunt", "gather", "butcher", "cook", "tend", "coat"]
 
 
 class Act(BaseModel):
@@ -16,13 +17,15 @@ class Act(BaseModel):
     pence: float = Field(description="coin offered or asked, in pence; 0 if none")
     speech: str = Field(description="for say: the exact words spoken aloud, first person, faithful to the player's wording. Otherwise empty")
     quiet: bool = Field(description="true only if whispered or said privately to one person")
-    skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing"]
+    skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
     difficulty: Literal["easy", "ordinary", "hard", "very_hard", "extreme"]
     detail: str = Field(description="for attempt: what is being tried. For new work: the name of the thing being made. Otherwise empty")
     hours: float = Field(description="for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
     materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash")
     tools: list[str] = Field(description="for new work with no recipe: tool tags needed, from the list given")
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
+    weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
+    to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 
 
@@ -49,8 +52,8 @@ class Reaction(BaseModel):
     urge: int = Field(description="0 to 10: how much you want to speak right now")
     addressing: str = Field(description="who you would speak to: 'player', a name, or 'room'")
     manner: str = Field(description="for gesture or leave: what others see you do, third person present, one short sentence starting with your name. Otherwise empty")
-    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone"]
-    deed_ref: str = Field(description="id of the item, goods or recipe involved; empty if none")
+    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_on"]
+    deed_ref: str = Field(description="id of the item, goods or recipe involved; for take_order the plain name of the thing, such as spear head; empty if none")
     deed_to: str = Field(description="'player' or a name; empty if none")
     deed_pence: float
     someone: Someone | None = Field(default=None, description="only for tell_of_someone; otherwise null")

@@ -27,6 +27,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 19rem;min-height:0}
 .deed{font-style:italic}
 .roll,.aside,.notice{font:.85rem/1.45 var(--ui);color:var(--soft)}
 .roll{font-variant-numeric:tabular-nums}
+.life{border-top:1px solid var(--rule);padding-top:1.4rem}.life h2{font:600 1.25rem var(--read);margin:0 0 .5rem}.life p{margin:0 0 .8rem;white-space:pre-wrap}.life p.wait:empty::after{margin-left:0}.life small{display:block;color:var(--soft);font:.85rem/1.5 var(--ui);margin-bottom:.9rem}
 .gone{opacity:.45}
 .empty{color:var(--soft)}
 .wait::after{content:"";display:inline-block;width:.5em;height:1em;background:var(--soft);opacity:.6;vertical-align:-.12em;animation:blink 1.1s steps(2) infinite}
@@ -56,12 +57,12 @@ dialog .body{overflow-y:auto;padding:1rem 1.25rem 1.5rem}
 .entry b{font-weight:600}.entry>span{color:var(--soft);margin-left:.5rem}
 .entry p{margin:.2rem 0 0;font-family:var(--read);font-size:1.02rem;max-width:62ch}
 .entry ul{margin:.3rem 0 0;padding-left:1.1rem;font-family:var(--read)}
-#start form{padding:1.6rem;display:grid;gap:1rem}
-#start{width:min(26rem,92vw)}
-#start h2,#start p{margin:0}#start h2{font:600 1.3rem var(--read)}
-#start label{display:grid;gap:.25rem;color:var(--soft)}
-#start input,#start select{padding:.5rem .6rem;border:1px solid var(--rule);border-radius:4px;background:var(--ground);color:var(--ink)}
-#start button{background:var(--ink);color:var(--sheet);padding:.6rem}
+#start form,#again form{padding:1.6rem;display:grid;gap:1rem}
+#start,#again{width:min(26rem,92vw)}
+#start h2,#start p,#again h2,#again p{margin:0}#start h2,#again h2{font:600 1.3rem var(--read)}
+#start label,#again label{display:grid;gap:.25rem;color:var(--soft)}
+#start input,#start select,#again input,#again select{padding:.5rem .6rem;border:1px solid var(--rule);border-radius:4px;background:var(--ground);color:var(--ink)}
+#start button,#again button:not(.plain){background:var(--ink);color:var(--sheet);padding:.6rem}
 .prose{font:1.03rem/1.6 var(--read)}
 .prose h1{font-size:1.4rem;margin:0 0 .6rem}.prose h2{font-size:1.12rem;margin:1.6rem 0 .4rem}
 .prose table{border-collapse:collapse;width:100%;margin:.6rem 0}.prose td{padding:.3rem .7rem .3rem 0;border-bottom:1px solid var(--rule);vertical-align:top}

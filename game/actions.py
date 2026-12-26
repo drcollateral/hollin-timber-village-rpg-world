@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import craft, manifest, people, rules, sim, social, vectors
+from . import craft, gear, harm, manifest, people, rules, sim, social, vectors, wild
 from .db import asleep
 
 J = json.loads
@@ -23,7 +23,7 @@ class Ctx:
 
     def roll(self, stream, skill, dc, what, extra=0, verdict=True):
         me = self.w.me
-        bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) + extra
+        bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
         r = rules.roll(self.w, stream, bonus, dc)
         self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
         craft.tried(self.w, skill, dc, self)
@@ -73,8 +73,10 @@ def move_item(w, it, holder_type, holder_id, slot, n=None):
     n = min(n or it["qty"], it["qty"])
     if n < it["qty"]:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
-        return w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,cond,notes,hidden) VALUES(?,?,?,?,?,?,?,?,?,?,?,0)",
-                   it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"]).lastrowid
+        new = w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,cond,notes,hidden) VALUES(?,?,?,?,?,?,?,?,?,?,?,0)",
+                  it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"]).lastrowid
+        gear.copy(w, it["id"], new)
+        return new
     w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0 WHERE id=?", holder_type, holder_id, slot, it["id"])
     return it["id"]
 
@@ -169,6 +171,8 @@ def do_go(w, a, c):
     if not path:
         c.fact("You know of no way there from here.")
         return
+    if not _get_away(w, c):
+        return
     me, start = w.me, w.here
     for here, there in zip(path, path[1:]):
         minutes = g[here][there]["weight"]
@@ -210,6 +214,25 @@ def do_go(w, a, c):
             c.fact(f"Someone here you do not know: {n['epithet']}.")
 
 
+def _get_away(w, c):
+    """Turning your back on somebody who is coming at you is a risk."""
+    k = wild.quarry(w)
+    if k and k.get("charging"):
+        wild.charge(w, k, c)
+        w.set("quarry", None)
+        return c.seen.cut not in ("dead", "rescued")
+    f = w.get("foe") or {}
+    n = w.npc(f.get("npc", ""))
+    if not n or n["place"] != w.here or asleep(n) or w.turn - f["turn"] > 1:
+        return True
+    r = c.roll("flee", "footing", 11 + harm.skill(w, n["id"]) // 2, f"Getting away from {sim.label(n)}")
+    if not r["ok"]:
+        for s in harm.strike(w, n["id"], "player", harm.in_hand(w, n["id"]), f.get("kill", False), c):
+            c.fact(s)
+    w.set("foe", None)
+    return c.seen.cut not in ("dead", "rescued")
+
+
 def _details(w, c, extra):
     p = w.place(w.here)
     seen = w.get("details_seen", [])
@@ -235,12 +258,13 @@ def do_look(w, a, c):
     it = item(w, a.target)
     if it:
         craft.look_over(w, it, c)
-        c.fact(f"Looking at the {it['name']}: {it['material'] or 'nothing special'}; {('condition ' + ('sound' if it['cond'] > 70 else 'worn' if it['cond'] > 35 else 'poor'))}. {it['notes']}")
+        c.fact(f"Looking at the {it['name']}: {it['material'] or 'nothing special'}; {('condition ' + ('sound' if it['cond'] > 70 else 'worn' if it['cond'] > 35 else 'poor'))}. {it['notes']}. {gear.tell(w, it)}".replace("..", ".").strip())
         c.pass_time(2)
         return
     who = person(w, a.target)
     if who:
-        c.fact(f"{sim.label(who)}: {who['look']} At the moment: {who['doing']}.")
+        hurt = harm.words(w, who["id"])
+        c.fact(f"{sim.label(who)}: {who['look']} At the moment: {who['doing']}." + (f" Hurt: {', '.join(hurt)}." if hurt else ""))
         c.pass_time(1)
         return
     c.fact("You look the place over.")
@@ -356,6 +380,7 @@ def do_show(w, a, c):
         return
     if who:
         c.addressed.append(who["id"])
+        w.set("shown", dict(item=it["id"], npc=who["id"], turn=w.turn))
     c.fact(f"You show the {it['name']}{' to ' + sim.label(who) if who else ''}.")
     c.line(f"{w.me['name']} shows {who['name'] if who else 'the room'} the {it['name']}{' (' + it['notes'] + ')' if it['notes'] else ''}.")
     c.pass_time(1)
@@ -469,6 +494,7 @@ def do_eat(w, a, c):
         me["cold"] = max(0, me.get("cold", 0) - 25)
     w.set("player", me)
     w.x("UPDATE items SET qty=qty-1 WHERE id=?", it["id"])
+    wild.eat_effect(w, it, c)
     c.fact(f"You finish the {it['name']}.")
     c.pass_time(10 if "food" in tags else 5)
 
@@ -483,6 +509,9 @@ def do_work(w, a, c):
     if a.target == "shop" or (not a.target and not a.detail):
         if w.here != "shop":
             c.fact("Shop work is done in the woodshop.")
+            return
+        if not w.get("shop_hand", True):
+            c.fact("You are not one of the shop's hands. That is for Odrun Pask to say." if w.npc("odrun")["known_name"] else "You are not one of the shop's hands.")
             return
         before = c.minutes
         c.pass_time(minutes, "work")
@@ -535,10 +564,16 @@ def do_work(w, a, c):
         t = craft.finish(w, j, rec, j["quality"], c)
         name = craft.named(t, j["output"])
         w.x("UPDATE projects SET status='done' WHERE id=?", j["id"])
-        iid = make_item(w, name, "made", [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
+        form = gear.form_of(j["output"])
+        if form in gear.BATCH:
+            name = craft.named(t, form)
+        iid = make_item(w, name, "made", ["cut", "carve"] if form == "knife" else ["cut", "split"] if form == "axe" else [form] if form else [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
         w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j))})
-        into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid))
-        c.fact(f"The {j['output']} is finished. It is {craft.TIERS[t]} work." + (" It was made from the shop's stock, so it is the shop's." if j["owner"] == "odrun" else ""))
+        gear.forge(w, iid, j["output"], t, j["material"], w.get("heads", {}).get(str(j["id"])), shaft=w.get("shafts", {}).get(str(j["id"])))
+        n = gear.BATCH.get(form, 1)
+        w.x("UPDATE items SET qty=? WHERE id=?", n, iid)
+        into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid), n)
+        c.fact(f"The {j['output']} is finished{f': {n} of them' if n > 1 else ''}. It is {craft.TIERS[t]} work." + (" It was made from the shop's stock, so it is the shop's." if j["owner"] == "odrun" else ""))
         c.line(f"{w.me['name']} finishes the {j['output']}. Anyone can see it is {craft.TIERS[t]} work.")
         craft.renown(w, name, t)
         if j["owner"] == "odrun":
@@ -564,6 +599,8 @@ def _start(w, a, c):
     picked, owner = [], "player"
     for tag, n in J(rec["materials"]).items():
         have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made") and tag in J(i["tags"]) and i["name"] != "larch baulk"]
+        if not w.get("shop_hand", True):
+            have = [i for i in have if i["owner"] != "odrun"]
         have.sort(key=lambda i: (i["kind"] == "made", i["owner"] != "player"))  # your own wood first, and never a finished thing while there is wood
         if sum(i["qty"] for i in have) < n:
             c.fact(f"You need {n:g} {tag} for a {name}, and there is not enough here.")
@@ -580,7 +617,11 @@ def _start(w, a, c):
         if i["owner"] == "odrun":
             owner = "odrun"
     jid = w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES(?,?,?,?,?,?,?,?,?)", name, rec["id"], rec["hours"], rec["dc"], rec["tools"], rec["output"],
-              next(iter(J(rec["materials"])), ""), w.here, owner).lastrowid
+              next((t for t in J(rec["materials"]) if t in gear.WOODS), next(iter(J(rec["materials"])), "")), w.here, owner).lastrowid
+    for i, _ in picked:  # what each part was like goes into the whole
+        key = "heads" if {"head", "axehead"} & set(J(i["tags"])) else "shafts" if str(i["id"]) in w.get("gear", {}) else None
+        if key:
+            w.set(key, {**w.get(key, {}), str(jid): gear.of(w, i)})
     using = ", ".join(f"{u:g} {i['name']}" for i, u in picked) or "what is to hand"
     c.fact(f"You start on a {name}, using {using}." + ("" if rec["known"] or craft.teacher(w, rec) else " You have never been shown how, and are guessing."))
     if picked:
@@ -596,6 +637,12 @@ def do_sharpen(w, a, c):
     elif w.get("edge", 40) < 95:  # one go at the stone does every tool within reach
         c.pass_time(max(20, min(a.minutes, 60)), "work")
         w.set("edge", 100)
+        for i in manifest.carried(w) + [i for i in manifest.items_at(w, w.here) if str(i["id"]) in w.get("gear", {})]:
+            gear.dull(w, i, 0)
+            g = w.get("gear", {}).get(str(i["id"]))
+            if g and gear.form_of(i["name"]):
+                g["keen"] = 100
+                gear.put(w, i["id"], g)
         c.fact("You put a keen edge on the tools. It will last about five hours of work.")
 
 
@@ -652,6 +699,89 @@ def do_hold_flame_low(w, a, c):
     c.pass_time(2)
 
 
+# ------------------------------------------------------------ fighting, hunting, mending
+def do_attack(w, a, c):
+    it = item(w, a.weapon)
+    form = gear.of(w, it)["form"] if it else None
+    if form in gear.BATCH:  # an arrow named instead of the bow: look for the bow
+        bow = next((i for i in manifest.carried(w) if gear.SHOTS.get(gear.form_of(i["name"])) == form), None)
+        it, form = (bow, gear.form_of(bow["name"])) if bow else (it, form)
+    shot = None
+    if form in gear.SHOTS:
+        shots = [i for i in manifest.carried(w) if gear.form_of(i["name"]) == gear.SHOTS[form] and i["cond"] > 0]
+        shot = max(shots, key=lambda i: bool(gear.of(w, i).get("tip")), default=None)
+        if not shot:
+            c.fact(f"You have no {gear.SHOTS[form]}s for the {it['name']}.")
+            return
+    if it and it["holder_type"] != "player":
+        got = into_hands(w, it, 1)
+        it = w.one("SELECT * FROM items WHERE id=?", got) if got else None
+    k = wild.quarry(w)
+    who = person(w, a.target)
+    if a.target == "q" or (k and not who):
+        if not k:
+            c.fact("There is nothing here to aim at.")
+            return
+        wild.shoot(w, k, it, shot, c)
+    elif not who:
+        c.fact("There is nobody here of that name to strike.")
+        return
+    elif who["age"] < 16:
+        c.fact("That is a child. You do not do it.")
+        return
+    else:
+        c.addressed.append(who["id"])
+        for s in harm.strike(w, "player", who["id"], it, a.to_kill, c, shot, 5, a.detail):
+            c.fact(s)
+            c.line(s.replace("You hit", f"{w.me['name']} hits").replace("You miss", f"{w.me['name']} misses").replace(sim.label(who), who["name"]).replace("your hand", "their hand"))
+        c.pass_time(1)
+    if shot:
+        spent = rules.rng(w, "shot", w.get("rolls", 0)).random() < .4
+        if spent:
+            w.x("UPDATE items SET qty=qty-1 WHERE id=?", shot["id"])
+            c.fact(f"The {shot['name']} is lost or broken.")
+
+
+def do_hunt(w, a, c):
+    wild.hunt(w, a, c)
+
+
+def do_gather(w, a, c):
+    wild.gather(w, a, c)
+
+
+def do_butcher(w, a, c):
+    it = item(w, a.target) or next((i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] == "carcass"), None)
+    wild.butcher(w, it, c)
+
+
+def do_cook(w, a, c):
+    it = item(w, a.target) or next((i for i in manifest.carried(w) + manifest.items_at(w, w.here) if "raw" in J(i["tags"])), None)
+    wild.cook(w, it, c)
+
+
+def do_tend(w, a, c):
+    who = person(w, a.target) or person(w, a.to)
+    it = item(w, a.weapon)
+    good, bad = wild.remedy(w, it)
+    c.pass_time(10)
+    if c.seen.cut in ("dead", "rescued"):
+        return
+    patient = who["id"] if who else "player"
+    c.fact(harm.tend(w, patient, "player", good, c))
+    if it and it["kind"] in ("remedy", "material", "food"):
+        w.x("UPDATE items SET qty=qty-1 WHERE id=?", it["id"])
+    if bad:
+        harm.add_poison(w, patient, bad)
+    if who:
+        c.addressed.append(who["id"])
+        c.line(f"{w.me['name']} tends {who['name']}'s wound.")
+
+
+def do_coat(w, a, c):
+    wild.coat(w, item(w, a.target), item(w, a.weapon), c)
+
+
 # ------------------------------------------------------------ what villagers do with things
 def _hand_over(w, npc, ref, c=None):
     """Move an item or a piece of stock from a villager to the player. False if they do not have it."""
@@ -684,13 +814,42 @@ def goods_of(w, npc):
     return out
 
 
-def deed(w, npc, r):
+def deed(w, npc, r, c=None):
     """Carry out what a villager means to do, if it is really possible. Returns (visible line or '', note for the villager)."""
     me, name = w.me, sim.label(npc)
     to_player = r.deed_to.strip().lower() in ("player", me["name"].lower(), "")
     if r.deed == "none":
         return "", ""
     allowed = dict(goods_of(w, npc))
+    c = c or Ctx(w)
+    if r.deed in ("strike", "strike_to_kill"):
+        other = None if to_player else person(w, r.deed_to)
+        if not to_player and (not other or other["id"] == npc["id"]):
+            return "", "They are not within your reach."
+        it = w.one("SELECT * FROM items WHERE id=? AND holder_type='npc' AND holder_id=? AND qty>0", int(r.deed_ref[1:]) if r.deed_ref[1:].isdigit() else -1, npc["id"]) or harm.in_hand(w, npc["id"])
+        if to_player:
+            w.set("foe", dict(npc=npc["id"], turn=w.turn, kill=r.deed == "strike_to_kill"))
+        said = harm.strike(w, npc["id"], "player" if to_player else other["id"], it, r.deed == "strike_to_kill", c)
+        return " ".join(said), "You have just done this: " + " ".join(said)
+    if r.deed == "tend_wound":
+        who = "player" if to_player else (person(w, r.deed_to) or {}).get("id")
+        if who and harm.load(w, who)["wounds"]:
+            has = {t for i in w.all("SELECT tags FROM items WHERE owner=? AND qty>0", npc["id"]) for t in J(i["tags"])}
+            said = harm.tend(w, who, npc["id"], 2 if "salve" in has or "herbs" in npc["roles"] else 0)
+            c.pass_time(10)
+            return f"{name} sees to it. {said}", f"You have seen to the wound. {said}"
+    if r.deed == "name_plant" and to_player:
+        s = w.get("shown") or {}
+        it = w.one("SELECT * FROM items WHERE id=?", s.get("item", -1)) if s.get("npc") == npc["id"] and w.turn - s.get("turn", -9) <= 2 else None
+        x = wild.plant_of(w, it)
+        if x and not x["known"] and wild.knows_plants(npc):
+            wild.learn_plant(w, x)
+            return f"{name} knows it: {x['name']}.", f"You have told {me['name']} that it is {x['name']}, {wild.USE[x['use']]}. Say so in your own way, with whatever warning you would give."
+    if r.deed == "take_order" and to_player:
+        return people.take_order(w, npc, r.deed_ref, r.deed_pence)
+    if r.deed == "take_on" and npc["id"] == "odrun" and to_player and not w.get("shop_hand", True):
+        w.set("shop_hand", True)
+        return f"{name} will have you in the shop.", f"You have taken {me['name']} on as a hand in the shop, at the usual four pence a day."
     if r.deed == "give_item" and r.deed_ref in allowed:
         if to_player:
             got = _hand_over(w, npc, r.deed_ref)

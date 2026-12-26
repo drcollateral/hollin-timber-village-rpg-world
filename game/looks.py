@@ -136,6 +136,107 @@ def easy(w, n):
     return k in ("interested", "faithful") and rules.rng(w, "easily led", len(w.get("lives", [])), n["id"]).random() < (.4 if k == "interested" else .15)
 
 
+def bold(w, n):
+    """A few grown people will use themselves to get what they want, or simply go after whom they like. It is their nature, whoever is there."""
+    return on(w) and grown(n) and rules.rng(w, "bold", n["id"]).random() < .15 and leaning(w, n) in ("interested", "not")
+
+
+def forward(w, n):
+    """What this villager might do of their own accord: a set of deeds, empty for nearly everybody nearly always."""
+    if not on(w) or not grown(n) or any(not grown(x) for x in w.present(awake=False)) or w.turn - w.get("forward", {}).get(n["id"], -99) < 12:
+        return set()
+    out = {"show_self", "ask_to_bed"} if bold(w, n) else set()
+    if leaning(w, n) == "interested" and drawn(w, n["id"]) >= 3:
+        out.add("ask_to_bed")
+    return out
+
+
+def offered(w, n):
+    """Whether this villager has asked the player, just now."""
+    o = w.get("offered") or {}
+    return o.get("npc") == n["id"] and w.turn - o.get("turn", -9) <= 2
+
+
+HIS = {"she/her": "her", "he/him": "his"}
+
+
+def come_forward(w, n, deed, other=None):
+    """A villager shows themselves or asks somebody to bed, the player if no other is given. (what is seen, note to the villager). It settles nothing for whoever it is aimed at."""
+    from .sim import label
+    if deed not in forward(w, n) or other and (not grown(other) or other["id"] == n["id"] or kin(w, n["id"], other["id"])):
+        return "", "You think better of it. Do not write that you did it."
+    w.set("forward", {**w.get("forward", {}), n["id"]: w.turn})
+    w.grown_only = True  # from here on in this turn nobody under age has any part
+    whom, them = (label(other), other["name"]) if other else ("you", w.me["name"])
+    what = f"pulled {HIS.get(n['pronouns'], 'their')} clothes open to {them} on purpose" if deed == "show_self" else f"asked {them} to bed"
+    saw = [x["id"] for x in w.present() if grown(x)]
+    w.set("grown_facts", w.get("grown_facts", []) + [social.add_fact(w, f"{n['name']} {what}, at {w.place(w.here)['name']}.", 1, saw)])
+    if other:
+        led = rules.rng(w, "led by", n["id"], other["id"]).random() < .3 and not partner(w, other)[0]
+        social.shift(w, other["id"], n["id"], .5 if led else -.5)
+        vectors.remember(w, other["id"], f"{n['name']} {what.replace(them, 'you')}. " + ("It worked on you, more than you let on." if led else "It did nothing for you, and you thought the less of it."), "event")
+    elif deed == "ask_to_bed":
+        w.set("offered", dict(npc=n["id"], turn=w.turn))
+    if deed == "show_self":
+        return f"{label(n)} pulls {HIS.get(n['pronouns'], 'their')} clothes open to {whom} for a moment, on purpose, and lets it be seen.", f"You have just shown yourself to {them}. Say what you would say with it, or nothing. Do not describe it."
+    return f"{label(n)} means it as a real question to {whom}.", f"You have made up your mind to ask {them} to bed. Ask it now, plainly enough to be understood, in your own way. They may say no, and then you leave it."
+
+
+def kin(w, a, b):
+    """Whether anything written anywhere hints that these two are related. When in doubt they are."""
+    x, y = w.npc(a), w.npc(b)
+    if x["name"].split()[-1] == y["name"].split()[-1]:
+        return True
+    named = lambda t, p: re.search(rf"\b{re.escape(p['name'].split()[0])}\b", t or "")
+    texts = [(i, f"{r['persona']} {r['private']} {r['wants']}") for r in (x, y) for i in (r["id"],)] + [(r["npc_id"], r["text"]) for r in w.all("SELECT npc_id,text FROM secrets")]
+    if any(KIN.search(r["note"] or "") for r in w.all("SELECT note FROM relations WHERE (a=? AND b=?) OR (a=? AND b=?)", a, b, b, a)):
+        return True
+    return any(KIN.search(t) and (i == a or named(t, x)) and (i == b or named(t, y)) for i, t in texts)
+
+
+def couples(w):
+    """Once a day: what grows between grown villagers by themselves, slowly and seldom. It gets about like anything else, and a husband or wife who hears minds."""
+    if not on(w):
+        return
+    folk = [n for n in w.all("SELECT * FROM npcs WHERE is_local=1 AND doing<>'dead' ORDER BY id") if grown(n)]
+    warm, by = w.get("warm", {}), {n["id"]: n for n in folk}
+    for i, a in enumerate(folk):
+        for b in folk[i + 1:]:
+            key = f"{a['id']}+{b['id']}"
+            spark = rules.rng(w, "spark", key).random()
+            if spark >= .03 or abs(a["age"] - b["age"]) > 25:  # nearly everybody, so nothing more is looked up
+                continue
+            if spark >= (.03, .01, .004)[partner(w, a)[0] + partner(w, b)[0]] or partner(w, a)[1] == b["id"] or kin(w, a["id"], b["id"]):
+                continue
+            v = warm.get(key, 0)
+            if v < 4 and rules.rng(w, "warming", key, rules.day(w.minute)).random() < .08:
+                warm[key] = v + 1
+                social.shift(w, a["id"], b["id"], .5)
+                social.shift(w, b["id"], a["id"], .5)
+                for me, them in ((a, b), (b, a)):
+                    vectors.remember(w, me["id"], (f"You have begun to look out for {them['name']}.", f"You and {them['name']} stood talking longer than there was any need to.", f"There is something between you and {them['name']} now, and you both know it.", f"You and {them['name']} have been to bed together.")[v], "event")
+                if v == 3:
+                    f = social.add_fact(w, f"{a['name']} and {b['name']} have been to bed together.", 3, [a["id"], b["id"]], [a["id"], b["id"]])
+                    w.set("grown_facts", w.get("grown_facts", []) + [f])
+                    w.set("pairs", w.get("pairs", []) + [dict(a=a["id"], b=b["id"], fact=f, known=[])])
+            elif v == 4 and rules.rng(w, "seen together", key, rules.day(w.minute)).random() < .03:
+                x = rules.rng(w, "seen by", key, rules.day(w.minute)).choice(folk)
+                p = next((p for p in w.get("pairs", []) if (p["a"], p["b"]) == (a["id"], b["id"])), None)
+                if p and x["id"] not in (a["id"], b["id"]):
+                    w.x("INSERT OR IGNORE INTO fact_holders VALUES(?,?,NULL,?)", p["fact"], x["id"], w.minute)
+    w.set("warm", warm)
+    pairs = w.get("pairs", [])
+    for p in pairs:
+        for one, other in ((p["a"], p["b"]), (p["b"], p["a"])):
+            s = partner(w, by[one])[1] if one in by else None
+            if s and s not in p["known"] and w.val("SELECT 1 FROM fact_holders WHERE fact_id=? AND npc_id=?", p["fact"], s):
+                p["known"].append(s)
+                social.shift(w, s, one, -3)
+                social.shift(w, s, other, -4)
+                vectors.remember(w, s, f"You found out about {w.npc(one)['name']} and {w.npc(other)['name']}.", "event")
+    w.set("pairs", pairs)
+
+
 def bared(w, n):
     """The player has shown themselves to this person on purpose. It wins some over at once, does nothing for others, and gets about."""
     if not on(w) or not grown(n) or asleep(n):
@@ -169,8 +270,7 @@ def stir(w, n, d):
 
 def willing(w, n):
     """Whether it could be yes at all. Whether it is, that person decides."""
-    k = leaning(w, n)
-    return k == "interested" and drawn(w, n["id"]) >= 2 or k == "faithful" and drawn(w, n["id"]) >= 2
+    return offered(w, n) or leaning(w, n) in ("interested", "faithful") and drawn(w, n["id"]) >= 2
 
 
 def asked(w, n):
@@ -201,8 +301,16 @@ def inner(w, n):
     if b.get("npc") == n["id"] and w.turn == b.get("turn"):
         L.append(f"{who} has just bared themselves to you, on purpose. " + ("It works on you, and you know it. Whether you do anything about it is yours to decide." if easy(w, n) else
                  "It surprises you. Take it as you truly would." if k == "interested" else "It does nothing for them with you, and you think the less of them. Embarrassed, amused, cross or sorry for them: be as you truly would."))
-    L.append("Never say any of this outright. In a village this small people do not make offers. If anything shows, it is a small thing anyone could see (manner), and most days nothing does. "
+    L.append("Never say any of this outright. In a village this small people seldom make offers. If anything shows, it is a small thing anyone could see (manner), and most days nothing does. "
              "Set 'drew' to 1 or -1 only if something just now really drew you to them or put you off. If it moves you to some small favour, do it with a deed, no bigger than somebody with your purse could spare, and remember it. You may also see through it, and mind being used.")
+    can = forward(w, n)
+    if bold(w, n) and can:
+        L.append("You are bolder than most. Now and then you use yourself to get what you want, a price, a favour, a secret, or because you like somebody. With show_self you let them see a little on purpose, with ask_to_bed you ask outright, "
+                 "with deed_to 'player' or the name of a grown person here. Seldom, and only when you have a reason: most days, never.")
+    elif can:
+        L.append(f"It has gone far enough with you that you might ask {who} yourself, with ask_to_bed, if the moment were right and you had the nerve. Most people never do.")
+    if offered(w, n):
+        L.append(f"You have asked {who} to bed. If they say yes and you still would, use go_with. If they said no, that is the end of it, however you feel about it.")
     n_, last = lain(w, n["id"])
     if n_:
         L.append(f"You have been to bed with {who} {'once' if n_ == 1 else f'{n_} times'}, last on {rules.stamp(w, last)}. {rules.rng(w, 'after', n['id'], last).choice(AFTER)}")
@@ -300,5 +408,5 @@ def reckon(w):
 
 
 def begin_again(w):
-    for k, v in dict(drawn={}, drew={}, asked=None, bared=None, affairs=[], reckoned=[], scars=[]).items():
+    for k, v in dict(drawn={}, drew={}, asked=None, bared=None, offered=None, forward={}, affairs=[], reckoned=[], scars=[]).items():
         w.set(k, v)

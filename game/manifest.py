@@ -99,7 +99,7 @@ def referee_view(world):
     J = json.loads
     L = ["[SCENE MANIFEST]", scene(world), "", "[PEOPLE HERE]"]
     for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
-        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if looks.grown(n) else ' (under 18)'}")
+        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if looks.grown(n) else ' (under 18)'}{' (has just asked the player to bed; saying yes to that is advance ask, to them)' if looks.offered(world, n) else ''}")
     L.append("\n[THINGS WITHIN REACH]")
     for i in carried(world):
         L.append(f"i{i['id']} = {qty(i)}, player's {i['slot'] if not i['inside'] else 'bag, inside i' + str(i['inside'])} {J(i['tags'])}")

@@ -306,3 +306,69 @@ def test_nobody_is_bared_to_with_a_child_in_the_room(world, llm, play):
     assert world.turn == turn and not world.get("bared") and not llm.reactions
     looks.bared(world, kid)  # not even if it were asked for directly
     assert not world.get("bared") and not looks.easy(world, kid)
+
+
+# ------------------------------------------------------------ what villagers do of their own accord
+def _first(n):
+    return n["name"].split()[0].lower()
+
+
+def test_a_villager_may_ask_and_only_her_own_yes_makes_anything_of_it(world, llm, play):
+    looks.put(world, 26, LOOK)
+    n = _alone(world, of(world, "interested"))
+    world.set("drawn", {n["id"]: 4})
+    llm.reactions[_first(n)] = dict(deed="ask_to_bed", deed_to="player")
+    ok, out = play("say Good evening.")
+    assert ok and looks.offered(world, n) and "asked the player to bed" in manifest.referee_view(world)
+    llm.reactions[_first(n)] = dict(deed="go_with")
+    assert play("say Not tonight.")[0] and not world.get("affairs")
+    world.set("offered", dict(npc=n["id"], turn=world.turn))
+    assert play(f"gesture to={n['id']} advance=ask")[0] and len(world.get("affairs")) == 1
+
+
+def test_hardly_anybody_comes_forward_and_never_twice_in_a_row(world, llm, play):
+    looks.put(world, 26, LOOK)
+    n = _alone(world, next(x for x in adults(world) if not looks.bold(world, x)))
+    for deed in ("show_self", "ask_to_bed"):
+        llm.reactions[_first(n)] = dict(deed=deed, deed_to="player")
+        assert play("say Good evening.")[0]
+    assert not world.get("offered") and not world.get("forward")
+
+
+def test_a_bold_villager_may_try_it_on_another(world, llm, play, monkeypatch):
+    looks.put(world, 26, LOOK)
+    monkeypatch.setattr(looks, "kin", lambda w, a, b: False)
+    a, b = bring(world, *adults(world)[:2])
+    monkeypatch.setattr(looks, "bold", lambda w, n: n["id"] == a["id"])
+    llm.reactions[_first(a)] = dict(deed="show_self", deed_to=b["name"].split()[0])
+    llm.reactions[_first(b)] = dict(stance="stay_quiet", urge=0)
+    ok, out = play("say Morning.")
+    assert ok and any("clothes open to" in k.get("text", "") for e, k in out if e == "deed")
+    assert a["id"] in world.get("forward") and not looks.forward(world, world.npc(a["id"]))
+
+
+def test_no_villager_comes_forward_where_a_child_is_or_to_a_child_or_if_young(world, llm, play, monkeypatch):
+    looks.put(world, 26, LOOK)
+    monkeypatch.setattr(looks, "bold", lambda w, n: looks.grown(n))
+    kid, n = bring(world, young(world)[0], adults(world)[0])
+    for to in ("player", kid["name"].split()[0]):
+        for deed in ("show_self", "ask_to_bed"):
+            for who in (kid, n):
+                llm.reactions[_first(who)] = dict(deed=deed, deed_to=to)
+            ok, out = play("say Morning.")
+            assert ok and not any("clothes open" in k.get("text", "") or "real question" in k.get("text", "") for e, k in out if e == "deed")
+    assert not world.get("forward") and not world.get("offered")
+    world.x("UPDATE npcs SET place='edge' WHERE id=?", kid["id"])
+    assert looks.forward(world, n) and looks.come_forward(world, n, "show_self", kid)[0] == "" and looks.forward(world, kid) == set()
+
+
+def test_what_grows_between_villagers_is_only_between_grown_people_who_are_not_kin(world):
+    looks.put(world, 26, LOOK)
+    for i in range(400):
+        world.set("minute", world.minute + 1440)
+        looks.couples(world)
+    met = {tuple(k.split("+")) for k in world.get("warm", {})}
+    assert met
+    for a, b in met:
+        assert looks.grown(world.npc(a)) and looks.grown(world.npc(b)) and not looks.kin(world, a, b)
+    assert all(p["fact"] in world.get("grown_facts") for p in world.get("pairs", []))

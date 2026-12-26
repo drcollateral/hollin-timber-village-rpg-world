@@ -925,6 +925,11 @@ def deed(w, npc, r, c=None):
             w.set("foe", dict(npc=npc["id"], turn=w.turn, kill=r.deed == "strike_to_kill"))
         said = harm.strike(w, npc["id"], "player" if to_player else other["id"], it, r.deed == "strike_to_kill", c)
         return " ".join(said), "You have just done this: " + " ".join(said)
+    if r.deed in ("show_self", "ask_to_bed"):
+        other = None if to_player else person(w, r.deed_to)
+        if not to_player and not other:
+            return "", "They are not here."
+        return looks.come_forward(w, npc, r.deed, other)
     if r.deed == "go_with":
         return looks.go_with(w, npc, c)
     if r.deed == "tend_wound":

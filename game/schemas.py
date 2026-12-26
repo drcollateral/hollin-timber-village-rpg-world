@@ -27,7 +27,7 @@ class Act(BaseModel):
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
-    advance: Literal["none", "hint", "bare", "ask"] = Field(default="none", description="hint: this act is flirting, or standing or dressing close to draw somebody. bare: it shows somebody a bare breast or other bare part of themselves on purpose. ask: it plainly asks somebody to bed, or says yes to being asked, or goes to kiss or undress them. Otherwise none. 'to' must be the person")
+    advance: Literal["none", "hint", "bare", "ask"] = Field(default="none", description="hint: this act is flirting, or standing or dressing close to draw somebody. bare: it shows somebody a bare breast or other bare part of themselves on purpose. ask: it plainly asks somebody to bed, or says yes to somebody who has asked them, or goes to kiss or undress them. Otherwise none. 'to' must be the person")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 
 
@@ -54,7 +54,7 @@ class Reaction(BaseModel):
     urge: int = Field(description="0 to 10: how much you want to speak right now")
     addressing: str = Field(description="who you would speak to: 'player', a name, or 'room'")
     manner: str = Field(description="for gesture or leave: what others see you do, third person present, one short sentence starting with your name. Otherwise empty")
-    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_on", "go_with"]
+    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_on", "go_with", "show_self", "ask_to_bed"]
     deed_ref: str = Field(description="id of the item, goods or recipe involved; for take_order the plain name of the thing, such as spear head; empty if none")
     deed_to: str = Field(description="'player' or a name; empty if none")
     deed_copper: float = Field(description="any sum involved, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")

@@ -58,3 +58,17 @@ def test_somebody_who_works_iron_can_make_a_long_auger(world):
     people.finish_orders(world)
     made = world.one("SELECT * FROM items WHERE name LIKE '%shell auger%'")
     assert json.loads(made["tags"]) == ["longbore"]
+
+
+def test_the_carrier_waits_if_the_player_has_walked_off_with_the_auger(world, tmp_path):
+    w = older(world, tmp_path)
+    w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES('bowl','bowl',4,10,?,'bowl','','shop','player')", json.dumps(["gouge", "lathe"]))
+    w.set("place", "alehouse")
+    w.x("UPDATE items SET holder_type='player', holder_id='player', slot='right hand' WHERE name=?", LENT[1])
+    shop.fetch(w)
+    assert has(w, LENT[0]) == has(w, LENT[1]) == 1 and shop.GONE not in said(w, "odrun")
+    w.x("UPDATE items SET holder_type='place', holder_id='shop', slot='' WHERE name=?", LENT[1])
+    shop.fetch(w)
+    assert not has(w, LENT[0]) and not has(w, LENT[1]) and shop.GONE in said(w, "odrun")
+    assert "lathe" not in w.val("SELECT tools FROM projects WHERE recipe='bowl'")  # a bowl already begun can still be finished
+    w.con.close()

@@ -104,9 +104,9 @@ def referee_view(world):
     L.append("; ".join(f"{p['id']} = {p['name']}" for p in world.all("SELECT id,name FROM places WHERE known=1 AND id<>?", here)))
     L.append("\n[FOR SALE HERE]")
     for p in world.all("SELECT * FROM prices WHERE place=? AND stock>0", here):
-        L.append(f"p:{p['id']} = {p['name']}, {rules.money(p['pence'])}")
+        L.append(f"p:{p['id']} = {p['name']}, {rules.money(p['copper'])}")
     for o in world.all("SELECT o.* FROM offers o JOIN npcs n ON n.id=o.npc_id WHERE o.open=1 AND n.place=?", here):
-        L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['pence'])}")
+        L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['copper'])}")
     L.append("\n[WORK]" + ("\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop" if world.get("shop_hand", True) else ""))
     L += [f"j{j['id']} = unfinished {j['name']}, {j['done']:g} of {j['hours']:g} hours, at {world.place(j['place'])['name']}" for j in world.all("SELECT * FROM projects WHERE status='open'")]
     L += [f"r:{r['id']} = make {r['name']} ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})" for r in world.all("SELECT * FROM recipes WHERE known=1")]

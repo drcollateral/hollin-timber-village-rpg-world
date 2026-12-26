@@ -6,7 +6,9 @@ import re
 
 from . import rules
 
-TIER_LEVEL = (-2, -1, 0, .7, 1.3, 2, 3)
+TIER_LEVEL = (-2, -1, 0, .7, 1.3, 1.6, 1.8, 2, 3)     # one for each of craft.TIERS
+PERFECT = 8
+PART = dict(grip=("grip", "handle", "handles", "haft", "shaft"), tough=("shaft", "haft", "handle", "handles", "stave"), guard=("guard",), hit=("pommel", "fitting"), quiet=("string",))  # which part each quality comes from; the main one if not listed
 # what each quality does: hit = aim, guard = quickness and defence, force = depth of a wound (or work done), keeps = how long an edge lasts,
 # tough = whether it breaks, grip = whether it slips, range = how far it carries, quiet = how little it startles
 
@@ -55,9 +57,15 @@ def form_of(name):
 
 
 def of(w, it):
-    """The qualities of a thing. Anything never made by hand in play is a plain one of its kind."""
+    """The qualities of a thing. What was in the world already handles as well as it was made; a plain one has nothing to say for itself."""
     g = w.get("gear", {}).get(str(it["id"])) if it else None
-    return g or dict(form=form_of(it["name"]) if it else None, a={}, uses=9, keen=70)
+    g = g or dict(form=form_of(it["name"]) if it else None, a={}, uses=9, keen=70)
+    if it and g["form"] and not g["a"] and str(it["id"]) not in w.get("worth", {}):
+        from . import craft
+        t = craft.quality(w, it)
+        if t not in (None, 2):
+            g = {**g, "a": _make(w, it["id"], g["form"], t, "", None, True, None, craft.parts_of(w, it))["a"]}
+    return g
 
 
 def q(w, it, key, limit=3):
@@ -71,20 +79,27 @@ def put(w, it_id, g):
 
 def copy(w, old, new):
     """A part of a stack is as good as the stack it came from."""
-    for key in ("gear", "worth", "plant", "carcass"):
+    for key in ("gear", "worth", "graded", "plant", "carcass"):
         d = w.get(key, {})
         if str(old) in d:
             w.set(key, {**d, str(new): d[str(old)]})
 
 
-def forge(w, it_id, name, t, material, metal=None, metal_made=False, shaft=None):
+def forge(w, it_id, name, t, material, metal=None, metal_made=False, shaft=None, parts=None):
     """Give a newly made thing its qualities. metal: the qualities of a head or blade that went into it, if any."""
     form = form_of(name)
     if not form:
         return None
+    g = _make(w, it_id, form, t, material, metal, metal_made, shaft, parts or {})
+    put(w, it_id, g)
+    return g
+
+
+def _make(w, it_id, form, t, material, metal, metal_made, shaft, parts):
     r, a = rules.rng(w, "gear", it_id), {}
     for k in FORMS[form]["names"]:
-        v = TIER_LEVEL[t] + (0 if t == 6 else r.choice((-1, 0, 0, 0, 1)))
+        made = next((parts[p] for p in PART.get(k, ()) if p in parts), next(iter(parts.values()), t))
+        v = TIER_LEVEL[t if t == PERFECT else min(made, PERFECT - 1)] + (0 if t == PERFECT else r.choice((-1, 0, 0, 0, 1)) + r.uniform(-.3, .3))
         for family, change in WOODS.get(material, []):
             if form in FAMILY[family]:
                 v += change.get(k, 0)
@@ -97,10 +112,8 @@ def forge(w, it_id, name, t, material, metal=None, metal_made=False, shaft=None)
         a["force"] -= METAL[form]
         if "keeps" in a:
             a["keeps"] -= 2
-    a = {k: 3 if t == 6 and k not in ("force", "keeps") else max(-3, min(3, round(v))) for k, v in a.items()}
-    g = dict(form=form, a=a, uses=0, keen=80)
-    put(w, it_id, g)
-    return g
+    a = {k: 3 if t == PERFECT and k not in ("force", "keeps") else max(-3, min(3, round(v))) for k, v in a.items()}
+    return dict(form=form, a=a, uses=0, keen=80)
 
 
 def used(w, it, n=1):

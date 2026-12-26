@@ -20,7 +20,7 @@ def test_socket_plays_a_turn(world, llm):
     world.set("begun", False)
     with TestClient(create_app(world, llm, saves=False)) as c:
         assert c.get("/").status_code == 200
-        for path in ("/docs", "/openapi.json", "/world.db", "/web/../world.db", "/game/seed.bin"):
+        for path in ("/docs", "/openapi.json", "/world.db", "/save/world.db", "/web/../world.db", "/game/seed.bin"):
             assert c.get(path).status_code == 404
         with c.websocket_connect("/ws", headers={"origin": "http://localhost:8000"}) as s:
             hello = s.receive_json()
@@ -52,8 +52,8 @@ def test_faults_do_not_quote_hidden_text(world, llm, capsys):
 
 
 def test_git_saves_and_rewinds(world, tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "ROOT", tmp_path)
     monkeypatch.setattr(config, "WORLD_DB", tmp_path / "world.db")
+    assert backup.available()
     backup.ensure()
     for t in (1, 2, 3):
         world.set("turn", t)
@@ -81,3 +81,23 @@ def test_the_table_runs_with_the_game_and_the_page_hears_only_counts(world, llm,
             hello = s.receive_json()
             assert hello["table"]["text"].startswith(("writing", "resting")) and "greywort" not in str(hello)
     assert box.written() == 1
+
+
+def test_saves_never_go_into_the_history_of_the_code(tmp_path, monkeypatch, seed_db):
+    import shutil
+    run = lambda *a, at=tmp_path: subprocess.run(["git", *backup.ID, *a], cwd=at, capture_output=True, text=True, check=True).stdout
+    monkeypatch.delenv("HOLLIN_DB", raising=False)
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    monkeypatch.setattr(config, "WORLD_DB", tmp_path / "world.db")
+    run("init", "-q"); (tmp_path / "code.py").write_text("1"); run("add", "."); run("commit", "-q", "-m", "code")
+    assert not backup.available()  # a world lying among the code is not saved into it
+    shutil.copy(seed_db, tmp_path / "world.db"); (tmp_path / "packets.db").write_bytes(b"p")
+    monkeypatch.setattr(config, "WORLD_DB", tmp_path / "save" / "world.db")
+    backup.move_in(); backup.move_in()
+    assert not (tmp_path / "world.db").exists() and (tmp_path / "save" / "packets.db").read_bytes() == b"p"
+    assert backup.available()
+    backup.ensure(); backup.ensure(); backup.save(1, "a morning")
+    assert len(backup.turns()) == 1 and run("log", "--format=%s").split() == ["code"]
+    monkeypatch.setattr(config, "WORLD_DB", tmp_path / "other" / "world.db")
+    (tmp_path / "other").mkdir(); run("init", "-q", at=tmp_path / "other")
+    assert not backup.available()  # somebody else's history

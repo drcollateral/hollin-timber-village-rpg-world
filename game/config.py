@@ -19,7 +19,7 @@ def _load_env():
 _load_env()
 _e = os.environ.get
 
-WORLD_DB = Path(_e("HOLLIN_DB", ROOT / "world.db"))
+WORLD_DB = Path(_e("HOLLIN_DB", ROOT / "save" / "world.db"))  # with packets.db and a history of its own, apart from the code
 SEED_FILE = ROOT / "game" / "seed.bin"
 PACKETS_FILE = ROOT / "game" / "packets.bin"
 MODEL_DIR = Path(_e("HOLLIN_EMBED_DIR", ROOT / ".embed"))

@@ -1,5 +1,6 @@
 """One git commit per turn, so any turn can be gone back to, except past a death."""
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -10,25 +11,44 @@ ID = ["-c", "user.name=Hollin", "-c", "user.email=save@hollin.invalid", "-c", "c
 
 
 def git(*a, check=True):
-    r = subprocess.run(["git", *ID, *a], cwd=config.ROOT, capture_output=True, text=True)
+    # the save folder's own .git is named outright, so that a save can never end up in the history of the code around it
+    r = subprocess.run(["git", "--git-dir=.git", "--work-tree=.", *ID, *a], cwd=config.WORLD_DB.parent, capture_output=True, text=True)
     if check and r.returncode:
         raise RuntimeError(r.stderr.strip() or f"git {a[0]} failed")
     return r.stdout
 
 
 def available():
+    """Saves are kept in a folder of their own: never in the code's, nor in any other history that was there before."""
+    here = config.WORLD_DB.parent
     try:
         subprocess.run(["git", "--version"], capture_output=True, check=True)
-        return config.WORLD_DB.parent == config.ROOT
     except (OSError, subprocess.CalledProcessError):
         return False
+    return here.resolve() != config.ROOT.resolve() and (not (here / ".git").exists() or git("config", "hollin.saves", check=False).strip() == "true")
 
 
 def ensure():
-    if not (config.ROOT / ".git").exists():
-        git("init", "-q", "-b", "main")
-        git("add", ".")
-        git("commit", "-q", "-m", "Hollin, as built")
+    here = config.WORLD_DB.parent
+    if not (here / ".git").exists():
+        subprocess.run(["git", "init", "-q", "-b", "main", "."], cwd=here, capture_output=True, check=True)
+        git("config", "hollin.saves", "true")
+    if not turns(1):
+        git("add", "-f", config.WORLD_DB.name)
+        git("commit", "-q", "-m", "as it was when saving began", "--", config.WORLD_DB.name)
+
+
+def move_in():
+    """A save from before saves had their own folder is moved there. The packets go with it, and first: a world must never be without its own."""
+    if "HOLLIN_DB" in os.environ:
+        return
+    new = config.WORLD_DB.parent
+    new.mkdir(exist_ok=True)
+    if not (config.ROOT / "world.db").exists() or config.WORLD_DB.exists():
+        return
+    for name in ("packets.db-journal", "packets.db", "world.db-journal", "world.db"):
+        if (config.ROOT / name).exists():
+            (config.ROOT / name).rename(new / name)
 
 
 def save(turn, when):
@@ -60,7 +80,7 @@ def rewind(n):
             raise RuntimeError(f"{ended['name']} is dead, and that cannot be taken back. You can go back no further than that turn.")
         # written through SQLite, not over the file, so that it works on Windows while something has the world open
         old = config.WORLD_DB.with_suffix(".building")
-        old.write_bytes(subprocess.run(["git", "show", f"{ref}:./{config.WORLD_DB.name}"], cwd=config.ROOT, capture_output=True, check=True).stdout)
+        old.write_bytes(subprocess.run(["git", "--git-dir=.git", "show", f"{ref}:{config.WORLD_DB.name}"], cwd=config.WORLD_DB.parent, capture_output=True, check=True).stdout)
         src = sqlite3.connect(old)
         try:
             src.backup(now)

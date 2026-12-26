@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import harm, people, rules, social, vectors
+from . import craft, harm, people, rules, social, vectors
 from .db import asleep, in_hollin
 
 STEP = 10  # minutes
@@ -308,12 +308,13 @@ def week(world):
     """People earn, shelves fill and the shop's timber is replaced, a part each week, towards how things stood at the start."""
     base = world.get("base")
     if not base:
-        return world.set("base", dict(coin={n["id"]: max(24, n["coin"]) for n in world.all("SELECT id,coin FROM npcs")}, stock={p["id"]: p["stock"] for p in world.all("SELECT id,stock FROM prices")},
+        return world.set("base", dict(coin={n["id"]: max(240, n["coin"]) for n in world.all("SELECT id,coin FROM npcs")}, stock={p["id"]: p["stock"] for p in world.all("SELECT id,stock FROM prices")},
                                       wood=[{k: i[k] for k in ("name", "tags", "material", "notes", "qty")} for i in _shop_wood(world)]))
     for n, c in base["coin"].items():
         world.x("UPDATE npcs SET coin=MIN(?,coin+?) WHERE id=? AND coin<?", c, c / 3, n, c)
     for p, s in base["stock"].items():
         world.x("UPDATE prices SET stock=MIN(?,stock+?) WHERE id=? AND stock<?", s, max(1, s // 3), p, s)
+    craft.makers_week(world)
     have = {i["name"]: i for i in _shop_wood(world)}
     for b in base["wood"]:
         more = max(1, round(b["qty"] / 3))

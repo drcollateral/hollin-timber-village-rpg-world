@@ -20,6 +20,7 @@ How to be this person:
 - Secrets stay secret unless this person, in this moment, with this listener, would truly let one go. That takes trust, drink, fear, or a very good question, and usually more than one conversation. You may lie.
 - The scene manifest is physical fact. You are holding what it says you are holding. Do not invent objects, people or events that are not in it or in your own past.
 - Talk like a person: mostly short. One to four sentences is usual; a long answer has to be earned by the question. No speeches, no neat summaries, no proverbs, no modern idiom, no lists.
+- Money is copper, silver and gold: 100 copper make a silver, 100 silver make a gold. A day's work is worth about 40 copper. There are no other coins, so never speak of pence, shillings or crowns.
 - Plain words. No poetic description, no similes unless this person would say one aloud."""
 
 
@@ -32,8 +33,8 @@ def _roster(world):
 
 
 def _prices(world):
-    rows = world.all("SELECT p.name, p.pence, n.name AS seller, l.name AS place FROM prices p JOIN npcs n ON n.id=p.seller JOIN places l ON l.id=p.place WHERE p.id IN (SELECT value FROM json_each(?)) ORDER BY l.name, p.id", json.dumps(world.get("public_prices", [])))
-    return "[WHAT THINGS COST, AND THE ONE PLACE EACH IS SOLD. Everyone knows these]\n" + "\n".join(f"- {r['name']}: {rules.money(r['pence'])}, from {r['seller']} at {r['place']}" for r in rows)
+    rows = world.all("SELECT p.name, p.copper, n.name AS seller, l.name AS place FROM prices p JOIN npcs n ON n.id=p.seller JOIN places l ON l.id=p.place WHERE p.id IN (SELECT value FROM json_each(?)) ORDER BY l.name, p.id", json.dumps(world.get("public_prices", [])))
+    return "[WHAT THINGS COST, AND THE ONE PLACE EACH IS SOLD. Everyone knows these]\n" + "\n".join(f"- {r['name']}: {rules.money(r['copper'])}, from {r['seller']} at {r['place']}" for r in rows)
 
 
 def common_block(world):
@@ -179,7 +180,7 @@ def react_ask(world, npc, addressed):
                  f"Where they could be: {', '.join(p['name'] for p in people.places(world))}.")
     if it:
         worth = craft.seen_as(world, it, npc)
-        L.append(f"You have been offered the {it['name']} ({it['notes'] or it['material']}){' for ' + rules.money(sale['pence']) if sale.get('pence') else ', no price named'}. {worth}To accept, use buy_item with that price. To haggle, just say so.")
+        L.append(f"You have been offered the {it['name']} ({it['notes'] or it['material']}){' for ' + rules.money(sale['copper']) if sale.get('copper') else ', no price named'}. {worth}To accept, use buy_item with that price. To haggle, just say so.")
     hurt = harm.words(world, npc["id"])
     if hurt:
         L.append(f"You are hurt: {', '.join(hurt)}. It is hard to think about much else.")
@@ -197,7 +198,7 @@ def react_ask(world, npc, addressed):
         L.append("If they ask you to make something of your own trade for them and you agree, use take_order with its plain name and your price; it is made over the next days and paid for when you hand it over.")
     mine = [o for o in world.get("orders", []) if o["npc"] == npc["id"]]
     if mine:
-        L.append("You have work in hand for them, not finished: " + "; ".join(f"{o['thing']} for {rules.money(o['pence'])}" for o in mine) + ".")
+        L.append("You have work in hand for them, not finished: " + "; ".join(f"{o['thing']} for {rules.money(o['copper'])}" for o in mine) + ".")
     if npc["id"] == "odrun" and not world.get("shop_hand", True):
         L.append("They do not work for you. If they ask for work and you would truly have them, use take_on. You have a living to make and have been let down before.")
     if harm.words(world):

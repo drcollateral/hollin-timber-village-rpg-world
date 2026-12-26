@@ -45,7 +45,7 @@ def _fill(w, s, seed_value):
     for n in s["npcs"]:
         w.x("INSERT INTO npcs(id,name,age,pronouns,trade,roles,home,look,epithet,persona,voice,wants,private,bounds,sched,rest_sched,variants,talk,is_local,known_name,knows_player,coin) VALUES(" + ",".join("?" * 22) + ")",
             n["id"], n["name"], n["age"], n["pronouns"], n["trade"], J(n["roles"]), n["home"], n["look"], n["epithet"], n["persona"], n["voice"], n["wants"],
-            J(n["private"]), n["bounds"], n["sched"], n["rest"], J(n["variants"]), n["talk"], n["local"], n["local"], n["local"], 24 if n["local"] else 60)
+            J(n["private"]), n["bounds"], n["sched"], n["rest"], J(n["variants"]), n["talk"], n["local"], n["local"], n["local"], 240 if n["local"] else 600)
         for q in n["secrets"]:
             w.x("INSERT INTO secrets(npc_id,text,sens) VALUES(?,?,?)", n["id"], q["text"], q["sens"])
         for i in n["items"]:
@@ -74,7 +74,7 @@ def _fill(w, s, seed_value):
     for a, t in s["player_trust"].items():
         w.x("INSERT INTO relations VALUES(?, 'player', ?, 0, 'nine years a neighbour; you know them by sight and by their work')", a, t)
     for p in s["prices"]:
-        w.x("INSERT INTO prices VALUES(?,?,?,?,?,?,?,?,?,?)", p["id"], p["name"], p["kind"], p["pence"], p["place"], p["seller"], p["stock"], J(p["tags"]), p["known"], p["material"])
+        w.x("INSERT INTO prices VALUES(?,?,?,?,?,?,?,?,?,?)", p["id"], p["name"], p["kind"], p["copper"], p["place"], p["seller"], p["stock"], J(p["tags"]), p["known"], p["material"])
     for r in s["recipes"]:
         w.x("INSERT INTO recipes VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", r["id"], r["name"], r["hours"], r["dc"], r["dc_unknown"], J(r["materials"]), J(r["tools"]), r["output"], r["known"], J(r["teachers"]), r["sell"], r["note"])
     for h in s["hazards"]:
@@ -84,6 +84,7 @@ def _fill(w, s, seed_value):
     w.upgrade()
     for text, sens, holders in s["facts"]:
         social.add_fact(w, text, sens, holders)
+    w.makers()
     sim.plan_day(w, 0)
     sim.week(w)
     sim.move_people(w, None)

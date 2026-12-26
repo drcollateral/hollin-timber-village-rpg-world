@@ -11,7 +11,7 @@ CREATE TABLE places(id TEXT PRIMARY KEY, name TEXT, kind TEXT, x REAL, y REAL, v
 CREATE TABLE links(id INTEGER PRIMARY KEY, a TEXT, b TEXT, minutes INT, kind TEXT, known INT, hidden_dc INT, label_ab TEXT, label_ba TEXT);
 CREATE TABLE npcs(id TEXT PRIMARY KEY, name TEXT, age INT, pronouns TEXT, trade TEXT, roles TEXT, home TEXT, look TEXT,
   epithet TEXT, persona TEXT, voice TEXT, wants TEXT, private TEXT, bounds TEXT, sched TEXT, rest_sched TEXT, variants TEXT,
-  talk INT, is_local INT, coin REAL DEFAULT 24, known_name INT, knows_player INT,
+  talk INT, is_local INT, coin REAL DEFAULT 240, known_name INT, knows_player INT,
   place TEXT, doing TEXT, held_until INT DEFAULT 0, seeded_at INT DEFAULT 0);
 CREATE TABLE secrets(id INTEGER PRIMARY KEY, npc_id TEXT, text TEXT, sens INT);
 CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, kind TEXT, tags TEXT, holder_type TEXT, holder_id TEXT, slot TEXT,
@@ -28,8 +28,8 @@ CREATE TABLE inner_life(id INTEGER PRIMARY KEY, npc_id TEXT, turn INT, minute IN
 CREATE TABLE memories(id INTEGER PRIMARY KEY, npc_id TEXT, minute INT, kind TEXT, text TEXT, embedding BLOB);
 CREATE INDEX mem_npc ON memories(npc_id);
 CREATE TABLE journal(id INTEGER PRIMARY KEY, tab TEXT, title TEXT, body TEXT, minute INT);
-CREATE TABLE prices(id TEXT PRIMARY KEY, name TEXT, kind TEXT, pence REAL, place TEXT, seller TEXT, stock INT, tags TEXT, known INT, material TEXT);
-CREATE TABLE offers(id INTEGER PRIMARY KEY, npc_id TEXT, ref TEXT, label TEXT, pence REAL, minute INT, open INT DEFAULT 1);
+CREATE TABLE prices(id TEXT PRIMARY KEY, name TEXT, kind TEXT, copper REAL, place TEXT, seller TEXT, stock INT, tags TEXT, known INT, material TEXT);
+CREATE TABLE offers(id INTEGER PRIMARY KEY, npc_id TEXT, ref TEXT, label TEXT, copper REAL, minute INT, open INT DEFAULT 1);
 CREATE TABLE recipes(id TEXT PRIMARY KEY, name TEXT, hours REAL, dc INT, dc_unknown INT, materials TEXT, tools TEXT, output TEXT, known INT, teachers TEXT, sell REAL, note TEXT);
 CREATE TABLE projects(id INTEGER PRIMARY KEY, name TEXT, recipe TEXT, hours REAL, done REAL DEFAULT 0, dc INT, quality INT DEFAULT 0,
   tools TEXT, output TEXT, material TEXT, place TEXT, status TEXT DEFAULT 'open', owner TEXT);
@@ -67,14 +67,28 @@ class World:
             self.has_vec = True
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
-        if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player") and not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'"):
-            self.begin()
-            try:
-                self.upgrade()
-                self.commit()
-            except BaseException:
-                self.rollback()
-                raise
+        if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
+            from . import coins
+            money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
+            if money or rows or not self.get("makers"):
+                self.begin()
+                try:
+                    if money:
+                        coins.convert(self)
+                    if rows:
+                        self.upgrade()
+                    self.makers()
+                    self.commit()
+                except BaseException:
+                    self.rollback()
+                    raise
+
+    def makers(self):
+        """Settle once how good each maker in the world is, and what they still have by them that is worth keeping."""
+        from . import build, craft
+        if not self.get("makers"):
+            self.set("makers", build.load_seed()["makers"])
+            craft.years_past(self)
 
     def upgrade(self):
         """Bring a world up to the present rules without changing anything that has happened in it."""

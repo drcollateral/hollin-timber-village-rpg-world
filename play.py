@@ -45,6 +45,7 @@ def main():
     from game.db import World
     from game.vectors import embed
 
+    backup.move_in()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "start"
     if cmd == "rewind":
         if len(sys.argv) < 3:

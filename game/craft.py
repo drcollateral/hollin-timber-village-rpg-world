@@ -2,14 +2,16 @@
 
 Finishing a piece always gives you the piece. One roll, when it is finished, says how good it is:
     2d10 + woodwork + how the work went (-2 to +2) + one for each thing that was right about the work, against the difficulty of the piece.
-Being a master (woodwork 8) opens masterwork. A natural 20 with everything right is the only way to perfect."""
+Your skill sets how high you can go: excellent work needs a skilled hand, superb an expert, masterwork a master. A natural 20 with everything right is the only way to perfect.
+A thing made of several parts has a roll for each, and then one for fitting them together. It is perfect only if every one of those is."""
 import json
 
 from . import gear, manifest, rules, social
 
-TIERS = ("crude", "poor", "plain", "good", "fine", "masterwork", "perfect")
-WAGE = (.5, .8, 1, 1.1, 1.2, 1.4, 1.4)       # what the shop allows you for a piece made from its own stock
-MASTER, PRACTISED, TOP = 8, 5, 10
+TIERS = ("crude", "poor", "plain", "good", "fine", "excellent", "superb", "masterwork", "perfect")
+MASTERWORK, PERFECT = 7, 8
+WAGE = (.5, .8, 1, 1.1, 1.2, 1.25, 1.3, 1.4, 1.4)  # what the shop allows you for a piece made from its own stock
+SKILLED, EXPERT, MASTER, PRACTISED, TOP = 5, 7, 8, 5, 10
 NEED = (10, 15, 25, 40, 60, 90, 130, 180, 240, 300)  # hours of practice from each level to the next
 POINT, DAILY = 4, 3                          # other skills: hours one honest try is worth, and tries that count in a day
 EDGED = {"carve", "chisel", "cut", "gouge", "plane", "saw", "shape"}
@@ -108,11 +110,13 @@ def right(w, j):
 # ------------------------------------------------------------ the finish
 def tier(level, natural, margin, all_right):
     """level: woodwork. natural: the two dice alone, 2 to 20."""
+    best = MASTERWORK if level >= MASTER else 6 if level >= EXPERT else 5 if level >= SKILLED else 4  # as high as these hands can go
     if natural == 20:
-        return 6 if level >= MASTER and all_right else 5 if level >= MASTER else 4
-    t = 0 if margin <= -7 else 1 if margin < 0 else 2 if margin < 6 else 3 if margin < 11 else 4
-    if level >= MASTER and natural >= 26 - level and t == 4:  # 18 or more for a new master, 16 for the best there is
-        t = 5
+        return PERFECT if level >= MASTER and all_right else best
+    t = sum(margin >= m for m in (-6, 0, 6, 11, 14, 17))
+    if level >= MASTER and natural >= 26 - level and t >= 4:  # 18 or more for a new master, 16 for the best there is
+        return MASTERWORK
+    t = min(t, best)
     return min(t, 1) if natural == 2 else t
 
 
@@ -123,12 +127,25 @@ def finish(w, j, rec, went, c):
     for i in made_tools:
         gear.used(w, i)
     level = w.me["skills"]["woodwork"]
-    r = c.roll("finish", "woodwork", j["dc"], f"The finish of the {j['output']}", len(good) + fault + max(-2, min(2, went)) + tools, False)
+    names, done = parts_for(w, rec["id"], j["output"]), w.get("fitted", {}).get(str(j["id"]), {})
+    first = next((p for p in names if p not in done), "")
+    r = c.roll("finish", "woodwork", j["dc"], f"The finish of the {j['output']}" if not names else "Fitting it all together" if first == "fitting" else f"The {first} of the {j['output']}", len(good) + fault + max(-2, min(2, went)) + tools, False)
     natural = sum(r["dice"])
     t = tier(level, natural, r["margin"], len(good) == len(RIGHT))
     if not rec["known"]:  # you cannot do better than you understand
         t = min(t, 3 if teacher(w, rec) or natural == 20 else 2)
+    parts = names
+    j["parts"] = {first: t, **done} if parts else {}
     c.rolls[-1] += f": {TIERS[t]}" + (f" (in your favour: {', '.join(RIGHT[k] for k in good)})" if good else "") + (" (a natural 20)" if natural == 20 else "")
+    for part in (p for p in parts if p not in j["parts"]):
+        r = c.roll(f"finish {part}", "woodwork", j["dc"], "Fitting it all together" if part == "fitting" else f"The {part}", len(good) + fault + max(-2, min(2, went)) + tools, False)
+        q = tier(level, sum(r["dice"]), r["margin"], len(good) == len(RIGHT))
+        j["parts"][part] = q if rec["known"] else min(q, 3 if teacher(w, rec) or sum(r["dice"]) == 20 else 2)
+        c.rolls[-1] += f": {TIERS[j['parts'][part]]}"
+    if len(parts) > 1:
+        j["parts"] = {p: j["parts"][p] for p in parts}
+        t = whole(list(j["parts"].values()))
+        c.rolls.append(f"The {j['output']} as a whole: {TIERS[t]}")
     made = w.get("made", {})
     made[j["output"]] = made.get(j["output"], 0) + 1
     w.set("made", made)
@@ -139,29 +156,186 @@ def finish(w, j, rec, went, c):
     return t
 
 
+# ------------------------------------------------------------ things made of parts
+PARTS = dict(sword=("blade", "guard", "grip", "pommel"), knife=("blade", "handle"), dagger=("blade", "guard", "grip", "pommel"), axe=("head", "haft"), hatchet=("head", "haft"), spear=("head", "shaft"),
+             drawknife=("blade", "handles"), chisel=("blade", "handle"), chisels=("blades", "handles"), gouge=("blade", "handle"), saw=("blade", "handle"), plane=("iron", "body"), mallet=("head", "handle"),
+             stool=("seat", "legs"), ladder=("rails", "rungs"), yoke=("beam", "bows"), box=("body", "lid"), bow=("stave", "string"), broom=("head", "handle"))
+
+
+def parts_for(w, rid, name):
+    """What a thing is made of, the part that matters most first, and last of all the fitting together. Nothing for a thing that is all one piece."""
+    own = tuple(w.get("parts", {}).get(rid) or PARTS.get((_w(name) or [""])[-1], ()))
+    return (*own, "fitting") if own else ()
+
+
+def fitted(w, jid, output, main, it):
+    """A part that was made already keeps the quality it has, and is not made again."""
+    names = parts_for(w, "", output)
+    if len(names) > 2:
+        t = quality(w, it)
+        done = w.get("fitted", {})
+        done.setdefault(str(jid), {})[names[0 if main else 1]] = 2 if t is None else t
+        w.set("fitted", done)
+
+
+def whole(tiers):
+    """The first part decides, but a thing is never more than two levels above the worst part or the fitting, and it is perfect only if every one is."""
+    t = min(tiers[0], min(tiers) + 2)
+    return PERFECT if min(tiers) == PERFECT else min(t, MASTERWORK)
+
+
+def parts_of(w, it):
+    """How good each part of a thing is, for things with more than one."""
+    m = w.get("worth", {}).get(str(it["id"]))
+    if m:
+        p = m.get("parts") or {}
+        return p if len(p) > 1 else {}
+    t, names = quality(w, it), parts_for(w, "", it["name"])
+    if t is None or len(names) < 2:
+        return {}
+    r = rules.rng(w, "parts", it["name"], t)
+    return {names[0]: t, **{n: max(0, min(4, t + r.choice((-2, -1, -1, 0, 0, 1)))) for n in names[1:]}}
+
+
+# ------------------------------------------------------------ other people's work
+CRAFTS = dict(  # what each craft turns out: name, kind, tags, material, plain price in copper
+    smith=(("knife", "tool", ["cut", "carve"], "steel and ash", 110), ("drawknife", "tool", ["shape"], "steel and ash", 160), ("chisel", "tool", ["chisel"], "steel and ash", 90)),
+    woodwright=(("small box", "container", [], "pear", 80), ("bowl", "tool", [], "sycamore", 40), ("stool", "tool", [], "larch and ash", 90)),
+    basketmaker=(("basket", "container", [], "willow", 50),), weaver=(("wool blanket", "clothing", ["warm"], "wool", 220),))
+LIKE = dict(smith="smith", wright="woodwright", carpenter="woodwright", joiner="woodwright", basket="basketmaker", weaver="weaver")
+
+
+def maker(w, n):
+    """(craft, level) for somebody who makes things, or None. A level not given is settled once, by dice and years."""
+    roles = json.loads(n["roles"] or "[]")
+    craft = next((r for r in roles if r in CRAFTS), None)
+    if not craft and not roles and n["age"] >= 18:
+        craft = next((c for word, c in LIKE.items() if word in n["trade"].lower()), None)
+    if not craft:
+        return None
+    known = w.get("makers", {})
+    if n["id"] not in known:
+        known[n["id"]] = max(1, min(TOP, 2 + min(30, n["age"] - 14) // 6 + rules.rng(w, "maker", n["id"]).choice((-1, 0, 0, 1, 2))))
+        w.set("makers", known)
+    return craft, known[n["id"]]
+
+
+def others_piece(w, r, level, name, dc):
+    """A piece of somebody else's work, by the same rules as the player's own: a roll for every part and for the fitting. (tier, parts)"""
+    right, parts = r.randint(2, len(RIGHT)), {}
+    for p in parts_for(w, "", name) or ("",):
+        natural = r.randint(1, 10) + r.randint(1, 10)
+        parts[p] = tier(level, natural, natural + level + right - dc, right == len(RIGHT))
+    return whole(list(parts.values())), parts if len(parts) > 1 else {}
+
+
+def _best_try(w, n, week):
+    """The one piece a maker took most care over that week."""
+    craft, level = maker(w, n)
+    r = rules.rng(w, "making", n["id"], week)
+    what = r.choice(CRAFTS[craft])
+    t, parts = others_piece(w, r, level, what[0], 12)
+    return t, what, parts
+
+
+def _keep(w, n, t, what, parts):
+    name, kind, tags, material, plain = what
+    iid = w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,notes) VALUES(?,?,?,'npc',?,'pack',?,?,?)",
+              named(t, name), kind, json.dumps(tags), n["id"], n["id"], material, f"{TIERS[t]} work, by {n['name']}").lastrowid
+    w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=name, plain=plain, parts=parts)})
+    gear.forge(w, iid, name, t, material, metal_made=True, parts=parts)
+    w.x("INSERT INTO memories(npc_id,minute,kind,text) VALUES(?,?,'past',?)", n["id"], w.minute,
+        f"You made a {name} that came out {TIERS[t]}, far better than your everyday work, and you have it by you still. A plain one goes for {rules.money(plain)}. What you would take for this one is up to you.")
+    if t >= MASTERWORK:
+        social.add_fact(w, f"{n['name']} has made a {name} as good as anybody has ever seen.", 0, [n["id"]], [n["id"]])
+
+
+def _has_one(w, n):
+    return any(str(i["id"]) in w.get("worth", {}) and i["notes"].endswith(f", by {n['name']}") for i in w.all("SELECT id,notes FROM items WHERE owner=? AND qty>0", n["id"]))
+
+
+def makers_week(w):
+    """Everyday work is on the shelves already. Now and then a maker turns out something too good for the shelf, and keeps it by them."""
+    for n in w.all("SELECT * FROM npcs WHERE place<>'' AND doing<>'dead' ORDER BY id"):
+        if maker(w, n) and not _has_one(w, n):
+            t, what, parts = _best_try(w, n, w.minute // 10080)
+            if t >= 5:
+                _keep(w, n, t, what, parts)
+
+
+def years_past(w, only=None):
+    """The best thing each maker still has from the last year, if any of it was good enough to keep."""
+    for n in w.all("SELECT * FROM npcs ORDER BY id"):
+        if (only is None or n["id"] == only) and maker(w, n) and not _has_one(w, n):
+            t, what, parts = max((_best_try(w, n, -k) for k in range(1, 53)), key=lambda x: x[0])
+            if t >= 5:
+                _keep(w, n, t, what, parts)
+
+
 def named(t, output):
     return output if t == 2 else f"{TIERS[t]} {output}"
 
 
 def plain_price(w, j):
-    return w.val("SELECT sell FROM recipes WHERE id=?", j["recipe"]) or j["hours"]
+    return w.val("SELECT sell FROM recipes WHERE id=?", j["recipe"]) or 10 * j["hours"]
+
+
+HAS_QUALITY = {"tool", "clothing", "container", "fixture"}
+
+
+def quality(w, it):
+    """How well a thing was made: an index into TIERS, or None for food and raw stock. The player's own work was graded at its finish.
+    Everything else was made by somebody else before now. The dice settled that once, from the world's seed, and it is written down when first seen, so that it
+    stays the same whoever owns the thing later."""
+    m = w.get("worth", {}).get(str(it["id"]))
+    if m:
+        return m["tier"]
+    if it["kind"] not in HAS_QUALITY:
+        return None
+    seen = w.get("graded", {})
+    if str(it["id"]) in seen:
+        return seen[str(it["id"])]
+    t = rules.rng(w, "quality", it["id"]).choices(range(5), (5, 20, 45, 22, 8))[0]  # crude to fine; masterwork is never just lying about
+    if it["owner"] not in ("", "player"):  # people who live by their tools do not keep bad ones
+        t = max(t, 2)
+    w.set("graded", {**seen, str(it["id"]): t})
+    return t
+
+
+def edge_word(w, it):
+    """The state of the edge, for things that have one."""
+    if not EDGED & set(json.loads(it["tags"] or "[]")):
+        return ""
+    e = w.get("gear", {}).get(str(it["id"]), {}).get("keen", w.get("edge", 40))
+    return "keen edge" if e >= 50 else "dull edge" if e >= 15 else "blunt"
+
+
+def grade(w, it):
+    """The plain facts about a thing in the hand, in the game's own terms. None if it has no quality."""
+    t = quality(w, it)
+    if t is None:
+        return None
+    wear = "sound" if it["cond"] > 70 else "worn" if it["cond"] > 35 else "in poor repair"
+    return ", ".join(x for x in (f"{TIERS[t]} quality", wear, edge_word(w, it)) if x)
 
 
 def seen_as(w, it, npc=None):
     """What anyone can see of a made thing. What it is worth is for each person to decide; no rule here says who wants what."""
     m = w.get("worth", {}).get(str(it["id"]))
-    if not m:
+    t = quality(w, it)
+    if t is None:
         return ""
-    look = ("It is crude: it barely does its job.", "It is poor work, and it shows.", "It is plain, sound work.", "It is good work, better than most.", "It is fine work.",
-            "It is a masterwork. You may never have held a better one.", "It is perfect. There is no fault in it anywhere, and you have never seen that before.")[m["tier"]]
     feel = gear.tell(w, it, True) + " " if npc and any(x in npc["trade"].lower() + npc["roles"] for x in ("smith", "woodwright", "hunter", "bowyer", "soldier", "trapper", "carpenter")) else ""
-    return (f"{feel}A plain {m['kind']} goes for about {rules.money(m['plain'])}. {look} What it is worth to you is your own affair: whether you have any use for one, whether you are somebody who cares about such a thing, "
+    look = ("It is crude: it barely does its job.", "It is poor work, and it shows.", "It is plain, sound work.", "It is good work, better than most.", "It is fine work.", "It is excellent work, from a skilled hand.", "It is superb work. Few people could make its equal.",
+            "It is a masterwork. You may never have held a better one.", "It is perfect. There is no fault in it anywhere, and you have never seen that before.")[t]
+    price = f"A plain {m['kind']} goes for about {rules.money(m['plain'])}. " if m else ""
+    return (f"{feel}{price}{look} What it is worth to you is your own affair: whether you have any use for one, whether you are somebody who cares about such a thing, "
             "and what else that money has to do. Most people want what does the job, and pay what the job is worth, however well a thing is made. ")
 
 
 def renown(w, name, t):
     """People who see a masterwork talk about it."""
-    if t >= 5:
+    if t >= MASTERWORK:
         seen = [n["id"] for n in w.present()]
         if seen:
             social.add_fact(w, f"{w.me['name']} made a {name} that is as good as anybody here has ever seen.", 0, seen, ["player"])
@@ -197,12 +371,14 @@ def method(w, target, detail, a):
     name = " ".join(detail.lower().split()).removeprefix("a ").removeprefix("an ").removeprefix("the ")
     rid = f"own{w.val('SELECT COUNT(*) FROM recipes')}"
     return dict(id=rid, name=name, hours=hours, dc=dc, dc_unknown=dc + 4, materials=json.dumps({m: 1 for m in a.materials if m}),
-                tools=json.dumps([t for t in a.tools if t]), output=name, known=0, teachers="[]", sell=hours, note="", new=True)
+                tools=json.dumps([t for t in a.tools if t]), output=name, known=0, teachers="[]", sell=10 * hours, note="", new=True, parts=[p.strip().lower() for p in a.parts if p.strip()][:6])
 
 
 def keep(w, rec):
     if rec.pop("new", None):
         cols = ("id", "name", "hours", "dc", "dc_unknown", "materials", "tools", "output", "known", "teachers", "sell", "note")
+        if len(rec.get("parts") or []) > 1:
+            w.set("parts", {**w.get("parts", {}), rec["id"]: rec["parts"]})
         w.x(f"INSERT INTO recipes({','.join(cols)}) VALUES({','.join('?' * len(cols))})", *(rec[k] for k in cols))
 
 

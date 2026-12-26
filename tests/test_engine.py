@@ -60,10 +60,10 @@ def test_cannot_spend_what_you_have_not_got(world):
     c = ctx(world, "alehouse")
     sim.jump(world, 11 * 60)
     actions.do_buy(world, act("buy", "p:brandy", quantity=9), c)
-    assert world.me["coin"] == 40 or world.me["coin"] >= 0
+    assert world.me["coin"] == 400 or world.me["coin"] >= 0
     actions.do_buy(world, act("buy", "p:brandy", quantity=500), c)
     assert world.me["coin"] >= 0
-    actions.do_pay(world, act("pay", to="berta", pence=9999), c)
+    actions.do_pay(world, act("pay", to="berta", copper=99999), c)
     assert world.me["coin"] >= 0
 
 
@@ -71,7 +71,7 @@ def test_buying(world):
     sim.jump(world, 11 * 60)
     c = ctx(world, "alehouse")
     actions.do_buy(world, act("buy", "p:ale"), c)
-    assert world.me["coin"] == 39
+    assert world.me["coin"] == 390
     assert any(i["name"] == "quart of ale" for i in manifest.carried(world))
 
 
@@ -91,11 +91,11 @@ def test_craft_to_the_end(world):
 def test_villagers_cannot_give_what_they_do_not_have(world):
     from game.schemas import Reaction
     ctx(world, "shop")
-    r = dict(thought="", stance="speak", urge=5, addressing="player", manner="", deed="give_item", deed_ref="i99999", deed_to="player", deed_pence=0, regard=0)
+    r = dict(thought="", stance="speak", urge=5, addressing="player", manner="", deed="give_item", deed_ref="i99999", deed_to="player", deed_copper=0, regard=0)
     assert actions.deed(world, world.npc("odrun"), Reaction(**r))[0] == ""
     someone_elses = world.val("SELECT id FROM items WHERE owner='berta' LIMIT 1")
     assert actions.deed(world, world.npc("odrun"), Reaction(**{**r, "deed_ref": f"i{someone_elses}"}))[0] == ""
-    assert actions.deed(world, world.npc("odrun"), Reaction(**{**r, "deed": "give_coin", "deed_pence": 1e6}))[0] == ""
+    assert actions.deed(world, world.npc("odrun"), Reaction(**{**r, "deed": "give_coin", "deed_copper": 1e6}))[0] == ""
 
 
 def test_hazard_rises_falls_and_can_kill_only_after_warning(world):
@@ -189,9 +189,9 @@ def test_everyone_in_the_scene_comes_with_pronouns(world):
 def test_goods_can_be_asked_for_by_name(world):
     from game import actions, prompts
     world.set("place", "store")
-    assert actions._on_sale(world, "bacon")["pence"] == 5
+    assert actions._on_sale(world, "bacon")["copper"] == 50
     assert actions._on_sale(world, "a sack of flour")["seller"] == "edda"
     assert actions._on_sale(world, "candles") is None and actions._on_sale(world, "") is None
     world.set("place", "garrick_house")
-    assert actions._on_sale(world, "candles")["pence"] == 7
-    assert "pound of tallow candles: 7d, from Nan Garrick" in prompts.common_block(world)
+    assert actions._on_sale(world, "candles")["copper"] == 70
+    assert "pound of tallow candles: 70 copper, from Nan Garrick" in prompts.common_block(world)

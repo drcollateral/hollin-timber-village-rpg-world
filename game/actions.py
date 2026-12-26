@@ -70,6 +70,7 @@ def item(w, ref):
 
 def move_item(w, it, holder_type, holder_id, slot, n=None):
     """Move some or all of a stack. Returns the id of the moved item."""
+    craft.quality(w, it)  # settled before it changes hands, so that it stays the same afterwards
     n = min(n or it["qty"], it["qty"])
     if n < it["qty"]:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
@@ -259,6 +260,11 @@ def do_look(w, a, c):
     if it:
         craft.look_over(w, it, c)
         c.fact(f"Looking at the {it['name']}: {it['material'] or 'nothing special'}; {('condition ' + ('sound' if it['cond'] > 70 else 'worn' if it['cond'] > 35 else 'poor'))}. {it['notes']}. {gear.tell(w, it)}".replace("..", ".").strip())
+        g = craft.grade(w, it)
+        if g:
+            detail = "; ".join(f"{p} {craft.TIERS[q]}" for p, q in craft.parts_of(w, it).items())
+            c.rolls.append(f"{it['name'].capitalize()}: {g}" + (f" ({detail})" if detail else ""))
+            c.fact(f"Its make and state, exactly: {g}." + (f" Part by part: {detail}." if detail else ""))
         c.pass_time(2)
         return
     who = person(w, a.target)
@@ -388,18 +394,18 @@ def do_show(w, a, c):
 
 def do_pay(w, a, c):
     who, me = person(w, a.to), w.me
-    if not who or a.pence <= 0:
+    if not who or a.copper <= 0:
         c.fact("There is nobody here to pay.")
         return
-    if me["coin"] < a.pence:
+    if me["coin"] < a.copper:
         c.fact(f"You have only {rules.money(me['coin'])}.")
         return
-    me["coin"] -= a.pence
+    me["coin"] -= a.copper
     w.set("player", me)
-    w.x("UPDATE npcs SET coin=coin+? WHERE id=?", a.pence, who["id"])
+    w.x("UPDATE npcs SET coin=coin+? WHERE id=?", a.copper, who["id"])
     c.addressed.append(who["id"])
-    c.fact(f"You pay {sim.label(who)} {rules.money(a.pence)}. You have {rules.money(me['coin'])} left.")
-    c.line(f"{w.me['name']} pays {who['name']} {rules.money(a.pence)}.")
+    c.fact(f"You pay {sim.label(who)} {rules.money(a.copper)}. You have {rules.money(me['coin'])} left.")
+    c.line(f"{w.me['name']} pays {who['name']} {rules.money(a.copper)}.")
     c.pass_time(1)
 
 
@@ -429,13 +435,13 @@ def do_buy(w, a, c):
         if not o or seller["place"] != w.here:
             c.fact("That offer is not open.")
             return
-        if me["coin"] < o["pence"]:
-            c.fact(f"It would cost {rules.money(o['pence'])}. You have {rules.money(me['coin'])}.")
+        if me["coin"] < o["copper"]:
+            c.fact(f"It would cost {rules.money(o['copper'])}. You have {rules.money(me['coin'])}.")
             return
         if not _hand_over(w, seller, o["ref"], c):
             c.fact("It is no longer to be had.")
             return
-        cost = o["pence"]
+        cost = o["copper"]
         label = o["label"]
         w.x("UPDATE offers SET open=0 WHERE id=?", o["id"])
     else:
@@ -453,7 +459,7 @@ def do_buy(w, a, c):
         if p["stock"] < n:
             c.fact(f"There {'is only ' + str(p['stock']) if p['stock'] else 'are none'} left.")
             return
-        cost = p["pence"] * n
+        cost = p["copper"] * n
         if me["coin"] < cost:
             c.fact(f"It comes to {rules.money(cost)}. You have {rules.money(me['coin'])}.")
             return
@@ -476,10 +482,10 @@ def do_sell(w, a, c):
     if not it or it["holder_type"] != "player" or not who:
         c.fact("There is nobody here to sell that to.")
         return
-    w.set("for_sale", dict(item=it["id"], npc=who["id"], pence=a.pence, turn=w.turn))
+    w.set("for_sale", dict(item=it["id"], npc=who["id"], copper=a.copper, turn=w.turn))
     c.addressed.append(who["id"])
-    c.fact(f"You offer {sim.label(who)} the {it['name']}{' for ' + rules.money(a.pence) if a.pence else ''}.")
-    c.line(f"{w.me['name']} offers to sell {who['name']} the {it['name']}{' for ' + rules.money(a.pence) if a.pence else ', and waits for a price'}.")
+    c.fact(f"You offer {sim.label(who)} the {it['name']}{' for ' + rules.money(a.copper) if a.copper else ''}.")
+    c.line(f"{w.me['name']} offers to sell {who['name']} the {it['name']}{' for ' + rules.money(a.copper) if a.copper else ', and waits for a price'}.")
     c.pass_time(1)
 
 
@@ -519,7 +525,7 @@ def do_work(w, a, c):
         r = c.roll("shopwork", "woodwork", 10, "The shop's work")
         craft.dull(w, done / 60)
         craft.bench_hours(w, done / 60, 10, c)
-        w.set("wages_due", round(w.get("wages_due", 0) + 4 * done / 480, 2))
+        w.set("wages_due", round(w.get("wages_due", 0) + 40 * done / 480, 2))
         c.fact(f"You do {done / 60:.1f} hours of ordinary shop work at the bench. It goes {'very well' if r['margin'] >= 5 else 'well enough' if r['ok'] else 'badly, with a piece spoiled and done again'}.")
         return
     j = None
@@ -568,8 +574,8 @@ def do_work(w, a, c):
         if form in gear.BATCH:
             name = craft.named(t, form)
         iid = make_item(w, name, "made", ["cut", "carve"] if form == "knife" else ["cut", "split"] if form == "axe" else [form] if form else [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
-        w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j))})
-        gear.forge(w, iid, j["output"], t, j["material"], w.get("heads", {}).get(str(j["id"])), shaft=w.get("shafts", {}).get(str(j["id"])))
+        w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j), parts=j["parts"])})
+        gear.forge(w, iid, j["output"], t, j["material"], w.get("heads", {}).get(str(j["id"])), shaft=w.get("shafts", {}).get(str(j["id"])), parts=j["parts"])
         n = gear.BATCH.get(form, 1)
         w.x("UPDATE items SET qty=? WHERE id=?", n, iid)
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid), n)
@@ -577,7 +583,7 @@ def do_work(w, a, c):
         c.line(f"{w.me['name']} finishes the {j['output']}. Anyone can see it is {craft.TIERS[t]} work.")
         craft.renown(w, name, t)
         if j["owner"] == "odrun":
-            w.set("wages_due", round(w.get("wages_due", 0) + 4 * j["hours"] / 8 * craft.WAGE[t], 2))
+            w.set("wages_due", round(w.get("wages_due", 0) + 40 * j["hours"] / 8 * craft.WAGE[t], 2))
     else:
         c.line(f"{spent:.1f} hours have gone by since then, with {w.me['name']} working at the {j['name']} the whole while. It is about {round(10 * done / j['hours']) * 10}% done and {'going well' if r['margin'] >= 5 else 'coming along' if r['ok'] else 'going badly'}.")
         c.fact(f"You put {spent:.1f} hours into the {j['name']}. It is {'going well' if r['margin'] >= 5 else 'coming along' if r['ok'] else 'fighting you'}; about {max(.5, round((j['hours'] - done) * 2) / 2):g} hours remain.")
@@ -622,6 +628,7 @@ def _start(w, a, c):
         key = "heads" if {"head", "axehead"} & set(J(i["tags"])) else "shafts" if str(i["id"]) in w.get("gear", {}) else None
         if key:
             w.set(key, {**w.get(key, {}), str(jid): gear.of(w, i)})
+            craft.fitted(w, jid, rec["output"], key == "heads", i)
     using = ", ".join(f"{u:g} {i['name']}" for i, u in picked) or "what is to hand"
     c.fact(f"You start on a {name}, using {using}." + ("" if rec["known"] or craft.teacher(w, rec) else " You have never been shown how, and are guessing."))
     if picked:
@@ -810,7 +817,7 @@ def goods_of(w, npc):
     out = [(f"i{i['id']}", manifest.qty(i)) for i in w.all("SELECT * FROM items WHERE owner=? AND qty>0 AND kind<>'fixture' AND ((holder_type='npc' AND holder_id=?) OR (holder_type='place' AND holder_id=?))", npc["id"], npc["id"], npc["place"])]
     keepers = {"joss": "berta", "colm": "hetty"}
     for p in w.all("SELECT * FROM prices WHERE seller IN (?,?) AND place=? AND stock>0 AND kind<>'service'", npc["id"], keepers.get(npc["id"], "-"), npc["place"]):
-        out.append((f"p:{p['id']}", f"{p['name']}, usually {rules.money(p['pence'])}"))
+        out.append((f"p:{p['id']}", f"{p['name']}, usually {rules.money(p['copper'])}"))
     return out
 
 
@@ -846,10 +853,10 @@ def deed(w, npc, r, c=None):
             wild.learn_plant(w, x)
             return f"{name} knows it: {x['name']}.", f"You have told {me['name']} that it is {x['name']}, {wild.USE[x['use']]}. Say so in your own way, with whatever warning you would give."
     if r.deed == "take_order" and to_player:
-        return people.take_order(w, npc, r.deed_ref, r.deed_pence)
+        return people.take_order(w, npc, r.deed_ref, r.deed_copper)
     if r.deed == "take_on" and npc["id"] == "odrun" and to_player and not w.get("shop_hand", True):
         w.set("shop_hand", True)
-        return f"{name} will have you in the shop.", f"You have taken {me['name']} on as a hand in the shop, at the usual four pence a day."
+        return f"{name} will have you in the shop.", f"You have taken {me['name']} on as a hand in the shop, at the usual 40 copper a day."
     if r.deed == "give_item" and r.deed_ref in allowed:
         if to_player:
             got = _hand_over(w, npc, r.deed_ref)
@@ -859,22 +866,22 @@ def deed(w, npc, r, c=None):
             it = w.one("SELECT * FROM items WHERE id=?", int(r.deed_ref[1:]))
             w.x("UPDATE items SET holder_type='npc',holder_id=?,slot='right hand',owner=?,rest_type=NULL WHERE id=?", other["id"], other["id"], it["id"])
             return f"{name} hands {sim.label(other)} the {it['name']}.", f"You have given {other['name']} the {it['name']}."
-    if r.deed == "offer_for_sale" and r.deed_ref in allowed and r.deed_pence > 0 and to_player:
+    if r.deed == "offer_for_sale" and r.deed_ref in allowed and r.deed_copper > 0 and to_player:
         label = allowed[r.deed_ref].split(", usually")[0]
         w.x("UPDATE offers SET open=0 WHERE npc_id=? AND ref=?", npc["id"], r.deed_ref)
-        w.x("INSERT INTO offers(npc_id,ref,label,pence,minute) VALUES(?,?,?,?,?)", npc["id"], r.deed_ref, label, r.deed_pence, w.minute)
-        return f"{name} will let you have the {label} for {rules.money(r.deed_pence)}.", f"You have named a price: {rules.money(r.deed_pence)} for the {label}."
-    if r.deed == "give_coin" and 0 < r.deed_pence <= npc["coin"] and to_player:
-        me["coin"] += r.deed_pence
+        w.x("INSERT INTO offers(npc_id,ref,label,copper,minute) VALUES(?,?,?,?,?)", npc["id"], r.deed_ref, label, r.deed_copper, w.minute)
+        return f"{name} will let you have the {label} for {rules.money(r.deed_copper)}.", f"You have named a price: {rules.money(r.deed_copper)} for the {label}."
+    if r.deed == "give_coin" and 0 < r.deed_copper <= npc["coin"] and to_player:
+        me["coin"] += r.deed_copper
         w.set("player", me)
-        w.x("UPDATE npcs SET coin=coin-? WHERE id=?", r.deed_pence, npc["id"])
-        return f"{name} gives you {rules.money(r.deed_pence)}.", f"You have given {me['name']} {rules.money(r.deed_pence)}."
+        w.x("UPDATE npcs SET coin=coin-? WHERE id=?", r.deed_copper, npc["id"])
+        return f"{name} gives you {rules.money(r.deed_copper)}.", f"You have given {me['name']} {rules.money(r.deed_copper)}."
     if r.deed == "buy_item":
         s = w.get("for_sale") or {}
         it = w.one("SELECT * FROM items WHERE id=? AND holder_type='player'", s.get("item", -1))
         # a villager may accept the asking price or, if none was named, pay what they say; anything else is only talk
-        price = s.get("pence") or r.deed_pence
-        if it and s.get("npc") == npc["id"] and w.turn - s.get("turn", -9) <= 2 and 0 < price <= npc["coin"] and r.deed_pence >= price:
+        price = s.get("copper") or r.deed_copper
+        if it and s.get("npc") == npc["id"] and w.turn - s.get("turn", -9) <= 2 and 0 < price <= npc["coin"] and r.deed_copper >= price:
             iid = move_item(w, it, "npc", npc["id"], "pack", 1)
             w.x("UPDATE items SET owner=? WHERE id=?", npc["id"], iid)
             owed = price

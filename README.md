@@ -2,7 +2,7 @@
 
 A text roleplay you play in your browser, on your own computer. The world, its clock and its rules run in Python. The 21 villagers and the narrator are played by Claude.
 
-**Don't open `world.db`, `packets.db`, `game/seed.bin` or `game/packets.bin` if you want to stay unspoiled.** Everything hidden is in those files.
+**Don't open anything in `save/`, `game/seed.bin` or `game/packets.bin` if you want to stay unspoiled.** Everything hidden is in those files.
 
 ## Start
 
@@ -29,11 +29,15 @@ Type what you do or say in your own words. Things to know:
 
 You start as a beginner who can make a few simple things. Everything past that is earned.
 
-- **Quality.** If you finish a piece, you get the piece. One roll at the finish says how good it is: crude, poor, plain, good, fine, masterwork or perfect.
+- **Quality.** If you finish a piece, you get the piece. One roll at the finish says how good it is: crude, poor, plain, good, fine, excellent, superb, masterwork or perfect. Everything else in the world has a quality too: look at a thing to see it.
 - **Six things count in your favour:** choice wood, keen edges, daylight, being rested, fed and warm, taking your time, and having made at least five of them before.
+- **Your skill sets how high you can go.** Anyone can manage fine work on a good day. Excellent needs a skilled hand (woodwork 5) and superb an expert (7).
 - **Masterwork** needs a master (woodwork 8) and a very good roll. **Perfect** needs a master, a natural 20 (both dice showing ten) and all six of those at once.
 - **Skills grow with use.** Going from beginner to master at woodwork takes around 500 hours at the bench. You learn faster beside Odrun, and from work that stretches you.
 - **Not knowing how.** You can try to make anything. Without being shown, it is harder, never comes out better than plain (good, on a natural 20), and takes many tries to work out. Or find someone who knows, who is willing, and who thinks your hands are ready, and make one with them beside you.
+- **Parts.** A thing made of several parts, like a stool or a knife, gets a roll for each part, then one for fitting them together. The main part decides how good the whole is, but never more than two levels above the worst of the rest. It is **perfect only if every part and the fitting are all perfect**.
+- **Other makers** follow the same rules, so a masterwork by somebody else can really exist somewhere.
+- **Money** is copper, silver and gold: 100 copper make a silver, 100 silver make a gold. A day's work is worth about 40 copper.
 - **Selling.** Quality is a fact, but worth is up to the buyer. A perfect spoon is still a spoon to most people. Nothing in the rules decides who wants what: ask around. If somebody honestly knows of a person elsewhere, that person is really there. If they were only talking, nobody is.
 
 The Craft page of the Journal lists what you can make and what you are part way to learning.
@@ -72,7 +76,7 @@ The Encyclopedia page of the Journal opens an entry only once you have met with 
 
 ## Saves
 
-Every turn is a git commit. The search index (`world.index`) is left out because the game can rebuild it. `rewind` is for when something breaks:
+Your game is in the `save/` folder, with its own git history, apart from the code. Every turn is a commit there. Nothing in it is ever sent to GitHub, and updating the game does not touch it. The search index (`world.index`) is left out because the game can rebuild it. `rewind` is for when something breaks:
 
     python play.py rewind      list saved turns
     python play.py rewind 3    go back three turns, but never past a death

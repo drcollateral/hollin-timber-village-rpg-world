@@ -90,7 +90,7 @@ The game runs Claude Code on your computer for every villager's reply, so playin
 
 - A quiet scene is about 5 calls a turn and a full alehouse about 16. The panel on the right counts them.
 - If you reach a limit, the turn is taken back, the game tells you when the limit resets, and nothing is lost.
-- To use less, copy `.env.example` to `.env` and lower `HOLLIN_MAX_SPEAKERS`, set `HOLLIN_OFFSCREEN_PAIRS=0`, or give the narrator the villagers' model.
+- To use less, copy `.env.example` to `.env` and lower `HOLLIN_MAX_SPEAKERS`, set `HOLLIN_OFFSCREEN_PAIRS=0` or `HOLLIN_GLIMPSE_EVERY=0` (no look at the place while people only talk), or give the narrator the villagers' model.
 - This is for your own play with your own sign-in. Anyone else who plays needs to sign in with theirs.
 
 ## Tests

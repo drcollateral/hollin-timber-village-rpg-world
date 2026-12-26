@@ -2,7 +2,7 @@
 
 A text roleplay you play in your browser, on your own computer. The world, its clock and its rules run in Python. The 21 villagers and the narrator are played by Claude.
 
-**Don't open `world.db`, `packets.db`, `game/seed.bin` or `game/packets.bin` if you want to stay unspoiled.** Everything hidden is in those files.
+**Don't open anything in `save/`, `game/seed.bin` or `game/packets.bin` if you want to stay unspoiled.** Everything hidden is in those files.
 
 ## Start
 
@@ -76,7 +76,7 @@ The Encyclopedia page of the Journal opens an entry only once you have met with 
 
 ## Saves
 
-Every turn is a git commit. The search index (`world.index`) is left out because the game can rebuild it. `rewind` is for when something breaks:
+Your game is in the `save/` folder, with its own git history, apart from the code. Every turn is a commit there. Nothing in it is ever sent to GitHub, and updating the game does not touch it. The search index (`world.index`) is left out because the game can rebuild it. `rewind` is for when something breaks:
 
     python play.py rewind      list saved turns
     python play.py rewind 3    go back three turns, but never past a death

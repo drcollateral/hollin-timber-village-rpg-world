@@ -26,9 +26,10 @@ import play
 
 
 async def main():
-    from game import config, table
+    from game import backup, config, table
     from game.db import World
     from game.llm import Claude, trouble
+    backup.move_in()
     if not config.WORLD_DB.exists():
         sys.exit("There is no world yet. Start the game once first: python play.py")
     w, box, args = World(config.WORLD_DB), table.Box(), sys.argv[1:]

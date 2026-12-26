@@ -1,7 +1,7 @@
 """Death is final, the life is written down, and somebody new begins in a world that went on."""
 import asyncio
 import json
-import shutil
+import zlib
 
 import pytest
 
@@ -97,7 +97,6 @@ def test_two_deaths_in_a_row(world, play):
 
 
 def test_no_going_back_past_a_death(world, tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "ROOT", tmp_path)
     monkeypatch.setattr(config, "WORLD_DB", tmp_path / "world.db")
     backup.ensure()
     for t in range(1, 6):
@@ -113,10 +112,7 @@ def test_no_going_back_past_a_death(world, tmp_path, monkeypatch):
 
 def test_an_older_world_is_brought_up_to_date(tmp_path):
     p = tmp_path / "old.db"
-    old = config.ROOT / "world.db"
-    if not old.exists():
-        pytest.skip("no shipped world")
-    shutil.copy(old, p)
+    p.write_bytes(zlib.decompress((config.ROOT / "tests" / "old_world.bin").read_bytes()))  # an unplayed world from the first version, in the old money
     w = World(p)
     assert w.me["skills"]["fighting"] == 0 and w.me["pronouns"] == "she/her" and w.val("SELECT COUNT(*) FROM beasts") and w.get("shop_hand")
     w.con.close()

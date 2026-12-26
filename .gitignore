@@ -3,6 +3,8 @@
 .embed/
 __pycache__/
 .pytest_cache/
+save/
+world.db
 world-*.db
 packets.db
 packets.db-journal

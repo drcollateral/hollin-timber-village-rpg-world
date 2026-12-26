@@ -32,11 +32,11 @@ def _wild(w):
 
 
 def _lives_here(w, p):
-    h = rules.tod(w.minute) // 60
+    h, near = rules.tod(w.minute) // 60, w.near(30, p["id"])
     out = []
     for b in w.all("SELECT * FROM beasts"):
         a, z = J(b["hours"])
-        if set(J(b["tags"])) & set(p["tags"]) and (a <= h < z if a < z else h >= a or h < z) and (not b["area"] or b["area"] == p["id"]):
+        if set(J(b["tags"])) & set(p["tags"]) and (a <= h < z if a < z else h >= a or h < z) and (not b["area"] or b["area"] in near):
             out.append(b)
     return out
 
@@ -241,8 +241,8 @@ def gather(w, a, c):
     c.pass_time(max(30, min(a.minutes or 45, 240)))
     if c.seen.cut:
         return
-    m = rules.date(w, w.minute)[0] + 1
-    here = [x for x in w.all("SELECT * FROM plants") if set(J(x["tags"])) & set(p["tags"]) and (not J(x["months"]) or m in J(x["months"])) and (not x["area"] or x["area"] == p["id"])]
+    m, near = rules.date(w, w.minute)[0] + 1, w.near(30, p["id"])
+    here = [x for x in w.all("SELECT * FROM plants") if set(J(x["tags"])) & set(p["tags"]) and (not J(x["months"]) or m in J(x["months"])) and (not x["area"] or x["area"] in near)]
     want = [x for x in here if a.detail and set(gear.words(a.detail)) & set(gear.words(x["name"] if x["known"] else x["looks"]))]
     if a.detail and not want and any(set(gear.words(a.detail)) & set(gear.words(x["name"])) for x in w.all("SELECT * FROM plants WHERE known=1")):
         c.fact(f"You find no {a.detail} here.")

@@ -3,7 +3,7 @@ import json
 import re
 
 from . import harm, people, rules, social, vectors
-from .db import asleep
+from .db import asleep, in_hollin
 
 STEP = 10  # minutes
 
@@ -59,7 +59,7 @@ def move_people(world, seen):
     now, here = world.minute, world.here
     awake_player = not world.get("asleep", False)
     level, hurt = _worst_level(world), world.get("hurt", {})
-    for n in world.all("SELECT * FROM npcs ORDER BY id"):
+    for n in world.all("SELECT * FROM npcs WHERE is_local=1 OR id NOT GLOB 'k[0-9]*' OR variants<>'[]' OR home=? OR place=? ORDER BY id", here, here):
         if n["held_until"] > now:
             continue
         place, doing, tool = scheduled(n, now)
@@ -178,7 +178,7 @@ def collapse(world, seen, cause=None):
     foe = (world.get("foe") or {}).get("npc") if (world.get("foe") or {}).get("kill") else None
     saviours = [n for n in world.all("SELECT * FROM npcs WHERE place=? ORDER BY is_local DESC, id", world.here) if not asleep(n) and n["id"] != foe]
     h = rules.tod(now) / 60
-    if not saviours and p["kind"] == "village" and 5 <= h <= 22.5 and rules.rng(world, "found", now).random() < .7:
+    if not saviours and in_hollin(p) and 5 <= h <= 22.5 and rules.rng(world, "found", now).random() < .7:
         saviours = [n for n in world.all("SELECT * FROM npcs WHERE is_local=1 AND age BETWEEN 15 AND 62") if not asleep(n)][:1]
     if saviours:
         who = saviours[0]
@@ -186,7 +186,7 @@ def collapse(world, seen, cause=None):
         for x in me.get("wounds", []):
             x.update(dressed=True, care=max(x["care"], 3))
         world.set("player", me)
-        up_the_lane = who["is_local"] and p["kind"] == "village" and world.npc("peg")["doing"] != "dead"
+        up_the_lane = who["is_local"] and in_hollin(p) and world.npc("peg")["doing"] != "dead"
         if up_the_lane:
             world.set("place", "pegs")
         world.set("asleep", False)
@@ -209,10 +209,8 @@ def collapse(world, seen, cause=None):
 def plan_day(world, d):
     m, _ = rules.date(world, d * 1440)
     pool = []
-    for e in world.all("SELECT * FROM events"):
+    for e in world.all("SELECT * FROM events WHERE json_extract(spec,'$.area') IS NULL"):
         s = json.loads(e["spec"])
-        if s.get("area"):
-            continue
         if s["day"] is not None:
             if s["day"] == d:
                 world.x("INSERT INTO planned(event_id,minute) VALUES(?,?)", e["id"], d * 1440 + s["at"])
@@ -234,9 +232,9 @@ def plan_day(world, d):
 
 def _plan_area(world, d):
     """Happenings in the country the player is in, drawn apart so that they never crowd out Hollin's own."""
-    p = world.place(world.here)
-    near = {q["id"] for q in world.all("SELECT id,x,y FROM places") if (q["x"] - p["x"]) ** 2 + (q["y"] - p["y"]) ** 2 <= 25}
-    pool = [(e["id"], s) for e in world.all("SELECT * FROM events") for s in [json.loads(e["spec"])] if s.get("area") in near and d - e["last_day"] >= s["gap"]]
+    near = world.near(5)
+    pool = [(e["id"], s) for e in world.all("SELECT * FROM events WHERE json_extract(spec,'$.area') IN (SELECT value FROM json_each(?)) ORDER BY id", json.dumps(sorted(near)))
+            for s in [json.loads(e["spec"])] if d - e["last_day"] >= s["gap"]]
     r = rules.rng(world, "area", d)
     for eid, s in r.sample(pool, min(len(pool), r.choice([1, 1, 2]))):
         world.x("INSERT INTO planned(event_id,minute) VALUES(?,?)", eid, d * 1440 + r.randrange(s["hours"][0] * 60, s["hours"][1] * 60))

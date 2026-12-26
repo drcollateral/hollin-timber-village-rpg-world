@@ -93,6 +93,36 @@ def trouble():
         return f"Claude Code is signed in with something other than a Claude subscription, which would be billed by use. {SIGN_IN}"
 
 
+PLAN = {}  # what Claude Code last said about each limit: name -> (share used, when it starts again)
+WEEK = 7 * 86400
+
+
+def rest(keep):
+    """Seconds the Round Table should wait so that the plan lasts, or 0. None if Claude Code does not say how much is used.
+    It leaves a share of every limit alone, and spends the week's no faster than the week goes by."""
+    now = time.time()
+    if not PLAN:
+        return None
+    wait = 0
+    for name, (used, again) in PLAN.items():
+        if again <= now:
+            continue
+        if used >= 1 - keep:
+            wait = max(wait, again - now)
+        elif name.startswith("seven_day"):
+            gone = 1 - (again - now) / WEEK
+            wait = max(wait, (used - gone - .1) * WEEK)
+    return max(0, wait)
+
+
+def _note_plan(info):
+    try:
+        for name, x in (info.get("unifiedWindows") or {}).items():
+            PLAN[name] = (float(x["utilization"]), float(x["resetsAt"]))
+    except (AttributeError, KeyError, TypeError, ValueError):
+        pass
+
+
 def _explain(status, text):
     """Only a usage-limit line is passed on, because it says when the limit resets. Everything else is put in our own words."""
     limit = re.search(r"You've (?:hit|reached) your [^\n]{0,120}", text)
@@ -168,6 +198,8 @@ class Claude:
                             if d.get("type") == "text_delta":
                                 said += d["text"]
                                 yield d["text"]
+                        elif e.get("type") == "rate_limit_event":
+                            _note_plan(e.get("rate_limit_info") or {})
                         elif e.get("type") == "result":
                             result = e
                     await p.wait()

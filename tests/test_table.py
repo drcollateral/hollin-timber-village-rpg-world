@@ -94,6 +94,9 @@ def test_the_encyclopedia_opens_when_a_thing_is_met_with(world, box):
     box.add(open_place(world), "place", "ready", "", P(PLACE)); table.apply_ready(world, box)
     book = lambda: [e["title"] for t in view.state(world)["journal"] if t["id"] == "book" for e in t["entries"]]
     assert "Tarred net" not in book()
+    Director(world, None)._names_and_places(["x", "A tarred net."])
+    assert "Tarred net" not in book()  # the same words far off are about something else
+    world.set("place", open_place(world))
     Director(world, None)._names_and_places(["x", "She holds up a tarred net."])
     assert "Tarred net" in book()
 
@@ -143,3 +146,129 @@ def test_somebody_new_somewhere_new(world, box, llm, play):
     ok, _ = play("Maren, she/her, pedlar, somewhere new")
     p = world.place(world.here)
     assert ok and p["kind"] in table.SETTLED and world.val("SELECT COUNT(*) FROM npcs WHERE home=?", p["id"]) >= 3 and world.me["name"] == "Maren"
+
+
+LIE = dict(name="Harrock", description="A few low houses under a long wall, with a pond at one end.", way_there="a walled track going east", way_back="a walled track going west")
+
+
+def fill_all(w, box):
+    while (got := table.pick(w, box)):
+        box.add(*got, "ready", "", {"known_here": [], "encyclopedia": [], "beasts": [], "plants": [], "people": [], "things": [], "details": [], "happenings": [], "goods": []})
+
+
+def test_when_everything_is_full_there_is_new_country(world, box, llm):
+    fill_all(world, box)
+    ways = {json.dumps(l) for l in world.all("SELECT * FROM links")}
+    made = 0
+    for i in range(6):
+        new = table.survey(world)
+        body = json.loads(json.dumps(PLACE if new["kind"] in table.SETTLED else NATURE))
+        text = json.dumps(body)
+        for old in ("Ysolt", "Corwen", "Idony", "moor stoat", "greywort", "saddlemoss", "tinker's cup"):
+            text = text.replace(old, f"{old[:-1]}{'abdefg'[i]}{old[-1]}")
+        body = {**json.loads(text), "new": new, "lie": {**LIE, "name": f"Harrock {'abdefg'[i]}"}}
+        kind = "place" if new["kind"] in table.SETTLED else "nature"
+        assert table.check(world, new["id"], kind, body) == [], new
+        box.add(new["id"], kind, "ready", "", body)
+        made += table.apply_ready(world, box)
+        p = world.place(new["id"])
+        assert p and not p["known"] and not p["visited"]
+    assert made == 6
+    assert ways <= {json.dumps(l) for l in world.all("SELECT * FROM links")}
+    for l in world.all("SELECT l.* FROM links l JOIN packet_rows r ON r.tab='links' AND r.row_id=l.id"):
+        assert not any(world.place(x)["visited"] or world.place(x)["known"] for x in (l["a"], l["b"]))  # no new way out from anywhere the player has been
+        assert 20 <= l["minutes"] <= 330
+    # taking out the first takes out whatever hangs from it, and leaves no loose ends
+    first = min(r["packet"] for r in world.all("SELECT packet FROM packet_rows WHERE tab='places'"))
+    assert table.undo(world, box, first) == "off"
+    ids = {p["id"] for p in world.all("SELECT id FROM places")}
+    assert all(l["a"] in ids and l["b"] in ids for l in world.all("SELECT a,b FROM links"))
+
+
+def test_the_overseer_can_throw_out_and_advise(world, box, llm):
+    pid = open_place(world)
+    k = box.add(pid, "place", "ready", "", P(PLACE)); table.apply_ready(world, box)
+    assert box.unread() == [k] and box.read(k)["body"]["people"]
+    box.seen(k); assert box.unread() == []
+    box.set(k, "off"); table.apply_ready(world, box)
+    assert not world.val("SELECT COUNT(*) FROM npcs WHERE home=? AND id LIKE 'k%'", pid)
+    box.con.execute("INSERT INTO advice(text) VALUES('Fewer net makers.')")
+    llm.packets = dict(PlacePacket=[P(PLACE)])
+    asyncio.run(table.sit(world, llm, box, pid, "place"))
+    assert "Fewer net makers." in llm.prompts[0][1]
+
+
+def test_it_writes_without_end_and_rests_to_spare_the_plan(world, box, llm, monkeypatch):
+    import time
+    from game import llm as claude
+    monkeypatch.setattr(claude, "PLAN", {"five_hour": (.2, time.time() + 9000), "seven_day": (.3, time.time() + 3 * 86400)})
+    llm.packets = dict(NaturePacket=[P(NATURE)], PlacePacket=[P(PLACE)])
+    told, naps = [], []
+
+    async def tell(what, wait=0, why=""):
+        told.append((what, wait))
+
+    async def copy():
+        return table.copy_of(world)
+
+    async def nap(s):
+        naps.append(s)
+        if len(naps) == 2:
+            claude.PLAN["five_hour"] = (.75, time.time() + 5000)
+        if len(naps) == 4:
+            raise asyncio.CancelledError
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(table.always(copy, llm, box, tell, nap=nap))
+    assert box.written() == 2 and [t[0] for t in told] == ["writing", "writing", "resting", "resting"] and told[2][1] > 4900
+    assert not world.val("SELECT COUNT(*) FROM packet_rows")  # only the copy was written on
+
+
+def test_the_plan_is_spread_over_the_week(monkeypatch):
+    import time
+    from game import llm as claude
+    now, day = time.time(), 86400
+    for plan, rests in (({}, None), ({"five_hour": (.69, now + 99)}, False), ({"five_hour": (.71, now + 99)}, True), ({"five_hour": (.99, now - 1)}, False),
+                        ({"seven_day": (.5, now + 6 * day)}, True), ({"seven_day": (.5, now + 2 * day)}, False), ({"seven_day": (.72, now + day)}, True)):
+        monkeypatch.setattr(claude, "PLAN", plan)
+        got = claude.rest(.3)
+        assert (got is None) if rests is None else (got > 0) == rests, plan
+
+
+def test_only_one_table_writes(box):
+    assert box.take_pen("a") and box.take_pen("a") and not box.take_pen("b")
+    box.drop_pen("a")
+    assert box.take_pen("b")
+
+
+def test_two_people_far_apart_may_share_a_first_name(world, play):
+    world.x("UPDATE npcs SET is_local=0, known_name=0, name='Tamsin Orr', home='far', place='far' WHERE id='peg'")
+    world.x("INSERT INTO places VALUES('far','far off','hamlet',900,900,NULL,NULL,0,0,0,'[]','','[]')")
+    from game.director import Director
+    Director(world, None)._names_and_places(["x", "That will be Tamsin at the door."])
+    assert not world.npc("peg")["known_name"]
+    Director(world, None)._names_and_places(["x", "They mean Tamsin Orr."])
+    assert world.npc("peg")["known_name"]
+
+
+def test_it_survives_a_cold_start_and_a_fault(world, box, llm, monkeypatch):
+    import time
+    from game import llm as claude
+    monkeypatch.setattr(claude, "PLAN", {})
+    llm.packets = dict(NaturePacket=[P(NATURE)], PlacePacket=[P(PLACE)])  # the third time there is nothing to pop, which is a fault
+    told, naps = [], []
+
+    async def tell(what, wait=0, why=""):
+        told.append((what, why))
+
+    async def copy():
+        return table.copy_of(world)
+
+    async def nap(s):
+        naps.append(s)
+        claude.PLAN["five_hour"] = (.2, time.time() + 9000)  # known once Claude has answered
+        if len(naps) == 4:
+            raise asyncio.CancelledError
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(table.always(copy, llm, box, tell, nap=nap))
+    assert box.written() == 2 and "does not say" in told[1][1] and "IndexError at" in told[-1][1] and len(naps) == 4
+    assert box.take_pen("somebody else")

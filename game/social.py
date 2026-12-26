@@ -5,11 +5,12 @@ from . import rules, vectors
 from .db import asleep
 
 
-def graph(world):
+def graph(world, local=False):
     g = nx.DiGraph()
-    for n in world.all("SELECT id, talk, is_local FROM npcs"):
+    only = " WHERE %s NOT GLOB 'k[0-9]*' OR %s IN (SELECT id FROM npcs WHERE is_local=1)" if local else ""
+    for n in world.all("SELECT id, talk, is_local FROM npcs" + (" WHERE is_local=1" if local else "")):
         g.add_node(n["id"], **n)
-    for r in world.all("SELECT * FROM relations"):
+    for r in world.all("SELECT * FROM relations" + (only % ("a", "a") if local else "")):
         g.add_edge(r["a"], r["b"], trust=r["trust"], debt=r["debt"], note=r["note"])
     return g
 
@@ -40,7 +41,7 @@ def add_fact(world, text, sens, holders, about=()):
 
 def gossip_hour(world):
     """People awake in the same place may pass on what they know. Touchier things need more trust."""
-    g = graph(world)
+    g = graph(world, True)
     rooms = {}
     for n in world.all("SELECT * FROM npcs WHERE is_local=1"):
         if not asleep(n) and n["place"]:
@@ -69,7 +70,7 @@ def gossip_hour(world):
 
 def tense_pairs(world, groups, n):
     """Pick the pairs with the most between them, for private scenes the player never sees."""
-    g, scored = graph(world), []
+    g, scored = graph(world, True), []
     done = set(map(tuple, world.get("recent_pairs", [])))
     for place, minute, folk in groups:
         for i, a in enumerate(folk):

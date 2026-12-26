@@ -56,12 +56,17 @@ Without the form, type it: `Maren, she/her, hunter, somewhere new`.
 
 ## The Round Table
 
-    python expand.py               fill in five more places nobody has found
-    python expand.py --packets 12  or as many as you like
-    python expand.py --status      how much there is
-    python expand.py --undo 7      take packet 7 out, if nobody has been there
+The world never stops growing. All the time the game is open, the Round Table writes people, goods, happenings, beasts, plants and encyclopedia entries for places you have not found, nearest first. When those are full it makes new country beyond them. One seat writes, another looks for faults, and the program checks every row. It never touches a place you know or anybody in Hollin.
 
-It writes people, goods, happenings, beasts, plants and encyclopedia entries for places you have not found, nearest first. One seat writes, another looks for faults, and the program checks every row. It never touches a place you know or anybody in Hollin. It prints counts and reasons, never names. You can run it while you play. Each packet takes two to four Claude calls on your plan, and one to three minutes.
+The panel on the right says whether it is writing or resting, and how much there is. Never what.
+
+It uses your Claude plan, and spares it: it stops at 70% of any limit, spends the week's allowance no faster than the week goes by, and starts again by itself. In `.env`, `HOLLIN_TABLE_KEEP=50` leaves you more, and `HOLLIN_TABLE=off` stops it.
+
+    python expand.py --always      run it without the game, for as long as the window is open
+    python expand.py --status      how much there is, in counts
+    python expand.py --undo 7      throw packet 7 out, if nobody has been there
+
+Another Claude session can oversee it: read what is new, throw out what is poor, and leave standing notes for the writers. `python expand.py --help` lists how. **`--read` prints spoilers.**
 
 The Encyclopedia page of the Journal opens an entry only once you have met with the thing it is about.
 

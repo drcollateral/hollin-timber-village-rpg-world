@@ -148,12 +148,22 @@ class World:
             p["details"] = json.loads(p["details"])
         return p
 
+    def near(self, miles=30, pid=None):
+        """Ids of the places within so many miles, as the crow flies."""
+        p = self.one("SELECT x,y FROM places WHERE id=?", pid or self.here)
+        return {r["id"] for r in self.con.execute("SELECT id FROM places WHERE (x-?)*(x-?)+(y-?)*(y-?)<=?", (p["x"], p["x"], p["y"], p["y"], miles * miles))} if p else set()
+
     def npc(self, nid):
         return self.one("SELECT * FROM npcs WHERE id=?", nid)
 
     def present(self, place=None, awake=True):
         rows = self.all("SELECT * FROM npcs WHERE place=? ORDER BY id", place or self.here)
         return [r for r in rows if not awake or not asleep(r)]
+
+
+def in_hollin(p):
+    """Hollin's own places all stand at the middle of the map. There are other villages."""
+    return p["kind"] == "village" and abs(p["x"]) < .5 and abs(p["y"]) < .5
 
 
 def asleep(npc):

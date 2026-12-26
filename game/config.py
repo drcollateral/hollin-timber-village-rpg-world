@@ -37,4 +37,6 @@ MAX_SPEAKERS = int(_e("HOLLIN_MAX_SPEAKERS", "4"))      # voices per round
 ROUNDS = int(_e("HOLLIN_ROUNDS", "2"))                  # villagers may answer each other
 OFFSCREEN_PAIRS = int(_e("HOLLIN_OFFSCREEN_PAIRS", "2"))  # private conversations simulated per long gap
 OFFSCREEN_LINES = int(_e("HOLLIN_OFFSCREEN_LINES", "4"))
+TABLE = _e("HOLLIN_TABLE", "on").lower() != "off"        # the Round Table writes all the time the game is open
+TABLE_KEEP = min(95, max(0, int(_e("HOLLIN_TABLE_KEEP", "30")))) / 100  # the share of the plan it never touches, so that there is always some left to play with
 TRANSCRIPT_CHARS = int(_e("HOLLIN_TRANSCRIPT_CHARS", "500000"))  # verbatim history kept in a villager's context; older scenes are recalled word for word when they matter

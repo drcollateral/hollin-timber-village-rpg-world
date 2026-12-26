@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s), story = $("#story"), say = $("#say");
-let ws, state = null, live = null, busy = false, tab = "people", scale = "village", almanac = "", tries = 0;
+let ws, state = null, live = null, busy = false, tab = "people", scale = "village", almanac = "", tries = 0, table = null;
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const near = () => story.scrollHeight - story.scrollTop - story.clientHeight < 160;
@@ -26,7 +26,7 @@ function setBusy(b, why) {
 }
 
 const on = {
-  hello(m) { almanac = m.almanac; drawLog(m.log); draw(m.state); if (m.trouble) put(el("div", "notice", "Before you can play: " + m.trouble)); setBusy(m.busy); if (!m.state.begun) $("#start").showModal(); if (m.state.dead?.life) ended(m.state.dead); },
+  hello(m) { almanac = m.almanac; table = m.table; drawLog(m.log); draw(m.state); if (m.trouble) put(el("div", "notice", "Before you can play: " + m.trouble)); setBusy(m.busy); if (!m.state.begun) $("#start").showModal(); if (m.state.dead?.life) ended(m.state.dead); },
   epitaph_start(m) { quiet(); const d = put(el("div", "life")); d.append(el("h2", "", m.name)); live = el("p", "wait"); d.append(live); },
   fresh(m) { drawLog(m.log); },
   begin_turn(m) { story.querySelector(".empty")?.remove(); put(el("div", "you", m.text)); setBusy(true); story.scrollTop = story.scrollHeight; },
@@ -44,6 +44,7 @@ const on = {
   unsaid() { setBusy(false); },
   void(m) { const typed = [...story.querySelectorAll(".you")].pop()?.textContent; live = null; drawLog(m.log); put(el("div", "notice", m.text)); setBusy(false); if (state.dead?.life) return ended(state.dead); if (typed && !say.value) say.value = typed; },
   state(m) { draw(m.state); },
+  table(m) { table = m; if (state) draw(state); },
 };
 const quiet = () => document.querySelectorAll(".waiting").forEach(e => e.remove());
 
@@ -67,7 +68,8 @@ function draw(s) {
     ...list("Skills", s.skills.map(k => [k.name[0].toUpperCase() + k.name.slice(1), `${k.level}, ${k.word}`, k.done])),
     ...list("Things here", s.here.map(x => [x])),
     ...list("Ways out", s.ways.map(w => [w.name, span(w.minutes)])),
-    ...list("Asked of Claude", s.calls ? [[`${s.calls} replies`, "on your plan"]] : []));
+    ...list("Asked of Claude", s.calls ? [[`${s.calls} replies`, "on your plan"]] : []),
+    ...list("Round Table", table ? [[table.text, `${table.written} written so far`]] : []));
   if ($("#journal").open) drawJournal(); if ($("#map").open) drawMap();
 }
 function drawJournal() {

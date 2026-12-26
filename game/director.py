@@ -4,7 +4,7 @@ import re
 
 from . import actions, config, lives, prompts, rules, sim, social, table, vectors, view
 from .actions import record
-from .db import asleep
+from .db import asleep, in_hollin
 from .llm import Declined, TurnError
 from .schemas import Chronicle, Reaction, Ruling
 
@@ -167,7 +167,7 @@ class Director:
                 if r.stance == "leave" and nid not in addressed:
                     p = w.place(w.here)
                     out = n["home"] if n["home"] != w.here else "yard"
-                    if p["kind"] == "village":
+                    if in_hollin(p) or n["home"] != w.here:
                         w.x("UPDATE npcs SET place=?, doing='keeping out of the way', held_until=? WHERE id=?", out, w.minute + 40, nid)
                 if not talks and r.deed not in ("none", "tell_of_someone"):
                     line, _ = actions.deed(w, n, r, c)
@@ -237,15 +237,17 @@ class Director:
     def _names_and_places(self, visible):
         """Names and subjects open up in the journal when they are actually spoken or read."""
         w, text = self.w, "\n".join(visible[1:]).lower()
-        for n in w.all("SELECT id,name FROM npcs WHERE known_name=0"):
-            if re.search(rf"\b{re.escape(n['name'].split()[0].lower())}\b", text):
+        near = w.near()
+        for n in w.all("SELECT id,name,home,is_local,place FROM npcs WHERE known_name=0"):  # a first name is enough only for people of these parts
+            name = n["name"].lower() if not (n["is_local"] or n["home"] in near or n["place"] == w.here) else n["name"].split()[0].lower()
+            if name in text and re.search(rf"\b{re.escape(name)}\b", text):
                 w.x("UPDATE npcs SET known_name=1 WHERE id=?", n["id"])
         import json
         for e in w.all("SELECT entry_id,keywords FROM lore WHERE discovered_by_player=0 AND hollin_common_knowledge<>''"):
             if re.search(rf"\b{re.escape(json.loads(e['keywords'])[0].lower())}\b", text):
                 w.x("UPDATE lore SET discovered_by_player=1 WHERE entry_id=?", e["entry_id"])
-        for e in w.all("SELECT id,title FROM encyclopedia WHERE known=0"):
-            if re.search(rf"\b{re.escape(e['title'].lower().removeprefix('the '))}s?\b", text):
+        for e in w.all("SELECT id,title,place_id FROM encyclopedia WHERE known=0"):
+            if e["place_id"] in near and e["title"].lower().removeprefix("the ") in text and re.search(rf"\b{re.escape(e['title'].lower().removeprefix('the '))}s?\b", text):
                 w.x("UPDATE encyclopedia SET known=1 WHERE id=?", e["id"])
 
     async def _chronicle(self, visible, present):

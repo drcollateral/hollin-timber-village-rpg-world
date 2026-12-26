@@ -62,3 +62,22 @@ def test_git_saves_and_rewinds(world, tmp_path, monkeypatch):
     backup.rewind(2)
     from game.db import World
     assert World(tmp_path / "world.db").turn == 1
+
+
+def test_the_table_runs_with_the_game_and_the_page_hears_only_counts(world, llm, monkeypatch):
+    import time
+    from game import llm as claude, table
+    from test_table import NATURE, P
+    monkeypatch.setattr(claude, "PLAN", {"five_hour": (.1, time.time() + 9000)})
+    writer = type(llm)()
+    writer.packets = dict(NaturePacket=[P(NATURE)], PlacePacket=[])
+    box = table.Box(":memory:")
+    with TestClient(create_app(world, llm, saves=False, box=box, writer=writer)) as c:
+        for _ in range(50):
+            if box.written():
+                break
+            time.sleep(.05)
+        with c.websocket_connect("/ws", headers={"origin": "http://localhost:8000"}) as s:
+            hello = s.receive_json()
+            assert hello["table"]["text"].startswith(("writing", "resting")) and "greywort" not in str(hello)
+    assert box.written() == 1

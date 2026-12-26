@@ -86,7 +86,7 @@ def main():
         print(f"\nBefore you can play: {trouble}")
     if not os.environ.get("HOLLIN_NO_BROWSER"):
         threading.Timer(1.0, webbrowser.open, [url]).start()
-    uvicorn.run(create_app(world, llm, trouble=trouble, box=box), host=config.HOST, port=config.PORT, log_level="warning")
+    uvicorn.run(create_app(world, llm, trouble=trouble, box=box, writer=None if trouble else Claude()), host=config.HOST, port=config.PORT, log_level="warning")
 
 
 if __name__ == "__main__":

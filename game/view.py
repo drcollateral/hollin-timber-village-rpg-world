@@ -67,7 +67,7 @@ def map_(w):
     places = w.all("SELECT rowid AS n,id,name,x,y,vx,vy,visited,kind,indoor FROM places WHERE known=1")
     num = {p["id"]: p["n"] for p in places}
     links = [[num[l["a"]], num[l["b"]]] for l in w.all("SELECT a,b FROM links WHERE known=1") if l["a"] in num and l["b"] in num]
-    return dict(places=[dict(n=p["n"], name=p["name"], x=p["x"], y=p["y"], vx=p["vx"], vy=p["vy"], kind=p["kind"], here=p["id"] == w.here) for p in places], links=links)
+    return dict(places=[dict(n=p["n"], name=p["name"], x=p["x"], y=p["y"], vx=p["vx"], vy=p["vy"], kind="hamlet" if p["kind"] == "village" and abs(p["x"]) + abs(p["y"]) > 1 else p["kind"], here=p["id"] == w.here) for p in places], links=links)
 
 
 def log(w, limit=400):

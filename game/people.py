@@ -11,7 +11,7 @@ SPARE = ("Merrin Holt", "Avery Lund", "Robin Sayle", "Jocelyn Marsh", "Linnet Cr
 
 def places(w):
     """Where a person could be found: settled places the player has heard how to reach."""
-    return w.all("SELECT id,name FROM places WHERE known=1 AND kind IN ('hamlet','town') ORDER BY id")
+    return w.all("SELECT id,name FROM places WHERE known=1 AND indoor=0 AND (kind IN ('hamlet','town') OR (kind='village' AND abs(x)+abs(y)>1)) ORDER BY id")
 
 
 def told_of(w, teller, s):

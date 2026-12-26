@@ -3,17 +3,22 @@
 At the table: the Surveyor (code) picks a place and what it lacks. The Chronicler writes its people, things and days. The Naturalist writes
 beasts, plants, poisons and remedies. The Doubter sees only the draft and looks for faults. The Clerk (code) checks every row, and nothing
 that fails goes in. Nothing the player has seen, and nobody in Hollin, is ever changed. Only counts and reason codes are ever printed."""
+import asyncio
 import hashlib
 import json
+import math
+import os
 import re
 import sqlite3
+import time
+import traceback
 import zlib
 from typing import Literal
 
 import networkx as nx
 from pydantic import BaseModel, Field
 
-from . import config, rules, sim, vectors
+from . import config, llm as claude, rules, sim, vectors
 from .db import World
 from .llm import Declined, TurnError, block
 
@@ -123,6 +128,22 @@ class NaturePacket(BaseModel):
     encyclopedia: list[Entry]
 
 
+class Lie(BaseModel):
+    """How a new place lies. Added to the packet when the place itself is new."""
+    name: str = Field(description="a plain country name for the place, unlike any given, in lower case but for proper names, e.g. 'the long wall' or 'Harrock'")
+    description: str = Field(description="what anyone standing there sees, one to three plain sentences, at most 280 characters, no people by name")
+    way_there: str = Field(description="how the way to it looks from the nearest place given, to somebody who does not know where it goes; a few words, no names, e.g. 'a walled track going east'")
+    way_back: str = Field(description="how the way back looks from this place, in the same manner")
+
+
+class NewPlacePacket(PlacePacket):
+    lie: Lie
+
+
+class NewNaturePacket(NaturePacket):
+    lie: Lie
+
+
 class Objection(BaseModel):
     approve: bool
     faults: list[str] = Field(description="each fault in one plain sentence; empty if approved")
@@ -152,6 +173,10 @@ class Box:
         path = path or config.WORLD_DB.with_name("packets.db")
         self.con = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.con.execute("CREATE TABLE IF NOT EXISTS packets(id INTEGER PRIMARY KEY, place TEXT, kind TEXT, state TEXT, why TEXT, body BLOB, src TEXT UNIQUE)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS pen(one INTEGER PRIMARY KEY CHECK(one=1), who TEXT, until REAL)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS advice(id INTEGER PRIMARY KEY, text TEXT)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS reviewed(packet INTEGER PRIMARY KEY)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS mood(one INTEGER PRIMARY KEY CHECK(one=1), at REAL, text TEXT)")
         if str(path) != ":memory:" and config.PACKETS_FILE.exists():  # packets that come with the game, each taken in once
             for p in J(zlib.decompress(config.PACKETS_FILE.read_bytes())):
                 src = hashlib.sha256(D(p, sort_keys=True).encode()).hexdigest()[:16]
@@ -161,8 +186,40 @@ class Box:
     def add(self, place, kind, state, why, body=None, src=None):
         return self.con.execute("INSERT INTO packets(place,kind,state,why,body,src) VALUES(?,?,?,?,?,?)", (place, kind, state, why, zlib.compress(D(body).encode()) if body else None, src)).lastrowid
 
-    def ready(self):
-        return [dict(id=i, place=p, kind=k, body=J(zlib.decompress(b))) for i, p, k, b in self.con.execute("SELECT id,place,kind,body FROM packets WHERE state='ready' ORDER BY id")]
+    def ready(self, but=()):
+        """Everything that may go into a world, except the packets that one has already dealt with."""
+        ids = [i for i, in self.con.execute("SELECT id FROM packets WHERE state='ready' ORDER BY id") if i not in but]
+        for i in ids:
+            p, k, b = self.con.execute("SELECT place,kind,body FROM packets WHERE id=?", (i,)).fetchone()
+            yield dict(id=i, place=p, kind=k, body=J(zlib.decompress(b)))
+
+    def take_pen(self, who, seconds=900):
+        """Only one table writes at a time, whether from the game or from expand.py."""
+        now = time.time()
+        return self.con.execute("INSERT INTO pen VALUES(1,?,?) ON CONFLICT(one) DO UPDATE SET who=excluded.who,until=excluded.until WHERE pen.who=excluded.who OR pen.until<?", (who, now + seconds, now)).rowcount == 1
+
+    def drop_pen(self, who):
+        self.con.execute("DELETE FROM pen WHERE who=?", (who,))
+
+    # -- for whoever oversees the table
+    def advice(self):
+        return self.con.execute("SELECT id,text FROM advice ORDER BY id").fetchall()
+
+    def unread(self):
+        return [i for i, in self.con.execute("SELECT id FROM packets WHERE state='ready' AND id NOT IN (SELECT packet FROM reviewed) ORDER BY id")]
+
+    def read(self, k):
+        r = self.con.execute("SELECT place,kind,state,body FROM packets WHERE id=?", (k,)).fetchone()
+        return dict(packet=k, place=r[0], kind=r[1], state=r[2], body=J(zlib.decompress(r[3])) if r[3] else None) if r else None
+
+    def seen(self, k):
+        self.con.execute("INSERT OR IGNORE INTO reviewed VALUES(?)", (k,))
+
+    def say(self, text):
+        self.con.execute("INSERT INTO mood VALUES(1,?,?) ON CONFLICT(one) DO UPDATE SET at=excluded.at,text=excluded.text", (time.time(), text))
+
+    def written(self):
+        return self.con.execute("SELECT COUNT(*) FROM packets WHERE state='ready'").fetchone()[0]
 
     def set(self, pid, state):
         self.con.execute("UPDATE packets SET state=? WHERE id=?", (state, pid))
@@ -204,29 +261,87 @@ def pick(w, box):
     return min(out, key=lambda x: (x[3] != want, *x[:3]))[2:]
 
 
-def brief(w, pid, kind):
-    p = w.place(pid)
-    near = w.all("SELECT p.name,p.kind,p.description,p.id FROM links l JOIN places p ON p.id=CASE WHEN l.a=? THEN l.b ELSE l.a END WHERE l.a=? OR l.b=?", pid, pid, pid)
+def survey(w):
+    """Somewhere there was nothing: a new place a few miles from one nobody has found, nearest to trodden ground first, never crowding what is there.
+    It is joined only to places nobody has found, so no new way ever opens from anywhere the player has been."""
+    r = rules.rng(w, "survey", w.val("SELECT COUNT(*) FROM places"))
+    spots = w.all("SELECT id,x,y,known,visited,indoor,kind FROM places")
+    ways = {}
+    for l in w.all("SELECT a,b FROM links"):
+        ways[l["a"]], ways[l["b"]] = ways.get(l["a"], 0) + 1, ways.get(l["b"], 0) + 1
+    trod = [s for s in spots if s["visited"]] or spots
+    apart = lambda x, y, some: min(math.hypot(x - s["x"], y - s["y"]) for s in some)
+    best = None
+    for s in sorted((s for s in spots if not s["known"] and not s["visited"] and not s["indoor"] and ways.get(s["id"], 0) < 5), key=lambda s: (apart(s["x"], s["y"], trod), s["id"])):
+        for _ in range(12):
+            turn, far = r.random() * 2 * math.pi, r.uniform(3, 9)
+            x, y = round(s["x"] + far * math.cos(turn), 1), round(s["y"] + far * math.sin(turn), 1)
+            if apart(x, y, spots) >= 2.8 and apart(x, y, trod) >= 5:
+                score = apart(x, y, trod)
+                if best is None or score < best[0]:
+                    best = (score, x, y, s)
+        if best and apart(s["x"], s["y"], trod) > best[0] + 9:
+            break
+    if not best:
+        return None
+    _, x, y, s = best
+    settled = r.random() < .6
+    land = r.sample(["forest", "high", "low", "water", "rock", "bog", "open"], 2)
+    miles = lambda q: math.hypot(x - q["x"], y - q["y"])
+    joins = [dict(to=s["id"], minutes=max(20, round(miles(s) * r.uniform(20, 32) / 5) * 5))]
+    other = min((q for q in spots if q["id"] != s["id"] and not q["known"] and not q["visited"] and not q["indoor"] and ways.get(q["id"], 0) < 5 and miles(q) <= 10), key=miles, default=None)
+    if other and r.random() < .6:
+        joins.append(dict(to=other["id"], minutes=max(20, round(miles(other) * r.uniform(20, 32) / 5) * 5)))
+    pid = f"np{x:g}_{y:g}".replace("-", "m").replace(".", "p")
+    return dict(id=pid, x=x, y=y, kind=("town" if r.random() < .08 else "hamlet") if settled else "woods" if "forest" in land else "country", tags=["open", "road", land[0]] if settled else sorted(set(land)),
+                way=r.choice(["track", "path", "cart road", "green way"]), joins=joins)
+
+
+def brief(w, pid, kind, new=None):
+    p = w.place(pid) if not new else dict(name="(you name it)", kind=new["kind"], description="", tags=new["tags"], x=new["x"], y=new["y"])
+    if new:
+        near = [w.place(j["to"]) for j in new["joins"]]
+    else:
+        near = _round(w, pid)
+    return _brief(w, p, near, pid, kind, new)
+
+
+def _round(w, pid):
+    return w.all("SELECT p.name,p.kind,p.description,p.id FROM links l JOIN places p ON p.id=CASE WHEN l.a=? THEN l.b ELSE l.a END WHERE l.a=? OR l.b=?", pid, pid, pid)
+
+
+def _brief(w, p, near, pid, kind, new):
     L = [f"[THE PLACE] {p['name']}, a {p['kind']}. {p['description']} Country: {', '.join(p['tags'])}.", "[ROUND IT] " + " ".join(f"{n['name']} ({n['kind']}): {n['description']}" for n in near)]
     folk = w.all("SELECT name,age,trade,persona FROM npcs WHERE home=? OR place=?", pid, pid)
     if folk:
         L.append("[ALREADY LIVING HERE, and not to be changed] " + " ".join(f"{n['name']}, {n['age']}, {n['trade']}. {n['persona']}" for n in folk))
-    said = spoken_of(w, p)
+    if new:
+        L[0] = f"[A NEW PLACE] Nothing is written here yet. It is a {p['kind']} in country that is {', '.join(p['tags'])}. Name it and say how it lies, in 'lie'. The way to it leaves from {near[0]['name']}."
+        L.append("[PLACE NAMES IN USE] " + ", ".join(r["name"] for r in w.all("SELECT name,(x-?)*(x-?)+(y-?)*(y-?) AS d FROM places WHERE indoor=0 ORDER BY d LIMIT 80", p["x"], p["x"], p["y"], p["y"])))
+    lately = w.all("SELECT trade,wants FROM npcs WHERE id GLOB 'k[0-9]*' ORDER BY rowid DESC LIMIT 20")
+    if lately and kind == "place":
+        L.append("[WRITTEN LATELY, so make these people and troubles different] " + "; ".join(f"{n['trade']}, who wants {n['wants']}" for n in lately) + " / " + " ".join(r["text"] for r in w.all("SELECT text FROM area_lore ORDER BY id DESC LIMIT 6")))
+    said = [] if new else spoken_of(w, p)
     if said:
         L.append("[ALREADY SAID OF IT, and must stay true]\n" + "\n".join(f"- {s}" for s in said))
     if kind == "place":
-        L.append("[NAMES IN USE] " + ", ".join(sorted(n["name"] for n in w.all("SELECT name FROM npcs"))))
+        L.append("[NAMES IN USE] " + ", ".join(sorted(names_near(w, p))))
         L.append("[PRICES, for measure; 12 pence to the shilling] " + "; ".join(f"{r['name']} {r['pence']:g}d" for r in w.all("SELECT name,pence FROM prices WHERE seller IN (SELECT id FROM npcs WHERE is_local=1) LIMIT 24")))
         L.append("[RUMOURS, which nobody here explains] " + "; ".join(e["title"] for e in w.all("SELECT title FROM lore WHERE category LIKE '%azard%'")) + "; the grey")
         L.append(f"Write {max(3, 4 - len(folk))} people, 2 or 3 goods, 3 or 4 things (usable timber counts), 2 or 3 details, 3 or 4 happenings, and 3 or 4 encyclopedia entries.")
     else:
-        L.append("[BEASTS THERE ARE ALREADY] " + ", ".join(b["name"] for b in w.all("SELECT name FROM beasts")))
-        L.append("[PLANTS THERE ARE ALREADY] " + ", ".join(b["name"] for b in w.all("SELECT name FROM plants")))
+        L.append("[BEASTS THERE ARE ALREADY] " + ", ".join(b["name"] for b in w.all("SELECT name FROM beasts ORDER BY rowid DESC LIMIT 60")))
+        L.append("[PLANTS THERE ARE ALREADY] " + ", ".join(b["name"] for b in w.all("SELECT name FROM plants ORDER BY rowid DESC LIMIT 80")))
         L.append("Write 2 beasts, 4 plants, and an encyclopedia entry for each of the more notable ones, 3 to 5 in all.")
     return "\n\n".join(L)
 
 
 # ------------------------------------------------------------ the Clerk
+def names_near(w, p):
+    """First names must differ among people who could be met in the same parts. Full names differ everywhere."""
+    return [n["name"] for n in w.all("SELECT n.name FROM npcs n LEFT JOIN places p ON p.id=n.home WHERE n.is_local=1 OR n.id NOT GLOB 'k[0-9]*' OR (p.x-?)*(p.x-?)+(p.y-?)*(p.y-?)<=3600", p["x"], p["x"], p["y"], p["y"])]
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "", s.lower())
 
@@ -250,18 +365,32 @@ def check(w, pid, kind, d):
         bad.add("WORDING")
     if any(len(t) > 700 for t in _texts(d)):
         bad.add("TOO_LONG")
-    p = w.place(pid)
-    if not p or p["known"] or p["visited"]:
+    p, new = w.place(pid), d.get("new")
+    if new:
+        joined = [w.place(j["to"]) for j in new["joins"]]
+        lie = d["lie"]
+        if p or any(not j or j["known"] or j["visited"] for j in joined):
+            bad.add("PLACE_CLOSED")
+        elif w.val("SELECT 1 FROM places WHERE lower(name)=lower(?)", lie["name"]) or not 3 <= len(lie["name"]) <= 40:
+            bad.add("PLACE_NAME")
+        if not 20 <= len(lie["description"]) <= 320 or not all(3 <= len(lie[k]) <= 80 and lie["name"].lower().removeprefix("the ") not in lie[k].lower() for k in ("way_there", "way_back")):
+            bad.add("PLACE_WORDS")
+        p = dict(name=lie["name"], x=new["x"], y=new["y"])
+    elif not p or p["known"] or p["visited"]:
         bad.add("PLACE_CLOSED")
+    if not p:
+        return sorted(bad)
     if len(d["known_here"]) < 3:
         bad.add("TOO_LITTLE")
     if kind == "place":
-        names = {n["name"].split()[0].lower() for n in w.all("SELECT name FROM npcs")}
+        names = {n.split()[0].lower() for n in names_near(w, p)}
         mine = [x["name"].split()[0].lower() for x in d["people"] if x["name"].split()]
         have = w.val("SELECT COUNT(*) FROM npcs WHERE home=? OR place=?", pid, pid)
         if len(mine) < max(2, 3 - have) or len(d["things"]) < 3 or len(d["details"]) < 2 or len(d["happenings"]) < 3 or len(d["goods"]) < 1:
             bad.add("TOO_LITTLE")
         if len(set(mine)) < len(mine) or set(mine) & names or any(len(m) < 3 or m in COMMON for m in mine):
+            bad.add("NAME_TAKEN")
+        if any(w.val("SELECT 1 FROM npcs WHERE lower(name)=lower(?)", x["name"]) for x in d["people"]):
             bad.add("NAME_TAKEN")
         if any(not 8 <= x["age"] <= 95 or not 0 <= x["purse"] <= 600 for x in d["people"]):
             bad.add("PERSON_NUMBERS")
@@ -309,16 +438,21 @@ def _shares(a, pool):
 
 
 # ------------------------------------------------------------ one packet
-async def sit(w, llm, box, pid, kind, say=lambda s: None):
+async def sit(w, llm, box, pid, kind, new=None):
     """Write, check, doubt, mend once. Never more than five calls."""
-    schema, seat = (PlacePacket, CHRONICLER) if kind == "place" else (NaturePacket, NATURALIST)
-    given, faults, d = brief(w, pid, kind), [], None
+    schema, seat = (NewPlacePacket if new else PlacePacket, CHRONICLER) if kind == "place" else (NewNaturePacket if new else NaturePacket, NATURALIST)
+    given, faults, d = brief(w, pid, kind, new), [], None
+    notes = box.advice()
+    if notes:
+        given += "\n\n[STANDING NOTES FROM THE OVERSEER, who has read everything written so far]\n" + "\n".join(f"- {t}" for _, t in notes)
     for _ in range(2):
-        ask = given if d is None else f"{given}\n\n[YOUR DRAFT]\n{D(d)}\n\n[WHAT IS WRONG WITH IT]\n" + "\n".join(f"- {f}" for f in faults) + "\n\nWrite the whole packet again with these mended and the rest kept."
+        ask = given if d is None else f"{given}\n\n[YOUR DRAFT]\n{D({k: v for k, v in d.items() if k != 'new'})}\n\n[WHAT IS WRONG WITH IT]\n" + "\n".join(f"- {f}" for f in faults) + "\n\nWrite the whole packet again with these mended and the rest kept."
         try:
             d = (await llm.ask(schema, config.NPC_MODEL, [block(seat, True)], [{"role": "user", "content": ask}], effort="medium")).model_dump()
         except Declined:
             return box.add(pid, kind, "dropped", "DECLINED"), "DECLINED"
+        if new:
+            d["new"] = new
         codes = check(w, pid, kind, d)
         if codes:
             faults = [WHY.get(c, c) for c in codes]
@@ -336,49 +470,109 @@ async def sit(w, llm, box, pid, kind, say=lambda s: None):
     return box.add(pid, kind, "dropped", why), why
 
 
-WHY = dict(WORDING="A banned word or idea is in it: magic, prophecy, curses, modern idiom.", TOO_LONG="Some piece of text is over 700 characters.", TOO_LITTLE="There is less in it than was asked for.", NAME_TAKEN="A first name or a thing's name is already in use, is used twice, or is an ordinary English word.",
+WHY = dict(PLACE_NAME="The place's name is in use already, or too short or long.", PLACE_WORDS="The description must be 20 to 320 characters, and way_there and way_back a few words each without the place's name.", WORDING="A banned word or idea is in it: magic, prophecy, curses, modern idiom.", TOO_LONG="Some piece of text is over 700 characters.", TOO_LITTLE="There is less in it than was asked for.", NAME_TAKEN="A first name or a thing's name is already in use, is used twice, or is an ordinary English word.",
            PERSON_NUMBERS="An age or purse is out of range.", GOODS="Each seller must be one of your people by full name; prices 0.5 to 600 pence; stock 1 to 60.", HAPPENING="'who' must be your people by full name, with 'remembered' filled in; hours 5 to 22, the first before the second.",
            DETAIL_DC="Detail difficulties run from 8 to 20.", VISITORS="At most one person passes through Hollin.", NAME_SHOWS="An epithet gives away somebody's name.", TRUTH_WITHOUT_SIGN="An encyclopedia entry has no sign: 'shown_by' must quote the name or first words of something in this packet.",
            BEAST_NUMBERS="A beast's numbers are out of range.", PLANT_NUMBERS="A plant's numbers are out of range.", PLANT_USES="At most one poison, and 'looks' must not contain the plant's name.", REAL_PLANT="A real poisonous plant or poison is named. Make one up.")
 
 
-async def expand(w, llm, box, n, say=print):
-    """Up to n packets. Prints counts and codes only. Works on a copy of the world, so that a game being played is never held up."""
-    made, copy = 0, World(":memory:")
-    w.con.backup(copy.con)
-    w = copy
+def copy_of(w):
+    """The table works on a copy of the world, so that a game being played is never held up."""
+    c = World(":memory:")
+    w.con.backup(c.con)
+    return c
+
+
+async def one(w, llm, box):
+    """The next packet. First the places that are bare, nearest first; when there are none, new country."""
     apply_ready(w, box)
+    got = pick(w, box)
+    if got:
+        return await sit(w, llm, box, *got)
+    new = survey(w)
+    if not new:
+        raise TurnError("There is nowhere left to put anything.")
+    return await sit(w, llm, box, new["id"], "place" if new["kind"] in SETTLED else "nature", new)
+
+
+async def always(copy, llm, box, tell, who=None, nap=asyncio.sleep):
+    """Write for as long as the program runs. copy: gives a fresh copy of the world. tell: told only whether it is writing or resting."""
+    who, fails = who or f"table-{os.getpid()}", 0
+    try:
+        while True:
+            wait, why, w = claude.rest(config.TABLE_KEEP) or 0, "to leave your plan for playing", None
+            try:
+                if not wait and not box.take_pen(who):
+                    wait, why = 60, "expand.py is writing"
+                if not wait:
+                    await tell("writing")
+                    began, w = time.time(), await copy()
+                    _, dropped = await one(w, llm, box)
+                    fails = fails + 1 if dropped else 0
+                    left = claude.rest(config.TABLE_KEEP)
+                    if fails >= 3:
+                        wait, why = 600, "because the last few came to nothing"
+                    elif left is None:  # nothing says how much of the plan is used, so go gently
+                        wait, why = 1200, "because Claude Code does not say how much of your plan is left"
+                    elif not left:
+                        wait = max(1, 5 - (time.time() - began))
+                    else:
+                        wait = left
+            except TurnError:
+                wait, why = max(900, claude.rest(config.TABLE_KEEP) or 0), "because Claude is not answering or your plan is used up"
+            except Exception as e:  # it must never stop for good without a word; only the place in the code is told, not the words
+                at = traceback.extract_tb(e.__traceback__)[-1]
+                wait, why = 300, f"after a fault: {type(e).__name__} at {at.filename.replace(os.sep, '/').rsplit('/', 1)[-1]}:{at.lineno}"
+            finally:
+                if w:
+                    w.con.close()
+            if wait > 30:
+                box.drop_pen(who)
+                await tell("resting", wait, why)
+            await nap(min(wait, 600))
+    finally:
+        box.drop_pen(who)
+
+
+async def expand(w, llm, box, n, say=print):
+    """Up to n packets. Prints counts and codes only."""
+    made, w, who = 0, copy_of(w), f"expand-{os.getpid()}"
     for _ in range(n):
-        got = pick(w, box)
-        if not got:
-            say("every place in the world is full")
+        if not box.take_pen(who):
+            say("the game is writing already; close it first, or let it")
             break
         try:
-            i, why = await sit(w, llm, box, *got)
+            i, why = await one(w, llm, box)
         except TurnError as e:
             say(f"stopped: {e}")
             break
         made += not why
-        apply_ready(w, box)  # the next one is written knowing about this one
         say(f"packet {i}: dropped ({why})" if why else f"packet {i}: ready ({size(box, i)})")
+    box.drop_pen(who)
     return made
 
 
 def size(box, i):
     d = next(p for p in box.ready() if p["id"] == i)["body"]
-    return ", ".join(f"{len(d[k])} {k}" for k in ("people", "goods", "things", "happenings", "beasts", "plants", "encyclopedia") if d.get(k))
+    return ("a new place, " if d.get("new") else "") + ", ".join(f"{len(d[k])} {k}" for k in ("people", "goods", "things", "happenings", "beasts", "plants", "encyclopedia") if d.get(k))
 
 
 # ------------------------------------------------------------ into the world
 def apply_ready(w, box):
     """Put every ready packet whose place is still undiscovered into the world, once. Each is one whole or nothing."""
-    have = {r["packet"] for r in w.all("SELECT DISTINCT packet FROM packet_rows")}
+    have = {r["packet"] for r in w.all("SELECT DISTINCT packet FROM packet_rows")} | set(w.get("refused", []))
+    off = {i for i, in box.con.execute("SELECT id FROM packets WHERE state='off'")}
+    for k in sorted(have & off, reverse=True):  # thrown out since: it goes, unless the player has been there
+        undo(w, box, k)
     n = 0
-    for p in box.ready():
-        if p["id"] in have or check(w, p["place"], p["kind"], p["body"]):
+    for p in box.ready(have):
+        if check(w, p["place"], p["kind"], p["body"]):
+            w.set("refused", w.get("refused", []) + [p["id"]])  # the player got there first, or somebody has the name; it may still suit another world
             continue
         w.x("SAVEPOINT packet")
         try:
+            if p["body"].get("new"):
+                _ground(w, p["id"], p["body"]["new"], p["body"]["lie"])
             (_place if p["kind"] == "place" else _nature)(w, p["id"], p["place"], p["body"])
             w.x("RELEASE packet")
             n += 1
@@ -395,6 +589,13 @@ def _add(w, k, table, row):
     return rid
 
 
+def _ground(w, k, new, lie):
+    """A place that was not there before, and the ways to it."""
+    _add(w, k, "places", dict(id=new["id"], name=lie["name"], kind=new["kind"], x=new["x"], y=new["y"], vx=None, vy=None, known=0, visited=0, indoor=0, tags=D(new["tags"]), description=lie["description"], details="[]"))
+    for i, j in enumerate(new["joins"]):
+        _add(w, k, "links", dict(a=j["to"], b=new["id"], minutes=j["minutes"], kind=new["way"], known=0, hidden_dc=0, label_ab=lie["way_there"] if not i else f"another {new['way']}", label_ba=lie["way_back"] if not i else f"another {new['way']}"))
+
+
 def _common(w, k, pid, d):
     for t in d["known_here"] + ([d["trouble"]] if d.get("trouble") else []):
         _add(w, k, "area_lore", dict(place_id=pid, text=t))
@@ -404,9 +605,9 @@ def _common(w, k, pid, d):
 
 def _nature(w, k, pid, d):
     for i, b in enumerate(d["beasts"]):
-        _add(w, k, "beasts", dict(id=f"k{k}b{i}", name=b["name"].lower(), size=b["size"], tags=D(b["where"]), wary=b["wary"], fierce=b["fierce"], meat=b["meals"], hide=b["skin"], hours=D([b["from_hour"] % 24, b["to_hour"] % 24]), known=0, area=""))
+        _add(w, k, "beasts", dict(id=f"k{k}b{i}", name=b["name"].lower(), size=b["size"], tags=D(b["where"]), wary=b["wary"], fierce=b["fierce"], meat=b["meals"], hide=b["skin"], hours=D([b["from_hour"] % 24, b["to_hour"] % 24]), known=0, area=pid))
     for i, x in enumerate(d["plants"]):
-        _add(w, k, "plants", dict(id=f"k{k}p{i}", name=x["name"].lower(), looks=x["looks"], tags=D(x["where"]), months=D(x["months"]), dc=x["hard_to_find"], use=x["use"], power=x["power"], known=0, area=""))
+        _add(w, k, "plants", dict(id=f"k{k}p{i}", name=x["name"].lower(), looks=x["looks"], tags=D(x["where"]), months=D(x["months"]), dc=x["hard_to_find"], use=x["use"], power=x["power"], known=0, area=pid))
     _common(w, k, pid, d)
 
 
@@ -450,7 +651,7 @@ def _place(w, k, pid, d):
 
 
 def _visitors(w):
-    return sum(n["variants"] != "[]" for n in w.all("SELECT variants FROM npcs WHERE is_local=0 AND id LIKE 'k%'"))
+    return sum(n["variants"] != "[]" for n in w.all("SELECT variants FROM npcs WHERE is_local=0 AND id GLOB 'k[0-9]*'"))
 
 
 def undo(w, box, k):
@@ -462,13 +663,18 @@ def undo(w, box, k):
     rows = w.all("SELECT tab,row_id FROM packet_rows WHERE packet=?", k)
     if rows and (p["known"] or p["visited"]):
         return "its place has been found, so it stays"
+    if any(r["tab"] == "places" for r in rows):  # whatever was built on from here goes first
+        for other in w.all("SELECT DISTINCT r.packet FROM packet_rows r JOIN links l ON r.tab='links' AND l.id=r.row_id WHERE r.packet<>? AND (l.a=? OR l.b=?)", k, p["id"], p["id"]):
+            if undo(w, box, other["packet"]) != "off":
+                return "a place beyond it has been found, so it stays"
     ids = [w.val("SELECT id FROM npcs WHERE rowid=?", r["row_id"]) for r in rows if r["tab"] == "npcs"]
     for r in rows:
         w.x(f"DELETE FROM {r['tab']} WHERE rowid=?", r["row_id"])
     w.x("DELETE FROM packet_rows WHERE packet=?", k)
     was = w.get("packet_details", {})
     if str(k) in was:
-        w.x("UPDATE places SET details=? WHERE id=?", D(was.pop(str(k))), p["id"])
+        old = D(was.pop(str(k)))
+        w.x("UPDATE places SET details=? WHERE id=?", old, p["id"])
         w.set("packet_details", was)
     w.set("skilled", {n: v for n, v in w.get("skilled", {}).items() if n not in ids})
     box.set(k, "off")
@@ -480,7 +686,9 @@ def status(w, box):
     open_ = w.val("SELECT COUNT(*) FROM places WHERE known=0 AND visited=0 AND indoor=0")
     full = w.val("SELECT COUNT(DISTINCT place_id) FROM area_lore")
     return [f"places nobody has found: {open_}; written up: {full}", f"packets ready: {states.get('ready', 0)}, dropped: {states.get('dropped', 0)}, switched off: {states.get('off', 0)}", *(f"dropped for {k}: {v}" for k, v in why.items()),
-            f"encyclopedia entries: {w.val('SELECT COUNT(*) FROM encyclopedia')}"]
+            f"encyclopedia entries: {w.val('SELECT COUNT(*) FROM encyclopedia')}", f"packets nobody has reviewed: {len(box.unread())}, standing notes: {len(box.advice())}",
+            *(f"at {time.strftime('%a %H:%M', time.localtime(a))} the table was {t}" for a, t in box.con.execute("SELECT at,text FROM mood")),
+            *(f"{k} limit: {used:.0%} used" for k, (used, _) in claude.PLAN.items())]
 
 
 async def make_ready(w, llm, box):

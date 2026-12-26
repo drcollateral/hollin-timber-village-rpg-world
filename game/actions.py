@@ -58,7 +58,7 @@ def person(w, ref):
     if ref.startswith("n") and ref[1:].isdigit():
         n = w.one("SELECT * FROM npcs WHERE rowid=?", int(ref[1:]))
     else:
-        n = w.one("SELECT * FROM npcs WHERE id=? OR lower(name)=? OR lower(name) LIKE ?", ref.lower(), ref.lower(), ref.lower() + " %") if ref else None
+        n = w.one("SELECT * FROM npcs WHERE place=? AND (id=? OR lower(name)=? OR lower(name) LIKE ?)", w.here, ref.lower(), ref.lower(), ref.lower() + " %") if ref else None
     return n if n and n["place"] == w.here else None
 
 

@@ -5,6 +5,7 @@ import json
 import re
 
 from . import config, craft, gear, harm, rules, sim, social, vectors
+from .db import in_hollin
 from .llm import Declined, TurnError, block
 
 SKILLS = ("woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing")
@@ -94,13 +95,13 @@ async def end(w, llm, emit=None):
 def _bury(w, n):
     me, here = w.me, w.place(w.here)
     near = [x["id"] for x in w.present()]
-    known = bool(near) or here["kind"] == "village"
+    known = bool(near) or in_hollin(here)
     w.x("UPDATE items SET holder_type='place',holder_id=?,slot='',owner='' WHERE holder_type='player'", w.here)
     w.x("UPDATE items SET owner='' WHERE owner='player'")
     w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,notes) VALUES(?,'fixture','[]','place',?,'','','',?)",
         f"grave of {me['name']}" if known else f"bones of {me['name']}", _ground(w), f"{me['name']}, died {rules.stamp(w, w.minute).rsplit(',', 1)[0]}")
     locals_ = [x["id"] for x in w.all("SELECT id FROM npcs WHERE is_local=1 AND doing<>'dead'")]
-    told = near + (locals_ if known and here["kind"] == "village" else [])
+    told = near + (locals_ if known and in_hollin(here) else [])
     social.add_fact(w, f"{me['name']} is dead. {w.get('dead')}" if known else f"{me['name']} went out and has not come back.", 0, sorted(set(told if known else locals_)))
     for x in near:
         vectors.remember(w, x, f"You were there when {me['name']} died.", "event")
@@ -121,8 +122,8 @@ def _ground(w):
 # ------------------------------------------------------------ somebody new
 def starts(w):
     """Where a new character may begin: places people live that an earlier one walked in, by the names the player knows."""
-    out = [dict(id="hollin", name="Hollin")] if w.val("SELECT 1 FROM places WHERE kind='village' AND visited>0") else []
-    out += [dict(id=p["id"], name=p["name"]) for p in w.all("SELECT id,name FROM places WHERE visited>0 AND kind IN ('hamlet','town') AND indoor=0 ORDER BY visited DESC") if p["name"].lower() != "hollin"]
+    out = [dict(id="hollin", name="Hollin")] if w.val("SELECT 1 FROM places WHERE id='yard' AND visited>0") else []
+    out += [dict(id=p["id"], name=p["name"]) for p in w.all("SELECT id,name FROM places WHERE visited>0 AND (kind IN ('hamlet','town') OR (kind='village' AND abs(x)+abs(y)>1)) AND indoor=0 ORDER BY visited DESC") if p["name"].lower() != "hollin"]
     return out + [dict(id="new", name="somewhere nobody has been")]
 
 

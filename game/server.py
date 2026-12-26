@@ -1,25 +1,35 @@
 """Local web server. Sends the browser nothing that did not come through view.py or was not written for the player."""
 import asyncio
 import sys
+import time
 import traceback
+from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import backup, config, rules, view
+from . import backup, config, rules, table, view
 from .director import Director
 from .llm import TurnError
 
 PRONOUNS = ("she/her", "they/them", "he/him")
 
 
-def create_app(world, llm, saves=True, trouble=None, box=None):
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+def create_app(world, llm, saves=True, trouble=None, box=None, writer=None):
+    @asynccontextmanager
+    async def life(_):
+        job = asyncio.create_task(table.always(copy, writer, box, tell)) if writer and box and config.TABLE else None
+        yield
+        if job:
+            job.cancel()
+            await asyncio.gather(job, return_exceptions=True)
+
+    app = FastAPI(lifespan=life, docs_url=None, redoc_url=None, openapi_url=None)
     director, lock, sockets = Director(world, llm, box), asyncio.Lock(), set()
     saves = saves and backup.available()
-    status = {"trouble": trouble}
+    status = {"trouble": trouble, "table": None}
 
     async def emit(kind, **data):
         for s in list(sockets):
@@ -27,6 +37,17 @@ def create_app(world, llm, saves=True, trouble=None, box=None):
                 await s.send_json(dict(type=kind, **data))
             except Exception:
                 sockets.discard(s)
+
+    async def copy():
+        async with lock:  # never in the middle of a turn
+            return table.copy_of(world)
+
+    async def tell(what, wait=0, why=""):
+        """What the page says about the Round Table: that it is writing or resting, and how much there is. Never what."""
+        text = "writing now" if what == "writing" else f"resting until {time.strftime('%H:%M' if wait < 72000 else '%a %H:%M', time.localtime(time.time() + wait))}, {why}"
+        box.say(text)
+        status["table"] = dict(text=text, written=box.written())
+        await emit("table", **status["table"])
 
     async def save():
         if saves:
@@ -76,7 +97,7 @@ def create_app(world, llm, saves=True, trouble=None, box=None):
             await s.close(1008)  # other web pages may not talk to your game
             return
         await s.accept()
-        await s.send_json(dict(type="hello", state=view.state(world), log=view.log(world), almanac=view.almanac(world), trouble=status["trouble"], busy=lock.locked()))
+        await s.send_json(dict(type="hello", state=view.state(world), log=view.log(world), almanac=view.almanac(world), trouble=status["trouble"], busy=lock.locked(), table=status["table"]))
         sockets.add(s)
         tasks = set()
         try:

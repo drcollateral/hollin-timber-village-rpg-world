@@ -61,7 +61,7 @@ def depart(w):
 def can_make(w, npc, thing):
     """How good this person is at making such a thing, or None if they could not."""
     ws, trade = set(gear.words(thing)), npc["trade"].lower() + npc["roles"]
-    metal = bool(ws & {"head", "blade", "nail", "hinge", "iron", "steel", "point", "hook", "pot", "tip"}) or gear.form_of(thing) in ("knife", "axe")
+    metal = bool(ws & {"head", "blade", "nail", "hinge", "iron", "steel", "point", "hook", "pot", "tip", "auger", "borer", "bit"}) or gear.form_of(thing) in ("knife", "axe")
     if metal:
         return 7 if "smith" in trade else None
     if any(x in trade for x in ("woodwright", "joiner", "carpenter", "wheelwright", "cooper", "turner", "bowyer")):
@@ -93,7 +93,8 @@ def finish_orders(w):
         known = craft.maker(w, n)
         t, parts = craft.others_piece(w, rules.rng(w, "order", n["id"], o["ready"], o["thing"]), known[1] if known else o["level"], o["thing"], 17)
         head = bool(set(gear.words(o["thing"])) & {"head", "blade", "tip", "point"})
-        tags = ["head", o["thing"].replace(" ", "")] if head else ["cut", "carve"] if gear.form_of(o["thing"]) == "knife" else ["cut", "split"] if gear.form_of(o["thing"]) == "axe" else []
+        tags = ["head", o["thing"].replace(" ", "")] if head else ["cut", "carve"] if gear.form_of(o["thing"]) == "knife" else ["cut", "split"] if gear.form_of(o["thing"]) == "axe" \
+            else ["longbore"] if set(gear.words(o["thing"])) & {"auger", "borer"} else ["bore"] if "bit" in gear.words(o["thing"]) else []
         i = make_item(w, craft.named(t, o["thing"]), "material" if head else "tool", tags, "npc", n["id"], "pack", "steel", n["id"], f"{craft.TIERS[t]} work, by {n['name'] if n['known_name'] else 'a stranger'}")
         gear.forge(w, i, o["thing"], t, "", metal_made=True, parts=parts)
         w.set("worth", {**w.get("worth", {}), str(i): dict(tier=t, kind=o["thing"], plain=o["copper"], parts=parts)})

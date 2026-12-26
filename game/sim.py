@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import carry, craft, harm, looks, people, rules, social, vectors
+from . import carry, craft, harm, looks, owners, people, rules, social, vectors
 from .db import asleep, in_hollin
 
 STEP = 10  # minutes
@@ -344,6 +344,7 @@ def _step(world, minutes, seen, activity, resting):
     if new // 60 != old // 60:
         world.set("weather", rules.step_weather(world, world.get("weather"), new))
         social.gossip_hour(world)
+        owners.hour(world)
     if rules.day(new) != rules.day(old):
         plan_day(world, rules.day(new))
         people.depart(world)

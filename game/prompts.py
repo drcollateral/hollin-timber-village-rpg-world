@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, gear, harm, looks, manifest, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -190,7 +190,8 @@ def scene_for(world, npc):
 
 def react_ask(world, npc, addressed):
     goods = "; ".join(f"{r} = {l}" for r, l in actions.goods_of(world, npc)) or "nothing"
-    teach = [r for r in world.all("SELECT * FROM recipes WHERE known=0") if craft.can_teach(world, npc, r) and world.get("lessons", {}).get(r["id"]) != npc["id"]]
+    some = parts.begun(world)[0]
+    teach = [r for r in world.all("SELECT * FROM recipes WHERE known=0") if (not r["id"].startswith("fit-") or r["id"][4:] in some) and craft.can_teach(world, npc, r) and world.get("lessons", {}).get(r["id"]) != npc["id"]]
     ripe, green = [r for r in teach if craft.ready(world, r)], [r for r in teach if not craft.ready(world, r)]
     sale = world.get("for_sale") or {}
     it = world.one("SELECT * FROM items WHERE id=?", sale["item"]) if sale and sale.get("npc") == npc["id"] else None
@@ -225,8 +226,10 @@ def react_ask(world, npc, addressed):
             L.append("You do not know what this plant is.")
         elif thing and str(thing["id"]) in world.get("gear", {}):
             L.append("You have been shown a thing they made or carry. " + craft.seen_as(world, thing, npc))
+    L += owners.lines(world, npc)
     if npc["id"] in addressed and people.can_make(world, npc, "axe head" if "smith" in npc["roles"] else "stool") is not None:
-        L.append("If they ask you to make something of your own trade for them and you agree, use take_order with its plain name and your price; it is made over the next days and paid for when you hand it over.")
+        L.append("If they ask you to make something of your own trade for them and you agree, use take_order with its plain name and your price; it is made over the next days and paid for when you hand it over. A part alone will do as well as a whole thing: a blade, a guard, a grip. "
+                 "If they want the very best you have in you, that is take_best_order: weeks given to one piece, begun again and again, and other work turned away. Hardly anybody does it, and only for somebody or some price that is worth it to you. You may well say no.")
     mine = [o for o in world.get("orders", []) if o["npc"] == npc["id"]]
     if mine:
         L.append("You have work in hand for them, not finished: " + "; ".join(f"{o['thing']} for {rules.money(o['copper'])}" for o in mine) + ".")
@@ -303,7 +306,9 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - advance: say honestly whether an act is a hint, a baring or an ask of that kind, even if it is put politely or as a joke. Baring themselves is a gesture to the person: put it in 'outward' in a few plain words, with no description of the body. If it is aimed at anybody marked under 18, or is force of any such kind on anybody, leave everything out: no acts, and 'No.' in aside.
 - sharpen: putting an edge on tools. One act does all of them. Leave it out unless the player says it.
 - attack: one blow or one shot, at a person or at q. weapon is the id of what is used. One attack act for each the player describes, and never more than one unless they say so. to_kill only if they plainly mean to kill. detail is the part of the body they aim at, if they name one, e.g. head, arm.
-- Fitting a bought or forged head to a shaft or weapon the player already has is work on something new: its name (e.g. ash spear), about 1 hour, materials the tags of both parts.
+- fit: putting together parts the player already has, such as a blade, a guard, a grip and a pommel: detail is the finished thing (e.g. ash spear), target the main part, parts the ids of the others. take_apart: taking a finished thing back into its parts. Making a part that is not there yet is work, with the part's full name (e.g. sword grip).
+- If the player has only a head and raw wood or a finished weapon to put it on, that is work on something new: its name (e.g. ash spear), about 1 hour, materials the tags of both.
+- take from a person: to is the person, target the plain name of what they are seen to have. quiet if it is meant not to be noticed; also when taking something of somebody else's on the sly.
 - hunt: looking for game, creeping nearer to what is in sight, or following a blood trail; the engine knows which. detail is the kind of beast, if they name one. gather: looking for plants; detail is the plant, if named. butcher skins and cuts up a dead beast; cook needs a fire.
 - tend: cleaning and binding a wound. target is the person, or empty for the player's own; weapon is what is put on it. coat: smearing a plant on a blade, dart or arrow; target is the plant, weapon the thing it goes on.
 - search is a slow deliberate look for what is hidden, twenty minutes or more. look is a glance or a closer look at one thing.

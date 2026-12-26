@@ -84,7 +84,7 @@ def test_craft_to_the_end(world):
             break
         actions.do_work(world, act("work", f"j{j['id']}", minutes=120), c)
     assert world.val("SELECT status FROM projects") == "done"
-    assert world.val("SELECT COUNT(*) FROM items WHERE kind='made'") == 1
+    assert world.val("SELECT COUNT(*) FROM items WHERE kind IN ('made','part') AND holder_type<>'npc'") == 1
     assert world.val("SELECT qty FROM items WHERE name='ash billet'") == 8
 
 

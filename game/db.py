@@ -70,10 +70,10 @@ class World:
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
         if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
-            from . import carry, coins, shop
+            from . import carry, coins, parts, shop
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or bags or not self.get("makers") or shop.old(self):
+            if money or rows or bags or not self.get("makers") or shop.old(self) or parts.old(self):
                 self.begin()
                 try:
                     if money:
@@ -85,6 +85,8 @@ class World:
                         carry.upgrade(self)
                     if shop.old(self):
                         shop.upgrade(self)
+                    if parts.old(self):
+                        parts.upgrade(self)
                     self.commit()
                 except BaseException:
                     self.rollback()

@@ -18,7 +18,7 @@ from typing import Literal
 import networkx as nx
 from pydantic import BaseModel, Field
 
-from . import coins, config, llm as claude, rules, sim, vectors
+from . import coins, config, llm as claude, parts, rules, sim, vectors
 from .db import World
 from .llm import Declined, TurnError, block
 
@@ -53,7 +53,7 @@ class Person(BaseModel):
 
 class Goods(BaseModel):
     name: str
-    kind: Literal["food", "drink", "tool", "material", "clothing", "remedy"]
+    kind: Literal["food", "drink", "tool", "material", "clothing", "remedy", "part"]
     copper: float = Field(description="the price of one, in copper; 100 copper make a silver, 100 silver a gold")
     seller: str = Field(description="name of one of the people here")
     stock: int
@@ -61,7 +61,7 @@ class Goods(BaseModel):
 
 class Thing(BaseModel):
     name: str
-    kind: Literal["tool", "material", "fixture", "container"]
+    kind: Literal["tool", "material", "fixture", "container", "part"] = Field(description="part: a loose part of something, named for it, such as spear head, axe haft or knife blade")
     material: str
     note: str
     hidden: bool
@@ -630,6 +630,10 @@ def _place(w, k, pid, d):
         if x["can_teach"].strip():
             skilled[nid] = x["can_teach"].strip()
         base.setdefault("coin", {})[nid] = x["purse"]
+        if parts.smith(dict(id=nid, age=x["age"], trade=x["trade"], roles="")):
+            for g in parts.shelf(dict(id=nid, home=pid)):
+                _add(w, k, "prices", g)
+                base.setdefault("stock", {})[g["id"]] = g["stock"]
     for i, g in enumerate(d["goods"]):
         tags = {"food": ["food"], "drink": ["drink"], "remedy": ["salve"]}.get(g["kind"], [])
         _add(w, k, "prices", dict(id=f"k{k}g{i}", name=g["name"].lower(), kind=g["kind"], copper=g["copper"], place=pid, seller=ids[g["seller"].lower()], stock=g["stock"], tags=D(tags), known=0, material=""))

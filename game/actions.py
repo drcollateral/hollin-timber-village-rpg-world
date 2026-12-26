@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import carry, craft, gear, harm, looks, manifest, people, rules, sim, social, vectors, wild
+from . import carry, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
 from .db import asleep
 
 J = json.loads
@@ -16,7 +16,7 @@ class Ctx:
     def __init__(self, world):
         self.w, self.facts, self.rolls, self.minutes = world, [], [], 0
         self.seen, self.spoke, self.arrived, self.addressed, self.did = sim.Seen(), False, False, [], False
-        self.became = {}  # one taken off a stack is a new thing, and is meant by the same id for the rest of the turn
+        self.unseen, self.became = False, {}  # one taken off a stack is a new thing, and is meant by the same id for the rest of the turn
 
     def fact(self, s):
         self.facts.append(s)
@@ -126,9 +126,9 @@ def perform(w, act, c):
     fn = globals()["do_" + act.verb]
     if act.verb != "take":
         act = act.model_copy(update={k: c.became.get(getattr(act, k), getattr(act, k)) for k in ("target", "weapon")})
-    c.did = True
+    c.did, c.unseen = True, False
     fn(w, act, c)
-    if act.verb not in ("say", "go") and act.outward.strip() and not c.seen.cut:
+    if act.verb not in ("say", "go") and not c.unseen and act.outward.strip() and not c.seen.cut:
         c.line(act.outward.strip())
 
 
@@ -334,6 +334,9 @@ def do_search(w, a, c):
 
 def do_take(w, a, c):
     it = item(w, a.target)
+    who = person(w, a.to) if a.to and not it else None
+    if who and owners.from_person(w, a, who, c):
+        return
     if not it or it["holder_type"] != "place":
         c.fact("There is no such thing here to take.")
         return
@@ -348,6 +351,7 @@ def do_take(w, a, c):
     c.became[a.target] = f"i{got}"
     o = owner_name(w, it)
     c.fact(f"You have the {it['name']}." + (f" It belongs to {o}." if o else ""))
+    owners.took(w, it, got, a.quiet, c)
     c.pass_time(1)
 
 
@@ -489,10 +493,10 @@ def do_pay(w, a, c):
     c.pass_time(1)
 
 
-def _deliver(w, name, kind, tags, material, c, qty=1):
+def _deliver(w, name, kind, tags, material, c, qty=1, by=""):
     """Put bought goods in hand, in the bag, or at your feet."""
     iid = make_item(w, name, kind, tags, "place", w.here, "", material)
-    w.x("UPDATE items SET qty=? WHERE id=?", qty, iid)
+    w.x("UPDATE items SET qty=?,notes=? WHERE id=?", qty, f"from the forge, by {by}" if by else "", iid)
     if not into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid)):
         c.fact(f"You have no way to carry the {name} as you are, so it is set down beside you.")
 
@@ -553,7 +557,7 @@ def do_buy(w, a, c):
         w.x("UPDATE prices SET stock=stock-?, known=1 WHERE id=?", n, p["id"])
         label = p["name"] + (f" (x{n})" if n > 1 else "")
         if p["kind"] != "service":
-            _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c, n)
+            _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c, n, seller["name"] if p["kind"] == "part" else "")
     me = w.me
     me["coin"] -= cost
     w.set("player", me)
@@ -660,8 +664,8 @@ def do_work(w, a, c):
         form = gear.form_of(j["output"])
         if form in gear.BATCH:
             name = craft.named(t, form)
-        iid = make_item(w, name, "made", ["cut", "carve"] if form == "knife" else ["cut", "split"] if form == "axe" else [form] if form else [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
-        w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j), parts=j["parts"])})
+        iid = make_item(w, name, "part" if parts.split(j["output"]) else "made", ["cut", "carve"] if form == "knife" else ["cut", "split"] if form == "axe" else [form] if form else [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
+        w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j), parts=j["parts"], maker=w.me["name"])})
         gear.forge(w, iid, j["output"], t, j["material"], w.get("heads", {}).get(str(j["id"])), shaft=w.get("shafts", {}).get(str(j["id"])), parts=j["parts"])
         n = gear.BATCH.get(form, 1)
         w.x("UPDATE items SET qty=? WHERE id=?", n, iid)
@@ -684,6 +688,12 @@ def _start(w, a, c):
     if not rec:
         c.fact("It is not clear what you mean to make.")
         return None
+    if rec["id"].startswith("fit-"):
+        parts.fit(w, rec["id"][4:], a.parts, a.detail, a.careful, c)
+        return None
+    if parts.metal(rec["name"]) and (parts.split(rec["name"]) or parts.METALS.search(rec["materials"])) and "head" not in rec["materials"] and not any(x in rec["materials"] for x in gear.WOODS):
+        c.fact(f"Making a {rec['name']} is smith's work: it wants a forge, and hands that know iron. You would have to buy one, have one made or come by one.")
+        return None
     name, tools = rec["name"], J(rec["tools"])
     lack = [t for t in tools if t not in reach_tags(w)]
     if lack:
@@ -691,7 +701,7 @@ def _start(w, a, c):
         return None
     picked, owner = [], "player"
     for tag, n in J(rec["materials"]).items():
-        have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made") and tag in J(i["tags"]) and i["name"] != "larch baulk"]
+        have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made", "part") and tag in J(i["tags"]) and i["name"] != "larch baulk"]
         if not w.get("shop_hand", True):
             have = [i for i in have if i["owner"] != "odrun"]
         have.sort(key=lambda i: (i["kind"] == "made", i["owner"] != "player"))  # your own wood first, and never a finished thing while there is wood
@@ -721,6 +731,24 @@ def _start(w, a, c):
     if picked:
         craft.choose_wood(w, jid, a.careful, c)
     return w.one("SELECT * FROM projects WHERE id=?", jid)
+
+
+def do_fit(w, a, c):
+    ids = [x for x in [a.target, *a.parts] if x]
+    its = [i for i in (item(w, x) for x in ids) if i]
+    thing = parts.thing_in(a.detail) or next((parts.split(i["name"])[0] for i in its if parts.split(i["name"]) and parts.split(i["name"])[0]), "")
+    if not thing:
+        c.fact("It is not clear what the parts are to be fitted into.")
+        return
+    parts.fit(w, thing, ids, a.detail, a.careful, c)
+
+
+def do_take_apart(w, a, c):
+    it = item(w, a.target)
+    if not it:
+        c.fact("There is no such thing within reach.")
+        return
+    parts.apart(w, it, c)
 
 
 def do_sharpen(w, a, c):
@@ -878,13 +906,15 @@ def do_coat(w, a, c):
 
 # ------------------------------------------------------------ what villagers do with things
 def _hand_over(w, npc, ref, c=None):
-    """Move an item or a piece of stock from a villager to the player. False if they do not have it."""
+    """Move an item or a piece of stock from a villager to the player, or do them a piece of work. False if it cannot be done."""
+    if ref.startswith("fit:"):
+        return parts.fitted_by(w, npc, ref[4:], c)
     if ref.startswith("p:"):
         p = w.one("SELECT * FROM prices WHERE id=? AND place=? AND stock>0 AND kind<>'service'", ref[2:], npc["place"])
         if not p:
             return False
         w.x("UPDATE prices SET stock=stock-1 WHERE id=?", p["id"])
-        _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c or Ctx(w))
+        _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c or Ctx(w), 1, npc["name"] if p["kind"] == "part" else "")
         return p["name"]
     if ref.startswith("i") and ref[1:].isdigit():
         it = w.one("SELECT * FROM items WHERE id=? AND owner=? AND qty>0 AND kind<>'fixture' AND ((holder_type='npc' AND holder_id=?) OR (holder_type='place' AND holder_id=?))",
@@ -905,6 +935,9 @@ def goods_of(w, npc):
     keepers = {"joss": "berta", "colm": "hetty"}
     for p in w.all("SELECT * FROM prices WHERE seller IN (?,?) AND place=? AND stock>0 AND kind<>'service'", npc["id"], keepers.get(npc["id"], "-"), npc["place"]):
         out.append((f"p:{p['id']}", f"{p['name']}, usually {rules.money(p['copper'])}"))
+    for t in parts.begun(w)[1]:
+        if people.can_make(w, npc, t) is not None:
+            out.append((f"fit:{t}", f"the work of fitting the parts they have into a {t}"))
     return out
 
 
@@ -948,6 +981,8 @@ def deed(w, npc, r, c=None):
             return f"{name} knows it: {x['name']}.", f"You have told {me['name']} that it is {x['name']}, {wild.USE[x['use']]}. Say so in your own way, with whatever warning you would give."
     if r.deed == "take_order" and to_player:
         return people.take_order(w, npc, r.deed_ref, r.deed_copper)
+    if r.deed == "take_best_order" and to_player:
+        return people.take_order(w, npc, r.deed_ref, r.deed_copper, True)
     if r.deed == "take_on" and npc["id"] == "odrun" and to_player and not w.get("shop_hand", True):
         w.set("shop_hand", True)
         return f"{name} will have you in the shop.", f"You have taken {me['name']} on as a hand in the shop, at the usual 40 copper a day."
@@ -964,6 +999,8 @@ def deed(w, npc, r, c=None):
         label = allowed[r.deed_ref].split(", usually")[0]
         w.x("UPDATE offers SET open=0 WHERE npc_id=? AND ref=?", npc["id"], r.deed_ref)
         w.x("INSERT INTO offers(npc_id,ref,label,copper,minute) VALUES(?,?,?,?,?)", npc["id"], r.deed_ref, label, r.deed_copper, w.minute)
+        if r.deed_ref.startswith("fit:"):
+            return f"{name} will fit the parts you have into a {r.deed_ref[4:]} for {rules.money(r.deed_copper)}.", f"You have named a price for the work: {rules.money(r.deed_copper)}. It is done and paid for when they say yes."
         return f"{name} will let you have the {label} for {rules.money(r.deed_copper)}.", f"You have named a price: {rules.money(r.deed_copper)} for the {label}."
     if r.deed == "give_coin" and 0 < r.deed_copper <= npc["coin"] and to_player:
         me["coin"] += r.deed_copper

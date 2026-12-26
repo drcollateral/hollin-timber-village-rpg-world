@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
                "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture",
-               "attack", "hunt", "gather", "butcher", "cook", "tend", "coat", "wash"]
+               "attack", "hunt", "gather", "butcher", "cook", "tend", "coat", "wash", "fit", "take_apart"]
 
 
 class Act(BaseModel):
@@ -16,14 +16,14 @@ class Act(BaseModel):
     minutes: int = Field(description="how long the player means to spend; 0 to let the engine decide")
     copper: float = Field(description="coin offered or asked, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     speech: str = Field(description="for say: the exact words spoken aloud, first person, faithful to the player's wording. Otherwise empty")
-    quiet: bool = Field(description="true only if whispered or said privately to one person")
+    quiet: bool = Field(description="true only if whispered or said privately to one person, or for take: if the player means not to be seen taking it")
     skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
     difficulty: Literal["easy", "ordinary", "hard", "very_hard", "extreme"]
     detail: str = Field(description="for attempt: what is being tried. For new work: the name of the thing being made. Otherwise empty")
     hours: float = Field(description="for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
     materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash")
     tools: list[str] = Field(description="for new work with no recipe: tool tags needed, from the list given")
-    parts: list[str] = Field(default_factory=list, description="for new work with no recipe: the separate parts of a thing made of more than one, the most important first, e.g. blade, guard, grip, pommel; empty for a thing all in one piece")
+    parts: list[str] = Field(default_factory=list, description="for new work with no recipe: the separate parts of a thing made of more than one, the most important first, e.g. blade, guard, grip, pommel; empty for a thing all in one piece. For fit: ids of the parts to use, the ones the player named")
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
@@ -54,8 +54,8 @@ class Reaction(BaseModel):
     urge: int = Field(description="0 to 10: how much you want to speak right now")
     addressing: str = Field(description="who you would speak to: 'player', a name, or 'room'")
     manner: str = Field(description="for gesture or leave: what others see you do, third person present, one short sentence starting with your name. Otherwise empty")
-    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_on", "go_with", "show_self", "ask_to_bed"]
-    deed_ref: str = Field(description="id of the item, goods or recipe involved; for take_order the plain name of the thing, such as spear head; empty if none")
+    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_best_order", "take_on", "go_with", "show_self", "ask_to_bed"]
+    deed_ref: str = Field(description="id of the item, goods or recipe involved; for take_order and take_best_order the plain name of the thing, such as spear head; empty if none")
     deed_to: str = Field(description="'player' or a name; empty if none")
     deed_copper: float = Field(description="any sum involved, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     someone: Someone | None = Field(default=None, description="only for tell_of_someone; otherwise null")

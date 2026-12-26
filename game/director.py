@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, carry, config, lives, looks, prompts, rules, shop, sim, social, table, vectors, view
+from . import actions, carry, config, lives, looks, owners, prompts, rules, shop, sim, social, table, vectors, view
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -108,6 +108,7 @@ class Director:
         for n in c.addressed:  # people do not wander off in the middle of being spoken to
             w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + 15, n)
 
+        owners.recognise(w)
         visible = [f"{w.me['name']} (typed): {text}"]
         folk = [] if c.seen.dead or c.seen.cut == "rescued" else [n for n in w.present() if looks.grown(n) or not w.grown_only]
         react = asyncio.create_task(self._react(folk, c.addressed)) if folk else None

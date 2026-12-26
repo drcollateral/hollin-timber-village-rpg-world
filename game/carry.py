@@ -13,8 +13,8 @@ SPACE = dict(pouch=3, bag=12, satchel=10, haversack=16, knapsack=24, rucksack=24
 SLUNG = {"pouch", "bag", "satchel", "haversack", "knapsack", "rucksack", "pack", "creel", "quiver"}  # worn over a shoulder or at the waist, so that the hands stay free
 SMALL, MIDDLING, LARGE, HUGE = 1, 3, 8, 24
 WORDS = {SMALL: "small", MIDDLING: "middling", LARGE: "large", HUGE: "takes both hands"}
-SIZES = {SMALL: "knife tinderbox bread heel loaf candle stub spoon whistle dart arrow bolt nail nails needle thread salve cheese egg eggs apple flint whetstone chisel gouge bandage rag cup key letter pencil spindle peg ring button head point tip blade",
-         LARGE: "spear bow longbow staff pole blowpipe pike pitchfork javelin stool chair bench axle wheel rake scythe spade shovel plank board post maul ash larch alder sycamore pear",
+SIZES = {SMALL: "knife tinderbox bread heel loaf candle stub spoon whistle dart arrow bolt nail nails needle thread salve cheese egg eggs apple flint whetstone chisel gouge bandage rag cup key letter pencil spindle peg ring button head point tip blade grip guard pommel iron string",
+         LARGE: "shaft stave spear bow longbow staff pole blowpipe pike pitchfork javelin stool chair bench axle wheel rake scythe spade shovel plank board post maul ash larch alder sycamore pear",
          HUGE: "ladder yoke table bed baulk log door gate coffin barrel chest trunk"}
 SIZE = {x: n for n, words in SIZES.items() for x in words.split()}
 LONG = {"spear", "bow", "longbow", "staff", "pole", "blowpipe", "pike", "pitchfork", "javelin", "axe", "scythe", "rake", "spade", "shovel"}  # one of these can be slung on the back

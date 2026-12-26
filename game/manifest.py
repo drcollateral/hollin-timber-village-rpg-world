@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import carry, gear, harm, rules, sim, wild
+from . import carry, gear, harm, looks, rules, sim, wild
 from .db import asleep
 
 
@@ -80,6 +80,8 @@ def scene(world, viewer="player"):
     elif harm.words(world):
         L.append(f"  {called} is hurt: {', '.join(harm.words(world))}.")
     v = world.npc(viewer) if viewer != "player" else None
+    if v:
+        L += looks.seen(world, v)
     for n in world.present(awake=False):
         who = "You" if n["id"] == viewer else (sim.label(n) if v is None else n["name"]) + f" ({n['pronouns']})"
         its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
@@ -97,7 +99,7 @@ def referee_view(world):
     J = json.loads
     L = ["[SCENE MANIFEST]", scene(world), "", "[PEOPLE HERE]"]
     for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
-        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}")
+        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if looks.grown(n) else ' (under 18)'}")
     L.append("\n[THINGS WITHIN REACH]")
     for i in carried(world):
         L.append(f"i{i['id']} = {qty(i)}, player's {i['slot'] if not i['inside'] else 'bag, inside i' + str(i['inside'])} {J(i['tags'])}")

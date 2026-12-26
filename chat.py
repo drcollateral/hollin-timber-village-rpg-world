@@ -1,5 +1,5 @@
 """Play Hollin from a command line instead of the browser. The game must be running.
-    chat.py begin NAME PRONOUNS | chat.py act < words.txt | chat.py state | chat.py things | chat.py journal [tab] | chat.py log [n] | chat.py almanac
+    chat.py begin NAME PRONOUNS | chat.py act < words.txt | chat.py state | chat.py things | chat.py journal [tab] | chat.py log [n] | chat.py almanac | chat.py look AGE < words.txt
 Prints only what the game would show the player."""
 import json, os, sys
 from websockets.sync.client import connect
@@ -11,6 +11,8 @@ END = {"open", "unsaid", "void"}
 def scene(s):
     m = s["me"]
     print(f"\n[{s['when']} | {s['place']['name']} | {s['weather']}, {s['light']} | {m['coin']} | {', '.join(m['body'])}]")
+    if m.get("look"):
+        print("Looks:", f"{m['look']['age']}. {m['look']['text']} Today: {', '.join(m['look']['today'])}")
     print("With you:", "; ".join(f"{p['name']} ({p['doing']})" for p in s["present"]) or "nobody")
     print("Carrying:", "; ".join([h["name"] + " in " + h["where"] for h in s["hands"]] + s["belt"] + s["back"] + s["bag"] + s["worn"]) or "nothing")
     print("Here:", "; ".join(s["here"]) or "nothing")
@@ -21,7 +23,7 @@ def scene(s):
 
 def main():
     cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else "state"), sys.argv[2:]
-    words = sys.stdin.read().strip() if cmd == "act" else ""
+    words = sys.stdin.read().strip() if cmd in ("act", "look") else ""
     if cmd == "act" and not words:
         sys.exit("Nothing to do.")
     with connect(f"ws://127.0.0.1:{PORT}/ws", origin=f"http://localhost:{PORT}", max_size=None) as ws:
@@ -35,6 +37,12 @@ def main():
             ws.send(json.dumps(dict(type="begin", name=rest[0], pronouns=rest[1])))
             while (m := json.loads(ws.recv()))["type"] != "state":
                 pass
+            s = m["state"]
+        elif cmd == "look":  # how the character looks: once in a life
+            ws.send(json.dumps(dict(type="look", age=rest[0] if rest else "", text=words)))
+            while (m := json.loads(ws.recv()))["type"] != "state":
+                if m["type"] in ("look_no", "notice"):
+                    print(m["text"])
             s = m["state"]
         elif cmd in ("journal", "things"):
             rest = ["things"] if cmd == "things" else rest

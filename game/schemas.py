@@ -1,0 +1,57 @@
+"""Shapes the models must answer in. Everything here is a proposal; actions.py decides what really happens."""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
+               "eat", "work", "wait", "sleep", "attempt", "hold_flame_low", "gesture"]
+
+
+class Act(BaseModel):
+    verb: Verb
+    target: str = Field(description="id of the thing, place, exit, person, price, offer, project or recipe acted on; empty if none")
+    to: str = Field(description="id of the person spoken to, given to or shown to; empty if nobody in particular")
+    quantity: float = Field(description="how many; 1 if not stated")
+    minutes: int = Field(description="how long the player means to spend; 0 to let the engine decide")
+    pence: float = Field(description="coin offered or asked, in pence; 0 if none")
+    speech: str = Field(description="for say: the exact words spoken aloud, first person, faithful to the player's wording. Otherwise empty")
+    quiet: bool = Field(description="true only if whispered or said privately to one person")
+    skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing"]
+    difficulty: Literal["easy", "ordinary", "hard", "very_hard", "extreme"]
+    detail: str = Field(description="for attempt: what is being tried. For new work: the name of the thing being made. Otherwise empty")
+    hours: float = Field(description="for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
+    materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash")
+    tools: list[str] = Field(description="for new work with no recipe: tool tags needed, from the list given")
+    outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
+
+
+class Ruling(BaseModel):
+    acts: list[Act] = Field(description="what the player does, in order. Empty if nothing can be done")
+    aside: str = Field(description="a brief plain note to the player if part of this cannot be done or is unclear; otherwise empty")
+
+
+class Reaction(BaseModel):
+    thought: str = Field(description="your private thought, in your own voice, one to three sentences. Nobody ever hears it")
+    stance: Literal["interrupt", "speak", "gesture", "stay_quiet", "leave"]
+    urge: int = Field(description="0 to 10: how much you want to speak right now")
+    addressing: str = Field(description="who you would speak to: 'player', a name, or 'room'")
+    manner: str = Field(description="for gesture or leave: what others see you do, third person present, one short sentence starting with your name. Otherwise empty")
+    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach"]
+    deed_ref: str = Field(description="id of the item, goods or recipe involved; empty if none")
+    deed_to: str = Field(description="'player' or a name; empty if none")
+    deed_pence: float
+    regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. Almost always 0")
+
+
+class Note(BaseModel):
+    title: str = Field(description="the person, place, goods or subject, as the player would name it")
+    note: str = Field(description="one plain sentence, only what was seen or heard")
+
+
+class Chronicle(BaseModel):
+    people: list[Note]
+    places: list[Note]
+    prices: list[Note]
+    timber: list[Note]
+    hearsay: list[Note]
+    talk: list[str] = Field(description="things a villager present might repeat to others about the player's words or doings, past tense, one sentence each; at most two; usually none")

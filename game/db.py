@@ -1,0 +1,121 @@
+"""SQLite storage. All hidden truth lives here and is read only by the engine."""
+import json
+import sqlite3
+
+SCHEMA = """
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE places(id TEXT PRIMARY KEY, name TEXT, kind TEXT, x REAL, y REAL, vx REAL, vy REAL,
+  known INT, visited INT DEFAULT 0, indoor INT, tags TEXT, description TEXT, details TEXT);
+CREATE TABLE links(id INTEGER PRIMARY KEY, a TEXT, b TEXT, minutes INT, kind TEXT, known INT, hidden_dc INT, label_ab TEXT, label_ba TEXT);
+CREATE TABLE npcs(id TEXT PRIMARY KEY, name TEXT, age INT, pronouns TEXT, trade TEXT, roles TEXT, home TEXT, look TEXT,
+  epithet TEXT, persona TEXT, voice TEXT, wants TEXT, private TEXT, bounds TEXT, sched TEXT, rest_sched TEXT, variants TEXT,
+  talk INT, is_local INT, coin REAL DEFAULT 24, known_name INT, knows_player INT,
+  place TEXT, doing TEXT, held_until INT DEFAULT 0, seeded_at INT DEFAULT 0);
+CREATE TABLE secrets(id INTEGER PRIMARY KEY, npc_id TEXT, text TEXT, sens INT);
+CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, kind TEXT, tags TEXT, holder_type TEXT, holder_id TEXT, slot TEXT,
+  rest_type TEXT, rest_id TEXT, rest_slot TEXT, owner TEXT, material TEXT, qty REAL DEFAULT 1, cond INT DEFAULT 100, notes TEXT, hidden INT DEFAULT 0);
+CREATE TABLE lore(entry_id TEXT PRIMARY KEY, category TEXT, title TEXT, keywords TEXT, objective_truth TEXT, hollin_common_knowledge TEXT,
+  specialist_roles TEXT, specialist_knowledge TEXT, distance_from_woodshop_miles REAL, discovered_by_player INT, place_id TEXT);
+CREATE TABLE relations(a TEXT, b TEXT, trust REAL, debt REAL, note TEXT, PRIMARY KEY(a,b));
+CREATE TABLE facts(id INTEGER PRIMARY KEY, text TEXT, sens INT, about TEXT, minute INT);
+CREATE TABLE fact_holders(fact_id INT, npc_id TEXT, from_npc TEXT, minute INT, PRIMARY KEY(fact_id,npc_id));
+CREATE TABLE lines(id INTEGER PRIMARY KEY, turn INT, minute INT, place TEXT, speaker TEXT, kind TEXT, text TEXT, visible INT, embedding BLOB);
+CREATE TABLE witness(line_id INT, npc_id TEXT, version TEXT, PRIMARY KEY(line_id,npc_id));
+CREATE INDEX witness_npc ON witness(npc_id, line_id);
+CREATE TABLE inner_life(id INTEGER PRIMARY KEY, npc_id TEXT, turn INT, minute INT, text TEXT);
+CREATE TABLE memories(id INTEGER PRIMARY KEY, npc_id TEXT, minute INT, kind TEXT, text TEXT, embedding BLOB);
+CREATE INDEX mem_npc ON memories(npc_id);
+CREATE TABLE journal(id INTEGER PRIMARY KEY, tab TEXT, title TEXT, body TEXT, minute INT);
+CREATE TABLE prices(id TEXT PRIMARY KEY, name TEXT, kind TEXT, pence REAL, place TEXT, seller TEXT, stock INT, tags TEXT, known INT, material TEXT);
+CREATE TABLE offers(id INTEGER PRIMARY KEY, npc_id TEXT, ref TEXT, label TEXT, pence REAL, minute INT, open INT DEFAULT 1);
+CREATE TABLE recipes(id TEXT PRIMARY KEY, name TEXT, hours REAL, dc INT, dc_unknown INT, materials TEXT, tools TEXT, output TEXT, known INT, teachers TEXT, sell REAL, note TEXT);
+CREATE TABLE projects(id INTEGER PRIMARY KEY, name TEXT, recipe TEXT, hours REAL, done REAL DEFAULT 0, dc INT, quality INT DEFAULT 0,
+  tools TEXT, output TEXT, material TEXT, place TEXT, status TEXT DEFAULT 'open', owner TEXT);
+CREATE TABLE hazards(id TEXT PRIMARY KEY, rule TEXT, level REAL DEFAULT 0, onset INT DEFAULT 0, streak INT DEFAULT 0, last_day INT DEFAULT -1);
+CREATE TABLE events(id TEXT PRIMARY KEY, spec TEXT, last_day INT DEFAULT -99);
+CREATE TABLE planned(id INTEGER PRIMARY KEY, event_id TEXT, minute INT, tries INT DEFAULT 0, done INT DEFAULT 0);
+CREATE TABLE usage(model TEXT PRIMARY KEY, calls INT, input INT, cache_write INT, cache_read INT, output INT);
+"""
+
+
+class World:
+    """Thin helper around one SQLite connection."""
+
+    def __init__(self, path):
+        self.con = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
+        self.con.row_factory = sqlite3.Row
+        self.has_vec = False
+        try:
+            import sqlite_vec
+            self.con.enable_load_extension(True)
+            sqlite_vec.load(self.con)
+            self.con.enable_load_extension(False)
+            self.has_vec = True
+        except Exception:
+            pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
+
+    def x(self, sql, *a):
+        return self.con.execute(sql, a)
+
+    def all(self, sql, *a):
+        return [dict(r) for r in self.con.execute(sql, a)]
+
+    def one(self, sql, *a):
+        r = self.con.execute(sql, a).fetchone()
+        return dict(r) if r else None
+
+    def val(self, sql, *a):
+        r = self.con.execute(sql, a).fetchone()
+        return r[0] if r else None
+
+    def get(self, key, default=None):
+        v = self.val("SELECT value FROM meta WHERE key=?", key)
+        return default if v is None else json.loads(v)
+
+    def set(self, key, value):
+        self.x("INSERT INTO meta VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", key, json.dumps(value))
+
+    def begin(self):
+        self.x("BEGIN IMMEDIATE")
+
+    def commit(self):
+        self.x("COMMIT")
+
+    def rollback(self):
+        if self.con.in_transaction:
+            self.x("ROLLBACK")
+
+    # -- shorthand for things everybody asks for
+    @property
+    def minute(self):
+        return self.get("minute")
+
+    @property
+    def turn(self):
+        return self.get("turn")
+
+    @property
+    def here(self):
+        return self.get("place")
+
+    @property
+    def me(self):
+        return self.get("player")
+
+    def place(self, pid):
+        p = self.one("SELECT * FROM places WHERE id=?", pid)
+        if p:
+            p["tags"] = json.loads(p["tags"])
+            p["details"] = json.loads(p["details"])
+        return p
+
+    def npc(self, nid):
+        return self.one("SELECT * FROM npcs WHERE id=?", nid)
+
+    def present(self, place=None, awake=True):
+        rows = self.all("SELECT * FROM npcs WHERE place=? ORDER BY id", place or self.here)
+        return [r for r in rows if not awake or not asleep(r)]
+
+
+def asleep(npc):
+    return (npc["doing"] or "").startswith(("asleep", "in bed", "dozing"))

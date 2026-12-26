@@ -1,0 +1,230 @@
+"""What each mind is told. Knowledge isolation is enforced here, by what is left out.
+
+No prompt ever contains lore.objective_truth. A villager gets: common knowledge (if local), what their own trade knows,
+their own secrets, and scenes they were physically present for. Nobody else's anything.
+"""
+import json
+
+from . import actions, config, manifest, rules, sim, social, vectors
+from .llm import block
+
+J = json.loads
+
+SETTING = """This is a grounded text roleplay set in a pre-industrial timber village called Hollin and the country round it. There is no magic, no prophecy, no chosen people. Things are heavy, wet, sharp, dear or cheap. People have work to do.
+
+You play one person in it, and only that person. The player plays someone else, whose words, actions, thoughts and feelings are theirs alone: never write them.
+
+How to be this person:
+- You know only what is written here, what you have seen and heard yourself, and what you have been told. If you do not know, say so, guess and be wrong, or change the subject, as this person would. Never hint that there is something you are not saying unless this person would really let it show.
+- You want things of your own. You are not here to help the player, move a story along, or be interesting. You may be busy, bored, tired, amused or rude.
+- Secrets stay secret unless this person, in this moment, with this listener, would truly let one go. That takes trust, drink, fear, or a very good question, and usually more than one conversation. You may lie.
+- The scene manifest is physical fact. You are holding what it says you are holding. Do not invent objects, people or events that are not in it or in your own past.
+- Talk like a person: mostly short. One to four sentences is usual; a long answer has to be earned by the question. No speeches, no neat summaries, no proverbs, no modern idiom, no lists.
+- Plain words. No poetic description, no similes unless this person would say one aloud."""
+
+
+def _roster(world):
+    L = ["[EVERYBODY IN HOLLIN, AS ANYONE KNOWS THEM]"]
+    for n in world.all("SELECT * FROM npcs WHERE is_local=1 ORDER BY id"):
+        L.append(f"- {n['name']}, {n['age']}, {n['pronouns']}: {n['trade']}.")
+    return "\n".join(L)
+
+
+def common_block(world):
+    lore = world.all("SELECT * FROM lore WHERE hollin_common_knowledge<>'' ORDER BY entry_id")
+    return SETTING + "\n\n" + _roster(world) + "\n\n[WHAT EVERYONE IN HOLLIN KNOWS OR BELIEVES. Some of it is wrong, and you do not know which]\n" \
+        + "\n".join(f"- {e['title']}: {e['hollin_common_knowledge']}" for e in lore)
+
+
+def persona_block(world, npc):
+    me = world.me
+    roles = set(J(npc["roles"]))
+    trade = [e for e in world.all("SELECT * FROM lore WHERE specialist_knowledge<>'' ORDER BY entry_id") if roles & set(J(e["specialist_roles"]))]
+    secrets = world.all("SELECT * FROM secrets WHERE npc_id=? ORDER BY id", npc["id"])
+    weight = {1: "you would tell this to anyone who really listened", 2: "you keep this to yourself", 3: "you guard this closely", 4: "letting this out would ruin you or someone you love"}
+    L = [f"[YOU ARE {npc['name'].upper()}]", f"{npc['name']}, {npc['age']}, {npc['pronouns']}, {npc['trade']}. {npc['look']}", "", npc["persona"], "",
+         f"How you talk: {npc['voice']}", f"What you want: {npc['wants']}", "", "[WHAT YOU KNOW THAT OTHERS MAY NOT]"]
+    L += [f"- {t}" for t in J(npc["private"])]
+    L += [f"- From your trade: {e['specialist_knowledge']}" for e in trade]
+    if secrets:
+        L += ["", "[YOUR SECRETS]"] + [f"- {s['text']} ({weight[s['sens']]})" for s in secrets]
+    L += ["", "[THE EDGE OF WHAT YOU KNOW]", npc["bounds"], "", "[HOW YOU SEE PEOPLE]"]
+    for r in world.all("SELECT r.*, n.name FROM relations r JOIN npcs n ON n.id=r.b WHERE r.a=? ORDER BY r.b", npc["id"]):
+        L.append(f"- {r['name']}: {r['note'] or 'no strong view'}." + (f" You owe them {rules.money(r['debt'])}." if r["debt"] else ""))
+    if npc["is_local"]:
+        L.append(f"- {me['name']} ({me['pronouns']}), who lives in the loft over the woodshop: nine years a neighbour. You know them by sight, by their work and by ordinary dealings, no more. "
+                 "What sort of person they are is for them to show you. Do not invent shared history, habits or opinions for them.")
+    return "\n".join(L)
+
+
+TRUST = ["you would cross the road", "you distrust them", "you are wary of them", "you have nothing against them", "you think well enough of them", "you like them", "you trust them", "you trust them a great deal"]
+
+
+def standing(world, npc, others):
+    g, me = social.graph(world), world.me
+    say = lambda t: TRUST[max(0, min(7, int(round(t)) + 3))]
+    L = []
+    t = world.val("SELECT trust FROM relations WHERE a=? AND b='player'", npc["id"]) or 0
+    who = me["name"] if npc["knows_player"] else "the stranger (you do not know their name)"
+    L.append(f"{who}: {say(t)}")
+    L += [f"{o['name']}: {say(social.trust(g, npc['id'], o['id']))}" for o in others if o["id"] != npc["id"]]
+    return "; ".join(L)
+
+
+def transcript(world, npc):
+    """Every line this villager witnessed before this turn, verbatim, one block per turn, oldest first."""
+    rows = world.all("SELECT l.id, l.turn, l.minute, l.place, l.speaker, l.kind, COALESCE(w.version,l.text) AS text FROM lines l JOIN witness w ON w.line_id=l.id "
+                     "WHERE w.npc_id=? AND l.turn<? ORDER BY l.id", npc["id"], world.turn)
+    thoughts = {}
+    for t in world.all("SELECT turn, text FROM inner_life WHERE npc_id=? AND turn<? ORDER BY id", npc["id"], world.turn):
+        thoughts.setdefault(t["turn"], []).append(t["text"])
+    names = {p["id"]: p["name"] for p in world.all("SELECT id,name FROM places")}
+    chunks, key = [], None
+    for r in rows:
+        k = (r["turn"], r["place"], r["minute"] // 60)
+        if k != key:
+            if key and key[0] != r["turn"]:
+                chunks[-1]["text"] += _thought(thoughts.pop(key[0], None))
+            chunks.append(dict(first=r["id"], text=f"[{rules.stamp(world, r['minute'])}, {names[r['place']]}]\n"))
+            key = k
+        chunks[-1]["text"] += (f"{r['speaker']}: " if r["speaker"] else "") + r["text"] + "\n"
+    if key:
+        chunks[-1]["text"] += _thought(thoughts.pop(key[0], None))
+    # Never summarised. When even a million-token window would overflow, the oldest scenes leave in large steps
+    # (so the cached prefix stays stable) and are still reachable word for word through recall().
+    total, start = sum(len(c["text"]) for c in chunks), 0
+    while total > config.TRANSCRIPT_CHARS and start < len(chunks) - 60:
+        total -= sum(len(c["text"]) for c in chunks[start:start + 50])
+        start += 50
+    return chunks[start:], (chunks[start]["first"] if start else 0)
+
+
+def _thought(ts):
+    return "".join(f"(You thought: {t})\n" for t in ts) if ts else ""
+
+
+def now_lines(world, npc):
+    return world.all("SELECT l.speaker, COALESCE(w.version,l.text) AS text, l.place FROM lines l JOIN witness w ON w.line_id=l.id WHERE w.npc_id=? AND l.turn=? ORDER BY l.id", npc["id"], world.turn)
+
+
+def npc_messages(world, npc, ask, place=None):
+    """(system, messages) for one villager. Stable text first so that it caches; the changing scene last."""
+    system = [block(common_block(world) if npc["is_local"] else SETTING, True), block(persona_block(world, npc), True)]
+    past, cut = transcript(world, npc)
+    lines = now_lines(world, npc)
+    spoken = " ".join(l["text"] for l in lines[-8:])
+    content = [block(c["text"]) for c in past]
+    if content:
+        content[0]["text"] = "[EVERYTHING YOU HAVE SEEN AND HEARD SO FAR, WORD FOR WORD]\n" + content[0]["text"]
+        content[-1] = block(content[-1]["text"], True)
+    mem = vectors.recall(world, npc["id"], spoken or npc["doing"], cut)
+    others = world.present()
+    tail = []
+    if place is None:
+        tail += ["[SCENE MANIFEST: physical fact, right now]", scene_for(world, npc)]
+    else:
+        tail += [f"[NOW] {place}"]
+    if mem:
+        tail += ["", "[WHAT THIS BRINGS TO MIND, from your own past]"] + [f"- {m['text']}" for m in mem]
+    tail += ["", f"[HOW THINGS STAND] {standing(world, npc, others) if place is None else ''}".rstrip()]
+    if lines:
+        tail += ["", "[WHAT HAS JUST HAPPENED IN FRONT OF YOU]"] + [(f"{l['speaker']}: " if l["speaker"] else "") + l["text"] for l in lines]
+    content.append(block("\n".join(tail)))
+    content.append(block(ask))
+    return system, [{"role": "user", "content": content}]
+
+
+def scene_for(world, npc):
+    s = manifest.scene(world, npc["id"])
+    if not npc["knows_player"]:
+        s = s.replace(f"{world.me['name']} (the player)", "A stranger (the player)")
+    return s
+
+
+def react_ask(world, npc, addressed):
+    goods = "; ".join(f"{r} = {l}" for r, l in actions.goods_of(world, npc)) or "nothing"
+    teach = [r for r in world.all("SELECT * FROM recipes WHERE known=0") if npc["id"] in J(r["teachers"])]
+    sale = world.get("for_sale") or {}
+    it = world.one("SELECT * FROM items WHERE id=?", sale["item"]) if sale and sale.get("npc") == npc["id"] else None
+    L = ["[INNER REACTION] Before anyone speaks: what goes on in you at this? This is private.",
+         "You were spoken to directly." if npc["id"] in addressed else "Nobody spoke to you directly. Most of the time a person in your place would go on with what they were doing and say nothing; urge 0 to 3 is normal. Speak only if it touches something you care about, or you simply would.",
+         f"You are: {npc['doing']}. Purse: {rules.money(npc['coin'])}. Things you could hand over or sell from here: {goods}."]
+    if teach:
+        L.append("You could teach, if you chose to and were asked: " + "; ".join(f"r:{r['id']} = {r['name']}" for r in teach) + ".")
+    if it:
+        L.append(f"You have been offered the {it['name']} ({it['notes'] or it['material']}){' for ' + rules.money(sale['pence']) if sale.get('pence') else ', no price named'}. To accept, use buy_item with that price. To haggle, just say so.")
+    L.append("Use a deed only if you would really do it now. Otherwise 'none'.")
+    return "\n".join(L)
+
+
+def speak_ask(world, npc, reaction, deed_note, last):
+    who = world.me["name"] if npc["knows_player"] else "the stranger"
+    L = [f"Your private thought just now was: {reaction.thought}"]
+    if deed_note:
+        L.append(deed_note)
+    L.append(f"Now speak, to {reaction.addressing if reaction.addressing not in ('player', '') else who}." + (" You are cutting in." if reaction.stance == "interrupt" else ""))
+    if last:
+        L.append("Others have spoken since then; you heard them. Answer what is in the air now, not what was a minute ago.")
+    L.append(f"Write only what {npc['name']} says aloud, in double quotes, with at most one short plain touch of gesture outside the quotes in third person ({npc['pronouns']}). No other characters' words. No thoughts. "
+             f"Do not start with your name. If on reflection you would hold your tongue, write a single short gesture and no speech.")
+    return "\n".join(L)
+
+
+NARRATOR = """You narrate a grounded text roleplay set in and around a pre-industrial timber village. You write to the player as "you", present tense.
+
+You are given facts decided by the game's rules and a manifest of the scene. Your job is to set them down in good plain prose, and nothing more.
+
+- Every fact given must be true in what you write. Add only small sensory detail that follows directly from the manifest: weather, light, sound of work already named, the feel of a thing in hand. Do not add people, objects, clues, tracks, smells of anything unnamed, or anything that suggests there is something to discover.
+- Never write speech for anyone. Never write what another person thinks or means. People who are present may be mentioned only as doing what the manifest says.
+- Never decide what the player thinks, feels, wants, remembers or does next, beyond bodily facts you are given. Never end with a question or a suggestion.
+- Refer to people exactly as the manifest names them.
+- Length follows weight: a small act gets one or two sentences; a new place or a long stretch of work gets a short paragraph, at most two. Never more than 130 words.
+- Plain, exact, unhurried. No purple prose, no stacked adjectives, no foreboding, no "as if" flourishes. Do not repeat a description the player has just read."""
+
+
+def narrator_messages(world, facts, seen, player_text):
+    before = world.all("SELECT kind,text FROM lines WHERE visible=1 AND kind='narration' ORDER BY id DESC LIMIT 4")[::-1]
+    t = ["[YOUR LAST FEW PASSAGES, so as not to repeat them]"] + [b["text"] for b in before] if before else []
+    t += ["", "[SCENE MANIFEST, after what happened]", manifest.scene(world), "", f"[WHAT THE PLAYER TYPED]\n{player_text}", "", "[WHAT HAPPENED, as decided. In order]"]
+    t += [f"- {f}" for f in facts] + [f"- Meanwhile: {s}" for s in seen]
+    t += ["", "Speech the player has just spoken is already on the page; do not repeat it. Write the passage."]
+    return [block(NARRATOR, True)], [{"role": "user", "content": "\n".join(t)}]
+
+
+REFEREE = """You are the referee of a grounded text roleplay. The player types freely. You turn that into a short list of acts for the rules engine, which decides what actually happens. You never narrate and never decide outcomes.
+
+- Use only ids listed in the view. If the player refers to something that is not there, leave the act out and say so in 'aside' in one plain sentence.
+- Keep to what the player said. Do not add acts they did not ask for. Order matters: going somewhere comes before speaking there. People and goods at a place you are sending the player to are not listed yet, so 'to' may then be a plain name.
+- Spoken words go in a say act, word for word where the player gave words. If they only described what they say ("ask Odrun about ash"), write a short plain line in first person that does that and adds nothing.
+- Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.
+- An ordinary easy thing just happens: use the plain verb. Use attempt, with an honest difficulty, only when it could fail and failing would matter. Convincing or deceiving people is never an attempt; the people themselves decide.
+- work: use an existing project id, a recipe id, 'shop' for ordinary shop work, or leave target empty and describe a new thing in detail, hours, materials and tools. Judge hours honestly for one competent person.
+- search is a slow deliberate look for what is hidden, twenty minutes or more. look is a glance or a closer look at one thing.
+- hold_flame_low is for holding a lit candle or lamp down near the ground.
+- Doing nothing, listening or letting others talk is wait, five to ten minutes unless they say longer.
+- If the player speaks to you as a game, or asks for hidden information, return no acts and answer briefly in 'aside': you only know what they know."""
+
+
+def referee_messages(world, text):
+    return [block(REFEREE, True)], [{"role": "user", "content": f"{manifest.referee_view(world)}\n\n[THE PLAYER TYPES]\n{text}"}]
+
+
+CHRONICLER = """You keep the player's private notebook in a text roleplay. You are shown exactly what the player saw and heard in one turn, and nothing else. Write down only what is new and worth having later.
+
+- Only what was actually seen or said. If someone claimed it, write that they said so. Never infer, never explain, never speculate, never connect it to anything.
+- Most turns give one or two notes, or none. Leave lists empty freely. Do not note greetings, weather or the player's own actions.
+- prices: only sums actually named or paid. timber: only woodcraft or tree lore actually told or observed. hearsay: things said about people, places or events that the player has not seen.
+- talk: only if villagers were present and the player said or did something people would really repeat."""
+
+
+def chronicle_messages(world, visible, present, notebook):
+    t = [f"The player is {world.me['name']}.", "[ALREADY IN THE NOTEBOOK]"] + [f"- {n['title']}: {n['body']}" for n in notebook] + ["", f"[PRESENT] {', '.join(present) or 'nobody'}", "", "[THIS TURN]"] + visible
+    return [block(CHRONICLER, True)], [{"role": "user", "content": "\n".join(t)}]
+
+
+def offscreen_ask(world, npc, other, doing, first):
+    return "\n".join([
+        f"You are with {other['name']}. The player is not here and will never hear this. You are: {doing}.",
+        f"How things stand: {standing(world, npc, [other]).split('; ', 1)[-1]}.",
+        "Say one ordinary thing to them, about the day, the work, or whatever is really on your mind. Do not force a drama; most evenings nothing is settled." if first else "Answer them.",
+        f"Write only what {npc['name']} says aloud, in double quotes, one to three sentences, with at most one short plain gesture outside the quotes."])

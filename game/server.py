@@ -1,0 +1,100 @@
+"""Local web server. Sends the browser nothing that did not come through view.py or was not written for the player."""
+import asyncio
+import sys
+import traceback
+from urllib.parse import urlparse
+
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from . import backup, config, rules, view
+from .director import Director
+from .llm import TurnError
+
+PRONOUNS = ("they/them", "she/her", "he/him")
+
+
+def create_app(world, llm, saves=True, trouble=None):
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    director, lock, sockets = Director(world, llm), asyncio.Lock(), set()
+    saves = saves and backup.available()
+    status = {"trouble": trouble}
+
+    async def emit(kind, **data):
+        for s in list(sockets):
+            try:
+                await s.send_json(dict(type=kind, **data))
+            except Exception:
+                sockets.discard(s)
+
+    async def save():
+        if saves:
+            try:
+                await asyncio.to_thread(backup.save, world.turn, rules.stamp(world, world.minute))
+            except Exception as e:
+                await emit("notice", text=f"The turn is kept, but the git backup failed: {e}")
+
+    async def play(text):
+        async with lock:
+            await emit("begin_turn", text=text)
+            try:
+                if await director.turn(text, emit):
+                    await save()
+                    await emit("state", state=view.state(world))
+                    await emit("open")
+                else:
+                    await emit("unsaid")
+            except TurnError as e:
+                await emit("void", text=str(e), log=view.log(world))
+            except Exception as e:
+                # Never print the message: it could quote hidden text. The place in the code is enough.
+                tb = traceback.extract_tb(e.__traceback__)[-1]
+                print(f"  [fault] {type(e).__name__} at {tb.filename.rsplit('/', 1)[-1]}:{tb.lineno}", file=sys.stderr)
+                await emit("void", text="Something broke, and the turn was taken back. The world is as it was.", log=view.log(world))
+
+    async def begin(name, pronouns):
+        async with lock:
+            if world.get("begun"):
+                return
+            me = world.me
+            me["name"] = "".join(ch for ch in name if ch.isalpha() or ch in " -'").strip()[:30] or "Clev"
+            me["pronouns"] = pronouns if pronouns in PRONOUNS else "they/them"
+            world.set("player", me)
+            world.set("begun", True)
+            await save()
+            await emit("state", state=view.state(world))
+
+    @app.websocket("/ws")
+    async def ws(s: WebSocket):
+        host = urlparse(s.headers.get("origin") or "").hostname
+        if host not in ("localhost", "127.0.0.1", "testserver"):
+            await s.close(1008)  # other web pages may not talk to your game
+            return
+        await s.accept()
+        await s.send_json(dict(type="hello", state=view.state(world), log=view.log(world), almanac=view.almanac(world), trouble=status["trouble"], busy=lock.locked()))
+        sockets.add(s)
+        tasks = set()
+        try:
+            while True:
+                m = await s.receive_json()
+                if m.get("type") == "begin":
+                    await begin(str(m.get("name", "")), str(m.get("pronouns", "")))
+                elif m.get("type") == "act" and str(m.get("text", "")).strip() and world.get("begun"):
+                    t = asyncio.create_task(play(str(m["text"])))
+                    tasks.add(t)
+                    app.state.tasks.add(t)
+                    t.add_done_callback(app.state.tasks.discard)
+        except (WebSocketDisconnect, ValueError, RuntimeError):
+            pass
+        finally:
+            sockets.discard(s)  # a turn already under way finishes even if the page is closed
+
+    app.state.tasks = set()
+
+    @app.get("/")
+    async def index():
+        return FileResponse(config.WEB_DIR / "index.html", headers={"Cache-Control": "no-cache"})
+
+    app.mount("/web", StaticFiles(directory=config.WEB_DIR), name="web")
+    return app

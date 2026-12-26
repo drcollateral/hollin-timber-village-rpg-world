@@ -1,0 +1,699 @@
+"""Turns proposals into facts. If a rule here says no, it did not happen, whatever anybody writes about it."""
+import json
+
+import networkx as nx
+
+from . import manifest, rules, sim, social, vectors
+from .db import asleep
+
+J = json.loads
+BULKY = {"larch", "ash", "alder", "sycamore", "pear"}
+
+
+class Ctx:
+    """Collects what one turn did."""
+
+    def __init__(self, world):
+        self.w, self.facts, self.rolls, self.minutes = world, [], [], 0
+        self.seen, self.spoke, self.arrived, self.addressed, self.did = sim.Seen(), False, False, [], False
+
+    def fact(self, s):
+        self.facts.append(s)
+
+    def roll(self, stream, skill, dc, what):
+        me = self.w.me
+        bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0)
+        r = rules.roll(self.w, stream, bonus, dc)
+        self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}: {'done' if r['ok'] else 'not done'}")
+        return r
+
+    def line(self, text, speaker="", kind="act", quiet_to=None):
+        record(self.w, text, speaker, kind, visible=0, quiet_to=quiet_to)
+
+    def pass_time(self, minutes, activity="idle", resting=False):
+        before = self.seen.minutes
+        sim.advance(self.w, minutes, activity, resting, self.seen)
+        self.minutes += self.seen.minutes - before
+
+
+def record(w, text, speaker, kind, visible, quiet_to=None, place=None, minute=None, witnesses=None):
+    """Write one line of the world's record, and who perceived it."""
+    place, minute = place or w.here, w.minute if minute is None else minute
+    emb = vectors.embed([text])[0].tobytes() if kind in ("speech", "voice", "act") else None
+    lid = w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible,embedding) VALUES(?,?,?,?,?,?,?,?)", w.turn, minute, place, speaker, kind, text, visible, emb).lastrowid
+    for n in witnesses if witnesses is not None else [n["id"] for n in w.present(place)]:
+        version = None
+        if quiet_to and n not in quiet_to:
+            version = f"({speaker} says something under their breath to {' and '.join(w.npc(q)['name'] if w.npc(q) else w.me['name'] for q in quiet_to)}. You can't make it out.)"
+        w.x("INSERT OR IGNORE INTO witness VALUES(?,?,?)", lid, n, version)
+    return lid
+
+
+# ------------------------------------------------------------ looking things up
+def person(w, ref):
+    ref = (ref or "").strip()
+    if ref.startswith("n") and ref[1:].isdigit():
+        n = w.one("SELECT * FROM npcs WHERE rowid=?", int(ref[1:]))
+    else:
+        n = w.one("SELECT * FROM npcs WHERE id=? OR lower(name)=? OR lower(name) LIKE ?", ref.lower(), ref.lower(), ref.lower() + " %") if ref else None
+    return n if n and n["place"] == w.here else None
+
+
+def item(w, ref):
+    if not (ref or "").startswith("i") or not ref[1:].isdigit():
+        return None
+    return w.one("SELECT * FROM items WHERE id=? AND qty>0 AND ((holder_type='player') OR (holder_type='place' AND holder_id=? AND hidden=0))", int(ref[1:]), w.here)
+
+
+def move_item(w, it, holder_type, holder_id, slot, n=None):
+    """Move some or all of a stack. Returns the id of the moved item."""
+    n = min(n or it["qty"], it["qty"])
+    if n < it["qty"]:
+        w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
+        return w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,cond,notes,hidden) VALUES(?,?,?,?,?,?,?,?,?,?,?,0)",
+                   it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"]).lastrowid
+    w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0 WHERE id=?", holder_type, holder_id, slot, it["id"])
+    return it["id"]
+
+
+def free_hand(w):
+    used = {i["slot"] for i in manifest.carried(w)}
+    return next((h for h in ("right hand", "left hand") if h not in used), None)
+
+
+def bulky(it):
+    return it["kind"] == "material" and bool(set(J(it["tags"])) & BULKY)
+
+
+def into_hands(w, it, n=None):
+    """Hands first, then the bag for small things. None means no room."""
+    slot = free_hand(w)
+    if not slot and not bulky(it) and len(manifest.carried(w, "pack")) < 12:
+        slot = "pack"
+    return move_item(w, it, "player", "player", slot, n) if slot else None
+
+
+def make_item(w, name, kind, tags, holder_type, holder_id, slot, material="", owner="player", notes="", cond=100):
+    return w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,notes,cond) VALUES(?,?,?,?,?,?,?,?,?,?)",
+               name, kind, json.dumps(tags), holder_type, holder_id, slot, owner, material, notes, cond).lastrowid
+
+
+def owner_name(w, it):
+    n = w.npc(it["owner"]) if it["owner"] and it["owner"] != "player" else None
+    return sim.label(n) if n else None
+
+
+# ------------------------------------------------------------ the acts
+def perform(w, act, c):
+    fn = globals()["do_" + act.verb]
+    c.did = True
+    fn(w, act, c)
+    if act.verb not in ("say", "go") and act.outward.strip() and not c.seen.cut:
+        c.line(act.outward.strip())
+
+
+def do_say(w, a, c):
+    who = person(w, a.to) if a.to else None
+    text = a.speech.strip()
+    if not text:
+        return
+    me = w.me["name"]
+    c.spoke = True
+    if who:
+        c.addressed.append(who["id"])
+        if asleep(who):
+            w.x("UPDATE npcs SET doing='just woken, and not pleased', held_until=? WHERE id=?", w.minute + 30, who["id"])
+            c.fact(f"{sim.label(who)} was asleep and wakes.")
+    if me.lower() in text.lower():
+        w.x("UPDATE npcs SET knows_player=1 WHERE place=?", w.here)
+    quiet = [who["id"]] if a.quiet and who else None
+    c.line(f"\"{text}\"" + (f" (to {who['name']})" if who else ""), me, "speech", quiet)
+    c.pass_time(max(1, len(text) // 400 + 1))
+
+
+def do_gesture(w, a, c):
+    c.fact(a.outward)
+    who = person(w, a.to)
+    if who:
+        c.addressed.append(who["id"])
+    c.pass_time(1)
+
+
+def route(w, dest):
+    g = nx.Graph()
+    known = {p["id"] for p in w.all("SELECT id FROM places WHERE known=1")}
+    for l in w.all("SELECT * FROM links WHERE known=1 OR hidden_dc=0"):
+        if l["known"] or (l["a"] == w.here or l["b"] == w.here) or (l["a"] in known and l["b"] in known):
+            g.add_edge(l["a"], l["b"], weight=l["minutes"], id=l["id"])
+    try:
+        return nx.shortest_path(g, w.here, dest, "weight"), g
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        return None, g
+
+
+def do_go(w, a, c):
+    dest = None
+    for e in manifest.exits(w):
+        if a.target in (e["id"], e["to"]):
+            dest = e["to"]
+    if not dest:
+        p = w.place(a.target)
+        dest = p["id"] if p and p["known"] else None
+    if not dest or dest == w.here:
+        c.fact("You are already there." if dest else "You know of no way there from here.")
+        return
+    path, g = route(w, dest)
+    if not path:
+        c.fact("You know of no way there from here.")
+        return
+    me, start = w.me, w.here
+    for here, there in zip(path, path[1:]):
+        minutes = g[here][there]["weight"]
+        a_, b_ = w.place(here), w.place(there)
+        outdoors = not (a_["indoor"] and b_["indoor"])
+        slow = 1.0
+        if minutes > 5 and outdoors:
+            slow += {"daylight": 0, "half light": .1, "dark": .45}[rules.light(w, w.minute)]
+            we = w.get("weather")
+            slow += .1 * max(0, we["rain"] - 1) + (.15 if me["fatigue"] > 75 else 0)
+        total = max(1, round(minutes * slow))
+        if here == start:
+            c.line(f"{w.me['name']} leaves.")
+        c.pass_time(total // 2 if total > 1 else 0, "travel")
+        if c.seen.cut in ("dead", "rescued"):
+            return
+        if c.seen.cut and total > 20:
+            c.fact(f"You stop on the way from {a_['name']} toward {b_['name'] if b_['known'] else 'wherever this goes'}, still nearer to where you set out.")
+            return
+        w.set("place", there)
+        w.x("UPDATE links SET known=1 WHERE id=?", g[here][there]["id"])
+        new = not b_["known"]
+        w.x("UPDATE places SET known=1, visited=visited+1 WHERE id=?", there)
+        w.x("UPDATE lore SET discovered_by_player=1 WHERE place_id=?", there)
+        c.pass_time(total - total // 2, "travel")
+        if c.seen.cut in ("dead", "rescued"):
+            return
+        if new:
+            c.fact(f"You have not been here before. This is {b_['name']}.")
+        if c.seen.cut and there != dest:
+            c.fact(f"You have stopped at {b_['name']}.")
+            break
+    here = w.place(w.here)
+    c.arrived = True
+    c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {c.seen.minutes} minutes.")
+    c.line(f"{w.me['name']} comes in." if here["indoor"] else f"{w.me['name']} comes along.")
+    for n in w.present():
+        if not n["is_local"] and not n["known_name"]:
+            c.fact(f"Someone here you do not know: {n['epithet']}.")
+
+
+def _details(w, c, extra):
+    p = w.place(w.here)
+    seen = w.get("details_seen", [])
+    found = 0
+    for k, d in enumerate(p["details"]):
+        key = f"{p['id']}:{k}"
+        if key in seen:
+            continue
+        r = rules.rng(w, "look", key, rules.day(w.minute), extra)
+        total = r.randint(1, 10) + r.randint(1, 10) + w.me["skills"].get(d["skill"], 0) + extra + w.me.get("fog_mod", 0)
+        if rules.light(w, w.minute) == "dark" and not p["indoor"]:
+            total -= 4
+        if total >= d["dc"]:
+            seen.append(key)
+            found += 1
+            c.fact("On looking closely: " + d["text"])
+            break  # one thing at a time
+    w.set("details_seen", seen)
+    return found
+
+
+def do_look(w, a, c):
+    it = item(w, a.target)
+    if it:
+        c.fact(f"Looking at the {it['name']}: {it['material'] or 'nothing special'}; {('condition ' + ('sound' if it['cond'] > 70 else 'worn' if it['cond'] > 35 else 'poor'))}. {it['notes']}")
+        c.pass_time(2)
+        return
+    who = person(w, a.target)
+    if who:
+        c.fact(f"{sim.label(who)}: {who['look']} At the moment: {who['doing']}.")
+        c.pass_time(1)
+        return
+    c.fact("You look the place over.")
+    _details(w, c, 0)
+    c.pass_time(max(3, min(a.minutes, 30)))
+
+
+def do_search(w, a, c):
+    c.pass_time(max(20, min(a.minutes, 180)))
+    if c.seen.cut:
+        return
+    found = _details(w, c, 3)
+    for l in w.all("SELECT * FROM links WHERE known=0 AND hidden_dc>0 AND (a=? OR b=?)", w.here, w.here):
+        r = rules.rng(w, "trail", l["id"], rules.day(w.minute))
+        if r.randint(1, 10) + r.randint(1, 10) + w.me["skills"]["woodcraft"] + 3 >= l["hidden_dc"]:
+            w.x("UPDATE links SET known=1 WHERE id=?", l["id"])
+            c.fact(f"You find a way you had not known: {l['label_ab'] if l['a'] == w.here else l['label_ba']}.")
+            found += 1
+    if w.place(w.here)["indoor"]:
+        for i in w.all("SELECT * FROM items WHERE holder_type='place' AND holder_id=? AND hidden=1", w.here)[:6]:
+            r = rules.rng(w, "rummage", i["id"], rules.day(w.minute))
+            if r.randint(1, 10) + r.randint(1, 10) + w.me["skills"]["notice"] >= 13:
+                w.x("UPDATE items SET hidden=0 WHERE id=?", i["id"])
+                c.fact(f"You turn up: {i['name']}{', ' + i['notes'] if i['notes'] else ''}.")
+                found += 1
+                break
+    if not found:
+        c.fact("You find nothing you did not expect to.")
+
+
+def do_take(w, a, c):
+    it = item(w, a.target)
+    if not it or it["holder_type"] != "place":
+        c.fact("There is no such thing here to take.")
+        return
+    if it["kind"] == "fixture" or it["name"] == "larch baulk":
+        c.fact(f"The {it['name']} is not something one person can carry off.")
+        return
+    if not into_hands(w, it, a.quantity if a.quantity >= 1 else 1):
+        c.fact(f"Your hands and bag are full; the {it['name']} stays where it is.")
+        return
+    o = owner_name(w, it)
+    c.fact(f"You have the {it['name']}." + (f" It belongs to {o}." if o else ""))
+    c.pass_time(1)
+
+
+def do_put_down(w, a, c):
+    it = item(w, a.target)
+    if not it or it["holder_type"] != "player":
+        c.fact("You are not carrying that.")
+        return
+    move_item(w, it, "place", w.here, "", a.quantity if a.quantity >= 1 else None)
+    c.fact(f"You have put down the {it['name']}.")
+    c.pass_time(1)
+
+
+def _reslot(w, a, c, slot, verb):
+    it = item(w, a.target)
+    if not it:
+        c.fact("There is no such thing within reach.")
+        return
+    if it["kind"] == "fixture":
+        c.fact(f"The {it['name']} does not move.")
+        return
+    if slot == "pack" and bulky(it):
+        c.fact(f"The {it['name']} will not go in a bag.")
+        return
+    if slot == "hand":
+        if "hand" in it["slot"] and it["holder_type"] == "player":
+            return
+        slot = free_hand(w)
+        if not slot:
+            c.fact("Both your hands are full.")
+            return
+    move_item(w, it, "player", "player", slot, 1)
+    c.fact(f"You {verb} the {it['name']}.")
+
+
+def do_hold(w, a, c):
+    _reslot(w, a, c, "hand", "are holding")
+
+
+def do_stow(w, a, c):
+    it = item(w, a.target)
+    _reslot(w, a, c, "belt" if it and it["kind"] == "tool" and len(manifest.carried(w, "belt")) < 3 else "pack", "put away")
+
+
+def do_wear(w, a, c):
+    it = item(w, a.target)
+    if it and it["kind"] != "clothing":
+        c.fact(f"The {it['name']} is not something to wear.")
+        return
+    _reslot(w, a, c, "worn", "have on")
+
+
+def do_give(w, a, c):
+    it, who = item(w, a.target), person(w, a.to)
+    if not it or it["holder_type"] != "player" or not who or asleep(who):
+        c.fact("That cannot be handed over.")
+        return
+    iid = move_item(w, it, "npc", who["id"], "right hand", a.quantity if a.quantity >= 1 else 1)
+    w.x("UPDATE items SET owner=? WHERE id=?", who["id"], iid)
+    c.addressed.append(who["id"])
+    c.fact(f"{sim.label(who)} now has the {it['name']}.")
+    c.line(f"{w.me['name']} hands {who['name']} the {it['name']}.")
+    c.pass_time(1)
+
+
+def do_show(w, a, c):
+    it, who = item(w, a.target), person(w, a.to)
+    if not it:
+        c.fact("There is no such thing within reach.")
+        return
+    if who:
+        c.addressed.append(who["id"])
+    c.fact(f"You show the {it['name']}{' to ' + sim.label(who) if who else ''}.")
+    c.line(f"{w.me['name']} shows {who['name'] if who else 'the room'} the {it['name']}{' (' + it['notes'] + ')' if it['notes'] else ''}.")
+    c.pass_time(1)
+
+
+def do_pay(w, a, c):
+    who, me = person(w, a.to), w.me
+    if not who or a.pence <= 0:
+        c.fact("There is nobody here to pay.")
+        return
+    if me["coin"] < a.pence:
+        c.fact(f"You have only {rules.money(me['coin'])}.")
+        return
+    me["coin"] -= a.pence
+    w.set("player", me)
+    w.x("UPDATE npcs SET coin=coin+? WHERE id=?", a.pence, who["id"])
+    c.addressed.append(who["id"])
+    c.fact(f"You pay {sim.label(who)} {rules.money(a.pence)}. You have {rules.money(me['coin'])} left.")
+    c.line(f"{w.me['name']} pays {who['name']} {rules.money(a.pence)}.")
+    c.pass_time(1)
+
+
+def _deliver(w, name, kind, tags, material, c, qty=1):
+    """Put bought goods in hand, in the bag, or at your feet."""
+    iid = make_item(w, name, kind, tags, "place", w.here, "", material)
+    w.x("UPDATE items SET qty=? WHERE id=?", qty, iid)
+    if not into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid)):
+        c.fact(f"Your hands are full, so the {name} is set down beside you.")
+
+
+def do_buy(w, a, c):
+    me, n = w.me, max(1, int(a.quantity))
+    if a.target.startswith("o") and a.target[1:].isdigit():
+        o = w.one("SELECT * FROM offers WHERE id=? AND open=1", int(a.target[1:]))
+        seller = w.npc(o["npc_id"]) if o else None
+        if not o or seller["place"] != w.here:
+            c.fact("That offer is not open.")
+            return
+        if me["coin"] < o["pence"]:
+            c.fact(f"It would cost {rules.money(o['pence'])}. You have {rules.money(me['coin'])}.")
+            return
+        if not _hand_over(w, seller, o["ref"], c):
+            c.fact("It is no longer to be had.")
+            return
+        cost = o["pence"]
+        label = o["label"]
+        w.x("UPDATE offers SET open=0 WHERE id=?", o["id"])
+    else:
+        p = w.one("SELECT * FROM prices WHERE id=? AND place=?", a.target.removeprefix("p:"), w.here)
+        seller = w.npc(p["seller"]) if p else None
+        if not p:
+            c.fact("That is not sold here.")
+            return
+        if seller["place"] != w.here or asleep(seller):
+            deputy = {"berta": "joss", "edda": "rafe", "hetty": "colm", "isa": "pip", "hew": "nan", "nan": "hew"}.get(p["seller"])
+            d = w.npc(deputy) if deputy else None
+            if not d or d["place"] != w.here or asleep(d):
+                c.fact(f"{sim.label(seller)} is not here to sell it to you.")
+                return
+        if p["stock"] < n:
+            c.fact(f"There {'is only ' + str(p['stock']) if p['stock'] else 'are none'} left.")
+            return
+        cost = p["pence"] * n
+        if me["coin"] < cost:
+            c.fact(f"It comes to {rules.money(cost)}. You have {rules.money(me['coin'])}.")
+            return
+        w.x("UPDATE prices SET stock=stock-?, known=1 WHERE id=?", n, p["id"])
+        label = p["name"] + (f" (x{n})" if n > 1 else "")
+        if p["kind"] != "service":
+            _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c, n)
+    me = w.me
+    me["coin"] -= cost
+    w.set("player", me)
+    w.x("UPDATE npcs SET coin=coin+? WHERE id=?", cost, seller["id"])
+    c.addressed.append(seller["id"])
+    c.fact(f"You buy {label} for {rules.money(cost)}. You have {rules.money(me['coin'])} left.")
+    c.line(f"{w.me['name']} buys {label} for {rules.money(cost)}.")
+    c.pass_time(2)
+
+
+def do_sell(w, a, c):
+    it, who = item(w, a.target), person(w, a.to)
+    if not it or it["holder_type"] != "player" or not who:
+        c.fact("There is nobody here to sell that to.")
+        return
+    w.set("for_sale", dict(item=it["id"], npc=who["id"], pence=a.pence, turn=w.turn))
+    c.addressed.append(who["id"])
+    c.fact(f"You offer {sim.label(who)} the {it['name']}{' for ' + rules.money(a.pence) if a.pence else ''}.")
+    c.line(f"{w.me['name']} offers to sell {who['name']} the {it['name']}{' for ' + rules.money(a.pence) if a.pence else ', and waits for a price'}.")
+    c.pass_time(1)
+
+
+def do_eat(w, a, c):
+    it = item(w, a.target)
+    if not it or it["kind"] not in ("food", "drink", "remedy"):
+        c.fact("That is not something to eat or drink.")
+        return
+    tags, me = J(it["tags"]), w.me
+    me["hunger"] = max(0, me["hunger"] - (38 if "hot" in tags else 30 if "food" in tags else 5))
+    if "hot" in tags or "spirit" in tags:
+        me["cold"] = max(0, me.get("cold", 0) - 25)
+    w.set("player", me)
+    w.x("UPDATE items SET qty=qty-1 WHERE id=?", it["id"])
+    c.fact(f"You finish the {it['name']}.")
+    c.pass_time(10 if "food" in tags else 5)
+
+
+def reach_tags(w):
+    return {t for i in manifest.carried(w) + manifest.items_at(w, w.here) for t in J(i["tags"])}
+
+
+def do_work(w, a, c):
+    minutes = a.minutes or 180
+    minutes = max(30, min(minutes, 600))
+    if a.target == "shop" or (not a.target and not a.detail):
+        if w.here != "shop":
+            c.fact("Shop work is done in the woodshop.")
+            return
+        before = c.minutes
+        c.pass_time(minutes, "work")
+        done = c.minutes - before
+        r = c.roll("shopwork", "woodwork", 10, "The shop's work")
+        w.set("wages_due", round(w.get("wages_due", 0) + 4 * done / 480, 2))
+        c.fact(f"You do {done / 60:.1f} hours of ordinary shop work at the bench. It goes {'very well' if r['margin'] >= 5 else 'well enough' if r['ok'] else 'badly, with a piece spoiled and done again'}.")
+        return
+    j = None
+    if a.target.startswith("j") and a.target[1:].isdigit():
+        j = w.one("SELECT * FROM projects WHERE id=? AND status='open'", int(a.target[1:]))
+    if not j:
+        j = _start(w, a, c)
+    if not j:
+        return
+    if j["place"] != w.here:
+        c.fact(f"The {j['name']} is at {w.place(j['place'])['name']}.")
+        return
+    lack = [t for t in J(j["tools"]) if t not in reach_tags(w)]
+    if lack:
+        c.fact(f"You cannot go on with the {j['name']} here: nothing to {', '.join(lack)} with.")
+        return
+    if rules.light(w, w.minute) == "dark" and "light" not in reach_tags(w):
+        c.fact("It is too dark to work without a light.")
+        return
+    before = c.minutes
+    left = (j["hours"] - j["done"]) * 60
+    c.pass_time(int(min(minutes, max(10, left * 2))) if left < minutes else minutes, "work")
+    spent = (c.minutes - before) / 60
+    r = c.roll("craft", "woodwork", j["dc"], j["name"].capitalize())
+    gain, q = spent, 0
+    if r["margin"] >= 5:
+        gain, q = spent * 1.25, 1
+    elif not r["ok"]:
+        gain, q = spent * .5, -1
+    if r["margin"] <= -8:
+        gain, q = -j["done"] * .5, -2
+        c.fact(f"Something goes wrong with the {j['name']}: a split, and half of what was done has to be done again.")
+    done = max(0, min(j["hours"], j["done"] + gain))
+    w.x("UPDATE projects SET done=?,quality=quality+? WHERE id=?", round(done, 2), q, j["id"])
+    if done >= j["hours"] - .05:
+        quality = j["quality"] + q
+        word = "fine" if quality >= 2 else "good" if quality == 1 else "sound" if quality == 0 else "rough" if quality > -3 else "poor"
+        w.x("UPDATE projects SET status='done' WHERE id=?", j["id"])
+        iid = make_item(w, j["output"], "made", [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{word} work, by {w.me['name']}", 100 + 10 * quality)
+        into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid))
+        c.fact(f"The {j['output']} is finished. It is {word} work." + (" It was made from the shop's stock, so it is the shop's." if j["owner"] == "odrun" else ""))
+        if j["owner"] == "odrun":
+            w.set("wages_due", round(w.get("wages_due", 0) + 4 * j["hours"] / 8, 2))
+    else:
+        c.fact(f"You put {spent:.1f} hours into the {j['name']}. It is {'going well' if r['margin'] >= 5 else 'coming along' if r['ok'] else 'fighting you'}; about {max(.5, round((j['hours'] - done) * 2) / 2):g} hours remain.")
+
+
+def _start(w, a, c):
+    rec = w.one("SELECT * FROM recipes WHERE id=?", a.target.removeprefix("r:")) if a.target.startswith("r:") else None
+    if not rec and a.detail:  # a described thing that matches a method the player has not been taught
+        rec = w.one("SELECT * FROM recipes WHERE lower(name)=? OR lower(output)=?", a.detail.lower(), a.detail.lower())
+    if rec:
+        name, hours, mats, tools, out = rec["name"], rec["hours"], J(rec["materials"]), J(rec["tools"]), rec["output"]
+        dc = rec["dc"] if rec["known"] else rec["dc_unknown"]
+        rid = rec["id"]
+    else:
+        if not a.detail:
+            c.fact("It is not clear what you mean to make.")
+            return None
+        name = out = a.detail
+        hours, tools = max(.5, min(80, a.hours or 4)), [t for t in a.tools if t]
+        mats, rid = {m: 1 for m in a.materials if m}, None
+        dc = rules.DIFFICULTY[a.difficulty]
+    lack = [t for t in tools if t not in reach_tags(w)]
+    if lack:
+        c.fact(f"You have not the tools for a {name} here: nothing to {', '.join(lack)} with.")
+        return None
+    picked, owner = [], "player"
+    for tag, n in mats.items():
+        have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made") and tag in J(i["tags"]) and i["name"] != "larch baulk"]
+        if sum(i["qty"] for i in have) < n:
+            c.fact(f"You need {n:g} {tag} for a {name}, and there is not enough here.")
+            return None
+        for i in have:
+            use = min(n, i["qty"])
+            picked.append((i, use))
+            n -= use
+            if n <= 0:
+                break
+    for i, use in picked:
+        w.x("UPDATE items SET qty=qty-? WHERE id=?", use, i["id"])
+        if i["owner"] == "odrun":
+            owner = "odrun"
+    jid = w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES(?,?,?,?,?,?,?,?,?)", name, rid, hours, dc, json.dumps(tools), out, next(iter(mats), ""), w.here, owner).lastrowid
+    using = ", ".join(f"{u:g} {i['name']}" for i, u in picked) or "what is to hand"
+    c.fact(f"You start on a {name}, using {using}.")
+    return w.one("SELECT * FROM projects WHERE id=?", jid)
+
+
+def do_wait(w, a, c):
+    m = max(5, min(a.minutes or 10, 720))
+    c.pass_time(m, "idle")
+    if c.minutes >= 20:
+        c.fact(f"{c.minutes} minutes go by.")
+
+
+def do_sleep(w, a, c):
+    me = w.me
+    if me["fatigue"] < 25 and not a.minutes:
+        c.fact("You are not tired enough to sleep.")
+        c.pass_time(20)
+        return
+    m = a.minutes or int(max(240, min(600, me["fatigue"] * 5.2)))
+    if w.here not in ("loft",) and not w.place(w.here)["indoor"]:
+        c.fact("You lie down where you are, on the ground.")
+    w.set("asleep", True)
+    c.pass_time(min(m, 720), "sleep", True)
+    w.set("asleep", False)
+    if c.seen.cut in ("dead", "rescued"):
+        return
+    c.fact(f"You slept {c.minutes / 60:.1f} hours. It is {rules.stamp(w, w.minute)}. Weather: {rules.weather_words(w, w.minute, w.get('weather'))}.")
+    me = w.me
+    if me.get("stage", -1) >= 0:
+        c.fact("You wake with a pounding head, short of breath, and very unwilling to move.")
+    w.set("long_gap", c.minutes)
+
+
+def do_attempt(w, a, c):
+    skill = a.skill if a.skill != "none" else "labour"
+    c.pass_time(max(2, min(a.minutes or 10, 240)), "work" if skill == "labour" else "idle")
+    if c.seen.cut:
+        return
+    r = c.roll("attempt", skill, rules.DIFFICULTY[a.difficulty], a.detail.capitalize() or "The attempt")
+    how = "cleanly, better than you hoped" if r["margin"] >= 5 else "it comes off" if r["ok"] else "it nearly comes off, but does not" if r["margin"] >= -3 else "it goes plainly wrong"
+    c.fact(f"You try: {a.detail}. Result: {how}.")
+    if r["margin"] <= -8 and skill in ("footing", "labour"):
+        me = w.me
+        me["fatigue"] = min(100, me["fatigue"] + 15)
+        w.set("player", me)
+        c.fact("You hurt yourself a little doing it: a wrench, not a break.")
+    if r["ok"] and skill in ("notice", "woodcraft", "timber"):
+        _details(w, c, max(0, r["margin"] // 2))
+
+
+def do_hold_flame_low(w, a, c):
+    if "flame" not in {t for i in manifest.carried(w) for t in J(i["tags"])}:
+        c.fact("You have no naked flame to hold.")
+        return
+    c.fact(sim.flame_test(w, w.here) or "You hold the flame down close to the ground. It burns there just as it does at your chest.")
+    c.pass_time(2)
+
+
+# ------------------------------------------------------------ what villagers do with things
+def _hand_over(w, npc, ref, c=None):
+    """Move an item or a piece of stock from a villager to the player. False if they do not have it."""
+    if ref.startswith("p:"):
+        p = w.one("SELECT * FROM prices WHERE id=? AND place=? AND stock>0 AND kind<>'service'", ref[2:], npc["place"])
+        if not p:
+            return False
+        w.x("UPDATE prices SET stock=stock-1 WHERE id=?", p["id"])
+        _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c or Ctx(w))
+        return p["name"]
+    if ref.startswith("i") and ref[1:].isdigit():
+        it = w.one("SELECT * FROM items WHERE id=? AND owner=? AND qty>0 AND kind<>'fixture' AND ((holder_type='npc' AND holder_id=?) OR (holder_type='place' AND holder_id=?))",
+                   int(ref[1:]), npc["id"], npc["id"], npc["place"])
+        if not it:
+            return False
+        w.x("UPDATE items SET owner='player', rest_type=NULL, qty=qty WHERE id=?", it["id"])
+        it = w.one("SELECT * FROM items WHERE id=?", it["id"])
+        if not into_hands(w, it, 1):
+            move_item(w, it, "place", w.here, "", 1)
+        return it["name"]
+    return False
+
+
+def goods_of(w, npc):
+    """What this person could part with here: [(ref, label)]. Used in their own prompt only."""
+    out = [(f"i{i['id']}", manifest.qty(i)) for i in w.all("SELECT * FROM items WHERE owner=? AND qty>0 AND kind<>'fixture' AND ((holder_type='npc' AND holder_id=?) OR (holder_type='place' AND holder_id=?))", npc["id"], npc["id"], npc["place"])]
+    keepers = {"joss": "berta", "colm": "hetty"}
+    for p in w.all("SELECT * FROM prices WHERE seller IN (?,?) AND place=? AND stock>0 AND kind<>'service'", npc["id"], keepers.get(npc["id"], "-"), npc["place"]):
+        out.append((f"p:{p['id']}", f"{p['name']}, usually {rules.money(p['pence'])}"))
+    return out
+
+
+def deed(w, npc, r):
+    """Carry out what a villager means to do, if it is really possible. Returns (visible line or '', note for the villager)."""
+    me, name = w.me, sim.label(npc)
+    to_player = r.deed_to.strip().lower() in ("player", me["name"].lower(), "")
+    if r.deed == "none":
+        return "", ""
+    allowed = dict(goods_of(w, npc))
+    if r.deed == "give_item" and r.deed_ref in allowed:
+        if to_player:
+            got = _hand_over(w, npc, r.deed_ref)
+            return (f"{name} gives you the {got}.", f"You have given {me['name']} the {got}.") if got else ("", "You could not give that.")
+        other = person(w, r.deed_to)
+        if other and r.deed_ref.startswith("i"):
+            it = w.one("SELECT * FROM items WHERE id=?", int(r.deed_ref[1:]))
+            w.x("UPDATE items SET holder_type='npc',holder_id=?,slot='right hand',owner=?,rest_type=NULL WHERE id=?", other["id"], other["id"], it["id"])
+            return f"{name} hands {sim.label(other)} the {it['name']}.", f"You have given {other['name']} the {it['name']}."
+    if r.deed == "offer_for_sale" and r.deed_ref in allowed and r.deed_pence > 0 and to_player:
+        label = allowed[r.deed_ref].split(", usually")[0]
+        w.x("UPDATE offers SET open=0 WHERE npc_id=? AND ref=?", npc["id"], r.deed_ref)
+        w.x("INSERT INTO offers(npc_id,ref,label,pence,minute) VALUES(?,?,?,?,?)", npc["id"], r.deed_ref, label, r.deed_pence, w.minute)
+        return f"{name} will let you have the {label} for {rules.money(r.deed_pence)}.", f"You have named a price: {rules.money(r.deed_pence)} for the {label}."
+    if r.deed == "give_coin" and 0 < r.deed_pence <= npc["coin"] and to_player:
+        me["coin"] += r.deed_pence
+        w.set("player", me)
+        w.x("UPDATE npcs SET coin=coin-? WHERE id=?", r.deed_pence, npc["id"])
+        return f"{name} gives you {rules.money(r.deed_pence)}.", f"You have given {me['name']} {rules.money(r.deed_pence)}."
+    if r.deed == "buy_item":
+        s = w.get("for_sale") or {}
+        it = w.one("SELECT * FROM items WHERE id=? AND holder_type='player'", s.get("item", -1))
+        # a villager may accept the asking price or, if none was named, pay what they say; anything else is only talk
+        price = s.get("pence") or r.deed_pence
+        if it and s.get("npc") == npc["id"] and w.turn - s.get("turn", -9) <= 2 and 0 < price <= npc["coin"] and r.deed_pence >= price:
+            iid = move_item(w, it, "npc", npc["id"], "pack", 1)
+            w.x("UPDATE items SET owner=? WHERE id=?", npc["id"], iid)
+            owed = price
+            if it["owner"] == "odrun":
+                w.set("wages_due", max(0, w.get("wages_due", 0) - price))
+            me["coin"] += owed
+            w.set("player", me)
+            w.x("UPDATE npcs SET coin=coin-? WHERE id=?", price, npc["id"])
+            w.set("for_sale", None)
+            return f"{name} takes the {it['name']} and pays you {rules.money(price)}.", f"You have bought the {it['name']} for {rules.money(price)}."
+    if r.deed == "teach":
+        rec = w.one("SELECT * FROM recipes WHERE id=? AND known=0", r.deed_ref.removeprefix("r:"))
+        if rec and npc["id"] in J(rec["teachers"]) and to_player:
+            w.x("UPDATE recipes SET known=1 WHERE id=?", rec["id"])
+            return f"{name} shows you how it is done. You know now how to make a {rec['name']}.", f"You are showing {me['name']} how to make a {rec['name']}: {rec['note']}."
+    return "", "What you meant to do with your hands was not possible just now, so do not write that you did it."

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <div class="where"><strong id="place"></strong><span id="when"></span></div>
+  <div id="weather"></div>
+  <nav>
+    <button data-open="scene" class="narrow">Around you</button>
+    <button data-open="journal">Journal</button>
+    <button data-open="map">Map</button>
+    <button data-open="almanac">Almanac</button>
+  </nav>
+</header>
+<main>
+  <section id="story" aria-live="polite"></section>
+  <aside id="scene" class="panel" aria-label="Around you"></aside>
+</main>
+<form id="bar">
+  <label for="say" class="sr">What do you do?</label>
+  <textarea id="say" rows="1" placeholder="What do you do or say?" autocomplete="off"></textarea>
+  <button id="go">Go</button>
+</form>
+<dialog id="journal"><div class="head"><h2>Journal</h2><button data-close>Close</button></div><div class="tabs" role="tablist"></div><div class="body"></div></dialog>
+<dialog id="map"><div class="head"><h2>Map</h2><div class="seg"><button data-scale="village">Village</button><button data-scale="region">Country</button></div><button data-close>Close</button></div><div class="body"></div></dialog>
+<dialog id="almanac"><div class="head"><h2>Almanac</h2><button data-close>Close</button></div><div class="body prose"></div></dialog>
+<dialog id="start"><form method="dialog">
+  <h2>Before you begin</h2>
+  <p>You have lived nine years over the woodshop. The rest is yours to decide by what you do.</p>
+  <label>Name <input id="name" value="Clev" maxlength="30" required></label>
+  <label>Pronouns <select id="pron"><option>they/them</option><option>she/her</option><option>he/him</option></select></label>
+  <button>Start the day</button>
+</form></dialog>
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+"""The spoiler lock. Every byte sent to the browser is built in this file, from an explicit list of safe columns.
+
+Nothing here may read: lore.objective_truth, lore.specialist_knowledge, secrets, npcs.persona/private/wants/bounds/sched,
+inner_life, memories, facts, planned, events, hazards.rule, or any lore row with discovered_by_player = 0.
+"""
+import json
+
+from . import llm, manifest, rules, sim
+
+TABS = [("people", "People"), ("places", "Places"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge")]
+
+
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def state(w):
+    me, now, p, we = w.me, w.minute, w.place(w.here), w.get("weather")
+    npcs = w.present(awake=False)
+    return dict(
+        begun=w.get("begun"), dead=w.get("dead"), turn=w.turn, spent=llm.spent(w),
+        when=rules.stamp(w, now), rest_day=rules.is_rest(now), light=rules.light(w, now), weather=cap(rules.weather_words(w, now, we)),
+        place=dict(name=cap(p["name"]), indoor=bool(p["indoor"])),
+        me=dict(name=me["name"], coin=rules.money(me["coin"]), body=manifest.body_words(me), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
+        hands=[dict(where=i["slot"], name=manifest.qty(i)) for i in manifest.carried(w) if "hand" in i["slot"]],
+        belt=[manifest.qty(i) for i in manifest.carried(w, "belt")], worn=[manifest.qty(i) for i in manifest.carried(w, "worn")], bag=[manifest.qty(i) for i in manifest.carried(w, "pack")],
+        present=[dict(name=sim.label(n), doing=n["doing"]) for n in npcs],
+        here=[manifest.qty(i) for i in manifest.items_at(w, w.here)],
+        ways=[dict(name=e["name"], minutes=e["minutes"]) for e in manifest.exits(w)],
+        work=[dict(name=j["name"], done=round(100 * j["done"] / j["hours"]), left=round(j["hours"] - j["done"], 1)) for j in w.all("SELECT name,done,hours FROM projects WHERE status='open'")],
+        journal=journal(w), map=map_(w))
+
+
+def journal(w):
+    out = {k: [] for k, _ in TABS}
+    for n in w.all("SELECT name,age,trade,look,epithet FROM npcs WHERE known_name=1 ORDER BY is_local DESC, name"):
+        notes = [x["body"] for x in w.all("SELECT body FROM journal WHERE tab='people' AND lower(title)=lower(?) ORDER BY id", n["name"])]
+        out["people"].append(dict(title=n["name"], sub=f"{n['age']}, {n['trade']}", body=n["look"], notes=notes))
+    names = {p["title"].lower() for p in out["people"]}
+    for tab in ("people", "places", "timber", "hearsay", "prices"):
+        grouped = {}
+        for x in w.all("SELECT title,body FROM journal WHERE tab=? ORDER BY id", tab):
+            if tab == "people" and x["title"].lower() in names:
+                continue
+            grouped.setdefault(cap(x["title"]), []).append(x["body"])
+        out[tab] += [dict(title=t, sub="", body="", notes=b) for t, b in grouped.items()]
+    seen_prices = [dict(title=cap(p["name"]), sub=rules.money(p["pence"]), body="", notes=[]) for p in w.all("SELECT name,pence FROM prices WHERE known=1 ORDER BY place,pence")]
+    out["prices"] = seen_prices + out["prices"]
+    for e in w.all("SELECT category,title,hollin_common_knowledge AS text FROM lore WHERE discovered_by_player=1 AND hollin_common_knowledge<>'' ORDER BY category,entry_id"):
+        out["known"].append(dict(title=e["title"], sub=e["category"], body=e["text"], notes=[]))
+    return [dict(id=k, name=label, entries=out[k]) for k, label in TABS]
+
+
+def map_(w):
+    places = w.all("SELECT rowid AS n,id,name,x,y,vx,vy,visited,kind,indoor FROM places WHERE known=1")
+    num = {p["id"]: p["n"] for p in places}
+    links = [[num[l["a"]], num[l["b"]]] for l in w.all("SELECT a,b FROM links WHERE known=1") if l["a"] in num and l["b"] in num]
+    return dict(places=[dict(n=p["n"], name=p["name"], x=p["x"], y=p["y"], vx=p["vx"], vy=p["vy"], kind=p["kind"], here=p["id"] == w.here) for p in places], links=links)
+
+
+def log(w, limit=400):
+    rows = w.all("SELECT speaker,kind,text,minute FROM lines WHERE visible=1 ORDER BY id DESC LIMIT ?", limit)[::-1]
+    return [dict(speaker=r["speaker"], kind=r["kind"], text=r["text"]) for r in rows]
+
+
+def almanac(w):
+    return w.get("almanac")

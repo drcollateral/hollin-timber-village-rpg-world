@@ -1,0 +1,39 @@
+"""Settings. Anything here can be overridden in a .env file next to play.py."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_env():
+    f = ROOT / ".env"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                if v.strip():
+                    os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+
+
+_load_env()
+_e = os.environ.get
+
+WORLD_DB = Path(_e("HOLLIN_DB", ROOT / "world.db"))
+SEED_FILE = ROOT / "game" / "seed.bin"
+MODEL_DIR = Path(_e("HOLLIN_EMBED_DIR", ROOT / ".embed"))
+WEB_DIR = ROOT / "web"
+HOST = "127.0.0.1"
+PORT = int(_e("HOLLIN_PORT", "8000"))
+
+NPC_MODEL = _e("HOLLIN_NPC_MODEL", "claude-sonnet-5-6")
+NARRATOR_MODEL = _e("HOLLIN_NARRATOR_MODEL", "claude-opus-5-6")
+REFEREE_MODEL = _e("HOLLIN_REFEREE_MODEL", "claude-sonnet-5-6")
+NPC_EFFORT = _e("HOLLIN_NPC_EFFORT", "medium")
+REFEREE_EFFORT = _e("HOLLIN_REFEREE_EFFORT", "low")
+
+MAX_SPEAKERS = int(_e("HOLLIN_MAX_SPEAKERS", "4"))      # voices per round
+ROUNDS = int(_e("HOLLIN_ROUNDS", "2"))                  # villagers may answer each other
+OFFSCREEN_PAIRS = int(_e("HOLLIN_OFFSCREEN_PAIRS", "2"))  # private conversations simulated per long gap
+OFFSCREEN_LINES = int(_e("HOLLIN_OFFSCREEN_LINES", "4"))
+TRANSCRIPT_CHARS = int(_e("HOLLIN_TRANSCRIPT_CHARS", "1200000"))  # verbatim history kept in a villager's context

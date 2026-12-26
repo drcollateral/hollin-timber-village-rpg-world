@@ -1,0 +1,8 @@
+.venv/
+.env
+.embed/
+__pycache__/
+.pytest_cache/
+world-*.db
+*.building
+*.db-journal

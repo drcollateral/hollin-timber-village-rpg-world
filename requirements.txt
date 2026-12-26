@@ -1,0 +1,10 @@
+anthropic>=2.25,<3
+fastapi>=0.115
+uvicorn>=0.32
+websockets>=13
+pydantic>=2.9,<3
+networkx>=3.3
+sqlite-vec>=0.1.6
+onnxruntime>=1.20
+tokenizers>=1.0,<2
+numpy>=1.26

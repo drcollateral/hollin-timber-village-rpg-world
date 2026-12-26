@@ -1,0 +1,107 @@
+"""Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
+import json
+
+from . import rules, sim
+from .db import asleep
+
+
+def qty(it):
+    n = it["qty"]
+    return it["name"] if n == 1 else f"{it['name']} (x{n:g})"
+
+
+def items_at(world, place):
+    return world.all("SELECT * FROM items WHERE holder_type='place' AND holder_id=? AND hidden=0 AND qty>0 ORDER BY id", place)
+
+
+def carried(world, slot=None):
+    q = "SELECT * FROM items WHERE holder_type='player' AND qty>0"
+    return world.all(q + (" AND slot=?" if slot else "") + " ORDER BY id", *([slot] if slot else []))
+
+
+def npc_items(world, nid, visible_only=True):
+    rows = world.all("SELECT * FROM items WHERE holder_type='npc' AND holder_id=? AND qty>0 ORDER BY id", nid)
+    return [r for r in rows if not visible_only or (r["slot"] != "pack" and not r["hidden"])]
+
+
+def body_words(me):
+    out = []
+    for key, marks in (("hunger", ((88, "weak with hunger"), (60, "hungry"), (40, "could eat"))), ("fatigue", ((93, "exhausted"), (72, "tired"), (50, "a little tired"))),
+                       ("cold", ((85, "dangerously cold"), (45, "chilled through"), (20, "cold")))):
+        for lim, word in marks:
+            if me.get(key, 0) >= lim:
+                out.append(word)
+                break
+    return out
+
+
+def exits(world, place=None):
+    """Every way out the player can see, with the name they would use for it."""
+    place = place or world.here
+    out = []
+    for l in world.all("SELECT * FROM links WHERE (a=? OR b=?) ORDER BY id", place, place):
+        if not l["known"] and l["hidden_dc"]:
+            continue
+        fwd = l["a"] == place
+        other = world.place(l["b"] if fwd else l["a"])
+        name = other["name"] if other["known"] else (l["label_ab"] if fwd else l["label_ba"])
+        out.append(dict(id=f"e{l['id']}", to=other["id"], name=name, known=other["known"], minutes=l["minutes"], kind=l["kind"]))
+    return out
+
+
+def scene(world, viewer="player"):
+    """viewer: 'player' for narrator and referee, or a villager id. Only what that viewer could perceive."""
+    me, p, now, w = world.me, world.place(world.here), world.minute, world.get("weather")
+    L = [f"Time: {rules.stamp(world, now)}{' (rest day)' if rules.is_rest(now) else ''}. Light: {rules.light(world, now)}.",
+         f"Place: {p['name']} ({'indoors' if p['indoor'] else 'outdoors'}). {p['description']}",
+         f"Weather: {rules.weather_words(world, now, w)}."]
+    hz = sim.hazard_here(world, p["id"])
+    if hz and not hz[3]:
+        L.append(f"On the ground: {hz[1]['sight'][str(hz[2])]}")
+    hands = [f"{qty(i)} in {i['slot']}" for i in carried(world) if "hand" in i["slot"]]
+    worn = [qty(i) for i in carried(world, "worn")] + [f"{qty(i)} at the belt" for i in carried(world, "belt")]
+    L.append(f"{me['name']} (the player): hands: {', '.join(hands) or 'empty'}; wearing {', '.join(worn) or 'nothing of note'}.")
+    if viewer == "player":
+        L.append(f"  in the bag: {', '.join(qty(i) for i in carried(world, 'pack')) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me)) or 'well enough'}.")
+    v = world.npc(viewer) if viewer != "player" else None
+    for n in world.present(awake=False):
+        who = "You" if n["id"] == viewer else (sim.label(n) if v is None else n["name"])
+        its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
+        L.append(f"{who}: {n['doing']}. Has: {', '.join(its) or 'nothing in hand'}.")
+    here = items_at(world, p["id"])
+    if here:
+        L.append("Things here: " + "; ".join(qty(i) + (f" [{world.npc(i['owner'])['name']}'s]" if i["owner"] and world.npc(i["owner"]) and (v or world.npc(i["owner"])["known_name"]) else "") for i in here) + ".")
+    return "\n".join(L)
+
+
+def referee_view(world):
+    """Everything the player can name, with ids. Nothing the player has not seen."""
+    me, here = world.me, world.here
+    J = json.loads
+    L = ["[SCENE MANIFEST]", scene(world), "", "[PEOPLE HERE]"]
+    for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
+        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}")
+    L.append("\n[THINGS WITHIN REACH]")
+    for i in carried(world):
+        L.append(f"i{i['id']} = {qty(i)}, player's {i['slot']} {J(i['tags'])}")
+    for i in items_at(world, here):
+        L.append(f"i{i['id']} = {qty(i)}, here ({i['kind']}) {J(i['tags'])}")
+    L.append("\n[WAYS OUT]")
+    L += [f"{e['id']} = {e['name']} ({e['kind']}, about {e['minutes']} min)" for e in exits(world)]
+    L.append("\n[OTHER PLACES THE PLAYER KNOWS]")
+    L.append("; ".join(f"{p['id']} = {p['name']}" for p in world.all("SELECT id,name FROM places WHERE known=1 AND id<>?", here)))
+    L.append("\n[FOR SALE HERE]")
+    for p in world.all("SELECT * FROM prices WHERE place=? AND stock>0", here):
+        L.append(f"p:{p['id']} = {p['name']}, {rules.money(p['pence'])}")
+    for o in world.all("SELECT o.* FROM offers o JOIN npcs n ON n.id=o.npc_id WHERE o.open=1 AND n.place=?", here):
+        L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['pence'])}")
+    L.append("\n[WORK]\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop")
+    L += [f"j{j['id']} = unfinished {j['name']}, {j['done']:g} of {j['hours']:g} hours, at {world.place(j['place'])['name']}" for j in world.all("SELECT * FROM projects WHERE status='open'")]
+    L += [f"r:{r['id']} = make {r['name']} ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})" for r in world.all("SELECT * FROM recipes WHERE known=1")]
+    tags = sorted({t for i in carried(world) + items_at(world, here) for t in J(i["tags"])})
+    L.append(f"tool and material tags within reach: {tags}")
+    L.append(f"\n[SKILLS] {me['skills']}")
+    recent = world.all("SELECT speaker,kind,text FROM lines WHERE visible=1 ORDER BY id DESC LIMIT 14")[::-1]
+    L.append("\n[JUST BEFORE]")
+    L += [f"{r['speaker'] or r['kind']}: {r['text']}" for r in recent]
+    return "\n".join(L)

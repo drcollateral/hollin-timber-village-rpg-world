@@ -1,0 +1,232 @@
+"""Runs one turn from typed words to committed world state. A turn either happens completely or not at all."""
+import asyncio
+import re
+
+from . import actions, config, prompts, rules, sim, social, vectors, view
+from .actions import record
+from .db import asleep
+from .llm import Declined, TurnError
+from .schemas import Chronicle, Reaction, Ruling
+
+
+class Director:
+    def __init__(self, world, llm):
+        self.w, self.llm = world, llm
+
+    async def turn(self, text, emit):
+        w = self.w
+        if w.get("dead"):
+            raise TurnError("This story has ended. You can step back with: python play.py rewind")
+        w.begin()
+        try:
+            committed = await self._turn(text.strip()[:4000], emit)
+            self.llm.drain(w)
+            w.commit() if committed else w.rollback()
+            return committed
+        except BaseException:
+            w.rollback()
+            raise
+
+    async def _turn(self, text, emit):
+        w, start = self.w, self.w.minute
+        w.set("turn", w.turn + 1)
+        w.set("long_gap", 0)
+        try:
+            ruling = await self.llm.ask(Ruling, config.REFEREE_MODEL, *prompts.referee_messages(w, text), effort=config.REFEREE_EFFORT)
+        except Declined:
+            raise TurnError("Claude declined to handle that. Try putting it another way.")
+        if not ruling.acts:
+            await emit("aside", text=ruling.aside or "Nothing comes of that.")
+            return False
+
+        c = actions.Ctx(w)
+        record(w, text, w.me["name"], "you", 1, witnesses=[])
+        if ruling.aside:
+            await emit("aside", text=ruling.aside)
+        for act in ruling.acts[:8]:
+            actions.perform(w, act, c)
+            if c.seen.cut:
+                break
+        for r in c.rolls:
+            record(w, r, "", "roll", 1, witnesses=[])
+            await emit("roll", text=r)
+        for n in c.addressed:  # people do not wander off in the middle of being spoken to
+            w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + 15, n)
+
+        visible = [f"{w.me['name']} (typed): {text}"]
+        folk = [] if c.seen.dead or c.seen.cut == "rescued" else w.present()
+        react = asyncio.create_task(self._react(folk, c.addressed)) if folk else None
+        try:
+            if c.facts or c.seen.lines or not folk:
+                await self._narrate(text, c, emit, visible)
+            if react:
+                await self._scene(await react, folk, emit, visible, c)
+        finally:
+            if react and not react.done():
+                react.cancel()
+
+        if not c.seen.dead:
+            if w.minute - start >= 240:
+                await emit("busy", text="Elsewhere, the day goes on.")
+                await self._offscreen(start, w.minute)
+            self._names_and_places(visible)
+            await emit("state", state=view.state(w))
+            await emit("open")
+            await self._chronicle(visible, [sim.label(n) for n in folk])
+        return True
+
+    # ------------------------------------------------------------ narration
+    async def _narrate(self, text, c, emit, visible):
+        w = self.w
+        await emit("narration_start")
+        out = ""
+        try:
+            async for t in self.llm.speak(config.NARRATOR_MODEL, *prompts.narrator_messages(w, c.facts, c.seen.lines, text), effort="low"):
+                out += t
+                await emit("delta", text=t)
+        except Declined:
+            out = ""
+        if not out.strip():  # the bare facts will always do
+            out = " ".join(c.facts + c.seen.lines) or "Nothing happens."
+            await emit("replace", text=out)
+        if c.seen.dead:
+            out += "\n\n" + c.seen.dead
+            await emit("delta", text="\n\n" + c.seen.dead)
+        await emit("end")
+        record(w, out.strip(), "", "narration", 1, witnesses=[])
+        visible.append(out.strip())
+
+    # ------------------------------------------------------------ people
+    async def _react(self, folk, addressed):
+        """Everyone present reacts privately, at the same time, each in their own context."""
+        async def one(n):
+            system, msgs = prompts.npc_messages(self.w, n, prompts.react_ask(self.w, n, addressed))
+            try:
+                return n["id"], await self.llm.ask(Reaction, config.NPC_MODEL, system, msgs, effort=config.NPC_EFFORT)
+            except Declined:
+                return n["id"], None
+        return dict(await asyncio.gather(*(one(n) for n in folk)))
+
+    async def _scene(self, reactions, folk, emit, visible, c):
+        w, by_id, spoken = self.w, {n["id"]: n for n in folk}, []
+        addressed = list(c.addressed)
+        for round_ in range(max(1, config.ROUNDS)):
+            queue = []
+            for nid, r in reactions.items():
+                if r is None:
+                    continue
+                n = by_id[nid]
+                w.x("INSERT INTO inner_life(npc_id,turn,minute,text) VALUES(?,?,?,?)", nid, w.turn, w.minute, r.thought)
+                if round_ == 0 and r.regard and (c.spoke or c.did):
+                    social.shift(w, nid, "player", .5 * max(-1, min(1, r.regard)))
+                talks = r.stance in ("speak", "interrupt") and (nid in addressed or r.urge >= 5)
+                if talks:
+                    queue.append((r.urge + (6 if nid in addressed else 0) + (3 if r.stance == "interrupt" else 0) + by_id[nid]["talk"] / 10, nid))
+                elif r.stance in ("gesture", "leave") and r.manner.strip():
+                    await self._deed_line(n, r.manner.strip(), emit, visible)
+                if r.stance == "leave" and nid not in addressed:
+                    p = w.place(w.here)
+                    out = n["home"] if n["home"] != w.here else "yard"
+                    if p["kind"] == "village":
+                        w.x("UPDATE npcs SET place=?, doing='keeping out of the way', held_until=? WHERE id=?", out, w.minute + 40, nid)
+                if not talks and r.deed != "none":
+                    line, _ = actions.deed(w, n, r)
+                    if line:
+                        await self._deed_line(n, line, emit, visible)
+            queue.sort(reverse=True)
+            answered = []
+            for _, nid in queue[:config.MAX_SPEAKERS]:
+                line, note = actions.deed(w, by_id[nid], reactions[nid])
+                if line:
+                    await self._deed_line(by_id[nid], line, emit, visible)
+                await self._voice(by_id[nid], reactions[nid], note, bool(spoken), emit, visible)
+                spoken.append(nid)
+                answered.append(reactions[nid].addressing.strip().lower())
+            if queue:
+                sim.advance(w, min(6, 1 + len(queue)), "idle", seen=c.seen)
+            # another round only if somebody spoke to a villager who has not yet answered
+            named = [n for n in folk if w.npc(n["id"])["place"] == w.here and n["id"] not in spoken
+                     and any(a and a not in ("player", "room") and (a in n["name"].lower() or n["name"].lower() in a) for a in answered)]
+            if not named:
+                break
+            addressed = [n["id"] for n in named]
+            reactions = await self._react([w.npc(n) for n in addressed], addressed)
+        for s in [s for s in c.seen.lines if s.endswith((" leaves.", " comes in.", " comes along."))]:
+            if not any(s in v for v in visible) and not c.facts:
+                await self._deed_line(None, s, emit, visible)
+
+    async def _deed_line(self, n, text, emit, visible):
+        name = sim.label(n) if n else ""
+        if n and not n["known_name"]:
+            text = text.replace(n["name"], name).replace(n["name"].split()[0], name)
+        record(self.w, text, "", "act", 1)
+        visible.append(text)
+        await emit("deed", text=text)
+
+    async def _voice(self, n, reaction, note, last, emit, visible):
+        w = self.w
+        system, msgs = prompts.npc_messages(w, n, prompts.speak_ask(w, n, reaction, note, last))
+        await emit("voice_start", name=sim.label(n))
+        out = ""
+        try:
+            async for t in self.llm.speak(config.NPC_MODEL, system, msgs, effort=config.NPC_EFFORT):
+                out += t
+                await emit("delta", text=t)
+        except Declined:
+            out = ""
+        out = out.strip()
+        if not out:
+            out = "says nothing."
+            await emit("replace", text=out)
+        await emit("end")
+        record(w, out, n["name"], "voice", 0)
+        # the player's copy carries the name the player knows
+        record(w, out, sim.label(n), "voice_seen", 1, witnesses=[])
+        visible.append(f"{sim.label(n)}: {out}")
+
+    # ------------------------------------------------------------ bookkeeping
+    def _names_and_places(self, visible):
+        """Names and subjects open up in the journal when they are actually spoken or read."""
+        w, text = self.w, "\n".join(visible[1:]).lower()
+        for n in w.all("SELECT id,name FROM npcs WHERE known_name=0"):
+            if re.search(rf"\b{re.escape(n['name'].split()[0].lower())}\b", text):
+                w.x("UPDATE npcs SET known_name=1 WHERE id=?", n["id"])
+        import json
+        for e in w.all("SELECT entry_id,keywords FROM lore WHERE discovered_by_player=0 AND hollin_common_knowledge<>''"):
+            if re.search(rf"\b{re.escape(json.loads(e['keywords'])[0].lower())}\b", text):
+                w.x("UPDATE lore SET discovered_by_player=1 WHERE entry_id=?", e["entry_id"])
+
+    async def _chronicle(self, visible, present):
+        """The notebook writer is shown only what the player was shown, so it cannot leak."""
+        w = self.w
+        try:
+            ch = await self.llm.ask(Chronicle, config.REFEREE_MODEL, *prompts.chronicle_messages(w, visible, present, w.all("SELECT title,body FROM journal ORDER BY id DESC LIMIT 60")), effort="low")
+        except (Declined, TurnError):
+            return  # a missing note is not worth losing a turn over
+        for tab in ("people", "places", "prices", "timber", "hearsay"):
+            for n in getattr(ch, tab)[:4]:
+                if n.title.strip() and n.note.strip() and not w.val("SELECT 1 FROM journal WHERE lower(title)=lower(?) AND body=?", n.title.strip(), n.note.strip()):
+                    w.x("INSERT INTO journal(tab,title,body,minute) VALUES(?,?,?,?)", tab, n.title.strip(), n.note.strip(), w.minute)
+        folk = [n["id"] for n in w.present() if n["is_local"]]
+        if folk:
+            for t in ch.talk[:2]:
+                social.add_fact(w, t, 0, folk)
+
+    async def _offscreen(self, start, end):
+        """Private conversations between villagers while the player slept, worked or walked. Heard by those two and no one else."""
+        w = self.w
+        pairs = social.tense_pairs(w, sim.groups_between(w, start, end), config.OFFSCREEN_PAIRS)
+        # one conversation after another: each writes to the record, and the next may involve someone who remembers it
+        for (a, b), place, minute in pairs:
+            now = f"{rules.stamp(w, minute)}, {w.place(place)['name']}."
+            for i in range(config.OFFSCREEN_LINES):
+                n, other = (w.npc(a), w.npc(b)) if i % 2 == 0 else (w.npc(b), w.npc(a))
+                system, msgs = prompts.npc_messages(w, n, prompts.offscreen_ask(w, n, other, sim.scheduled(n, minute)[1], i == 0), place=now)
+                out = ""
+                try:
+                    async for t in self.llm.speak(config.NPC_MODEL, system, msgs, effort="low"):
+                        out += t
+                except (Declined, TurnError):
+                    break
+                if out.strip():
+                    record(w, out.strip(), n["name"], "voice", 0, place=place, minute=minute, witnesses=[a, b])

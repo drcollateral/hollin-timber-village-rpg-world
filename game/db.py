@@ -1,6 +1,8 @@
 """SQLite storage. All hidden truth lives here and is read only by the engine."""
+import hashlib
 import json
 import sqlite3
+from pathlib import Path
 
 SCHEMA = """
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
@@ -44,6 +46,10 @@ class World:
     def __init__(self, path):
         self.con = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.con.row_factory = sqlite3.Row
+        # The memory search index sits beside the world and out of the saves: it is large, and can always be made again from the text.
+        self.con.execute("ATTACH ? AS idx", (":memory:" if str(path) == ":memory:" else str(Path(path).with_suffix(".index")),))
+        self.con.execute("CREATE TABLE IF NOT EXISTS idx.vectors(k TEXT PRIMARY KEY, embedding BLOB) WITHOUT ROWID")
+        self.con.create_function("textkey", 1, lambda t: hashlib.sha256((t or "").encode()).hexdigest()[:24], deterministic=True)
         self.has_vec = False
         try:
             import sqlite_vec

@@ -129,7 +129,7 @@ class Director:
                     out = n["home"] if n["home"] != w.here else "yard"
                     if p["kind"] == "village":
                         w.x("UPDATE npcs SET place=?, doing='keeping out of the way', held_until=? WHERE id=?", out, w.minute + 40, nid)
-                if not talks and r.deed != "none":
+                if not talks and r.deed not in ("none", "tell_of_someone"):
                     line, _ = actions.deed(w, n, r)
                     if line:
                         await self._deed_line(n, line, emit, visible)

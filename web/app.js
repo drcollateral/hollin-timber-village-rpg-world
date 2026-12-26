@@ -4,7 +4,7 @@ let ws, state = null, live = null, busy = false, tab = "people", scale = "villag
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const near = () => story.scrollHeight - story.scrollTop - story.clientHeight < 160;
 function put(node) { const n = near(); story.append(node); if (n) story.scrollTop = story.scrollHeight; return node; }
-function voice(name, text = "") { const d = el("div", "voice"); d.append(el("b", "", name), el("span", "", text)); return d; }
+function voice(name, text = "") { const d = el("div", "voice"); d.append(el("b", "", name), el("span", "", text.replaceAll("*", ""))); return d; }
 
 function drawLog(rows) {
   story.replaceChildren();
@@ -23,8 +23,8 @@ const on = {
   begin_turn(m) { story.querySelector(".empty")?.remove(); put(el("div", "you", m.text)); setBusy(true); story.scrollTop = story.scrollHeight; },
   narration_start() { quiet(); live = put(el("div", "narration wait")); },
   voice_start(m) { quiet(); const v = put(voice(m.name)); live = v.lastChild; live.classList.add("wait"); },
-  delta(m) { if (!live) return; const n = near(); live.textContent += m.text; if (n) story.scrollTop = story.scrollHeight; },
-  replace(m) { if (live) live.textContent = m.text; },
+  delta(m) { if (!live) return; const n = near(); live.textContent += m.text.replaceAll("*", ""); if (n) story.scrollTop = story.scrollHeight; },
+  replace(m) { if (live) live.textContent = m.text.replaceAll("*", ""); },
   end() { live?.classList.remove("wait"); live = null; if (busy) setBusy(true); },
   deed(m) { quiet(); put(el("div", "deed", m.text)); setBusy(true); },
   roll(m) { quiet(); put(el("div", "roll", m.text)); setBusy(true); },
@@ -55,6 +55,7 @@ function draw(s) {
     ...list("On you", [...s.belt.map(x => [x, "belt"]), ...s.bag.map(x => [x, "bag"]), ...s.worn.map(x => [x, "worn"])]),
     ...list("Purse", [[s.me.coin], ...(s.me.owed ? [[s.me.owed, "owed by the shop"]] : [])]),
     ...list("You are", s.me.body.map(b => [b])),
+    ...list("Skills", s.skills.map(k => [k.name[0].toUpperCase() + k.name.slice(1), `${k.level}, ${k.word}`, k.done])),
     ...list("Things here", s.here.map(x => [x])),
     ...list("Ways out", s.ways.map(w => [w.name, span(w.minutes)])),
     ...list("Asked of Claude", s.calls ? [[`${s.calls} replies`, "on your plan"]] : []));

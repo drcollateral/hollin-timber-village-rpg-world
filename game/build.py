@@ -5,7 +5,6 @@ import zlib
 
 from . import config, sim, social
 from .db import SCHEMA, World
-from .vectors import embed
 
 J = json.dumps
 
@@ -37,7 +36,7 @@ def _fill(w, s, seed_value):
     w.set("weather", dict(cloud=1, blow=2, wind=1, rain=0, offset=0, dry_hours=60))
     w.set("almanac", s["almanac"]); w.set("begun", False)
     w.set("player", dict(name="Clev", pronouns="they/them", coin=c["coin"], hunger=35, fatigue=8, cold=0, exposure=0, stage=-1, fog_mod=0,
-                         skills=dict(woodwork=3, timber=2, woodcraft=1, labour=1, notice=1, footing=0)))
+                         skills=dict(woodwork=2, timber=1, woodcraft=1, labour=1, notice=1, footing=0)))
     for p in s["places"]:
         w.x("INSERT INTO places VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", p["id"], p["name"], p["kind"], p["x"], p["y"], p["vx"], p["vy"], p["known"],
             int(bool(p["known"])), p["indoor"], J(p["tags"]), p["desc"], J(p["details"]))
@@ -61,8 +60,8 @@ def _fill(w, s, seed_value):
             hidden = 1 if i["hidden"] or i["slot"] == "home" else 0
             w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,rest_type,rest_id,rest_slot,owner,material,notes,hidden) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 i["name"], "tool", "[]", ht, hid, sl, ht, hid, sl, n["id"], i["material"], i["notes"], hidden)
-        for v, m in zip(embed(n["memories"]), n["memories"]):
-            w.x("INSERT INTO memories(npc_id,minute,kind,text,embedding) VALUES(?,0,'past',?,?)", n["id"], m, v.tobytes())
+        for m in n["memories"]:
+            w.x("INSERT INTO memories(npc_id,minute,kind,text) VALUES(?,0,'past',?)", n["id"], m)
     for i in s["items"]:
         owner = "odrun" if i["holder_id"] == "shop" else "player" if i["holder_type"] == "player" or i["holder_id"] == "loft" else ""
         w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,notes,hidden) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
@@ -85,6 +84,7 @@ def _fill(w, s, seed_value):
     for text, sens, holders in s["facts"]:
         social.add_fact(w, text, sens, holders)
     sim.plan_day(w, 0)
+    sim.week(w)
     sim.move_people(w, None)
     w.commit()
     w.con.execute("VACUUM")

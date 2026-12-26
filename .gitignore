@@ -6,3 +6,6 @@ __pycache__/
 world-*.db
 *.building
 *.db-journal
+*.index
+*.index-wal
+*.index-shm

@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import rules, social, vectors
+from . import people, rules, social, vectors
 from .db import asleep
 
 STEP = 10  # minutes
@@ -273,6 +273,29 @@ def body(world, minutes, seen, activity):
         _collapse(world, seen)
 
 
+def _shop_wood(world):
+    return world.all("SELECT * FROM items WHERE kind='material' AND owner='odrun' AND holder_type='place' AND holder_id='shop'")
+
+
+def week(world):
+    """People earn, shelves fill and the shop's timber is replaced, a part each week, towards how things stood at the start."""
+    base = world.get("base")
+    if not base:
+        return world.set("base", dict(coin={n["id"]: max(24, n["coin"]) for n in world.all("SELECT id,coin FROM npcs")}, stock={p["id"]: p["stock"] for p in world.all("SELECT id,stock FROM prices")},
+                                      wood=[{k: i[k] for k in ("name", "tags", "material", "notes", "qty")} for i in _shop_wood(world)]))
+    for n, c in base["coin"].items():
+        world.x("UPDATE npcs SET coin=MIN(?,coin+?) WHERE id=? AND coin<?", c, c / 3, n, c)
+    for p, s in base["stock"].items():
+        world.x("UPDATE prices SET stock=MIN(?,stock+?) WHERE id=? AND stock<?", s, max(1, s // 3), p, s)
+    have = {i["name"]: i for i in _shop_wood(world)}
+    for b in base["wood"]:
+        more = max(1, round(b["qty"] / 3))
+        if b["name"] in have:
+            world.x("UPDATE items SET qty=MIN(?,qty+?) WHERE id=? AND qty<?", b["qty"], more, have[b["name"]]["id"], b["qty"])
+        else:
+            world.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,notes,qty) VALUES(?,'material',?,'place','shop','','odrun',?,?,?)", b["name"], b["tags"], b["material"], b["notes"], more)
+
+
 def pay_wages(world, seen):
     """The shop squares up on the evening before rest day."""
     now, due = world.minute, world.get("wages_due", 0)
@@ -294,6 +317,9 @@ def _step(world, minutes, seen, activity, resting):
         social.gossip_hour(world)
     if rules.day(new) != rules.day(old):
         plan_day(world, rules.day(new))
+        people.depart(world)
+        if rules.day(new) % 7 == 0 or not world.get("base"):
+            week(world)
     tick_hazards(world, minutes)
     move_people(world, seen)
     run_events(world, seen)

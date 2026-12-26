@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
-               "eat", "work", "wait", "sleep", "attempt", "hold_flame_low", "gesture"]
+               "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture"]
 
 
 class Act(BaseModel):
@@ -22,6 +22,7 @@ class Act(BaseModel):
     hours: float = Field(description="for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
     materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash")
     tools: list[str] = Field(description="for new work with no recipe: tool tags needed, from the list given")
+    careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 
 
@@ -30,16 +31,29 @@ class Ruling(BaseModel):
     aside: str = Field(description="a brief plain note to the player if part of this cannot be done or is unclear; otherwise empty")
 
 
+class Someone(BaseModel):
+    name: str = Field(description="what they are called, if you know; otherwise empty")
+    pronouns: Literal["she/her", "he/him", "they/them"]
+    age: int
+    trade: str = Field(description="what they are, in a few words, e.g. 'a wheelwright' or 'a drover's widow'")
+    about: str = Field(description="addressed to them as 'You ...': two or three plain sentences on who they are and what they care about, need or want just now")
+    place: str = Field(description="where they are, exactly as listed")
+    days: int = Field(description="how many more days they will be there; 0 if they live there")
+    purse: float = Field(description="what coin such a person honestly has to spend, in pence. A labourer has 10 to 30")
+    can_teach: str = Field(description="one wooden thing they really know how to make and might show somebody, e.g. 'cart wheel'; empty for most people")
+
+
 class Reaction(BaseModel):
     thought: str = Field(description="your private thought, in your own voice, one to three sentences. Nobody ever hears it")
     stance: Literal["interrupt", "speak", "gesture", "stay_quiet", "leave"]
     urge: int = Field(description="0 to 10: how much you want to speak right now")
     addressing: str = Field(description="who you would speak to: 'player', a name, or 'room'")
     manner: str = Field(description="for gesture or leave: what others see you do, third person present, one short sentence starting with your name. Otherwise empty")
-    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach"]
+    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone"]
     deed_ref: str = Field(description="id of the item, goods or recipe involved; empty if none")
     deed_to: str = Field(description="'player' or a name; empty if none")
     deed_pence: float
+    someone: Someone | None = Field(default=None, description="only for tell_of_someone; otherwise null")
     regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. Almost always 0")
 
 

@@ -98,6 +98,9 @@ def referee_view(world):
     L.append("\n[WORK]\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop")
     L += [f"j{j['id']} = unfinished {j['name']}, {j['done']:g} of {j['hours']:g} hours, at {world.place(j['place'])['name']}" for j in world.all("SELECT * FROM projects WHERE status='open'")]
     L += [f"r:{r['id']} = make {r['name']} ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})" for r in world.all("SELECT * FROM recipes WHERE known=1")]
+    for r in world.all("SELECT * FROM recipes WHERE known=0"):  # only what the player has begun on or been promised; never that a method exists
+        if r["id"] in world.get("learning", {}) or r["id"] in world.get("lessons", {}):
+            L.append(f"r:{r['id']} = make {r['name']}, which the player does not properly know how to do yet ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})")
     tags = sorted({t for i in carried(world) + items_at(world, here) for t in J(i["tags"])})
     L.append(f"tool and material tags within reach: {tags}")
     L.append(f"\n[SKILLS] {me['skills']}")

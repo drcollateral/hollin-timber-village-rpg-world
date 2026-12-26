@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import manifest, rules, sim, social, vectors
+from . import craft, manifest, people, rules, sim, social, vectors
 from .db import asleep
 
 J = json.loads
@@ -21,11 +21,12 @@ class Ctx:
     def fact(self, s):
         self.facts.append(s)
 
-    def roll(self, stream, skill, dc, what):
+    def roll(self, stream, skill, dc, what, extra=0, verdict=True):
         me = self.w.me
-        bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0)
+        bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) + extra
         r = rules.roll(self.w, stream, bonus, dc)
-        self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}: {'done' if r['ok'] else 'not done'}")
+        self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
+        craft.tried(self.w, skill, dc, self)
         return r
 
     def line(self, text, speaker="", kind="act", quiet_to=None):
@@ -40,8 +41,9 @@ class Ctx:
 def record(w, text, speaker, kind, visible, quiet_to=None, place=None, minute=None, witnesses=None):
     """Write one line of the world's record, and who perceived it."""
     place, minute = place or w.here, w.minute if minute is None else minute
-    emb = vectors.embed([text])[0].tobytes() if kind in ("speech", "voice", "act") else None
-    lid = w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible,embedding) VALUES(?,?,?,?,?,?,?,?)", w.turn, minute, place, speaker, kind, text, visible, emb).lastrowid
+    lid = w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible) VALUES(?,?,?,?,?,?,?)", w.turn, minute, place, speaker, kind, text, visible).lastrowid
+    if kind in ("speech", "voice", "act"):
+        vectors.index(w, [text])
     for n in witnesses if witnesses is not None else [n["id"] for n in w.present(place)]:
         version = None
         if quiet_to and n not in quiet_to:
@@ -232,6 +234,7 @@ def _details(w, c, extra):
 def do_look(w, a, c):
     it = item(w, a.target)
     if it:
+        craft.look_over(w, it, c)
         c.fact(f"Looking at the {it['name']}: {it['material'] or 'nothing special'}; {('condition ' + ('sound' if it['cond'] > 70 else 'worn' if it['cond'] > 35 else 'poor'))}. {it['notes']}")
         c.pass_time(2)
         return
@@ -485,6 +488,8 @@ def do_work(w, a, c):
         c.pass_time(minutes, "work")
         done = c.minutes - before
         r = c.roll("shopwork", "woodwork", 10, "The shop's work")
+        craft.dull(w, done / 60)
+        craft.bench_hours(w, done / 60, 10, c)
         w.set("wages_due", round(w.get("wages_due", 0) + 4 * done / 480, 2))
         c.fact(f"You do {done / 60:.1f} hours of ordinary shop work at the bench. It goes {'very well' if r['margin'] >= 5 else 'well enough' if r['ok'] else 'badly, with a piece spoiled and done again'}.")
         return
@@ -505,57 +510,61 @@ def do_work(w, a, c):
     if rules.light(w, w.minute) == "dark" and "light" not in reach_tags(w):
         c.fact("It is too dark to work without a light.")
         return
-    before = c.minutes
-    left = (j["hours"] - j["done"]) * 60
-    c.pass_time(int(min(minutes, max(10, left * 2))) if left < minutes else minutes, "work")
-    spent = (c.minutes - before) / 60
+    rec = w.one("SELECT * FROM recipes WHERE id=?", j["recipe"])
+    guide = None if rec["known"] else craft.teacher(w, rec)
+    if guide:  # they stay by you while they are showing you
+        w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + minutes, guide["id"])
+        c.addressed.append(guide["id"])
+    j["dc"] = rec["dc"] if rec["known"] or guide else rec["dc_unknown"]
+    was, start, pace = craft.before(w), c.minutes, 1.25 if a.careful else 1
     r = c.roll("craft", "woodwork", j["dc"], j["name"].capitalize())
-    gain, q = spent, 0
-    if r["margin"] >= 5:
-        gain, q = spent * 1.25, 1
-    elif not r["ok"]:
-        gain, q = spent * .5, -1
+    speed, q = (1.25, 1) if r["margin"] >= 5 else (1, 0) if r["ok"] else (.5, -1)
+    c.pass_time(int(max(10, min(minutes, (j["hours"] - j["done"]) * 60 * pace / speed + 1))), "work")
+    spent = (c.minutes - start) / 60
+    gain = spent * speed
     if r["margin"] <= -8:
         gain, q = -j["done"] * .5, -2
         c.fact(f"Something goes wrong with the {j['name']}: a split, and half of what was done has to be done again.")
-    done = max(0, min(j["hours"], j["done"] + gain))
-    w.x("UPDATE projects SET done=?,quality=quality+? WHERE id=?", round(done, 2), q, j["id"])
+    craft.worked(w, j["id"], spent, was, a.careful)
+    craft.bench_hours(w, spent, j["dc"], c)
+    craft.study(w, rec, spent * (1 if guide else .35 if r["ok"] else .2), c)
+    done = max(0, min(j["hours"], j["done"] + gain / pace))
+    j["quality"] += q
+    w.x("UPDATE projects SET done=?,quality=? WHERE id=?", round(done, 2), j["quality"], j["id"])
     if done >= j["hours"] - .05:
-        quality = j["quality"] + q
-        word = "fine" if quality >= 2 else "good" if quality == 1 else "sound" if quality == 0 else "rough" if quality > -3 else "poor"
+        t = craft.finish(w, j, rec, j["quality"], c)
+        name = craft.named(t, j["output"])
         w.x("UPDATE projects SET status='done' WHERE id=?", j["id"])
-        iid = make_item(w, j["output"], "made", [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{word} work, by {w.me['name']}", 100 + 10 * quality)
+        iid = make_item(w, name, "made", [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
+        w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j))})
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid))
-        c.fact(f"The {j['output']} is finished. It is {word} work." + (" It was made from the shop's stock, so it is the shop's." if j["owner"] == "odrun" else ""))
+        c.fact(f"The {j['output']} is finished. It is {craft.TIERS[t]} work." + (" It was made from the shop's stock, so it is the shop's." if j["owner"] == "odrun" else ""))
+        c.line(f"{w.me['name']} finishes the {j['output']}. Anyone can see it is {craft.TIERS[t]} work.")
+        craft.renown(w, name, t)
         if j["owner"] == "odrun":
-            w.set("wages_due", round(w.get("wages_due", 0) + 4 * j["hours"] / 8, 2))
+            w.set("wages_due", round(w.get("wages_due", 0) + 4 * j["hours"] / 8 * craft.WAGE[t], 2))
     else:
+        c.line(f"{spent:.1f} hours have gone by since then, with {w.me['name']} working at the {j['name']} the whole while. It is about {round(10 * done / j['hours']) * 10}% done and {'going well' if r['margin'] >= 5 else 'coming along' if r['ok'] else 'going badly'}.")
         c.fact(f"You put {spent:.1f} hours into the {j['name']}. It is {'going well' if r['margin'] >= 5 else 'coming along' if r['ok'] else 'fighting you'}; about {max(.5, round((j['hours'] - done) * 2) / 2):g} hours remain.")
+    if not rec["known"]:
+        c.fact(f"{sim.label(guide)} shows you as you go. You are" if guide else "You are working it out for yourself, and are") 
+        c.facts[-1] += f" {'nowhere near' if craft.grasp(w, rec) < .25 else 'some way towards' if craft.grasp(w, rec) < .6 else 'close to'} knowing how this is properly made."
 
 
 def _start(w, a, c):
-    rec = w.one("SELECT * FROM recipes WHERE id=?", a.target.removeprefix("r:")) if a.target.startswith("r:") else None
-    if not rec and a.detail:  # a described thing that matches a method the player has not been taught
-        rec = w.one("SELECT * FROM recipes WHERE lower(name)=? OR lower(output)=?", a.detail.lower(), a.detail.lower())
-    if rec:
-        name, hours, mats, tools, out = rec["name"], rec["hours"], J(rec["materials"]), J(rec["tools"]), rec["output"]
-        dc = rec["dc"] if rec["known"] else rec["dc_unknown"]
-        rid = rec["id"]
-    else:
-        if not a.detail:
-            c.fact("It is not clear what you mean to make.")
-            return None
-        name = out = a.detail
-        hours, tools = max(.5, min(80, a.hours or 4)), [t for t in a.tools if t]
-        mats, rid = {m: 1 for m in a.materials if m}, None
-        dc = rules.DIFFICULTY[a.difficulty]
+    rec = craft.method(w, a.target, a.detail, a)
+    if not rec:
+        c.fact("It is not clear what you mean to make.")
+        return None
+    name, tools = rec["name"], J(rec["tools"])
     lack = [t for t in tools if t not in reach_tags(w)]
     if lack:
         c.fact(f"You have not the tools for a {name} here: nothing to {', '.join(lack)} with.")
         return None
     picked, owner = [], "player"
-    for tag, n in mats.items():
+    for tag, n in J(rec["materials"]).items():
         have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made") and tag in J(i["tags"]) and i["name"] != "larch baulk"]
+        have.sort(key=lambda i: (i["kind"] == "made", i["owner"] != "player"))  # your own wood first, and never a finished thing while there is wood
         if sum(i["qty"] for i in have) < n:
             c.fact(f"You need {n:g} {tag} for a {name}, and there is not enough here.")
             return None
@@ -565,14 +574,29 @@ def _start(w, a, c):
             n -= use
             if n <= 0:
                 break
+    craft.keep(w, rec)
     for i, use in picked:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", use, i["id"])
         if i["owner"] == "odrun":
             owner = "odrun"
-    jid = w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES(?,?,?,?,?,?,?,?,?)", name, rid, hours, dc, json.dumps(tools), out, next(iter(mats), ""), w.here, owner).lastrowid
+    jid = w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES(?,?,?,?,?,?,?,?,?)", name, rec["id"], rec["hours"], rec["dc"], rec["tools"], rec["output"],
+              next(iter(J(rec["materials"])), ""), w.here, owner).lastrowid
     using = ", ".join(f"{u:g} {i['name']}" for i, u in picked) or "what is to hand"
-    c.fact(f"You start on a {name}, using {using}.")
+    c.fact(f"You start on a {name}, using {using}." + ("" if rec["known"] or craft.teacher(w, rec) else " You have never been shown how, and are guessing."))
+    if picked:
+        craft.choose_wood(w, jid, a.careful, c)
     return w.one("SELECT * FROM projects WHERE id=?", jid)
+
+
+def do_sharpen(w, a, c):
+    if w.here not in ("shop", "smithy"):
+        c.fact("There is no stone here to sharpen on. There is one in the woodshop and one at the smithy.")
+    elif not reach_tags(w) & craft.EDGED:
+        c.fact("There is nothing here with an edge to sharpen.")
+    elif w.get("edge", 40) < 95:  # one go at the stone does every tool within reach
+        c.pass_time(max(20, min(a.minutes, 60)), "work")
+        w.set("edge", 100)
+        c.fact("You put a keen edge on the tools. It will last about five hours of work.")
 
 
 def do_wait(w, a, c):
@@ -702,9 +726,20 @@ def deed(w, npc, r):
             w.x("UPDATE npcs SET coin=coin-? WHERE id=?", price, npc["id"])
             w.set("for_sale", None)
             return f"{name} takes the {it['name']} and pays you {rules.money(price)}.", f"You have bought the {it['name']} for {rules.money(price)}."
-    if r.deed == "teach":
+    if r.deed == "teach" and to_player:
         rec = w.one("SELECT * FROM recipes WHERE id=? AND known=0", r.deed_ref.removeprefix("r:"))
-        if rec and npc["id"] in J(rec["teachers"]) and to_player:
-            w.x("UPDATE recipes SET known=1 WHERE id=?", rec["id"])
-            return f"{name} shows you how it is done. You know now how to make a {rec['name']}.", f"You are showing {me['name']} how to make a {rec['name']}: {rec['note']}."
+        skill = w.get("skilled", {}).get(npc["id"], "")
+        if rec and craft.can_teach(w, npc, rec):
+            if not craft.ready(w, rec):
+                return "", f"{me['name']}'s hands are not ready for a {rec['name']}, and you both know it. Do not write that you teach it. You may say what they should practise first."
+            key, what, note = rec["id"], rec["name"], rec["note"]
+        elif skill and not rec:
+            key, what, note = f"thing:{skill}", skill, ""
+        else:
+            return "", "That is not something you can teach."
+        w.set("lessons", {**w.get("lessons", {}), key: npc["id"]})
+        return (f"{name} is willing to show you how to make a {what}. You will learn it by making one with {name} beside you.",
+                f"You have agreed to show {me['name']} how to make a {what}, by standing over them while they make one. Nothing is made yet. {note}")
+    if r.deed == "tell_of_someone" and r.someone:
+        return "", people.told_of(w, npc, r.someone)
     return "", "What you meant to do with your hands was not possible just now, so do not write that you did it."

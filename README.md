@@ -25,9 +25,22 @@ Type what you do or say in your own words. Things to know:
 - Sleeping, working or travelling moves everyone else's day on too.
 - The Journal fills in from what you see and hear.
 
+## Making things
+
+You start as a beginner who can make a few simple things. Everything past that is earned.
+
+- **Quality.** If you finish a piece, you get the piece. One roll at the finish says how good it is: crude, poor, plain, good, fine, masterwork or perfect.
+- **Six things count in your favour:** choice wood, keen edges, daylight, being rested, fed and warm, taking your time, and having made at least five of them before.
+- **Masterwork** needs a master (woodwork 8) and a very good roll. **Perfect** needs a master, a natural 20 (both dice showing ten) and all six of those at once.
+- **Skills grow with use.** Going from beginner to master at woodwork takes around 500 hours at the bench. You learn faster beside Odrun, and from work that stretches you.
+- **Not knowing how.** You can try to make anything. Without being shown, it is harder, never comes out better than plain (good, on a natural 20), and takes many tries to work out. Or find someone who knows, who is willing, and who thinks your hands are ready, and make one with them beside you.
+- **Selling.** Quality is a fact, but worth is up to the buyer. A perfect spoon is still a spoon to most people. Nothing in the rules decides who wants what: ask around. If somebody honestly knows of a person elsewhere, that person is really there. If they were only talking, nobody is.
+
+The Craft page of the Journal lists what you can make and what you are part way to learning.
+
 ## Saves
 
-Every turn is a git commit. Stop the game (Ctrl+C) first, then:
+Every turn is a git commit. The search index (`world.index`) is left out because the game can rebuild it. Stop the game (Ctrl+C) first, then:
 
     python play.py rewind      list saved turns
     python play.py rewind 3    go back three turns

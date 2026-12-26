@@ -5,9 +5,9 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 """
 import json
 
-from . import llm, manifest, rules, sim
+from . import craft, llm, manifest, rules, sim
 
-TABS = [("people", "People"), ("places", "Places"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge")]
+TABS = [("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge")]
 
 
 def cap(s):
@@ -28,7 +28,7 @@ def state(w):
         here=[manifest.qty(i) for i in manifest.items_at(w, w.here)],
         ways=[dict(name=e["name"], minutes=e["minutes"]) for e in manifest.exits(w)],
         work=[dict(name=j["name"], done=round(100 * j["done"] / j["hours"]), left=round(j["hours"] - j["done"], 1)) for j in w.all("SELECT name,done,hours FROM projects WHERE status='open'")],
-        journal=journal(w), map=map_(w))
+        skills=craft.skills(w), journal=journal(w), map=map_(w))
 
 
 def journal(w):
@@ -48,6 +48,12 @@ def journal(w):
     out["prices"] = seen_prices + out["prices"]
     for e in w.all("SELECT category,title,hollin_common_knowledge AS text FROM lore WHERE discovered_by_player=1 AND hollin_common_knowledge<>'' ORDER BY category,entry_id"):
         out["known"].append(dict(title=e["title"], sub=e["category"], body=e["text"], notes=[]))
+    made, half = w.get("made", {}), w.get("learning", {})
+    for r in w.all("SELECT * FROM recipes ORDER BY hours, name"):
+        if r["known"] or r["id"] in half or r["id"] in w.get("lessons", {}):  # never that a method exists which the player has not begun on
+            who = w.npc(w.get("lessons", {}).get(r["id"], ""))
+            out["craft"].append(dict(title=cap(r["name"]), sub=f"about {r['hours']:g} hour{'' if r['hours'] == 1 else 's'}; {', '.join(f'{n:g} {m}' for m, n in json.loads(r['materials']).items()) or 'whatever is to hand'}",
+                                     body="" if r["known"] else f"You do not properly know how to make this yet: {round(100 * craft.grasp(w, r))}% of the way.", notes=[*([f"{who['name']} has agreed to show you."] if who and not r["known"] else []), *([f"You have made {made[r['output']]}."] if r["output"] in made else [])]))
     return [dict(id=k, name=label, entries=out[k]) for k, label in TABS]
 
 

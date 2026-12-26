@@ -5,7 +5,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 """
 import json
 
-from . import actions, config, manifest, rules, sim, social, vectors
+from . import actions, config, craft, manifest, people, rules, sim, social, vectors
 from .llm import block
 
 J = json.loads
@@ -148,16 +148,28 @@ def scene_for(world, npc):
 
 def react_ask(world, npc, addressed):
     goods = "; ".join(f"{r} = {l}" for r, l in actions.goods_of(world, npc)) or "nothing"
-    teach = [r for r in world.all("SELECT * FROM recipes WHERE known=0") if npc["id"] in J(r["teachers"])]
+    teach = [r for r in world.all("SELECT * FROM recipes WHERE known=0") if craft.can_teach(world, npc, r) and world.get("lessons", {}).get(r["id"]) != npc["id"]]
+    ripe, green = [r for r in teach if craft.ready(world, r)], [r for r in teach if not craft.ready(world, r)]
     sale = world.get("for_sale") or {}
     it = world.one("SELECT * FROM items WHERE id=?", sale["item"]) if sale and sale.get("npc") == npc["id"] else None
     L = ["[INNER REACTION] Before anyone speaks: what goes on in you at this? This is private.",
          "You were spoken to directly." if npc["id"] in addressed else "Nobody spoke to you directly. Most of the time a person in your place would go on with what they were doing and say nothing; urge 0 to 3 is normal. Speak only if it touches something you care about, or you simply would.",
          f"You are: {npc['doing']}. Purse: {rules.money(npc['coin'])}. Things you could hand over or sell from here: {goods}."]
-    if teach:
-        L.append("You could teach, if you chose to and were asked: " + "; ".join(f"r:{r['id']} = {r['name']}" for r in teach) + ".")
+    if ripe:
+        L.append("You could teach, if you were asked and chose to: " + "; ".join(f"r:{r['id']} = {r['name']}" for r in ripe) + ". It means hours of your own time standing over them, so agree only if you would really give it. You may want something for it, or want to see better work from them first.")
+    if green:
+        L.append("You know how to make these too, but their hands are not good enough yet to be worth showing: " + "; ".join(r["name"] for r in green) + ". If asked, tell them so in your own way.")
+    skill = world.get("skilled", {}).get(npc["id"])
+    if skill and not any(craft.same(skill, r) for r in world.all("SELECT * FROM recipes")):
+        L.append(f"You know how to make this and could teach it, if you were asked and chose to: {skill}. It means hours of your own time.")
+    if npc["id"] in addressed:
+        L.append("If you are asked who might want a thing, or who could teach or help with one, think who you have really met: on the road, at market, in your trade, among kin, in the years before you came here. Such a person is rare, and often nobody comes to mind and you say so. "
+                 "But if your own life makes it likely that you know of a particular somebody elsewhere, use tell_of_someone, and that person then really exists. They must be ordinary and believable, with a reason of their own, "
+                 "and they may well turn out not to want it or not to pay. This is the one case where you may add to your own past somebody you have not been told of here. If you are guessing, boasting or lying, do not use it: just talk. Do not name anybody you have not told of this way or did not already know. "
+                 f"Where they could be: {', '.join(p['name'] for p in people.places(world))}.")
     if it:
-        L.append(f"You have been offered the {it['name']} ({it['notes'] or it['material']}){' for ' + rules.money(sale['pence']) if sale.get('pence') else ', no price named'}. To accept, use buy_item with that price. To haggle, just say so.")
+        worth = craft.seen_as(world, it)
+        L.append(f"You have been offered the {it['name']} ({it['notes'] or it['material']}){' for ' + rules.money(sale['pence']) if sale.get('pence') else ', no price named'}. {worth}To accept, use buy_item with that price. To haggle, just say so.")
     L.append("Use a deed only if you would really do it now. Otherwise 'none'.")
     return "\n".join(L)
 
@@ -203,7 +215,9 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - Spoken words go in a say act, word for word where the player gave words. If they only described what they say ("ask Odrun about ash"), write a short plain line in first person that does that and adds nothing.
 - Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.
 - An ordinary easy thing just happens: use the plain verb. Use attempt, with an honest difficulty, only when it could fail and failing would matter. Convincing or deceiving people is never an attempt; the people themselves decide.
-- work: use an existing project id, a recipe id, 'shop' for ordinary shop work, or leave target empty and describe a new thing in detail, hours, materials and tools. Judge hours honestly for one competent person.
+- work: use an existing project id, a recipe id, 'shop' for ordinary shop work, or leave target empty and describe a new thing in detail, hours, materials and tools. 'detail' is only the plain name of the thing, such as stool. Judge hours and difficulty honestly for one competent person who knows how. Never refuse a making because the player has not been taught it: let them try, and the engine will see to how it goes.
+- Wanting to learn or be shown how is a say act to the person asked. The learning itself is then work on that thing with them there.
+- sharpen: putting an edge on tools. One act does all of them. Leave it out unless the player says it.
 - search is a slow deliberate look for what is hidden, twenty minutes or more. look is a glance or a closer look at one thing.
 - hold_flame_low is for holding a lit candle or lamp down near the ground.
 - Doing nothing, listening or letting others talk is wait, five to ten minutes unless they say longer.

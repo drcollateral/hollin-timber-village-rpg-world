@@ -63,16 +63,27 @@ class Embedder:
 embed = Embedder()
 
 
+def index(world, texts):
+    """Make sure each text can be searched for."""
+    keys = {world.val("SELECT textkey(?)", t): t for t in texts if t}
+    new = [(k, t) for k, t in keys.items() if not world.val("SELECT 1 FROM idx.vectors WHERE k=?", k)]
+    if new:
+        for (k, _), v in zip(new, embed([t for _, t in new])):
+            world.x("INSERT OR IGNORE INTO idx.vectors VALUES(?,?)", k, v.tobytes())
+
+
 def remember(world, npc_id, text, kind, minute=None):
-    world.x("INSERT INTO memories(npc_id,minute,kind,text,embedding) VALUES(?,?,?,?,?)",
-            npc_id, world.minute if minute is None else minute, kind, text, embed([text])[0].tobytes())
+    world.x("INSERT INTO memories(npc_id,minute,kind,text) VALUES(?,?,?,?)", npc_id, world.minute if minute is None else minute, kind, text)
+    index(world, [text])
 
 
 def _nearest(world, sql, args, q, k):
-    """Rows of `sql` (which must select an embedding column) ordered by cosine distance to q."""
+    """Rows of `sql` (which must select a `source` column, the text that was indexed) ordered by cosine distance to q."""
+    index(world, [r["source"] for r in world.all(f"SELECT DISTINCT source FROM ({sql}) WHERE textkey(source) NOT IN (SELECT k FROM idx.vectors)", *args)])
+    joined = f"SELECT s.*, v.embedding FROM ({sql}) s JOIN idx.vectors v ON v.k=textkey(s.source)"
     if world.has_vec:
-        return world.all(f"SELECT *, vec_distance_cosine(embedding, ?) AS dist FROM ({sql}) ORDER BY dist LIMIT {int(k)}", q.tobytes(), *args)
-    rows = world.all(sql, *args)
+        return world.all(f"SELECT text, minute, kind, vec_distance_cosine(embedding, ?) AS dist FROM ({joined}) ORDER BY dist LIMIT {int(k)}", q.tobytes(), *args)
+    rows = world.all(joined, *args)
     for r in rows:
         r["dist"] = 1 - float(np.dot(np.frombuffer(r["embedding"], np.float32), q))
     return sorted(rows, key=lambda r: r["dist"])[:k]
@@ -90,10 +101,10 @@ def recall(world, npc_id, query, before_line, k=6):
     if not query.strip():
         return []
     q, qw = embed([query])[0], words(query)
-    rows = _nearest(world, "SELECT text, minute, kind, embedding FROM memories WHERE npc_id=?", (npc_id,), q, 24)
+    rows = _nearest(world, "SELECT text, minute, kind, text AS source FROM memories WHERE npc_id=?", (npc_id,), q, 24)
     if before_line:
-        rows += _nearest(world, "SELECT l.speaker||': '||COALESCE(w.version,l.text) AS text, l.minute, 'scene' AS kind, l.embedding "
-                         "FROM lines l JOIN witness w ON w.line_id=l.id WHERE w.npc_id=? AND l.id<? AND l.embedding IS NOT NULL", (npc_id, before_line), q, 24)
+        rows += _nearest(world, "SELECT l.speaker||': '||COALESCE(w.version,l.text) AS text, l.minute, 'scene' AS kind, l.text AS source "
+                         "FROM lines l JOIN witness w ON w.line_id=l.id WHERE w.npc_id=? AND l.id<? AND l.kind IN ('speech','voice','act')", (npc_id, before_line), q, 24)
     for r in rows:
         r["score"] = (1 - r["dist"]) + .12 * min(3, len(qw & words(r["text"])))
     rows = [r for r in sorted(rows, key=lambda r: -r["score"]) if r["score"] > .22]

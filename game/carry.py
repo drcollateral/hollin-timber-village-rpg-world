@@ -19,7 +19,8 @@ SIZES = {SMALL: "knife tinderbox bread heel loaf candle stub spoon whistle dart 
 SIZE = {x: n for n, words in SIZES.items() for x in words.split()}
 LONG = {"spear", "bow", "longbow", "staff", "pole", "blowpipe", "pike", "pitchfork", "javelin", "axe", "scythe", "rake", "spade", "shovel"}  # one of these can be slung on the back
 TIMBER = {"larch", "ash", "alder", "sycamore", "pear"}
-HEAVY = re.compile(r"\b(iron|steel|stone|lead|clay|water|flour|grain|meal|coal|oak|larch|ash|carcass)\b")
+HEAVY = re.compile(r"\b(iron|steel|stone|lead|clay|water|flour|grain|meal|coal|carcass)\b")
+TIMBERS = re.compile(r"\b(oak|larch|ash)\b")  # heavy as a plank or a pole in the rough; a bow or a stick made of it is not
 LIGHT = re.compile(r"\b(wool|linen|canvas|straw|wicker|feather|hemp|bark|paper|basket)\b")
 POCKETS, BELT, SLINGS = 4, 3, 2
 
@@ -63,7 +64,7 @@ def bulk(it, n=None):
 
 def weight(it):
     what = f"{it['name']} {it['material'] or ''}".lower() + (" carcass" if it["kind"] == "carcass" else "")
-    return bulk(it) * (2 if HEAVY.search(what) else .5 if LIGHT.search(what) else 1)
+    return bulk(it) * (2 if HEAVY.search(what) or it["kind"] == "material" and TIMBERS.search(what) else .5 if LIGHT.search(what) else 1)
 
 
 # ------------------------------------------------------------ what the player has on them
@@ -73,6 +74,24 @@ def on(w):
 
 def within(w, iid):
     return w.all("SELECT * FROM items WHERE inside=? AND qty>0 ORDER BY id", iid)
+
+
+def all_within(w, iid):
+    """What is in it, and what is in that, all the way down."""
+    out = within(w, iid)
+    for i in out:
+        out.extend(within(w, i["id"]))
+    return out
+
+
+def seen_into(w, b):
+    """Whether the player knows what is in it. Having a thing in hand is not the same as having opened it."""
+    return b["id"] in w.get("opened", [])
+
+
+def shut(w):
+    """The ids of the containers the player has not looked into."""
+    return {b["id"] for b in w.all("SELECT * FROM items b WHERE EXISTS(SELECT 1 FROM items i WHERE i.inside=b.id AND i.qty>0)") if not seen_into(w, b)}
 
 
 def left_in(w, box):
@@ -130,7 +149,7 @@ def too_much(w, it, n=None):
     """Whether it is more than one person can lift on top of the rest."""
     if it["holder_type"] == "player":
         return False
-    inner = sum(weight(i) for i in within(w, it["id"]))
+    inner = sum(weight(i) for i in all_within(w, it["id"]))
     return load(w) + weight({**it, "qty": n or it["qty"]}) + inner > 2.6 * strength(w)
 
 
@@ -159,6 +178,9 @@ def arrange(w):
         if slung(b) and b["slot"] in ("pack", "", None) and sum(slung(x) and x["slot"] == "worn" for x in on(w)) < SLINGS:
             w.x("UPDATE items SET slot='worn' WHERE id=?", b["id"])
     for i in pocket(w):
+        if noun(i) in LONG and not any(x["slot"] == "back" for x in on(w)):
+            w.x("UPDATE items SET slot='back' WHERE id=?", i["id"])
+            continue
         box = room_for(w, i)
         if box:
             w.x("UPDATE items SET inside=? WHERE id=?", box, i["id"])
@@ -203,7 +225,7 @@ def many(it):
 
 def stowed(w):
     """What is put away, by what it is in."""
-    out = [f"in the {b['name']}: {', '.join(many(i) for i in within(w, b['id']))}" for b in on(w) if space(b) and within(w, b["id"])]
+    out = [f"in the {b['name']}: {', '.join(many(i) for i in within(w, b['id']))}" for b in on(w) if space(b) and seen_into(w, b) and within(w, b["id"])]
     loose = pocket(w)
     return out + ([f"in the pockets: {', '.join(many(i) for i in loose)}"] if loose else [])
 
@@ -232,7 +254,9 @@ def ledger(w):
     add("On the back", "", [i for i in mine if i["slot"] == "back"])
     add("Worn", "", [i for i in mine if i["slot"] == "worn"])
     for b in mine:
-        if space(b):
+        if space(b) and not seen_into(w, b) and b["id"] in shut(w):
+            out.append(dict(title=f"In the {b['name']}", sub="", body="You have not looked in it.", notes=[]))
+        elif space(b):
             out.append(dict(title=f"In the {b['name']}", sub=fullness(w, b), body="", notes=[line(i) for i in within(w, b["id"])]))
     add("In the pockets", "", pocket(w))
     out.append(dict(title="The load", sub=(words(w) or ["easily carried"])[0], body=f"Purse: {rules.money(w.me['coin'])}.", notes=[]))

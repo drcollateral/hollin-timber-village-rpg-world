@@ -166,3 +166,41 @@ def test_one_taken_off_a_stack_is_the_one_put_away(bare, play):
         actions.perform(bare, Act(verb=verb, target=f"i{stubs}", to=to, quantity=1, minutes=0, copper=0, speech="", quiet=False, skill="none", difficulty="easy", detail="", hours=0, materials=[], tools=[], careful=False, outward=""), c)
     assert get(bare, stubs)["qty"] == 1 and get(bare, stubs)["holder_type"] == "place"
     assert [i["name"] for i in carry.within(bare, bag)] == ["candle stub"] and not any("hand" in i["slot"] for i in carry.on(bare))
+
+
+def test_what_is_in_a_thing_never_opened_is_not_told_by_carrying_it(bare):
+    w = bare
+    box = thing(w, "small box", "container")
+    ring = thing(w, "brass ring")
+    w.x("UPDATE items SET inside=? WHERE id=?", box, ring)
+    act(w, "take", f"i{box}")
+    told = lambda: json.dumps([carry.ledger(w), carry.stowed(w), view.state(w)["bag"], manifest.scene(w), manifest.referee_view(w)])
+    assert "brass ring" not in told() and "You have not looked in it." in told()
+    assert get(w, ring)["holder_type"] == "player"  # it came along all the same
+    assert "brass ring" in act(w, "look", f"i{box}") and "brass ring" in told()
+
+
+def test_a_sack_in_a_chest_weighs_what_is_in_the_sack(bare):
+    w = bare
+    chest, sack, lumps = thing(w, "oak chest", "container"), thing(w, "sack", "container"), thing(w, "iron lump", "tool", n=12)
+    w.x("UPDATE items SET inside=? WHERE id=?", chest, sack)
+    w.x("UPDATE items SET inside=? WHERE id=?", sack, lumps)
+    assert "cannot lift" in act(w, "take", f"i{chest}")
+
+
+@pytest.mark.parametrize("verb", ["take", "hold", "stow"])
+def test_a_thing_of_nobodys_is_yours_however_you_pick_it_up(bare, verb):
+    cup = thing(bare, "tin cup")
+    bare.x("UPDATE items SET owner='' WHERE id=?", cup)
+    act(bare, verb, f"i{cup}")
+    assert get(bare, cup)["owner"] == "player"
+
+
+def test_nobody_starts_a_life_weighed_down_or_with_a_bow_in_a_pocket(world):
+    from game import lives
+    for trade in lives.TRADES:
+        world.x("DELETE FROM items WHERE holder_type='player'")
+        world.set("dead", True)
+        lives.begin(world, "Ann", "she/her", trade, world.here)
+        assert carry.burden(world) == 0, trade
+        assert all(carry.size(i) == carry.SMALL for i in carry.pocket(world)), trade

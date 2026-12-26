@@ -24,7 +24,8 @@ def lying(world, place, inside=True):
 
 def carried(world, slot=None):
     q = "SELECT * FROM items WHERE holder_type='player' AND qty>0"
-    return world.all(q + (" AND slot=?" if slot else "") + " ORDER BY id", *([slot] if slot else []))
+    rows, shut = world.all(q + (" AND slot=?" if slot else "") + " ORDER BY id", *([slot] if slot else [])), carry.shut(world)
+    return [i for i in rows if i["inside"] not in shut]  # not what is in a thing the player has never opened
 
 
 def npc_items(world, nid, visible_only=True):

@@ -71,6 +71,10 @@ def item(w, ref):
 def move_item(w, it, holder_type, holder_id, slot, n=None, inside=0):
     """Move some or all of a stack, with whatever is in it. Returns the id of the moved item."""
     craft.quality(w, it)  # settled before it changes hands, so that it stays the same afterwards
+    if holder_type == "player" and not it["owner"]:  # nobody's until now
+        it = {**it, "owner": "player"}
+    if inside:  # to put a thing in is to see what is there
+        carry.open_up(w, inside)
     n = min(n or it["qty"], it["qty"])
     if n < it["qty"]:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
@@ -78,7 +82,7 @@ def move_item(w, it, holder_type, holder_id, slot, n=None, inside=0):
                   it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"], inside).lastrowid
         gear.copy(w, it["id"], new)
         return new
-    w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0,inside=? WHERE id=?", holder_type, holder_id, slot, inside, it["id"])
+    w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0,owner=?,inside=? WHERE id=?", holder_type, holder_id, slot, it["owner"], inside, it["id"])
     carry.settle(w)
     return it["id"]
 
@@ -326,8 +330,6 @@ def do_take(w, a, c):
                f"The {it['name']} takes both hands, and yours are not free." if carry.size(it) == carry.HUGE else f"Your hands are full and there is nowhere to put it; the {it['name']} stays where it is.")
         return
     c.became[a.target] = f"i{got}"
-    if not it["owner"]:  # nobody's until now
-        w.x("UPDATE items SET owner='player' WHERE id=?", got)
     o = owner_name(w, it)
     c.fact(f"You have the {it['name']}." + (f" It belongs to {o}." if o else ""))
     c.pass_time(1)

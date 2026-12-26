@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import carry, craft, gear, harm, manifest, people, rules, sim, social, vectors, wild
+from . import carry, craft, gear, harm, looks, manifest, people, rules, sim, social, vectors, wild
 from .db import asleep
 
 J = json.loads
@@ -45,6 +45,8 @@ def record(w, text, speaker, kind, visible, quiet_to=None, place=None, minute=No
     if kind in ("speech", "voice", "act"):
         vectors.index(w, [text])
     for n in witnesses if witnesses is not None else [n["id"] for n in w.present(place)]:
+        if w.grown_only and not looks.grown(w.npc(n)):
+            continue
         version = None
         if quiet_to and n not in quiet_to:
             version = f"({speaker} says something under their breath to {' and '.join(w.npc(q)['name'] if w.npc(q) else w.me['name'] for q in quiet_to)}. You can't make it out.)"
@@ -147,6 +149,20 @@ def do_say(w, a, c):
     quiet = [who["id"]] if a.quiet and who else None
     c.line(f"\"{text}\"" + (f" (to {who['name']})" if who else ""), me, "speech", quiet)
     c.pass_time(max(1, len(text) // 400 + 1))
+
+
+def do_wash(w, a, c):
+    p = w.place(w.here)
+    if not p["indoor"] and not re.search(r"\bwell\b", p["name"].lower()) and not re.search(r"\b(beck|pump|pond|river|stream|ford|trough|lake|pool)\b", f"{p['name']} {p['description']}".lower()):
+        c.fact("There is no water here to wash in.")
+        return
+    c.pass_time(max(15, min(a.minutes or 20, 60)))
+    me = w.me
+    me["grime"], me["dust"] = 0, 0
+    if not p["indoor"]:
+        me["cold"] = min(100, me.get("cold", 0) + 10)
+    w.set("player", me)
+    c.fact("You wash, face and hands and the rest, and shake the dust out of your clothes." + ("" if p["indoor"] else " The water is cold."))
 
 
 def do_gesture(w, a, c):
@@ -499,6 +515,10 @@ def do_buy(w, a, c):
         if not o or seller["place"] != w.here:
             c.fact("That offer is not open.")
             return
+        if looks.wronged(w, seller["id"]):
+            c.addressed.append(seller["id"])
+            c.fact(f"{sim.label(seller)} will not sell to you.")
+            return
         if me["coin"] < o["copper"]:
             c.fact(f"It would cost {rules.money(o['copper'])}. You have {rules.money(me['coin'])}.")
             return
@@ -520,6 +540,9 @@ def do_buy(w, a, c):
             if not d or d["place"] != w.here or asleep(d):
                 c.fact(f"{sim.label(seller)} is not here to sell it to you.")
                 return
+        if looks.wronged(w, seller["id"]):
+            c.fact(f"{sim.label(seller)} will not have you sold to.")
+            return
         if p["stock"] < n:
             c.fact(f"There {'is only ' + str(p['stock']) if p['stock'] else 'are none'} left.")
             return
@@ -902,6 +925,13 @@ def deed(w, npc, r, c=None):
             w.set("foe", dict(npc=npc["id"], turn=w.turn, kill=r.deed == "strike_to_kill"))
         said = harm.strike(w, npc["id"], "player" if to_player else other["id"], it, r.deed == "strike_to_kill", c)
         return " ".join(said), "You have just done this: " + " ".join(said)
+    if r.deed in ("show_self", "ask_to_bed"):
+        other = None if to_player else person(w, r.deed_to)
+        if not to_player and not other:
+            return "", "They are not here."
+        return looks.come_forward(w, npc, r.deed, other)
+    if r.deed == "go_with":
+        return looks.go_with(w, npc, c)
     if r.deed == "tend_wound":
         who = "player" if to_player else (person(w, r.deed_to) or {}).get("id")
         if who and harm.load(w, who)["wounds"]:

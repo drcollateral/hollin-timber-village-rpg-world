@@ -106,6 +106,10 @@ def _tick(w, who, minutes, seen):
                         seen.add(f"The wound in your {x['where']} is hot and tight this morning, and it smells wrong.")
         if not any(x["bad"] for x in b["wounds"]):
             b["fever"] = max(0, b["fever"] - 20)
+        if me:  # the deep ones leave a mark
+            marks = [x["where"] for x in b["wounds"] if x["healed"] >= HEAL[x["depth"]] and x["depth"] >= 3 and x["where"] not in w.get("scars", [])]
+            if marks:
+                w.set("scars", w.get("scars", []) + marks)
         b["wounds"] = [x for x in b["wounds"] if x["healed"] < HEAL[x["depth"]]]
     if not me and lost and now - max(x["at"] for x in b["wounds"]) >= 15 and b["blood"] < FAINT:  # people see to themselves, or to each other
         for x in b["wounds"]:

@@ -52,7 +52,7 @@ class FakeClaude:
                     for f in ("copper", "hours", "quantity"):
                         if f in kw:
                             kw[f] = float(kw[f])
-                    for f in ("careful", "to_kill"):
+                    for f in ("careful", "to_kill", "quiet"):
                         if f in kw:
                             kw[f] = kw[f] == "1"
                     if "detail" in kw:

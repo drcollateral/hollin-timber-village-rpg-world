@@ -51,6 +51,8 @@ CREATE TABLE IF NOT EXISTS packet_rows(packet INT, tab TEXT, row_id INT);
 class World:
     """Thin helper around one SQLite connection."""
 
+    grown_only = False  # true during a turn that nobody under age may have any part in (looks.py)
+
     def __init__(self, path):
         self.con = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.con.row_factory = sqlite3.Row

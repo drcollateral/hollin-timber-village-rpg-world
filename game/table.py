@@ -26,7 +26,7 @@ J, D = json.loads, json.dumps
 NEAR = 960          # minutes of walking from trodden ground
 SETTLED = ("hamlet", "town", "village")
 TAGS = ("open", "forest", "high", "low", "water", "bog", "road", "dark", "rock")
-BANNED = re.compile(r"\bmagic|\bprophe[cs]|\bchosen one|\bdestin(y|ed)|\b(cast|casts|under) a spell|\bspells\b|\benchant|\b(a|the) curse\b|\bcursed\b|\bancient power|\bwizard|\bgoblin|\bel(f|ves)\b|\bokay\b|\"mm\b|\blittle do they know|\bwaiting to be found", re.I)
+BANNED = re.compile(r"\bsex(y|ual|ually)\b|\bseduc|\berotic|\bbrothel|\bwhore|\blust(ful|ed)?\b|\bmagic|\bprophe[cs]|\bchosen one|\bdestin(y|ed)|\b(cast|casts|under) a spell|\bspells\b|\benchant|\b(a|the) curse\b|\bcursed\b|\bancient power|\bwizard|\bgoblin|\bel(f|ves)\b|\bokay\b|\"mm\b|\blittle do they know|\bwaiting to be found", re.I)
 
 
 class Person(BaseModel):
@@ -149,7 +149,7 @@ class Objection(BaseModel):
     faults: list[str] = Field(description="each fault in one plain sentence; empty if approved")
 
 
-WORLD = """This is a grounded, pre-industrial country of timber, rough roads and small trades. No magic, no prophecy, no monsters, no chosen people. Things are heavy, wet, sharp, dear or cheap. People have work to do and most days nothing much happens.
+WORLD = """This is a grounded, pre-industrial country of timber, rough roads and small trades. No magic, no prophecy, no monsters, no chosen people. No sexual content, no flirting and no romance: people may simply be married, or not. Things are heavy, wet, sharp, dear or cheap. People have work to do and most days nothing much happens.
 
 You are adding to a part of it that the player has never seen, so that somebody is already living there when they come. Nobody here is waiting for a stranger. Nobody exists to be useful, to give out errands or to hint at a mystery. There may be things to find, but nobody says so.
 
@@ -162,7 +162,7 @@ NATURALIST = WORLD + """
 You are the Naturalist. Write beasts and plants for the kind of country you are given, for a game with hunting, wounds, bleeding, fever and poison in it. These are made-up country plants with made-up homely names and made-up effects, given only as a use and a power from 1 to 3. Never name a real poisonous plant, a real poison, or any way of preparing one. Most things growing in a wood are of no use, or of use only for a cut or a pot. Of four plants, one at most is a poison and one at least helps a wound or a fever; let one look a good deal like another that does something else. Beasts are ordinary animals of northern woods and moors that are not in the list already. Every encyclopedia entry is about one of them, tells what a country person could say, and leaves out what only a dangerous mistake would teach."""
 DOUBTER = WORLD + """
 
-You are the Doubter. You see a draft and what lies round it, and not why it was written so. Look for: contradiction with what is given; magic or neat coincidence; anyone who exists only to be useful, to give out work or to hint; two people who are the same person twice; names too like those in use; stock phrases and picturesque quaintness; anything a stranger could not in fact see that is given as seen; an encyclopedia entry that nothing shows; any explanation of 'the grey' or of anything listed as rumour. Small matters of taste are not faults. Approve what is sound."""
+You are the Doubter. You see a draft and what lies round it, and not why it was written so. Look for: contradiction with what is given; magic or neat coincidence; anything sexual, flirting or romantic; anyone who exists only to be useful, to give out work or to hint; two people who are the same person twice; names too like those in use; stock phrases and picturesque quaintness; anything a stranger could not in fact see that is given as seen; an encyclopedia entry that nothing shows; any explanation of 'the grey' or of anything listed as rumour. Small matters of taste are not faults. Approve what is sound."""
 
 
 # ------------------------------------------------------------ where packets are kept

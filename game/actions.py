@@ -1,5 +1,6 @@
 """Turns proposals into facts. If a rule here says no, it did not happen, whatever anybody writes about it."""
 import json
+import re
 
 import networkx as nx
 
@@ -382,6 +383,16 @@ def _deliver(w, name, kind, tags, material, c, qty=1):
         c.fact(f"Your hands are full, so the {name} is set down beside you.")
 
 
+def _on_sale(w, what):
+    """Something sold here, by id or by plain name: the referee cannot see a shop's ids until the player is standing in it."""
+    rows = w.all("SELECT * FROM prices WHERE place=?", w.here)
+    words = lambda s: {x.rstrip("s") for x in re.findall(r"[a-z]+", s.lower())} - {"a", "of", "the", "and", "pound", "quart", "sack", "score", "pint", "cup", "bowl", "pot", "pair", "half", "some"}
+    want = words(what)
+    exact = [r for r in rows if r["id"] == what]
+    close = [r for r in rows if want and want <= words(r["name"])]
+    return exact[0] if exact else close[0] if len(close) == 1 else None
+
+
 def do_buy(w, a, c):
     me, n = w.me, max(1, int(a.quantity))
     if a.target.startswith("o") and a.target[1:].isdigit():
@@ -400,7 +411,7 @@ def do_buy(w, a, c):
         label = o["label"]
         w.x("UPDATE offers SET open=0 WHERE id=?", o["id"])
     else:
-        p = w.one("SELECT * FROM prices WHERE id=? AND place=?", a.target.removeprefix("p:"), w.here)
+        p = _on_sale(w, a.target.removeprefix("p:"))
         seller = w.npc(p["seller"]) if p else None
         if not p:
             c.fact("That is not sold here.")

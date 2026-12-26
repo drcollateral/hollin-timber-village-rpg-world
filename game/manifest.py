@@ -60,12 +60,12 @@ def scene(world, viewer="player"):
         L.append(f"On the ground: {hz[1]['sight'][str(hz[2])]}")
     hands = [f"{qty(i)} in {i['slot']}" for i in carried(world) if "hand" in i["slot"]]
     worn = [qty(i) for i in carried(world, "worn")] + [f"{qty(i)} at the belt" for i in carried(world, "belt")]
-    L.append(f"{me['name']} (the player): hands: {', '.join(hands) or 'empty'}; wearing {', '.join(worn) or 'nothing of note'}.")
+    L.append(f"{me['name']} (the player, {me['pronouns']}): hands: {', '.join(hands) or 'empty'}; wearing {', '.join(worn) or 'nothing of note'}.")
     if viewer == "player":
         L.append(f"  in the bag: {', '.join(qty(i) for i in carried(world, 'pack')) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me)) or 'well enough'}.")
     v = world.npc(viewer) if viewer != "player" else None
     for n in world.present(awake=False):
-        who = "You" if n["id"] == viewer else (sim.label(n) if v is None else n["name"])
+        who = "You" if n["id"] == viewer else (sim.label(n) if v is None else n["name"]) + f" ({n['pronouns']})"
         its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
         L.append(f"{who}: {n['doing']}. Has: {', '.join(its) or 'nothing in hand'}.")
     here = items_at(world, p["id"])

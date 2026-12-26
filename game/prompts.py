@@ -30,9 +30,14 @@ def _roster(world):
     return "\n".join(L)
 
 
+def _prices(world):
+    rows = world.all("SELECT p.name, p.pence, n.name AS seller, l.name AS place FROM prices p JOIN npcs n ON n.id=p.seller JOIN places l ON l.id=p.place WHERE p.known=1 ORDER BY l.name, p.id")
+    return "[WHAT THINGS COST, AND THE ONE PLACE EACH IS SOLD. Everyone knows these]\n" + "\n".join(f"- {r['name']}: {rules.money(r['pence'])}, from {r['seller']} at {r['place']}" for r in rows)
+
+
 def common_block(world):
     lore = world.all("SELECT * FROM lore WHERE hollin_common_knowledge<>'' ORDER BY entry_id")
-    return SETTING + "\n\n" + _roster(world) + "\n\n[WHAT EVERYONE IN HOLLIN KNOWS OR BELIEVES. Some of it is wrong, and you do not know which]\n" \
+    return SETTING + "\n\n" + _roster(world) + "\n\n" + _prices(world) + "\n\n[WHAT EVERYONE IN HOLLIN KNOWS OR BELIEVES. Some of it is wrong, and you do not know which]\n" \
         + "\n".join(f"- {e['title']}: {e['hollin_common_knowledge']}" for e in lore)
 
 
@@ -90,7 +95,7 @@ def transcript(world, npc):
         chunks[-1]["text"] += (f"{r['speaker']}: " if r["speaker"] else "") + r["text"] + "\n"
     if key:
         chunks[-1]["text"] += _thought(thoughts.pop(key[0], None))
-    # Never summarised. When even a million-token window would overflow, the oldest scenes leave in large steps
+    # Never summarised. When the history grows past the limit in config.py, the oldest scenes leave in large steps
     # (so the cached prefix stays stable) and are still reachable word for word through recall().
     total, start = sum(len(c["text"]) for c in chunks), 0
     while total > config.TRANSCRIPT_CHARS and start < len(chunks) - 60:
@@ -177,7 +182,7 @@ You are given facts decided by the game's rules and a manifest of the scene. You
 - Every fact given must be true in what you write. Add only small sensory detail that follows directly from the manifest: weather, light, sound of work already named, the feel of a thing in hand. Do not add people, objects, clues, tracks, smells of anything unnamed, or anything that suggests there is something to discover.
 - Never write speech for anyone. Never write what another person thinks or means. People who are present may be mentioned only as doing what the manifest says.
 - Never decide what the player thinks, feels, wants, remembers or does next, beyond bodily facts you are given. Never end with a question or a suggestion.
-- Refer to people exactly as the manifest names them.
+- Refer to people exactly as the manifest names them, with the pronouns it gives in brackets. Never write the brackets.
 - Length follows weight: a small act gets one or two sentences; a new place or a long stretch of work gets a short paragraph, at most two. Never more than 130 words.
 - Plain, exact, unhurried. No purple prose, no stacked adjectives, no foreboding, no "as if" flourishes. Do not repeat a description the player has just read."""
 

@@ -131,3 +131,13 @@ def test_private_thoughts_stay_with_their_owner(world, play, llm):
         who = re.search(r"\[YOU ARE (\w+)", text)
         for t in re.findall(r"PRIVATE-THOUGHT-(\w+)", text):
             assert who and t.lower() == who[1].lower()
+
+
+def test_text_shared_by_all_villagers_holds_nobodys_secrets(world):
+    """The first block goes to every villager and passes through a temporary file, so it must be the same public text for all of them."""
+    firsts = {prompts.npc_messages(world, n, "x")[0][0]["text"] for n in world.all("SELECT * FROM npcs WHERE is_local=1")}
+    assert firsts == {prompts.common_block(world)}
+    for s in world.all("SELECT * FROM secrets"):
+        assert not any(isinstance(v, str) and len(v) > 25 and v in prompts.common_block(world) for v in s.values()), s["id"]
+    for e in world.all("SELECT entry_id, objective_truth FROM lore"):
+        assert e["objective_truth"] not in prompts.common_block(world), e["entry_id"]

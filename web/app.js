@@ -57,7 +57,7 @@ function draw(s) {
     ...list("You are", s.me.body.map(b => [b])),
     ...list("Things here", s.here.map(x => [x])),
     ...list("Ways out", s.ways.map(w => [w.name, span(w.minutes)])),
-    ...list("Claude so far", s.spent ? [[`about $${s.spent.toFixed(2)}`]] : []));
+    ...list("Asked of Claude", s.calls ? [[`${s.calls} replies`, "on your plan"]] : []));
   if ($("#journal").open) drawJournal(); if ($("#map").open) drawMap();
 }
 function drawJournal() {

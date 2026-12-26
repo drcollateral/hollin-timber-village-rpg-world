@@ -174,3 +174,24 @@ def test_semantic_memory(world):
     vectors.remember(world, "odrun", "You showed the apprentice how to bore a long straight tube through a stave.", "event")
     hits = [m["text"] for m in vectors.recall(world, "odrun", "hollowing out a blowpipe", 0, k=3)]
     assert any("long straight tube" in h for h in hits)
+
+
+def test_everyone_in_the_scene_comes_with_pronouns(world):
+    from game import manifest
+    world.x("UPDATE npcs SET place='alehouse' WHERE id IN (SELECT id FROM npcs LIMIT 6)")
+    world.set("place", "alehouse")
+    text = manifest.scene(world)
+    assert world.present(awake=False)
+    for n in world.present(awake=False):
+        assert f"({n['pronouns']}): {n['doing']}" in text
+
+
+def test_goods_can_be_asked_for_by_name(world):
+    from game import actions, prompts
+    world.set("place", "store")
+    assert actions._on_sale(world, "bacon")["pence"] == 5
+    assert actions._on_sale(world, "a sack of flour")["seller"] == "edda"
+    assert actions._on_sale(world, "candles") is None and actions._on_sale(world, "") is None
+    world.set("place", "garrick_house")
+    assert actions._on_sale(world, "candles")["pence"] == 7
+    assert "pound of tallow candles: 7d, from Nan Garrick" in prompts.common_block(world)

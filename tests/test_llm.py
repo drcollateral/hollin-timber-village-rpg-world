@@ -1,74 +1,157 @@
-"""The real client code against a mock API: request shape, parsing, streaming, refusals, and plain error messages."""
+"""The real client code against a stand-in `claude` program: what it is given, streaming, refusals, limits, and that nothing can be billed to a key."""
 import asyncio
 import json
+import os
+import sys
 
-import anthropic
-import httpx2
 import pytest
 
 from game import llm, schemas
 from conftest import act
 
-USAGE = dict(input_tokens=10, output_tokens=5, cache_creation_input_tokens=100, cache_read_input_tokens=900)
+pytestmark = pytest.mark.skipif(os.name == "nt", reason="the stand-in is a shell script")
+
+STUB = r'''#!{py}
+import json, os, sys, pathlib
+here = pathlib.Path(__file__).parent
+if sys.argv[1:3] == ["auth", "status"]:
+    print((here / "auth.json").read_text()); sys.exit()
+sent = json.loads(sys.stdin.readline())
+n = len(list(here.glob("call*")))
+(here / f"call{{n}}").write_text(json.dumps(dict(args=sys.argv[1:], sent=sent, env=dict(os.environ), cwd=os.getcwd(), files=os.listdir("."))))
+plan = json.loads((here / "plan.json").read_text())
+r = plan[min(n, len(plan) - 1)]
+if r.get("stderr"):
+    print(r["stderr"], file=sys.stderr); sys.exit(1)
+for t in r.get("say", []):
+    print(json.dumps(dict(type="stream_event", event=dict(type="content_block_delta", delta=dict(type="text_delta", text=t)))), flush=True)
+print(json.dumps(dict(type="result", is_error=r.get("status") is not None or r.get("bad", False), api_error_status=r.get("status"), stop_reason=r.get("stop", "end_turn"),
+      result=r.get("result", "".join(r.get("say", []))), usage=dict(input_tokens=10, cache_creation_input_tokens=100, cache_read_input_tokens=900, output_tokens=5))))
+'''
 
 
-def client(handler):
+@pytest.fixture
+def stub(tmp_path, monkeypatch):
+    f = tmp_path / "claude"
+    f.write_text(STUB.format(py=sys.executable))
+    f.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}{os.pathsep}{os.environ['PATH']}")
+
+    def plan(*replies, auth=None):
+        (tmp_path / "plan.json").write_text(json.dumps(replies))
+        (tmp_path / "auth.json").write_text(json.dumps(auth or dict(loggedIn=True, authMethod="claude.ai")))
+        return lambda i=0: json.loads((tmp_path / f"call{i}").read_text())
+    return plan
+
+
+USER = [{"role": "user", "content": "SECRET"}]
+
+
+def ask(schema=schemas.Chronicle):
     c = llm.Claude()
-    c.client = anthropic.AsyncAnthropic(api_key="test", max_retries=0, http_client=anthropic.DefaultAsyncHttpxClient(transport=httpx2.MockTransport(handler)))
-    return c
+    return asyncio.run(c.ask(schema, "m", [llm.block("s", True)], USER)), c
 
 
-def message(text, stop="end_turn"):
-    return dict(id="msg_1", type="message", role="assistant", model="claude-sonnet-5-6", content=[dict(type="text", text=text)] if text else [], stop_reason=stop, stop_sequence=None, usage=USAGE)
-
-
-def test_structured_answer():
-    seen = {}
+def test_structured_answer(stub):
     want = schemas.Ruling(acts=[act("say", speech="Morning.")], aside="")
-
-    def h(req):
-        seen.update(json.loads(req.content), beta=req.headers.get("anthropic-beta"))
-        return httpx2.Response(200, json=message(want.model_dump_json()))
-    c = client(h)
-    got = asyncio.run(c.ask(schemas.Ruling, "claude-sonnet-5-6", [llm.block("s", True)], [{"role": "user", "content": "x"}]))
-    assert got == want
-    fmt = seen["output_config"]["format"]
-    assert fmt["type"] == "json_schema" and seen["output_config"]["effort"] == "low"
-    assert seen["fallbacks"] == "default" and "server-side-fallback-2026-07-01" in seen["beta"]
-    assert "thinking" not in seen and "temperature" not in seen
-
-    def closed(s):
-        if isinstance(s, dict):
-            if s.get("type") == "object":
-                assert s["additionalProperties"] is False and set(s["required"]) == set(s["properties"])
-            assert not {"minimum", "maximum", "nullable"} & set(s)
-            [closed(v) for v in s.values()]
-        elif isinstance(s, list):
-            [closed(v) for v in s]
-    closed(fmt["schema"])
-    assert c.used == [("claude-sonnet-5-6", 10, 100, 900, 5)]
+    call = stub(dict(say=["```json\n", want.model_dump_json(), "\n```"]))
+    got, c = ask(schemas.Ruling)
+    assert got == want and c.used == [("m", 10, 100, 900, 5)]
+    seen = call()
+    assert "SECRET" not in " ".join(seen["args"]) and "SECRET" in json.dumps(seen["sent"])
+    a = seen["args"]
+    assert a[a.index("--tools") + 1] == "" and "--no-session-persistence" in a and "--safe-mode" in a
+    assert seen["files"] == [] and open(a[a.index("--system-prompt-file") + 1]).read().endswith("\n\ns")
 
 
-def test_streaming():
-    ev = [("message_start", dict(message={**message(""), "stop_reason": None})), ("content_block_start", dict(index=0, content_block=dict(type="text", text=""))),
-          ("content_block_delta", dict(index=0, delta=dict(type="text_delta", text="Cold "))), ("content_block_delta", dict(index=0, delta=dict(type="text_delta", text="morning."))),
-          ("content_block_stop", dict(index=0)), ("message_delta", dict(delta=dict(stop_reason="end_turn", stop_sequence=None), usage=dict(output_tokens=9))), ("message_stop", {})]
-    body = "".join(f"event: {t}\ndata: {json.dumps(dict(type=t, **d))}\n\n" for t, d in ev)
+def test_only_the_subscription_is_used(stub, monkeypatch):
+    for k in llm.BILLED:
+        monkeypatch.setenv(k, "x")
+    call = stub(dict(say=[schemas.Chronicle(people=[], places=[], prices=[], timber=[], hearsay=[], talk=[]).model_dump_json()]))
+    ask()
+    assert not set(llm.BILLED) & set(call()["env"])
+    assert os.listdir(call()["env"]["ANTHROPIC_CONFIG_DIR"]) == []
+    assert llm.trouble() is None
+    stub({}, auth=dict(loggedIn=True, authMethod="api_key"))
+    assert "billed by use" in llm.trouble()
+    stub({}, auth=dict(loggedIn=False, authMethod="none"))
+    assert "claude auth login" in llm.trouble()
+    monkeypatch.setattr(llm, "_program", lambda: None)
+    assert "not installed" in llm.trouble()
+
+
+def test_streaming_and_one_cache_marker(stub):
+    call = stub(dict(say=["Cold ", "morning."]))
 
     async def go():
-        c = client(lambda r: httpx2.Response(200, content=body.encode(), headers={"content-type": "text/event-stream"}))
-        return [t async for t in c.speak("claude-opus-5-6", [llm.block("s")], [{"role": "user", "content": "x"}])], c.used
-    out, used = asyncio.run(go())
-    assert "".join(out) == "Cold morning." and used[0][4] == 9
+        msgs = [{"role": "user", "content": [llm.block("past 1"), llm.block("past 2", True), llm.block("now")]}]
+        return [t async for t in llm.Claude().speak("m", [llm.block("a", True), llm.block("b", True)], msgs)]
+    assert asyncio.run(go()) == ["Cold ", "morning."]
+    sent = call()["sent"]["message"]["content"]
+    assert [b["text"] for b in sent] == ["b", "past 1", "past 2", "now"]
+    assert ["cache_control" in b for b in sent] == [False, False, True, False]
 
 
-def test_refusal_and_errors_are_plain():
-    call = lambda c: asyncio.run(c.ask(schemas.Chronicle, "claude-sonnet-5-6", [llm.block("s")], [{"role": "user", "content": "SECRET"}]))
+def test_marker_is_dropped_if_claude_code_needs_them_all(stub):
+    call = stub(dict(status=400, result="API Error: 400 A maximum of 4 blocks with cache_control may be provided."), dict(say=["Fine."]))
+
+    async def go():
+        return [t async for t in llm.Claude().speak("m", [llm.block("a", True), llm.block("b", True)], USER)]
+    assert asyncio.run(go()) == ["Fine."]
+    assert "cache_control" not in json.dumps(call(1)["sent"])
+
+
+def test_refusal_and_errors_are_plain(stub):
+    stub(dict(stop="refusal"))
     with pytest.raises(llm.Declined):
-        call(client(lambda r: httpx2.Response(200, json=message("", "refusal"))))
-    for code, word in ((401, "credentials"), (429, "rate limiting"), (404, "model names"), (500, "error")):
-        with pytest.raises(llm.TurnError) as e:
-            call(client(lambda r, code=code: httpx2.Response(code, json=dict(type="error", error=dict(type="x", message="SECRET")))))
-        assert word in str(e.value) and "SECRET" not in str(e.value)
-    with pytest.raises(llm.TurnError):  # unreadable twice running
-        call(client(lambda r: httpx2.Response(200, json=message('{"people": [', "max_tokens"))))
+        ask()
+
+
+@pytest.mark.parametrize("reply,word", [
+    (dict(status=429, result="You've hit your session limit · resets 3:45pm"), "resets 3:45pm"),
+    (dict(status=401, result="SECRET Not logged in · Please run /login"), "claude auth login"),
+    (dict(status=404, result="SECRET There's an issue with the selected model"), "models"),
+    (dict(status=500, result="API Error: SECRET"), "error (500)"),
+    (dict(stderr="error: unknown option '--safe-mode' SECRET"), "claude update"),
+    (dict(say=['{"people": [SECRET']), "could not be read"),
+])
+def test_errors(stub, reply, word):
+    stub(reply)
+    with pytest.raises(llm.TurnError) as e:
+        ask()
+    assert word in str(e.value) and "SECRET" not in str(e.value)
+
+
+def test_a_crowd_waits_for_the_first_and_nobody_is_left_waiting(stub):
+    stub(dict(status=500, result="API Error"), dict(say=["Aye."]))
+
+    async def go():
+        c = llm.Claude()
+
+        async def one():
+            return "".join([t async for t in c.speak("m", [llm.block("same")], USER)])
+        return await asyncio.wait_for(asyncio.gather(*(one() for _ in range(5)), return_exceptions=True), 20)
+    out = asyncio.run(go())
+    assert isinstance(out[0], llm.TurnError) and out[1:] == ["Aye."] * 4
+
+
+def test_a_launch_that_fails_does_not_block_the_next(stub, monkeypatch):
+    stub(dict(say=["Aye."]))
+    real = asyncio.create_subprocess_exec
+    tries = []
+
+    async def flaky(*a, **k):
+        tries.append(1)
+        if len(tries) == 1:
+            raise OSError("no")
+        return await real(*a, **k)
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", flaky)
+
+    async def go():
+        c = llm.Claude()
+
+        async def one():
+            return "".join([t async for t in c.speak("m", [llm.block("same")], USER)])
+        return await asyncio.wait_for(asyncio.gather(one(), one(), return_exceptions=True), 20)
+    out = asyncio.run(go())
+    assert isinstance(out[0], OSError) and out[1] == "Aye."

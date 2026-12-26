@@ -6,13 +6,12 @@ A text roleplay you play in your browser, on your own computer. The world, its c
 
 ## Start
 
-You need [Python 3.11+](https://www.python.org/downloads/) and [git](https://git-scm.com/downloads) (git is only for the per-turn saves).
+You need a paid Claude plan (Pro or Max), [Python 3.11+](https://www.python.org/downloads/) and [git](https://git-scm.com/downloads) (git is only for the per-turn saves).
 
-1. Give the game access to Claude. This is a Claude Console account, billed by use, and separate from a Claude subscription.
+1. Install [Claude Code](https://code.claude.com/docs/en/setup) and sign in once with your Claude plan:
 
-       ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+       claude auth login
 
-   To use a key, copy `.env.example` to `.env` and paste it after `ANTHROPIC_API_KEY=` (remove the `#`).
 2. Run `python play.py` (on some computers `python3 play.py`). The first run sets itself up and takes a minute or two.
 3. Your browser opens <http://localhost:8000>.
 
@@ -34,9 +33,14 @@ Every turn is a git commit. Stop the game (Ctrl+C) first, then:
     python play.py rewind 3    go back three turns
     python play.py new         put this world aside and start again
 
-## Settings and cost
+## Your plan
 
-`.env.example` lists the settings. Each person in the room is a separate set of Claude calls, so crowded rooms cost more. The panel on the right shows an estimate of what you've spent. To spend less, lower `HOLLIN_MAX_SPEAKERS` or set `HOLLIN_OFFSCREEN_PAIRS=0`.
+The game runs Claude Code on your computer for every villager's reply, so playing counts against your Claude plan's usage limits, the same ones Claude Code and the Claude apps use. There is no API key. If one is set on your computer, the game ignores it, and it refuses to start if Claude Code is signed in to an account billed by use. If you have turned on usage credits for your plan, Claude may use those once you pass its limits.
+
+- A quiet scene is about 5 calls a turn and a full alehouse about 16. The panel on the right counts them.
+- If you reach a limit, the turn is taken back, the game tells you when the limit resets, and nothing is lost.
+- To use less, copy `.env.example` to `.env` and lower `HOLLIN_MAX_SPEAKERS`, set `HOLLIN_OFFSCREEN_PAIRS=0`, or give the narrator the villagers' model.
+- This is for your own play with your own sign-in. Anyone else who plays needs to sign in with theirs.
 
 ## Tests
 

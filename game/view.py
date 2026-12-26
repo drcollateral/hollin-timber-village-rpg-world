@@ -18,7 +18,7 @@ def state(w):
     me, now, p, we = w.me, w.minute, w.place(w.here), w.get("weather")
     npcs = w.present(awake=False)
     return dict(
-        begun=w.get("begun"), dead=w.get("dead"), turn=w.turn, spent=llm.spent(w),
+        begun=w.get("begun"), dead=w.get("dead"), turn=w.turn, calls=llm.calls(w),
         when=rules.stamp(w, now), rest_day=rules.is_rest(now), light=rules.light(w, now), weather=cap(rules.weather_words(w, now, we)),
         place=dict(name=cap(p["name"]), indoor=bool(p["indoor"])),
         me=dict(name=me["name"], coin=rules.money(me["coin"]), body=manifest.body_words(me), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),

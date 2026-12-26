@@ -38,23 +38,6 @@ def bootstrap():
         sys.exit(0)
 
 
-def check_claude(llm):
-    """A free call that proves the credentials and model names work before the first turn."""
-    import asyncio
-    from game import config
-    from game.llm import _explain
-
-    async def go():
-        import anthropic
-        async with anthropic.AsyncAnthropic(max_retries=1, timeout=15) as c:
-            for m in {config.NPC_MODEL, config.NARRATOR_MODEL, config.REFEREE_MODEL}:
-                await c.models.retrieve(m)
-    try:
-        asyncio.run(go())
-    except Exception as e:
-        return _explain(e) or "Could not check your Claude credentials."
-
-
 def main():
     bootstrap()
     sys.path.insert(0, str(ROOT))
@@ -87,10 +70,10 @@ def main():
         backup.ensure()
 
     import uvicorn
-    from game.llm import Claude
+    from game.llm import Claude, trouble as check
     from game.server import create_app
     world, llm = World(config.WORLD_DB), Claude()
-    trouble = check_claude(llm)
+    trouble = check()
     url = f"http://localhost:{config.PORT}"
     print(f"\n{url}\n\n{world.get('almanac')}")
     if trouble:

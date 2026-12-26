@@ -36,4 +36,4 @@ MAX_SPEAKERS = int(_e("HOLLIN_MAX_SPEAKERS", "4"))      # voices per round
 ROUNDS = int(_e("HOLLIN_ROUNDS", "2"))                  # villagers may answer each other
 OFFSCREEN_PAIRS = int(_e("HOLLIN_OFFSCREEN_PAIRS", "2"))  # private conversations simulated per long gap
 OFFSCREEN_LINES = int(_e("HOLLIN_OFFSCREEN_LINES", "4"))
-TRANSCRIPT_CHARS = int(_e("HOLLIN_TRANSCRIPT_CHARS", "1200000"))  # verbatim history kept in a villager's context
+TRANSCRIPT_CHARS = int(_e("HOLLIN_TRANSCRIPT_CHARS", "500000"))  # verbatim history kept in a villager's context; older scenes are recalled word for word when they matter

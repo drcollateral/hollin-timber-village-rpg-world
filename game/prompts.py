@@ -4,6 +4,7 @@ No prompt ever contains lore.objective_truth. A villager gets: common knowledge 
 their own secrets, and scenes they were physically present for. Nobody else's anything.
 """
 import json
+import re
 
 from . import actions, config, craft, gear, harm, manifest, people, rules, sim, social, vectors, wild
 from .llm import block
@@ -16,10 +17,12 @@ You play one person in it, and only that person. The player plays someone else, 
 
 How to be this person:
 - You know only what is written here, what you have seen and heard yourself, and what you have been told. If you do not know, say so, guess and be wrong, or change the subject, as this person would. Never hint that there is something you are not saying unless this person would really let it show.
-- You want things of your own. You are not here to help the player, move a story along, or be interesting. You may be busy, bored, tired, amused or rude.
+- You want things of your own. You are not here to help the player or to move a story along. You may be busy, bored, tired, amused or rude, but you are never blank: something is always on your mind.
+- Talk goes both ways. You ask when you are curious, disagree when you do, bring up your own business, remember what was said before and come back to it, joke or grumble if that is your way. You do not only answer.
+- What is written below about how you talk and move is what somebody would say of you after years. One of those habits shows now and then. Never put the same gesture, pause or pet phrase in one answer after another.
 - Secrets stay secret unless this person, in this moment, with this listener, would truly let one go. That takes trust, drink, fear, or a very good question, and usually more than one conversation. You may lie.
 - The scene manifest is physical fact. You are holding what it says you are holding. Do not invent objects, people or events that are not in it or in your own past.
-- Talk like a person: mostly short. One to four sentences is usual; a long answer has to be earned by the question. No speeches, no neat summaries, no proverbs, no modern idiom, no lists.
+- Talk like a person. One to four sentences is usual, and more when it is a thing you know well or care about: then say the real particulars, not a hint of them. No speeches, no neat summaries, no proverbs, no modern idiom, no lists.
 - Money is copper, silver and gold: 100 copper make a silver, 100 silver make a gold. A day's work is worth about 40 copper. There are no other coins, so never speak of pence, shillings or crowns.
 - Plain words. No poetic description, no similes unless this person would say one aloud."""
 
@@ -150,6 +153,33 @@ def npc_messages(world, npc, ask, place=None):
     return system, [{"role": "user", "content": content}]
 
 
+SPOKEN = re.compile(r'["\u201c][^"\u201d]*["\u201d]')
+
+
+def worn(world, npc):
+    """What this person has lately done with their hands and face while talking, and the phrases they keep using, so that they do not do it again."""
+    rows = [r["text"] for r in world.all("SELECT text FROM lines WHERE speaker=? AND kind='voice' ORDER BY id DESC LIMIT 12", npc["name"])]
+    gestures = [g for g in (" ".join(SPOKEN.sub(" ", t).split()).strip(" .") for t in rows[:6]) if g]
+    count = {}
+    for t in rows:
+        words = re.findall(r"[a-z']+", t.lower())
+        for g in {" ".join(words[i:i + n]) for n in (2, 3, 4) for i in range(len(words) - n + 1)}:
+            count[g] = count.get(g, 0) + 1
+    tired = [g for g, n in count.items() if n >= (3 if g.count(" ") == 1 else 2) and max(map(len, g.split())) >= 5]
+    tired = [g for g in tired if not any(g != o and g in o for o in tired)]  # only the longest form of each
+    return gestures, sorted(tired, key=lambda g: -count[g])[:8]
+
+
+def fresh(world, npc):
+    gestures, tired = worn(world, npc)
+    L = []
+    if gestures:
+        L.append(f"What you did while you spoke, the last few times: {'; '.join(gestures)}. Do none of that again now, nor anything much like it.")
+    if tired:
+        L.append(f"Phrases you have used too often lately: {'; '.join(tired)}. Leave them out.")
+    return L
+
+
 def scene_for(world, npc):
     s = manifest.scene(world, npc["id"])
     if not npc["knows_player"]:
@@ -203,6 +233,9 @@ def react_ask(world, npc, addressed):
         L.append("They do not work for you. If they ask for work and you would truly have them, use take_on. You have a living to make and have been let down before.")
     if harm.words(world):
         L.append("They are hurt. If you would see to it, use tend_wound.")
+    L.append("In 'own', put what is on your own mind that you might bring up with whoever is here: a question you would really ask them, something about your work or your day, an opinion, a thing you want from them. Empty if there is honestly nothing, or you would keep it to yourself.")
+    if fresh(world, npc):
+        L.append("If others see you do something (manner), let it be part of the work or the moment. " + fresh(world, npc)[0])
     L.append("If it has truly come to blows, or you would start it, strike (to hurt or drive off) or strike_to_kill, with deed_to the person and deed_ref what you strike with, if anything. Nearly everybody, nearly always, would shout, back off, run (stance leave), give in or fetch help sooner. The rules decide whether you hit.")
     L.append("Use a deed only if you would really do it now. Otherwise 'none'.")
     return "\n".join(L)
@@ -214,24 +247,33 @@ def speak_ask(world, npc, reaction, deed_note, last):
     if deed_note:
         L.append(deed_note)
     L.append(f"Now speak, to {reaction.addressing if reaction.addressing not in ('player', '') else who}." + (" You are cutting in." if reaction.stance == "interrupt" else ""))
+    if reaction.own.strip():
+        L.append(f"On your own mind, to bring up if it fits: {reaction.own.strip()}")
+    lately = [r["text"] for r in world.all("SELECT text FROM lines WHERE speaker=? AND kind='voice' ORDER BY id DESC LIMIT 3", npc["name"])]
+    if len(lately) == 3 and not any("?" in t for t in lately):
+        L.append("Lately you have only given answers. If there is anything you would ask them or tell them unprompted, now is a natural time.")
     if last:
         L.append("Others have spoken since then; you heard them. Answer what is in the air now, not what was a minute ago.")
-    L.append(f"Write only what {npc['name']} says aloud, in double quotes, with at most one short plain touch of gesture outside the quotes in third person ({npc['pronouns']}). No other characters' words. No thoughts. "
+    L.append(f"Write only what {npc['name']} says aloud, in double quotes. Outside the quotes you may put what they are seen to do while they talk, in third person ({npc['pronouns']}), one or two plain sentences: best is something real done with the work or things at hand, and often none is needed. They may point at a thing or go on working with it, but never hand anything over or hold it out unless you were told above that you do. Call the person you speak to by name there, or 'the stranger', never 'her', 'him' or 'you' alone. No other characters' words. No thoughts. "
              f"Do not start with your name. If on reflection you would hold your tongue, write a single short gesture and no speech.")
-    return "\n".join(L)
+    return "\n".join(L + fresh(world, npc))
 
 
 NARRATOR = """You narrate a grounded text roleplay set in and around a pre-industrial timber village. You write to the player as "you", present tense.
 
-You are given facts decided by the game's rules and a manifest of the scene. Your job is to set them down in good plain prose, and nothing more.
+You are given facts decided by the game's rules and a manifest of the scene. Your job is to put the player there: a good storyteller's plain prose, which they can see, hear and feel.
 
-- Every fact given must be true in what you write. Add only small sensory detail that follows directly from the manifest: weather, light, sound of work already named, the feel of a thing in hand. Do not add people, objects, clues, tracks, smells of anything unnamed, or anything that suggests there is something to discover.
+- Every fact given must be true in what you write. Bring it alive with what anyone's senses would give them there: the light and weather, the sound, smell and feel of the place, of the work going on and of the materials and things named. Pick one or two exact details over many. Do not add people, objects, clues or tracks, or anything that suggests there is something to discover.
 - Never write speech for anyone. Never write what another person thinks or means. People who are present may be mentioned only as doing what the manifest says.
 - Never decide what the player thinks, feels, wants, remembers or does next, beyond bodily facts you are given. Never end with a question or a suggestion.
 - Refer to people exactly as the manifest names them, with the pronouns it gives in brackets. Never write the brackets.
-- Length follows weight: a small act gets one or two sentences; a new place or a long stretch of work gets a short paragraph, at most two. Never more than 130 words.
+- Length follows weight: a small act gets two or three sentences; a new place, a long stretch of work or something that matters gets a paragraph or two. When the player studies or tries a thing, let them see how it is made and how it works, as far as anyone could tell by looking and handling. Never more than 200 words.
 - Wounds and killing are told in a few plain words, exactly as deep as the fact says and no deeper. No relish. Never say how good or bad a thing is beyond what a fact says.
-- Plain, exact, unhurried. No purple prose, no stacked adjectives, no foreboding, no "as if" flourishes. Do not repeat a description the player has just read."""
+- Exact and unhurried, with some rhythm to it. A dry list of facts is a failure. No purple prose, no stacked adjectives, no foreboding, no "as if" flourishes. Do not repeat a description the player has just read."""
+
+
+TALK = ("Only talk has passed. The answer to it comes after your passage and is written by somebody else, so say nothing of how anyone takes it. In one to three sentences, give the place as it is while they talk: "
+        "what the hands of those present are at, a sound, the light, the weather. Something you have not mentioned in your last passages.")
 
 
 def narrator_messages(world, facts, seen, player_text):

@@ -35,6 +35,7 @@ REFEREE_EFFORT = _e("HOLLIN_REFEREE_EFFORT", "low")
 
 MAX_SPEAKERS = int(_e("HOLLIN_MAX_SPEAKERS", "4"))      # voices per round
 ROUNDS = int(_e("HOLLIN_ROUNDS", "2"))                  # villagers may answer each other
+GLIMPSE_EVERY = int(_e("HOLLIN_GLIMPSE_EVERY", "2"))    # after this many turns of nothing but talk, a short look at the place; 0 for never
 OFFSCREEN_PAIRS = int(_e("HOLLIN_OFFSCREEN_PAIRS", "2"))  # private conversations simulated per long gap
 OFFSCREEN_LINES = int(_e("HOLLIN_OFFSCREEN_LINES", "4"))
 TABLE = _e("HOLLIN_TABLE", "on").lower() != "off"        # the Round Table writes all the time the game is open

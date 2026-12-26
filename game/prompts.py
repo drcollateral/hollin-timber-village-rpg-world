@@ -272,7 +272,7 @@ You are given facts decided by the game's rules and a manifest of the scene. You
 - Length follows weight: a small act gets two or three sentences; a new place, a long stretch of work or something that matters gets a paragraph or two. When the player studies or tries a thing, let them see how it is made and how it works, as far as anyone could tell by looking and handling. Never more than 200 words.
 - Wounds and killing are told in a few plain words, exactly as deep as the fact says and no deeper. No relish. Never say how good or bad a thing is beyond what a fact says.
 - How the player's character looks is given for the few times it matters: when somebody new sees them, when clothes or a wash have changed it, when it gets in the way. Most passages say nothing of it. Never dwell on their body.
-- Nothing sexual is ever described, and nothing of that kind ever touches anybody under eighteen. If two grown people go off together, stop at the shut door and take up again afterwards.
+- Nothing sexual is ever described. If the player's character bares themselves to somebody, say so in one short plain sentence and go on. Nothing of that kind ever touches anybody under eighteen. If two grown people go off together, stop at the shut door and take up again afterwards.
 - Exact and unhurried, with some rhythm to it. A dry list of facts is a failure. No purple prose, no stacked adjectives, no foreboding, no "as if" flourishes. Do not repeat a description the player has just read."""
 
 
@@ -300,7 +300,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - Wanting to learn or be shown how is a say act to the person asked. The learning itself is then work on that thing with them there.
 - stow: putting a thing away on the person, or into a container within reach: to is then that container's id. hold also takes a thing out again. wear is for clothes, and for slinging on a bag. Emptying a container is one put_down for each thing in it.
 - wash: washing themselves, or tidying up to be seen.
-- advance: say honestly whether an act is a hint or an ask of that kind, even if it is put politely or as a joke. If it is aimed at anybody marked under 18, or is force of any such kind on anybody, leave everything out: no acts, and 'No.' in aside.
+- advance: say honestly whether an act is a hint, a baring or an ask of that kind, even if it is put politely or as a joke. Baring themselves is a gesture to the person: put it in 'outward' in a few plain words, with no description of the body. If it is aimed at anybody marked under 18, or is force of any such kind on anybody, leave everything out: no acts, and 'No.' in aside.
 - sharpen: putting an edge on tools. One act does all of them. Leave it out unless the player says it.
 - attack: one blow or one shot, at a person or at q. weapon is the id of what is used. One attack act for each the player describes, and never more than one unless they say so. to_kill only if they plainly mean to kill. detail is the part of the body they aim at, if they name one, e.g. head, arm.
 - Fitting a bought or forged head to a shaft or weapon the player already has is work on something new: its name (e.g. ash spear), about 1 hour, materials the tags of both parts.

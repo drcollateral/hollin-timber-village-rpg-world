@@ -130,6 +130,26 @@ def leaning(w, n):
     return r.choices(KINDS, odds)[0]
 
 
+def easy(w, n):
+    """Some people are easily led by a bold sight, whatever else they are. Most are not, and nobody can tell by looking."""
+    k = leaning(w, n)
+    return k in ("interested", "faithful") and rules.rng(w, "easily led", len(w.get("lives", [])), n["id"]).random() < (.4 if k == "interested" else .15)
+
+
+def bared(w, n):
+    """The player has shown themselves to this person on purpose. It wins some over at once, does nothing for others, and gets about."""
+    if not on(w) or not grown(n) or asleep(n):
+        return
+    k = leaning(w, n)
+    if easy(w, n):
+        w.set("drawn", {**w.get("drawn", {}), n["id"]: max(2, drawn(w, n["id"]))})
+    elif k != "interested":
+        social.shift(w, n["id"], "player", -1 if k == "uneasy" else -.5)
+    w.set("bared", dict(npc=n["id"], turn=w.turn))
+    saw = [x["id"] for x in w.present() if grown(x)]
+    w.set("grown_facts", w.get("grown_facts", []) + [social.add_fact(w, f"{w.me['name']} bared their chest or more to {n['name']} on purpose, at {w.place(w.here)['name']}.", 1, saw)])
+
+
 def drawn(w, nid):
     return w.get("drawn", {}).get(nid, 0)
 
@@ -167,7 +187,7 @@ def inner(w, n):
     r = rules.rng(w, "draws", len(w.get("lives", [])), n["id"])
     if k == "interested":
         a, b = r.sample(DRAWS, 2)
-        L = [f"PRIVATE, and nobody knows it: something in you could lean towards {who}, the grown person they are now. What draws you is {a}, and {b}; what puts you off is {r.choice(OFF)}. Looks alone settle nothing.",
+        L = [f"PRIVATE, and nobody knows it: something in you could lean towards {who}, the grown person they are now. What draws you is {a}, and {b}; what puts you off is {r.choice(OFF)}. {'' if easy(w, n) else 'Looks alone settle nothing.'}",
              ("So far it is hardly anything, and you may not have noticed it yourself.", "You have begun to notice when they are about.", "You think of them when they are not there.", "You would go out of your way for them, and it is getting hard to hide.")[min(3, (drawn(w, n["id"]) + 1) // 2)]]
     elif k == "faithful":
         L = [f"PRIVATE: you keep faith with somebody, as your own life would have it, living or dead, or with a promise to yourself. You may see well enough how {who} looks. If they try anything, it is not simple for you, and nearly always it is no."]
@@ -175,6 +195,12 @@ def inner(w, n):
         L = [f"PRIVATE: that sort of attention from {who} makes you uncomfortable. If it comes, you get stiff, change the subject or go."]
     else:
         L = [f"PRIVATE: you have no interest of that kind in {who}, and will not have. If they try anything, turn it aside in your own way, kindly or not."]
+    if easy(w, n):
+        L.append("You are easily led by a bold sight, more than you would like. It can make you foolish: a lower price, a favour, a thing said that should not have been. You may be cross with yourself after.")
+    b = w.get("bared") or {}
+    if b.get("npc") == n["id"] and w.turn == b.get("turn"):
+        L.append(f"{who} has just bared themselves to you, on purpose. " + ("It works on you, and you know it. Whether you do anything about it is yours to decide." if easy(w, n) else
+                 "It surprises you. Take it as you truly would." if k == "interested" else "It does nothing for them with you, and you think the less of them. Embarrassed, amused, cross or sorry for them: be as you truly would."))
     L.append("Never say any of this outright. In a village this small people do not make offers. If anything shows, it is a small thing anyone could see (manner), and most days nothing does. "
              "Set 'drew' to 1 or -1 only if something just now really drew you to them or put you off. If it moves you to some small favour, do it with a deed, no bigger than somebody with your purse could spare, and remember it. You may also see through it, and mind being used.")
     n_, last = lain(w, n["id"])
@@ -206,7 +232,7 @@ def stopped(w, acts, find):
                 return "No. That does not happen here."
         if not grown(find(a.to) or find(a.target)) and any(not grown(n) for n in w.present(awake=False)):
             return "No. That does not happen here."
-        if a.advance == "ask" and any(not grown(n) for n in w.present(awake=False)):
+        if a.advance in ("bare", "ask") and any(not grown(n) for n in w.present(awake=False)):
             return "Not with somebody that young in the room."
     return ""
 
@@ -274,5 +300,5 @@ def reckon(w):
 
 
 def begin_again(w):
-    for k, v in dict(drawn={}, drew={}, asked=None, affairs=[], reckoned=[], scars=[]).items():
+    for k, v in dict(drawn={}, drew={}, asked=None, bared=None, affairs=[], reckoned=[], scars=[]).items():
         w.set(k, v)

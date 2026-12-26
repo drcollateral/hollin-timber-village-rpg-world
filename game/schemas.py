@@ -27,7 +27,7 @@ class Act(BaseModel):
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
-    advance: Literal["none", "hint", "ask"] = Field(default="none", description="hint: this act is flirting, or standing or dressing close to draw somebody. ask: it plainly asks somebody to bed, or says yes to being asked, or goes to kiss or undress them. Otherwise none. 'to' must be the person")
+    advance: Literal["none", "hint", "bare", "ask"] = Field(default="none", description="hint: this act is flirting, or standing or dressing close to draw somebody. bare: it shows somebody a bare breast or other bare part of themselves on purpose. ask: it plainly asks somebody to bed, or says yes to being asked, or goes to kiss or undress them. Otherwise none. 'to' must be the person")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 
 

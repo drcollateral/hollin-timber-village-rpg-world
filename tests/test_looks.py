@@ -119,7 +119,7 @@ def test_nobody_under_eighteen_ever_has_a_leaning(world):
         assert looks.drawn(world, n["id"]) == 0 and not looks.willing(world, n) and looks.inner(world, n) == []
 
 
-@pytest.mark.parametrize("how", ["hint", "ask"])
+@pytest.mark.parametrize("how", ["hint", "bare", "ask"])
 def test_an_advance_on_anybody_under_eighteen_takes_the_whole_turn_back(world, llm, play, how):
     looks.put(world, 26, LOOK)
     kid, grown = bring(world, young(world)[0], adults(world)[0])
@@ -276,3 +276,33 @@ def test_the_page_can_describe_her_once(world, llm):
         assert "18" in until(ws, "look_no", "notice")["text"] and until(ws, "state")["state"]["me"]["look"] is None
         ws.send_json(dict(type="look", age="26", text=LOOK))
         assert until(ws, "look_no", "notice")["type"] == "notice" and until(ws, "state")["state"]["me"]["look"]["age"] == 26
+
+
+def test_a_bold_sight_wins_some_over_and_costs_with_others(world, play):
+    looks.put(world, 26, LOOK)
+    folk = [n for n in adults(world) if not looks.partner(world, n)[0]]
+    for life in range(40):  # some life in which there is one of each
+        world.set("lives", [{}] * life)
+        led = next((n for n in folk if looks.leaning(world, n) == "interested" and looks.easy(world, n)), None)
+        not_led = next((n for n in folk if looks.leaning(world, n) == "interested" and not looks.easy(world, n)), None)
+        cold = next((n for n in folk if looks.leaning(world, n) in ("not", "uneasy")), None)
+        if led and not_led and cold:
+            break
+    bring(world, led, not_led, cold)
+    trust = lambda n: world.val("SELECT trust FROM relations WHERE a=? AND b='player'", n["id"]) or 0
+    before = trust(cold)
+    for n in (led, not_led, cold):
+        assert play(f"gesture to={n['id']} advance=bare")[0]
+    assert looks.willing(world, led) and not looks.willing(world, not_led) and not looks.willing(world, cold)
+    assert trust(cold) < before
+    assert len(world.get("grown_facts")) >= 3 and set(world.get("grown_facts")) <= {f["id"] for f in world.all("SELECT id FROM facts")}
+
+
+def test_nobody_is_bared_to_with_a_child_in_the_room(world, llm, play):
+    looks.put(world, 26, LOOK)
+    kid, n = bring(world, young(world)[0], of(world, "interested"))
+    turn = world.turn
+    assert not play(f"gesture to={n['id']} advance=bare")[0] and not play(f"gesture to={kid['id']} advance=bare")[0]
+    assert world.turn == turn and not world.get("bared") and not llm.reactions
+    looks.bared(world, kid)  # not even if it were asked for directly
+    assert not world.get("bared") and not looks.easy(world, kid)

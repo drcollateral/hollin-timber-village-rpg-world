@@ -92,9 +92,12 @@ class Director:
             await emit("aside", text=ruling.aside)
         for act in ruling.acts[:8]:
             actions.perform(w, act, c)
-            if act.advance == "ask":
+            if act.advance in ("bare", "ask"):
                 who = actions.person(w, act.to) or actions.person(w, act.target)
-                if looks.grown(who):
+                if act.advance == "bare" and looks.grown(who):
+                    looks.bared(w, who)
+                    c.addressed.append(who["id"])
+                elif looks.grown(who):
                     w.set("asked", dict(npc=who["id"], turn=w.turn))
                     c.addressed.append(who["id"])
             if c.seen.cut:

@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
                "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture",
-               "attack", "hunt", "gather", "butcher", "cook", "tend", "coat", "wash", "fit", "take_apart"]
+               "attack", "hunt", "gather", "butcher", "cook", "tend", "coat", "wash", "fit", "take_apart", "alter"]
 
 
 class Act(BaseModel):
@@ -19,10 +19,10 @@ class Act(BaseModel):
     quiet: bool = Field(description="true only if whispered or said privately to one person, or for take: if the player means not to be seen taking it")
     skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
     difficulty: Literal["easy", "ordinary", "hard", "very_hard", "extreme"]
-    detail: str = Field(description="for attempt: what is being tried. For new work: the name of the thing being made. Otherwise empty")
-    hours: float = Field(description="for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
-    materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash")
-    tools: list[str] = Field(description="for new work with no recipe: tool tags needed, from the list given")
+    detail: str = Field(description="for attempt: what is being tried. For new work: the name of the thing being made. For alter: what the thing is called once it is changed. Otherwise empty")
+    hours: float = Field(description="for alter, and for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
+    materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash; never empty, since everything is made out of something. For alter: only what is added to the thing, if anything")
+    tools: list[str] = Field(description="for alter, and for new work with no recipe: tool tags needed, from the list given")
     parts: list[str] = Field(default_factory=list, description="for new work with no recipe: the separate parts of a thing made of more than one, the most important first, e.g. blade, guard, grip, pommel; empty for a thing all in one piece. For fit: ids of the parts to use, the ones the player named")
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")

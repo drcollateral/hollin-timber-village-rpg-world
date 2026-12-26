@@ -101,10 +101,12 @@ def referee_view(world):
     for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
         L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if looks.grown(n) else ' (under 18)'}{' (has just asked the player to bed; saying yes to that is advance ask, to them)' if looks.offered(world, n) else ''}")
     L.append("\n[THINGS WITHIN REACH]")
+    half = world.get("altering", {})
+    begun = lambda i: f" (half altered into: {half[str(i['id'])]['to']}; alter goes on with it)" if str(i["id"]) in half else ""
     for i in carried(world):
-        L.append(f"i{i['id']} = {qty(i)}, player's {i['slot'] if not i['inside'] else 'bag, inside i' + str(i['inside'])} {J(i['tags'])}")
+        L.append(f"i{i['id']} = {qty(i)}, player's {i['slot'] if not i['inside'] else 'bag, inside i' + str(i['inside'])} {J(i['tags'])}{begun(i)}")
     for i in items_at(world, here):
-        L.append(f"i{i['id']} = {qty(i)}, here{', inside i' + str(i['inside']) if i['inside'] else ''} ({i['kind']}) {J(i['tags'])}")
+        L.append(f"i{i['id']} = {qty(i)}, here{', inside i' + str(i['inside']) if i['inside'] else ''} ({i['kind']}) {J(i['tags'])}{begun(i)}")
     if wild.quarry(world):
         L.append(f"q = the {wild.quarry(world)['name']} in sight")
     elif (world.get("trail") or {}).get("place") == here:
@@ -122,7 +124,7 @@ def referee_view(world):
     L += [f"j{j['id']} = unfinished {j['name']}, {j['done']:g} of {j['hours']:g} hours, at {world.place(j['place'])['name']}" for j in world.all("SELECT * FROM projects WHERE status='open'")]
     L += [f"r:{r['id']} = make {r['name']} ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})" for r in world.all("SELECT * FROM recipes WHERE known=1")]
     for r in world.all("SELECT * FROM recipes WHERE known=0"):  # only what the player has begun on or been promised; never that a method exists
-        if r["id"] in world.get("learning", {}) or r["id"] in world.get("lessons", {}):
+        if json.loads(r["materials"]) and r["id"] in world.get("learning", {}) or r["id"] in world.get("lessons", {}):
             L.append(f"r:{r['id']} = make {r['name']}, which the player does not properly know how to do yet ({r['hours']:g} h, needs {r['materials']}, tools {r['tools']})")
     tags = sorted({t for i in carried(world) + items_at(world, here) for t in J(i["tags"])})
     L.append(f"tool and material tags within reach: {tags}")

@@ -65,13 +65,19 @@ def _pieces(w):
     return w.get("pieces", {})
 
 
-def choose_wood(w, jid, careful, c):
-    r = c.roll("wood", "timber", 12, "Choosing the wood", 2 if careful else 0)
+def stuff_of(items):
+    """What a piece of work is made of, in a word."""
+    ws = {x for i in items for x in gear.words(f"{i['name']} {i['material'] or ''} {i['tags'] or ''}")}
+    return "wood" if ws & set(gear.WOODS) else "leather" if ws & {"leather", "hide", "boot", "shoe"} else "cloth" if ws & {"wool", "linen", "canvas", "cloth", "hemp", "blanket", "shirt", "coat"} else "wood"
+
+
+def choose_wood(w, jid, careful, c, stuff="wood"):
+    r = c.roll("wood", "timber", 12, f"Choosing the {stuff}", 2 if careful else 0)
     luck = 1 if r["margin"] >= 3 else -1 if r["margin"] <= -5 else 0
     p = _pieces(w)
-    p[str(jid)] = dict(wood=luck, hours=0, edges=0, light=0, clear=0, care=0)
+    p[str(jid)] = dict(wood=luck, hours=0, edges=0, light=0, clear=0, care=0, **({} if stuff == "wood" else {"stuff": stuff}))
     w.set("pieces", p)
-    c.fact({1: "The wood is a choice piece, straight and clean.", 0: "The wood is ordinary and will do.", -1: "The wood has a fault in it that you do not see until you have begun."}[luck])
+    c.fact({1: "The wood is a choice piece, straight and clean." if stuff == "wood" else f"The {stuff} is choice, sound all through.", 0: f"The {stuff} is ordinary and will do.", -1: f"The {stuff} has a fault in it that you do not see until you have begun."}[luck])
 
 
 def before(w):
@@ -150,7 +156,8 @@ def finish(w, j, rec, went, c):
     made[j["output"]] = made.get(j["output"], 0) + 1
     w.set("made", made)
     p = _pieces(w)
-    p.pop(str(j["id"]), None)
+    if (stuff := p.pop(str(j["id"]), {}).get("stuff")):
+        c.rolls[:] = [x.replace("choice wood", f"choice {stuff}") for x in c.rolls]
     w.set("pieces", p)
     study(w, rec, need(rec) * (1 if natural == 20 else .1), c)
     return t
@@ -383,7 +390,7 @@ def seen_as(w, it, npc=None):
     feel = gear.tell(w, it, True) + " " if npc and any(x in npc["trade"].lower() + npc["roles"] for x in ("smith", "woodwright", "hunter", "bowyer", "soldier", "trapper", "carpenter")) else ""
     look = ("It is crude: it barely does its job.", "It is poor work, and it shows.", "It is plain, sound work.", "It is good work, better than most.", "It is fine work.", "It is excellent work, from a skilled hand.", "It is superb work. Few people could make its equal.",
             "It is a masterwork. You may never have held a better one.", "It is perfect. There is no fault in it anywhere, and you have never seen that before.")[t]
-    price = f"A plain {m['kind']} goes for about {rules.money(m['plain'])}. " if m else ""
+    price = f"A plain {m['kind']} goes for about {rules.money(m['plain'])}. " if m and "plain" in m else ""
     return (f"{feel}{price}{look} What it is worth to you is your own affair: whether you have any use for one, whether you are somebody who cares about such a thing, "
             "and what else that money has to do. Most people want what does the job, and pay what the job is worth, however well a thing is made. ")
 

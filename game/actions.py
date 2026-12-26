@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import carry, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
+from . import alter, carry, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
 from .db import asleep
 
 J = json.loads
@@ -683,6 +683,29 @@ def do_work(w, a, c):
         c.facts[-1] += f" {'nowhere near' if craft.grasp(w, rec) < .25 else 'some way towards' if craft.grasp(w, rec) < .6 else 'close to'} knowing how this is properly made."
 
 
+def gather(w, needs, name, c, but=0, take=True):
+    """Find the stock for a piece of work: ([(item, how much)], whose it is), or (None, ...) with the reason told. but: a thing that is not to be used."""
+    picked, owner = [], "player"
+    for tag, n in needs.items():
+        have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made", "part") and tag in J(i["tags"]) and i["name"] != "larch baulk" and i["id"] != but]
+        if not w.get("shop_hand", True):
+            have = [i for i in have if i["owner"] != "odrun"]
+        have.sort(key=lambda i: (i["kind"] == "made", i["owner"] != "player"))  # your own wood first, and never a finished thing while there is wood
+        if sum(i["qty"] for i in have) < n:
+            c.fact(f"You need {n:g} {tag} for a {name}, and there is not enough here.")
+            return None, owner
+        for i in have:
+            use = min(n, i["qty"])
+            picked.append((i, use))
+            n -= use
+            if n <= 0:
+                break
+    if take:
+        for i, use in picked:
+            w.x("UPDATE items SET qty=qty-? WHERE id=?", use, i["id"])
+    return picked, owner
+
+
 def _start(w, a, c):
     rec = craft.method(w, a.target, a.detail, a)
     if not rec:
@@ -699,26 +722,32 @@ def _start(w, a, c):
     if lack:
         c.fact(f"You have not the tools for a {name} here: nothing to {', '.join(lack)} with.")
         return None
-    picked, owner = [], "player"
-    for tag, n in J(rec["materials"]).items():
-        have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made", "part") and tag in J(i["tags"]) and i["name"] != "larch baulk"]
-        if not w.get("shop_hand", True):
-            have = [i for i in have if i["owner"] != "odrun"]
-        have.sort(key=lambda i: (i["kind"] == "made", i["owner"] != "player"))  # your own wood first, and never a finished thing while there is wood
-        if sum(i["qty"] for i in have) < n:
-            c.fact(f"You need {n:g} {tag} for a {name}, and there is not enough here.")
+    stock = item(w, a.target)  # a finished thing they mean to make something else out of
+    if stock and stock["kind"] == "material" and J(stock["tags"]):  # raw stock is counted out in the usual way
+        rec, stock = rec if J(rec["materials"]) else {**rec, "materials": json.dumps({J(stock["tags"])[0]: 1})}, None
+    needs = {t: n for t, n in J(rec["materials"]).items() if not stock or t not in alter.of_it(stock)}
+    if not J(rec["materials"]) and not stock:
+        like = alter.known_by(w, alter._noun(name))
+        c.fact(f"A new {name} has to be made out of something." + (f" To change the {like['name']} you have is to alter that one, and leaves you with one." if like else " Say what you mean to use."))
+        return None
+    if stock:
+        if stock["kind"] != "material" and alter._refuse(w, stock) or carry.within(w, stock["id"]):
+            c.fact("There are things in it." if carry.within(w, stock["id"]) else f"The {stock['name']} is not something you can use up for that.")
             return None
-        for i in have:
-            use = min(n, i["qty"])
-            picked.append((i, use))
-            n -= use
-            if n <= 0:
-                break
+        if not J(rec["materials"]):  # the next one will want one like it
+            rec = {**rec, "materials": json.dumps({(gear.words(stock["material"] or "") or J(stock["tags"]) or [stock["name"]])[0]: 1})}
+    picked, owner = gather(w, needs, name, c, stock["id"] if stock else 0, take=False)
+    if picked is None:
+        return None
+    if stock:
+        picked.insert(0, (stock, 1))
     craft.keep(w, rec)
     for i, use in picked:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", use, i["id"])
         if i["owner"] == "odrun":
             owner = "odrun"
+        if i["slot"] == "worn":
+            c.fact(f"You take off the {i['name']} and cut into it.")
     jid = w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES(?,?,?,?,?,?,?,?,?)", name, rec["id"], rec["hours"], rec["dc"], rec["tools"], rec["output"],
               next((t for t in J(rec["materials"]) if t in gear.WOODS), next(iter(J(rec["materials"])), "")), w.here, owner).lastrowid
     for i, _ in picked:  # what each part was like goes into the whole
@@ -729,7 +758,7 @@ def _start(w, a, c):
     using = ", ".join(f"{u:g} {i['name']}" for i, u in picked) or "what is to hand"
     c.fact(f"You start on a {name}, using {using}." + ("" if rec["known"] or craft.teacher(w, rec) else " You have never been shown how, and are guessing."))
     if picked:
-        craft.choose_wood(w, jid, a.careful, c)
+        craft.choose_wood(w, jid, a.careful, c, craft.stuff_of([i for i, _ in picked]))
     return w.one("SELECT * FROM projects WHERE id=?", jid)
 
 
@@ -749,6 +778,25 @@ def do_take_apart(w, a, c):
         c.fact("There is no such thing within reach.")
         return
     parts.apart(w, it, c)
+
+
+def do_alter(w, a, c):
+    it = item(w, a.target)
+    if not it:
+        c.fact("There is no such thing within reach to alter.")
+        return
+    if it["kind"] == "material" and not parts.split(it["name"]) and not it["name"].startswith("broken "):  # raw stock is not altered: something is made of it
+        if a.detail.strip():
+            do_work(w, a, c)
+        else:
+            c.fact(f"It is not clear what you mean to make of the {it['name']}.")
+        return
+    new = alter.called(it, a.detail)
+    was = gear.form_of(alter.plain(it["name"]))
+    if gear.form_of(new) != was or gear.form_of(a.detail) not in (None, was):  # not the same kind of thing any more
+        do_work(w, a, c)
+        return
+    alter.alter(w, it, a, c)
 
 
 def do_sharpen(w, a, c):

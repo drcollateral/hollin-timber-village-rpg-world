@@ -3,23 +3,15 @@
 Nothing here runs on a world twice: an old one is known by its prices, which are kept in a column called pence."""
 import json
 import re
+import zlib
+from pathlib import Path
 
 from .rules import money
 
 NUM = dict(a=1, an=1, one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9, ten=10, eleven=11, twelve=12, thirteen=13, fourteen=14, fifteen=15, sixteen=16, seventeen=17, eighteen=18, nineteen=19, twenty=20)
 NUM["twenty-seven"] = 27
 N = r"(\d+|" + "|".join(sorted(NUM, key=len, reverse=True)) + ")"
-WHOLE = [  # passages that a rule could not turn into good sense
-    ("Twelve pence to the shilling, five shillings to the crown. A feller earns five pence a day and found, a sawyer six, a shop hand four, a clerk in Tarrant ten. Perhaps nine pounds' worth of coin",
-     "A hundred copper to the silver, a hundred silver to the gold. A feller earns 50 copper a day and found, a sawyer 60, a shop hand 40, a clerk in Tarrant a silver. Perhaps two gold's worth of coin"),
-    ("Twelve pence a shilling, five shillings a crown. Few here see a crown twice a year.", "A hundred copper a silver, a hundred silver a gold. Few here have ever held a gold piece."),
-    ("Twelve pence make a shilling and five shillings make a crown. You have **3s 4d**. A day's work is worth about 4d", "A hundred copper make a silver, and a hundred silver make a gold. You have **4 silver**. A day's work is worth about 40 copper"),
-    ("reckoned at four pence, a dozen eggs at two, a goat cheese at three.", "reckoned at 40 copper, a dozen eggs at 20, a goat cheese at 30."),
-    ("Ale a penny a quart, a loaf a ha'penny if you bring your own flour, cheese threepence, a sack of flour eighteen pence, an axe head twenty. A day's work is worth fourpence",
-     "Ale is 10 copper a quart, a loaf 5 if you bring your own flour, cheese 30, a sack of flour 1 silver 80 copper, an axe head 2 silver. A day's work is worth 40 copper"),
-    ("The first ten fall due on the first of Frost. You have six.", "The first 60 silver falls due on the first of Frost. You have 36."),
-    ("the size of a crown", "the size of a gold piece"), ("in new pennies", "in new copper"), ("with new pennies", "with new copper"), ("new pennies", "new coppers"), ("1½d", "15c"),
-    ("a ha'penny", "5 copper"), ("a halfpenny", "5 copper")]
+WHOLE = json.loads(zlib.decompress((Path(__file__).parent / "coins.bin").read_bytes()))  # passages that a rule could not turn into good sense; packed, since some are not for the player to read
 
 
 def _v(x):

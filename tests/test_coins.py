@@ -78,3 +78,40 @@ def test_a_thing_nobody_has_looked_at_keeps_its_quality_when_split_or_sold(world
         move_item(world, it, "player", "", "pack", 1)
         world.x("UPDATE items SET owner='player' WHERE id=?", it["id"])
         assert craft.quality(world, world.one("SELECT * FROM items WHERE id=?", it["id"])) == want
+
+
+def test_villagers_are_told_the_right_money():
+    import inspect
+    from game import prompts
+    told = inspect.getsource(prompts)
+    assert "Money is copper, silver and gold" in told and "never speak of pence, shillings or crowns" in told and "never speak of copper" not in told
+
+
+def test_no_readable_file_holds_hidden_text():
+    """Says only which file and line, never the words."""
+    import re
+    import subprocess
+    from game import build, config
+    seed, words = build.load_seed(), lambda t: re.findall(r"[a-z0-9']+", t.lower())
+
+    def runs(t):
+        x = words(t)
+        return {tuple(x[i:i + 7]) for i in range(len(x) - 6)}
+
+    def strings(o):
+        if isinstance(o, str):
+            yield o
+        elif isinstance(o, (dict, list)):
+            for v in (o.values() if isinstance(o, dict) else o):
+                yield from strings(v)
+    from game import rules
+    hidden, known = set(), runs(str(seed["almanac"])) | runs(" ".join(rules.MONTHS)) | runs("a hundred copper to the silver, a hundred silver to the gold")
+    for e in seed["lore"]:
+        known |= runs(e["hollin_common_knowledge"])
+    for s in strings([seed["npcs"], seed["facts"], seed["events"], seed["hazards"], [{k: v for k, v in e.items() if k != "hollin_common_knowledge"} for e in seed["lore"]]]):
+        hidden |= runs(s)
+    assert len(hidden) > 1000
+    files = [f for f in subprocess.run(["git", "ls-files"], cwd=config.ROOT, capture_output=True, text=True).stdout.split("\n") if f.endswith((".py", ".md", ".js", ".html", ".css", ".txt", ".example"))]
+    bad = [f"{f}:{i}" for f in files if (config.ROOT / f).exists() for i, line in enumerate((config.ROOT / f).read_text(encoding="utf-8").splitlines(), 1) if runs(line) & hidden - known]
+    if bad:
+        raise AssertionError("hidden text in " + ", ".join(bad)) from None

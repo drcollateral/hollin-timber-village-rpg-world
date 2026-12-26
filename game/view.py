@@ -5,9 +5,9 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 """
 import json
 
-from . import craft, harm, lives, llm, manifest, rules, sim, wild
+from . import carry, craft, harm, lives, llm, manifest, rules, sim, wild
 
-TABS = [("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
+TABS = [("things", "Belongings"), ("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
 
 
 def cap(s):
@@ -21,11 +21,11 @@ def state(w):
         begun=w.get("begun"), dead=dict(how=w.get("dead"), life=lives.past(w)[-1] if lives.past(w) else None, trades=list(lives.TRADES), starts=lives.starts(w)) if w.get("dead") else None, turn=w.turn, calls=llm.calls(w),
         when=rules.stamp(w, now), rest_day=rules.is_rest(now), light=rules.light(w, now), weather=cap(rules.weather_words(w, now, we)),
         place=dict(name=cap(p["name"]), indoor=bool(p["indoor"])),
-        me=dict(name=me["name"], coin=rules.money(me["coin"]), body=manifest.body_words(me) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
+        me=dict(name=me["name"], coin=rules.money(me["coin"]), body=manifest.body_words(me) + carry.words(w) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
         hands=[dict(where=i["slot"], name=manifest.qty(i)) for i in manifest.carried(w) if "hand" in i["slot"]],
-        belt=[manifest.qty(i) for i in manifest.carried(w, "belt")], worn=[manifest.qty(i) for i in manifest.carried(w, "worn")], bag=[manifest.qty(i) for i in manifest.carried(w, "pack")],
+        belt=[manifest.qty(i) for i in manifest.carried(w, "belt")], back=[manifest.qty(i) for i in manifest.carried(w, "back")], worn=[manifest.qty(i) for i in manifest.carried(w, "worn")], bag=[manifest.qty(i) for i in manifest.carried(w, "pack")],
         present=[dict(name=sim.label(n), doing=n["doing"]) for n in npcs],
-        here=[manifest.qty(i) for i in manifest.items_at(w, w.here)] + ([f"{wild.quarry(w)['name']}, about {wild.quarry(w)['paces']} paces off"] if wild.quarry(w) else []),
+        here=[said for _, said in manifest.lying(w, w.here)] + ([f"{wild.quarry(w)['name']}, about {wild.quarry(w)['paces']} paces off"] if wild.quarry(w) else []),
         ways=[dict(name=e["name"], minutes=e["minutes"]) for e in manifest.exits(w)],
         work=[dict(name=j["name"], done=round(100 * j["done"] / j["hours"]), left=round(j["hours"] - j["done"], 1)) for j in w.all("SELECT name,done,hours FROM projects WHERE status='open'")],
         skills=craft.skills(w), journal=journal(w), map=map_(w))
@@ -33,6 +33,7 @@ def state(w):
 
 def journal(w):
     out = {k: [] for k, _ in TABS}
+    out["things"] = carry.ledger(w)
     for n in w.all("SELECT name,age,trade,look,epithet FROM npcs WHERE known_name=1 ORDER BY is_local DESC, name"):
         notes = [x["body"] for x in w.all("SELECT body FROM journal WHERE tab='people' AND lower(title)=lower(?) ORDER BY id", n["name"])]
         out["people"].append(dict(title=n["name"], sub=f"{n['age']}, {n['trade']}", body=n["look"], notes=notes))

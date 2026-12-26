@@ -4,11 +4,10 @@ import re
 
 import networkx as nx
 
-from . import craft, gear, harm, manifest, people, rules, sim, social, vectors, wild
+from . import carry, craft, gear, harm, manifest, people, rules, sim, social, vectors, wild
 from .db import asleep
 
 J = json.loads
-BULKY = {"larch", "ash", "alder", "sycamore", "pear"}
 
 
 class Ctx:
@@ -68,35 +67,41 @@ def item(w, ref):
     return w.one("SELECT * FROM items WHERE id=? AND qty>0 AND ((holder_type='player') OR (holder_type='place' AND holder_id=? AND hidden=0))", int(ref[1:]), w.here)
 
 
-def move_item(w, it, holder_type, holder_id, slot, n=None):
-    """Move some or all of a stack. Returns the id of the moved item."""
+def move_item(w, it, holder_type, holder_id, slot, n=None, inside=0):
+    """Move some or all of a stack, with whatever is in it. Returns the id of the moved item."""
     craft.quality(w, it)  # settled before it changes hands, so that it stays the same afterwards
     n = min(n or it["qty"], it["qty"])
     if n < it["qty"]:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
-        new = w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,cond,notes,hidden) VALUES(?,?,?,?,?,?,?,?,?,?,?,0)",
-                  it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"]).lastrowid
+        new = w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,cond,notes,hidden,inside) VALUES(?,?,?,?,?,?,?,?,?,?,?,0,?)",
+                  it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"], inside).lastrowid
         gear.copy(w, it["id"], new)
         return new
-    w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0 WHERE id=?", holder_type, holder_id, slot, it["id"])
+    w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0,inside=? WHERE id=?", holder_type, holder_id, slot, inside, it["id"])
+    carry.settle(w)
     return it["id"]
 
 
-def free_hand(w):
-    used = {i["slot"] for i in manifest.carried(w)}
+def free_hand(w, it=None):
+    """An empty hand. A thing that takes both needs both."""
+    held = manifest.carried(w)
+    used = {i["slot"] for i in held if not it or i["id"] != it["id"]}
+    if any("hand" in i["slot"] and carry.size(i) == carry.HUGE for i in held if not it or i["id"] != it["id"]) or (it and carry.size(it) == carry.HUGE and used & {"right hand", "left hand"}):
+        return None
     return next((h for h in ("right hand", "left hand") if h not in used), None)
 
 
-def bulky(it):
-    return it["kind"] == "material" and bool(set(J(it["tags"])) & BULKY)
-
-
 def into_hands(w, it, n=None):
-    """Hands first, then the bag for small things. None means no room."""
-    slot = free_hand(w)
-    if not slot and not bulky(it) and len(manifest.carried(w, "pack")) < 12:
+    """Hands first, then a bag or a pocket. None means no room, or too much to lift."""
+    if carry.too_much(w, it, n):
+        return None
+    slot, box = free_hand(w, it), 0
+    if not slot:
+        box = carry.room_for(w, it, n)
+        if box is None:
+            return None
         slot = "pack"
-    return move_item(w, it, "player", "player", slot, n) if slot else None
+    return move_item(w, it, "player", "player", slot, n, box)
 
 
 def make_item(w, name, kind, tags, holder_type, holder_id, slot, material="", owner="player", notes="", cond=100):
@@ -179,7 +184,7 @@ def do_go(w, a, c):
         minutes = g[here][there]["weight"]
         a_, b_ = w.place(here), w.place(there)
         outdoors = not (a_["indoor"] and b_["indoor"])
-        slow = 1.0
+        slow = 1.0 + (carry.SLOWER[carry.burden(w)] if minutes > 1 else 0)
         if minutes > 5 and outdoors:
             slow += {"daylight": 0, "half light": .1, "dark": .45}[rules.light(w, w.minute)]
             we = w.get("weather")
@@ -260,6 +265,9 @@ def do_look(w, a, c):
     if it:
         craft.look_over(w, it, c)
         c.fact(f"Looking at the {it['name']}: {it['material'] or 'nothing special'}; {('condition ' + ('sound' if it['cond'] > 70 else 'worn' if it['cond'] > 35 else 'poor'))}. {it['notes']}. {gear.tell(w, it)}".replace("..", ".").strip())
+        if carry.space(it) and (it["holder_type"] == "player" or it["owner"] in ("", "player")):
+            carry.open_up(w, it["id"])
+            c.fact(f"In it: {', '.join(manifest.qty(x) for x in carry.within(w, it['id'])) or 'nothing'}. It is {carry.fullness(w, it)}.")
         g = craft.grade(w, it)
         if g:
             detail = "; ".join(f"{p} {craft.TIERS[q]}" for p, q in craft.parts_of(w, it).items())
@@ -309,9 +317,13 @@ def do_take(w, a, c):
     if it["kind"] == "fixture" or it["name"] == "larch baulk":
         c.fact(f"The {it['name']} is not something one person can carry off.")
         return
-    if not into_hands(w, it, a.quantity if a.quantity >= 1 else 1):
-        c.fact(f"Your hands and bag are full; the {it['name']} stays where it is.")
+    got = into_hands(w, it, a.quantity if a.quantity >= 1 else 1)
+    if not got:
+        c.fact(f"You cannot lift the {it['name']} on top of all you are carrying." if carry.too_much(w, it, a.quantity if a.quantity >= 1 else 1) else
+               f"The {it['name']} takes both hands, and yours are not free." if carry.size(it) == carry.HUGE else f"Your hands are full and there is nowhere to put it; the {it['name']} stays where it is.")
         return
+    if not it["owner"]:  # nobody's until now
+        w.x("UPDATE items SET owner='player' WHERE id=?", got)
     o = owner_name(w, it)
     c.fact(f"You have the {it['name']}." + (f" It belongs to {o}." if o else ""))
     c.pass_time(1)
@@ -323,47 +335,90 @@ def do_put_down(w, a, c):
         c.fact("You are not carrying that.")
         return
     move_item(w, it, "place", w.here, "", a.quantity if a.quantity >= 1 else None)
-    c.fact(f"You have put down the {it['name']}.")
+    c.fact(f"You have put down the {it['name']}{', with what is in it' if carry.within(w, it['id']) else ''}.")
     c.pass_time(1)
 
 
-def _reslot(w, a, c, slot, verb):
+def _reach(w, a, c):
+    """A thing to be moved about on the person, or None and the reason said."""
     it = item(w, a.target)
     if not it:
         c.fact("There is no such thing within reach.")
-        return
-    if it["kind"] == "fixture":
+    elif it["kind"] == "fixture":
         c.fact(f"The {it['name']} does not move.")
-        return
-    if slot == "pack" and bulky(it):
-        c.fact(f"The {it['name']} will not go in a bag.")
-        return
-    if slot == "hand":
-        if "hand" in it["slot"] and it["holder_type"] == "player":
-            return
-        slot = free_hand(w)
-        if not slot:
-            c.fact("Both your hands are full.")
-            return
-    move_item(w, it, "player", "player", slot, 1)
-    c.fact(f"You {verb} the {it['name']}.")
+    elif carry.too_much(w, it, 1):
+        c.fact(f"You cannot lift the {it['name']} on top of all you are carrying.")
+    else:
+        return it
+    return None
 
 
 def do_hold(w, a, c):
-    _reslot(w, a, c, "hand", "are holding")
+    it = _reach(w, a, c)
+    if not it or ("hand" in it["slot"] and it["holder_type"] == "player"):
+        return
+    slot = free_hand(w, it)
+    if not slot:
+        c.fact(f"The {it['name']} takes both hands, and yours are not free." if carry.size(it) == carry.HUGE else "Both your hands are full.")
+        return
+    move_item(w, it, "player", "player", slot, 1)
+    c.fact(f"You are holding the {it['name']}.")
 
 
 def do_stow(w, a, c):
-    it = item(w, a.target)
-    _reslot(w, a, c, "belt" if it and it["kind"] == "tool" and len(manifest.carried(w, "belt")) < 3 else "pack", "put away")
+    """Put something away: into the container named, or wherever it best goes."""
+    it = _reach(w, a, c)
+    if not it:
+        return
+    n = min(it["qty"], a.quantity if a.quantity >= 1 else 1)
+    box = item(w, a.to)
+    if box:
+        if not carry.space(box):
+            c.fact(f"The {box['name']} is not something to put things in.")
+        elif it["inside"] == box["id"]:
+            c.fact(f"The {it['name']} is in the {box['name']} already.")
+        elif not carry.fits(w, it, box, n):
+            c.fact(f"The {it['name']} will not go into the {box['name']}" + (": there is not the room left." if carry.size(it) < carry.LARGE and box["id"] != it["id"] else "."))
+        else:
+            carry.open_up(w, box["id"])
+            move_item(w, it, box["holder_type"], box["holder_id"], "pack" if box["holder_type"] == "player" else "", n, box["id"])
+            c.fact(f"You put the {it['name']} into the {box['name']}.")
+            c.pass_time(1)
+        return
+    held = [i for i in manifest.carried(w) if i["id"] != it["id"]]
+    count = lambda slot: sum(i["slot"] == slot for i in held)
+    if carry.slung(it) and sum(carry.slung(i) and i["slot"] == "worn" for i in held) < carry.SLINGS:
+        slot, where, inside = "worn", "over your shoulder", 0
+    elif it["kind"] in ("tool", "made") and carry.size(it) < carry.LARGE and carry.noun(it) not in carry.LONG and set(J(it["tags"])) & {"cut", "carve", "split", "bore", "fire"} and count("belt") < carry.BELT:
+        slot, where, inside = "belt", "at your belt", 0
+    elif carry.noun(it) in carry.LONG and not count("back"):
+        slot, where, inside = "back", "on your back", 0
+    else:
+        inside = carry.room_for(w, it, n)
+        if inside is None:
+            if it["kind"] == "tool" and carry.size(it) < carry.LARGE and count("belt") < carry.BELT:
+                slot, where, inside = "belt", "at your belt", 0
+            else:
+                c.fact(f"You have nothing the {it['name']} will go in.")
+                return
+        else:
+            slot, where = "pack", f"in the {w.one('SELECT name FROM items WHERE id=?', inside)['name']}" if inside else "in a pocket"
+    move_item(w, it, "player", "player", slot, n, inside)
+    c.fact(f"You put the {it['name']} away {where}.")
 
 
 def do_wear(w, a, c):
-    it = item(w, a.target)
-    if it and it["kind"] != "clothing":
+    it = _reach(w, a, c)
+    if not it:
+        return
+    if it["kind"] != "clothing" and not carry.slung(it):
         c.fact(f"The {it['name']} is not something to wear.")
         return
-    _reslot(w, a, c, "worn", "have on")
+    if carry.slung(it) and sum(carry.slung(i) and i["slot"] == "worn" for i in manifest.carried(w) if i["id"] != it["id"]) >= carry.SLINGS:
+        c.fact("You have as many bags slung on you as will hang there.")
+        return
+    move_item(w, it, "player", "player", "worn", 1)
+    c.fact(f"You have the {it['name']} {'over your shoulder' if carry.slung(it) else 'on'}.")
 
 
 def do_give(w, a, c):
@@ -373,6 +428,9 @@ def do_give(w, a, c):
         return
     iid = move_item(w, it, "npc", who["id"], "right hand", a.quantity if a.quantity >= 1 else 1)
     w.x("UPDATE items SET owner=? WHERE id=?", who["id"], iid)
+    if carry.within(w, iid):
+        w.x("UPDATE items SET owner=? WHERE inside=? AND owner='player'", who["id"], iid)
+        c.fact("What was in it goes with it.")
     c.addressed.append(who["id"])
     c.fact(f"{sim.label(who)} now has the {it['name']}.")
     c.line(f"{w.me['name']} hands {who['name']} the {it['name']}.")
@@ -414,7 +472,7 @@ def _deliver(w, name, kind, tags, material, c, qty=1):
     iid = make_item(w, name, kind, tags, "place", w.here, "", material)
     w.x("UPDATE items SET qty=? WHERE id=?", qty, iid)
     if not into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid)):
-        c.fact(f"Your hands are full, so the {name} is set down beside you.")
+        c.fact(f"You have no way to carry the {name} as you are, so it is set down beside you.")
 
 
 def _on_sale(w, what):
@@ -864,7 +922,7 @@ def deed(w, npc, r, c=None):
         other = person(w, r.deed_to)
         if other and r.deed_ref.startswith("i"):
             it = w.one("SELECT * FROM items WHERE id=?", int(r.deed_ref[1:]))
-            w.x("UPDATE items SET holder_type='npc',holder_id=?,slot='right hand',owner=?,rest_type=NULL WHERE id=?", other["id"], other["id"], it["id"])
+            w.x("UPDATE items SET holder_type='npc',holder_id=?,slot='right hand',owner=?,rest_type=NULL,inside=0 WHERE id=?", other["id"], other["id"], it["id"])
             return f"{name} hands {sim.label(other)} the {it['name']}.", f"You have given {other['name']} the {it['name']}."
     if r.deed == "offer_for_sale" and r.deed_ref in allowed and r.deed_copper > 0 and to_player:
         label = allowed[r.deed_ref].split(", usually")[0]
@@ -882,6 +940,8 @@ def deed(w, npc, r, c=None):
         # a villager may accept the asking price or, if none was named, pay what they say; anything else is only talk
         price = s.get("copper") or r.deed_copper
         if it and s.get("npc") == npc["id"] and w.turn - s.get("turn", -9) <= 2 and 0 < price <= npc["coin"] and r.deed_copper >= price:
+            for i in carry.within(w, it["id"]):  # only the thing itself was sold
+                move_item(w, i, "place", w.here, "")
             iid = move_item(w, it, "npc", npc["id"], "pack", 1)
             w.x("UPDATE items SET owner=? WHERE id=?", npc["id"], iid)
             owed = price

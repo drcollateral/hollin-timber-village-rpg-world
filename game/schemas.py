@@ -14,7 +14,7 @@ class Act(BaseModel):
     to: str = Field(description="id of the person spoken to, given to or shown to; empty if nobody in particular")
     quantity: float = Field(description="how many; 1 if not stated")
     minutes: int = Field(description="how long the player means to spend; 0 to let the engine decide")
-    pence: float = Field(description="coin offered or asked, in pence; 0 if none")
+    copper: float = Field(description="coin offered or asked, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     speech: str = Field(description="for say: the exact words spoken aloud, first person, faithful to the player's wording. Otherwise empty")
     quiet: bool = Field(description="true only if whispered or said privately to one person")
     skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
@@ -23,6 +23,7 @@ class Act(BaseModel):
     hours: float = Field(description="for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
     materials: list[str] = Field(description="for new work with no recipe: material tags needed, e.g. ash")
     tools: list[str] = Field(description="for new work with no recipe: tool tags needed, from the list given")
+    parts: list[str] = Field(default_factory=list, description="for new work with no recipe: the separate parts of a thing made of more than one, the most important first, e.g. blade, guard, grip, pommel; empty for a thing all in one piece")
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
@@ -42,7 +43,7 @@ class Someone(BaseModel):
     about: str = Field(description="addressed to them as 'You ...': two or three plain sentences on who they are and what they care about, need or want just now")
     place: str = Field(description="where they are, exactly as listed")
     days: int = Field(description="how many more days they will be there; 0 if they live there")
-    purse: float = Field(description="what coin such a person honestly has to spend, in pence. A labourer has 10 to 30")
+    purse: float = Field(description="what coin such a person honestly has to spend, in copper (100 copper make a silver). A labourer has 100 to 300")
     can_teach: str = Field(description="one wooden thing they really know how to make and might show somebody, e.g. 'cart wheel'; empty for most people")
 
 
@@ -55,7 +56,7 @@ class Reaction(BaseModel):
     deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_on"]
     deed_ref: str = Field(description="id of the item, goods or recipe involved; for take_order the plain name of the thing, such as spear head; empty if none")
     deed_to: str = Field(description="'player' or a name; empty if none")
-    deed_pence: float
+    deed_copper: float = Field(description="any sum involved, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     someone: Someone | None = Field(default=None, description="only for tell_of_someone; otherwise null")
     regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. Almost always 0")
 

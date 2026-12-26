@@ -36,7 +36,8 @@ def told_of(w, teller, s):
         nid, name, max(14, min(85, s.age or 40)), s.pronouns, trade, spot["id"], f"Looks what they are: {trade}.", f"{trade}, not from here" if not trade.startswith("a stranger") else trade,
         f"{about} {stay} You are an ordinary person with your own business and your own opinions, and you owe this caller nothing.", "In your own way, as somebody of your trade and age would.",
         "To get on with your own affairs, on your own terms.", f"You know {spot['name']} and your own trade. Of Hollin you know the name and what carters say. You know nobody there well.",
-        sched, sched, max(0, min(600, s.purse)), spot["id"])
+        sched, sched, max(0, min(6000, s.purse)), spot["id"])
+    craft.years_past(w, nid)
     if s.can_teach.strip():
         w.set("skilled", {**w.get("skilled", {}), nid: s.can_teach.strip()})
     if until:
@@ -69,14 +70,14 @@ def can_make(w, npc, thing):
     return 6 if skill and ws & set(gear.words(skill)) else None
 
 
-def take_order(w, npc, thing, pence):
+def take_order(w, npc, thing, copper):
     thing = " ".join(re.sub(r"[^a-z' -]", "", thing.lower()).split())[:40]
     level = can_make(w, npc, thing) if thing else None
-    if level is None or not 0 < pence <= 2400:
+    if level is None or not 0 < copper <= 24000:
         return "", "That is not something you can make for them. Say so."
     days = 2 + rules.rng(w, "order", npc["id"], w.minute).randint(0, 4)
-    w.set("orders", w.get("orders", []) + [dict(npc=npc["id"], thing=thing, pence=pence, ready=w.minute + days * 1440, level=level)])
-    return f"{npc['name'] if npc['known_name'] else 'The ' + npc['epithet'].split(' ', 1)[-1]} will make you a {thing} for {rules.money(pence)}, ready in about {days} days.", f"You have agreed to make a {thing} for {rules.money(pence)}, ready in about {days} days, to be paid when it is handed over."
+    w.set("orders", w.get("orders", []) + [dict(npc=npc["id"], thing=thing, copper=copper, ready=w.minute + days * 1440, level=level)])
+    return f"{npc['name'] if npc['known_name'] else 'The ' + npc['epithet'].split(' ', 1)[-1]} will make you a {thing} for {rules.money(copper)}, ready in about {days} days.", f"You have agreed to make a {thing} for {rules.money(copper)}, ready in about {days} days, to be paid when it is handed over."
 
 
 def finish_orders(w):
@@ -89,11 +90,12 @@ def finish_orders(w):
         if w.minute < o["ready"]:
             left.append(o)
             continue
-        r = rules.roll(w, "order", o["level"], 13)
-        t = craft.tier(o["level"], sum(r["dice"]), r["margin"], False)
+        known = craft.maker(w, n)
+        t, parts = craft.others_piece(w, rules.rng(w, "order", n["id"], o["ready"], o["thing"]), known[1] if known else o["level"], o["thing"], 17)
         head = bool(set(gear.words(o["thing"])) & {"head", "blade", "tip", "point"})
         tags = ["head", o["thing"].replace(" ", "")] if head else ["cut", "carve"] if gear.form_of(o["thing"]) == "knife" else ["cut", "split"] if gear.form_of(o["thing"]) == "axe" else []
         i = make_item(w, craft.named(t, o["thing"]), "material" if head else "tool", tags, "npc", n["id"], "pack", "steel", n["id"], f"{craft.TIERS[t]} work, by {n['name'] if n['known_name'] else 'a stranger'}")
-        gear.forge(w, i, o["thing"], t, "", metal_made=True)
-        w.x("INSERT INTO offers(npc_id,ref,label,pence,minute) VALUES(?,?,?,?,?)", n["id"], f"i{i}", craft.named(t, o["thing"]), o["pence"], w.minute)
+        gear.forge(w, i, o["thing"], t, "", metal_made=True, parts=parts)
+        w.set("worth", {**w.get("worth", {}), str(i): dict(tier=t, kind=o["thing"], plain=o["copper"], parts=parts)})
+        w.x("INSERT INTO offers(npc_id,ref,label,copper,minute) VALUES(?,?,?,?,?)", n["id"], f"i{i}", craft.named(t, o["thing"]), o["copper"], w.minute)
     w.set("orders", left)

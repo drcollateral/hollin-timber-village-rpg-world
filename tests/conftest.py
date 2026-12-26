@@ -12,8 +12,8 @@ from game.db import World  # noqa: E402
 
 
 def act(verb, target="", to="", speech="", **k):
-    d = dict(verb=verb, target=target, to=to, quantity=1, minutes=0, pence=0, speech=speech, quiet=False, skill="none", difficulty="ordinary",
-             detail="", hours=0, materials=[], tools=[], careful=False, outward="" if verb == "say" else "Clev does something.")
+    d = dict(verb=verb, target=target, to=to, quantity=1, minutes=0, copper=0, speech=speech, quiet=False, skill="none", difficulty="ordinary",
+             detail="", hours=0, materials=[], tools=[], parts=[], careful=False, outward="" if verb == "say" else "Clev does something.")
     return schemas.Act(**{**d, **k})
 
 
@@ -49,7 +49,7 @@ class FakeClaude:
                     for f in ("minutes",):
                         if f in kw:
                             kw[f] = int(kw[f])
-                    for f in ("pence", "hours", "quantity"):
+                    for f in ("copper", "hours", "quantity"):
                         if f in kw:
                             kw[f] = float(kw[f])
                     for f in ("careful", "to_kill"):
@@ -68,7 +68,7 @@ class FakeClaude:
             return schema(**self.objection)
         if schema is schemas.Reaction:
             name = re.search(r"\[YOU ARE (.+?)\]", text)[1].title()
-            d = dict(thought=f"PRIVATE-THOUGHT-{name.split()[0]}", stance="speak", urge=6, addressing="player", manner="", deed="none", deed_ref="", deed_to="", deed_pence=0, someone=None, regard=0)
+            d = dict(thought=f"PRIVATE-THOUGHT-{name.split()[0]}", stance="speak", urge=6, addressing="player", manner="", deed="none", deed_ref="", deed_to="", deed_copper=0, someone=None, regard=0)
             return schemas.Reaction(**{**d, **self.reactions.get(name.split()[0].lower(), {})})
         return schemas.Chronicle(people=[], places=[], prices=[], timber=[], hearsay=[schemas.Note(title="The well", note="Somebody mentioned the rope.")], talk=["Clev asked about ash."])
 

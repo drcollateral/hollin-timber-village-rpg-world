@@ -110,10 +110,7 @@ def weather_words(world, minute, w):
     return f"{feel}, {sky}, {wind}"
 
 
-def money(pence):
-    pence = round(pence * 2) / 2
-    s, d = divmod(pence, 12)
-    ds = f"{int(d)}" if d == int(d) else (f"{int(d)}½" if int(d) else "½")
-    if s and d:
-        return f"{int(s)}s {ds}d"
-    return f"{int(s)}s" if s else f"{ds}d"
+def money(copper):
+    """A hundred copper to the silver, a hundred silver to the gold. Everything is counted in copper underneath."""
+    c = max(0, round(copper))
+    return " ".join(f"{n} {word}" for n, word in ((c // 10000, "gold"), (c // 100 % 100, "silver"), (c % 100, "copper")) if n) or "0 copper"

@@ -18,7 +18,7 @@ from typing import Literal
 import networkx as nx
 from pydantic import BaseModel, Field
 
-from . import config, llm as claude, rules, sim, vectors
+from . import coins, config, llm as claude, rules, sim, vectors
 from .db import World
 from .llm import Declined, TurnError, block
 
@@ -45,7 +45,7 @@ class Person(BaseModel):
     afternoon: str
     evening: str
     can_teach: str = Field(description="one thing they can really make and could show somebody, or empty")
-    purse: float = Field(description="in pence; a labourer has 10 to 30")
+    purse: float = Field(description="in copper, 100 to the silver; a labourer has 100 to 300")
     memories: list[str] = Field(description="two memories, 'You ...'")
     thinks_of: list[str] = Field(description="one entry for each of one or two others here, as 'Their Name: what they think of them'")
     passes_hollin: bool = Field(description="true for at most one person, and only if their work would really take them there now and then")
@@ -54,7 +54,7 @@ class Person(BaseModel):
 class Goods(BaseModel):
     name: str
     kind: Literal["food", "drink", "tool", "material", "clothing", "remedy"]
-    pence: float
+    copper: float = Field(description="the price of one, in copper; 100 copper make a silver, 100 silver a gold")
     seller: str = Field(description="name of one of the people here")
     stock: int
 
@@ -191,7 +191,7 @@ class Box:
         ids = [i for i, in self.con.execute("SELECT id FROM packets WHERE state='ready' ORDER BY id") if i not in but]
         for i in ids:
             p, k, b = self.con.execute("SELECT place,kind,body FROM packets WHERE id=?", (i,)).fetchone()
-            yield dict(id=i, place=p, kind=k, body=J(zlib.decompress(b)))
+            yield dict(id=i, place=p, kind=k, body=coins.packet(J(zlib.decompress(b))))
 
     def take_pen(self, who, seconds=900):
         """Only one table writes at a time, whether from the game or from expand.py."""
@@ -210,7 +210,7 @@ class Box:
 
     def read(self, k):
         r = self.con.execute("SELECT place,kind,state,body FROM packets WHERE id=?", (k,)).fetchone()
-        return dict(packet=k, place=r[0], kind=r[1], state=r[2], body=J(zlib.decompress(r[3])) if r[3] else None) if r else None
+        return dict(packet=k, place=r[0], kind=r[1], state=r[2], body=coins.packet(J(zlib.decompress(r[3]))) if r[3] else None) if r else None
 
     def seen(self, k):
         self.con.execute("INSERT OR IGNORE INTO reviewed VALUES(?)", (k,))
@@ -326,7 +326,7 @@ def _brief(w, p, near, pid, kind, new):
         L.append("[ALREADY SAID OF IT, and must stay true]\n" + "\n".join(f"- {s}" for s in said))
     if kind == "place":
         L.append("[NAMES IN USE] " + ", ".join(sorted(names_near(w, p))))
-        L.append("[PRICES, for measure; 12 pence to the shilling] " + "; ".join(f"{r['name']} {r['pence']:g}d" for r in w.all("SELECT name,pence FROM prices WHERE seller IN (SELECT id FROM npcs WHERE is_local=1) LIMIT 24")))
+        L.append("[PRICES, for measure, in copper; 100 to the silver, 100 silver to the gold, and there are no other coins] " + "; ".join(f"{r['name']} {r['copper']:g}" for r in w.all("SELECT name,copper FROM prices WHERE seller IN (SELECT id FROM npcs WHERE is_local=1) LIMIT 24")))
         L.append("[RUMOURS, which nobody here explains] " + "; ".join(e["title"] for e in w.all("SELECT title FROM lore WHERE category LIKE '%azard%'")) + "; the grey")
         L.append(f"Write {max(3, 4 - len(folk))} people, 2 or 3 goods, 3 or 4 things (usable timber counts), 2 or 3 details, 3 or 4 happenings, and 3 or 4 encyclopedia entries.")
     else:
@@ -392,10 +392,10 @@ def check(w, pid, kind, d):
             bad.add("NAME_TAKEN")
         if any(w.val("SELECT 1 FROM npcs WHERE lower(name)=lower(?)", x["name"]) for x in d["people"]):
             bad.add("NAME_TAKEN")
-        if any(not 8 <= x["age"] <= 95 or not 0 <= x["purse"] <= 600 for x in d["people"]):
+        if any(not 8 <= x["age"] <= 95 or not 0 <= x["purse"] <= 6000 for x in d["people"]):
             bad.add("PERSON_NUMBERS")
         full = {x["name"].lower() for x in d["people"]}
-        if any(g["seller"].lower() not in full or not .5 <= g["pence"] <= 600 or not 1 <= g["stock"] <= 60 for g in d["goods"]):
+        if any(g["seller"].lower() not in full or not 5 <= g["copper"] <= 6000 or not 1 <= g["stock"] <= 60 for g in d["goods"]):
             bad.add("GOODS")
         if any(h["who"] and (not {x.lower() for x in h["who"]} <= full or not h["remembered"]) or not 5 <= h["from_hour"] < h["to_hour"] <= 22 for h in d["happenings"]):
             bad.add("HAPPENING")
@@ -471,7 +471,7 @@ async def sit(w, llm, box, pid, kind, new=None):
 
 
 WHY = dict(PLACE_NAME="The place's name is in use already, or too short or long.", PLACE_WORDS="The description must be 20 to 320 characters, and way_there and way_back a few words each without the place's name.", WORDING="A banned word or idea is in it: magic, prophecy, curses, modern idiom.", TOO_LONG="Some piece of text is over 700 characters.", TOO_LITTLE="There is less in it than was asked for.", NAME_TAKEN="A first name or a thing's name is already in use, is used twice, or is an ordinary English word.",
-           PERSON_NUMBERS="An age or purse is out of range.", GOODS="Each seller must be one of your people by full name; prices 0.5 to 600 pence; stock 1 to 60.", HAPPENING="'who' must be your people by full name, with 'remembered' filled in; hours 5 to 22, the first before the second.",
+           PERSON_NUMBERS="An age or purse is out of range.", GOODS="Each seller must be one of your people by full name; prices 5 to 6000 copper; stock 1 to 60.", HAPPENING="'who' must be your people by full name, with 'remembered' filled in; hours 5 to 22, the first before the second.",
            DETAIL_DC="Detail difficulties run from 8 to 20.", VISITORS="At most one person passes through Hollin.", NAME_SHOWS="An epithet gives away somebody's name.", TRUTH_WITHOUT_SIGN="An encyclopedia entry has no sign: 'shown_by' must quote the name or first words of something in this packet.",
            BEAST_NUMBERS="A beast's numbers are out of range.", PLANT_NUMBERS="A plant's numbers are out of range.", PLANT_USES="At most one poison, and 'looks' must not contain the plant's name.", REAL_PLANT="A real poisonous plant or poison is named. Make one up.")
 
@@ -632,7 +632,7 @@ def _place(w, k, pid, d):
         base.setdefault("coin", {})[nid] = x["purse"]
     for i, g in enumerate(d["goods"]):
         tags = {"food": ["food"], "drink": ["drink"], "remedy": ["salve"]}.get(g["kind"], [])
-        _add(w, k, "prices", dict(id=f"k{k}g{i}", name=g["name"].lower(), kind=g["kind"], pence=g["pence"], place=pid, seller=ids[g["seller"].lower()], stock=g["stock"], tags=D(tags), known=0, material=""))
+        _add(w, k, "prices", dict(id=f"k{k}g{i}", name=g["name"].lower(), kind=g["kind"], copper=g["copper"], place=pid, seller=ids[g["seller"].lower()], stock=g["stock"], tags=D(tags), known=0, material=""))
         base.setdefault("stock", {})[f"k{k}g{i}"] = g["stock"]
     woods = {t for t in ("ash", "larch", "alder", "sycamore", "pear", "elder", "hazel", "oak", "birch", "yew")}
     for x in d["things"]:
@@ -670,6 +670,9 @@ def undo(w, box, k):
     ids = [w.val("SELECT id FROM npcs WHERE rowid=?", r["row_id"]) for r in rows if r["tab"] == "npcs"]
     for r in rows:
         w.x(f"DELETE FROM {r['tab']} WHERE rowid=?", r["row_id"])
+    for n in ids:  # and what they made or came to remember since
+        w.x("DELETE FROM items WHERE owner=? AND holder_type='npc' AND holder_id=?", n, n)
+        w.x("DELETE FROM memories WHERE npc_id=?", n)
     w.x("DELETE FROM packet_rows WHERE packet=?", k)
     was = w.get("packet_details", {})
     if str(k) in was:

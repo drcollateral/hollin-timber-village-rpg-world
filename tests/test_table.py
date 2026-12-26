@@ -8,9 +8,9 @@ import pytest
 from game import sim, table, view
 
 PERSON = dict(age=40, pronouns="she/her", trade="net maker", look="Tall, in a patched coat.", epithet="a tall woman in a patched coat", persona="You mend nets. You are careless with money.", voice="Quick.", wants="To sell two nets.",
-              private=["ZZPRIVATE You owe your brother."], bounds="You know nothing of the coast.", morning="mending a net by the door", afternoon="setting lines", evening="sitting indoors", can_teach="", purse=20, memories=["You lost a boat."], thinks_of=[], passes_hollin=False)
+              private=["ZZPRIVATE You owe your brother."], bounds="You know nothing of the coast.", morning="mending a net by the door", afternoon="setting lines", evening="sitting indoors", can_teach="", purse=200, memories=["You lost a boat."], thinks_of=[], passes_hollin=False)
 PLACE = dict(people=[{**PERSON, "name": "Ysolt Brannock", "thinks_of": ["Corwen Teague: slow to pay"], "passes_hollin": True}, {**PERSON, "name": "Corwen Teague"}, {**PERSON, "name": "Idony Pell"}],
-             goods=[dict(name="tarred net", kind="tool", pence=30, seller="Idony Pell", stock=3)], things=[dict(name=n, kind="material", material="ash", note="", hidden=False) for n in ("ash poles", "split rails", "cut stakes")],
+             goods=[dict(name="tarred net", kind="tool", copper=300, seller="Idony Pell", stock=3)], things=[dict(name=n, kind="material", material="ash", note="", hidden=False) for n in ("ash poles", "split rails", "cut stakes")],
              details=[dict(text="ZZDETAIL The gate has been mended twice.", skill="notice", dc=12), dict(text="ZZDETAIL A post is newer than the rest.", skill="woodwork", dc=11)],
              happenings=[dict(text="ZZHAPPEN A net is carried past, dripping.", who=["Ysolt Brannock"], remembered="You carried the net up.", from_hour=8, to_hour=18)] * 3,
              known_here=["ZZLORE The well is low.", "ZZLORE Pell owns the boats.", "ZZLORE The road floods."], trouble="ZZLORE Somebody has been taking stakes.", encyclopedia=[dict(title="Tarred net", kind="trade", text="A net dipped in tar.", shown_by="tarred net")])
@@ -114,7 +114,7 @@ def test_undo(world, box):
 
 
 @pytest.mark.parametrize("code,change", [("WORDING", dict(trouble="There is a curse on the well.")), ("TRUTH_WITHOUT_SIGN", dict(encyclopedia=[dict(title="Glass", kind="trade", text="x", shown_by="glassblowing furnace")])), ("TOO_LITTLE", dict(details=[])),
-                                         ("GOODS", dict(goods=[dict(name="n", kind="tool", pence=9, seller="Nobody Here", stock=1)])), ("NAME_TAKEN", dict(people=[{**PERSON, "name": "Odrun Vale"}, *PLACE["people"][1:]])),
+                                         ("GOODS", dict(goods=[dict(name="n", kind="tool", copper=90, seller="Nobody Here", stock=1)])), ("NAME_TAKEN", dict(people=[{**PERSON, "name": "Odrun Vale"}, *PLACE["people"][1:]])),
                                          ("DETAIL_DC", dict(details=[dict(text="a", skill="notice", dc=40)] * 2))])
 def test_the_clerk_turns_away(world, code, change):
     assert code in table.check(world, open_place(world), "place", {**P(PLACE), **change})

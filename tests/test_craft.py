@@ -76,9 +76,12 @@ def test_perfect_needs_a_master_a_natural_twenty_and_everything_right(shop, monk
 
 
 def test_tiers_by_the_numbers():
-    assert [craft.tier(3, 11, m, False) for m in (-9, -1, 0, 6, 11, 25)] == [0, 1, 2, 3, 4, 4]
-    assert craft.tier(8, 17, 25, True) == 4 and craft.tier(8, 18, 25, True) == 5 and craft.tier(10, 16, 25, True) == 5 and craft.tier(8, 19, 8, True) == 3
-    assert craft.tier(8, 20, 5, True) == 6 and craft.tier(7, 20, 40, True) == 4 and craft.tier(8, 2, 30, True) == 1
+    assert [craft.tier(3, 11, m, False) for m in (-9, -7, -6, -1, 0, 6, 11, 25)] == [0, 0, 1, 1, 2, 3, 4, 4]
+    assert [craft.tier(8, 17, m, False) for m in (11, 13, 14, 16, 17)] == [4, 4, 5, 5, 6]
+    assert [craft.tier(s, 17, 30, True) for s in (4, 5, 6, 7, 8)] == [4, 5, 5, 6, 6]  # skill sets how high you can go
+    assert [craft.tier(s, 20, 5, False) for s in (4, 5, 7, 8)] == [4, 5, 6, 7]
+    assert craft.tier(8, 17, 25, True) == 6 and craft.tier(8, 18, 25, True) == 7 and craft.tier(10, 16, 25, True) == 7 and craft.tier(8, 19, 8, True) == 3
+    assert craft.tier(8, 20, 5, True) == 8 and craft.tier(7, 20, 40, True) == 6 and craft.tier(8, 2, 30, True) == 1
 
 
 def test_not_knowing_how_caps_the_work_and_is_learned_slowly(shop, monkeypatch):
@@ -95,12 +98,12 @@ def test_not_knowing_how_caps_the_work_and_is_learned_slowly(shop, monkeypatch):
         n += 1
         assert n < 20
     assert n >= 3
-    assert make(shop, "r:stool")[0]["name"].split()[0] in ("good", "fine")
+    assert make(shop, "r:stool")[0]["name"].split()[0] == "excellent"  # a skilled hand, a very good roll, and now they know how
 
 
 def test_a_teacher_must_agree_be_there_and_think_you_ready(shop):
     from game.schemas import Reaction
-    r = Reaction(thought="", stance="speak", urge=5, addressing="player", manner="", deed="teach", deed_ref="r:stool", deed_to="player", deed_pence=0, regard=0)
+    r = Reaction(thought="", stance="speak", urge=5, addressing="player", manner="", deed="teach", deed_ref="r:stool", deed_to="player", deed_copper=0, regard=0)
     odrun = shop.npc("odrun")
     assert "not ready" in actions.deed(shop, odrun, r)[1] and not shop.get("lessons")
     assert "r:stool" not in prompts.react_ask(shop, odrun, [])
@@ -132,15 +135,15 @@ def test_no_rule_says_who_wants_a_perfect_spoon(shop):
     """Everyone is told the same plain facts, and nothing but their own purse limits what they may choose to pay."""
     from game.schemas import Reaction
     it = shop.one("SELECT * FROM items WHERE id=?", actions.make_item(shop, "perfect wooden spoon", "made", [], "player", "player", "pack"))
-    shop.set("worth", {str(it["id"]): dict(tier=6, kind="wooden spoon", plain=1)})
+    shop.set("worth", {str(it["id"]): dict(tier=8, kind="wooden spoon", plain=10)})
     berta = shop.npc("berta")
-    shop.set("for_sale", dict(npc="berta", item=it["id"], pence=0, turn=shop.turn))
+    shop.set("for_sale", dict(npc="berta", item=it["id"], copper=0, turn=shop.turn))
     ask = prompts.react_ask(shop, berta, ["berta"])
-    assert "goes for about 1d" in ask and "perfect" in ask and "your own affair" in ask
-    r = Reaction(thought="", stance="speak", urge=5, addressing="player", manner="", deed="buy_item", deed_ref=f"i{it['id']}", deed_to="player", deed_pence=berta["coin"] + 1, regard=0)
+    assert "goes for about 10 copper" in ask and "perfect" in ask and "your own affair" in ask
+    r = Reaction(thought="", stance="speak", urge=5, addressing="player", manner="", deed="buy_item", deed_ref=f"i{it['id']}", deed_to="player", deed_copper=berta["coin"] + 1, regard=0)
     assert actions.deed(shop, berta, r)[0] == ""
-    r.deed_pence = 9
-    assert "pays you 9d" in actions.deed(shop, berta, r)[0]
+    r.deed_copper = 90
+    assert "pays you 90 copper" in actions.deed(shop, berta, r)[0]
 
 
 def someone(**k):
@@ -173,7 +176,7 @@ def test_somebody_spoken_of_can_teach_what_nobody_in_hollin_can(shop, monkeypatc
     people.told_of(shop, shop.npc("lorne"), someone(name="Ned Tarr", trade="a wheelwright", days=0, can_teach="cart wheel"))
     ned = shop.one("SELECT * FROM npcs WHERE name='Ned Tarr'")
     assert "cart wheel" in prompts.react_ask(shop, ned, [ned["id"]])
-    r = Reaction(thought="", stance="speak", urge=5, addressing="player", manner="", deed="teach", deed_ref="cart wheel", deed_to="player", deed_pence=0, regard=0)
+    r = Reaction(thought="", stance="speak", urge=5, addressing="player", manner="", deed="teach", deed_ref="cart wheel", deed_to="player", deed_copper=0, regard=0)
     assert "willing to show you" in actions.deed(shop, ned, r)[0]
     assert actions.deed(shop, shop.npc("berta"), r)[1] == "That is not something you can teach."
     shop.x("UPDATE npcs SET place='shop', doing='waiting', held_until=99999999 WHERE id=?", ned["id"])
@@ -207,7 +210,7 @@ def test_the_village_earns_and_restocks(world):
     world.x("UPDATE prices SET stock=0 WHERE id='flour'")
     world.x("UPDATE items SET qty=0 WHERE kind='material' AND owner='odrun' AND holder_id='shop'")
     sim.jump(world, 8 * 1440)
-    assert world.npc("berta")["coin"] >= 8 and world.val("SELECT stock FROM prices WHERE id='flour'") > 0
+    assert world.npc("berta")["coin"] >= 80 and world.val("SELECT stock FROM prices WHERE id='flour'") > 0
     assert world.val("SELECT MIN(qty) FROM items WHERE kind='material' AND owner='odrun' AND holder_id='shop'") > 0
 
 
@@ -227,3 +230,61 @@ def test_time_at_the_bench_is_honest(shop, monkeypatch):
     actions.make_item(shop, "sycamore piece", "material", ["sycamore"], "place", "shop", "", "sycamore")
     actions.perform(shop, act("work", "r:spoon"), c)
     assert 90 <= c.minutes - 20 <= 100 and "finished" in " ".join(c.facts)
+
+
+def _held(world, name):
+    return world.one("SELECT * FROM items WHERE name=?", name)
+
+
+def test_looking_at_a_thing_tells_its_quality(world, play):
+    knife = _held(world, "work knife")
+    ok, out = play(f"look i{knife['id']}")
+    said = [k["text"] for kind, k in out if kind == "roll"]
+    assert ok and len(said) == 1 and said[0].startswith("Work knife: ") and " quality, sound, dull edge" in said[0]
+    play(f"look i{knife['id']}")
+    assert craft.TIERS[craft.quality(world, knife)] in said[0]
+
+
+def test_quality_stays_with_the_thing(world):
+    from game.actions import move_item
+    stubs = _held(world, "candle stub")
+    t = craft.quality(world, stubs)
+    new = move_item(world, stubs, "player", "", "pack", 1)
+    assert new != stubs["id"] and craft.quality(world, world.one("SELECT * FROM items WHERE id=?", new)) == t
+    saw = _held(world, "hand saw")
+    t = craft.quality(world, saw)
+    assert t >= 2 and craft.quality(world, {**saw, "owner": "player"}) == t
+
+
+def test_every_made_thing_has_a_quality_and_stock_has_none(world):
+    for it in world.all("SELECT * FROM items"):
+        t = craft.quality(world, it)
+        assert (t is None) if it["kind"] in ("food", "material") else 0 <= t <= (8 if str(it["id"]) in world.get("worth", {}) else 4)
+    assert craft.seen_as(world, _held(world, "work knife")) and not craft.seen_as(world, _held(world, "heel of bread"))
+
+
+def test_a_thing_is_perfect_only_if_every_part_and_the_fitting_are(shop, monkeypatch):
+    P, M = craft.PERFECT, craft.MASTERWORK
+    assert craft.whole([P, P, P]) == P and craft.whole([P, P, M]) == M and craft.whole([P, 4, P]) == 6 and craft.whole([3, P, P]) == 3 and craft.whole([6, 1, 6]) == 3
+    assert craft.parts_for(shop, "", "sword") == ("blade", "guard", "grip", "pommel", "fitting") and craft.parts_for(shop, "", "wooden spoon") == ()
+    person(shop, woodwork=8)
+    shop.x("UPDATE recipes SET known=1 WHERE id='stool'")
+    fixed(monkeypatch, 9, 9)
+    it, c = make(shop, "r:stool")
+    parts = shop.get("worth")[str(it["id"])]["parts"]
+    assert list(parts) == ["seat", "legs", "fitting"] and craft.parts_of(shop, it) == parts
+    assert any(r.startswith("Fitting it all together") for r in c.rolls) and any("as a whole" in r for r in c.rolls)
+
+
+def test_other_makers_follow_the_same_rules(world):
+    made = [i for i in world.all("SELECT * FROM items") if str(i["id"]) in world.get("worth", {})]
+    owners = [i["owner"] for i in made]
+    assert len(owners) == len(set(owners)) and all(craft.quality(world, i) >= 5 for i in made)
+    levels = world.get("makers")
+    assert all(craft.quality(world, i) < craft.MASTERWORK or levels[i["owner"]] >= craft.MASTER for i in made)
+    shelf = str(view.state(world))
+    assert not any(i["notes"] in shelf for i in made)  # nobody shows you their best before you ask
+
+
+def test_money():
+    assert [rules.money(x) for x in (0, 5, 100, 120, 10203)] == ["0 copper", "5 copper", "1 silver", "1 silver 20 copper", "1 gold 2 silver 3 copper"]

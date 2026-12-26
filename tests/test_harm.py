@@ -21,7 +21,7 @@ def odds(w, pipe, dart, paces, skill, n=400):
 
 
 def test_a_perfect_pear_blowpipe_beats_a_poor_driftwood_one(world):
-    poor, best, dart = give(world, "blowpipe", 1, "driftwood"), give(world, "blowpipe", 6, "pear"), give(world, "dart", 2, "pear", 12)
+    poor, best, dart = give(world, "blowpipe", 1, "driftwood"), give(world, "blowpipe", 8, "pear"), give(world, "dart", 2, "pear", 12)
     a, b = gear.of(world, poor)["a"], gear.of(world, best)["a"]
     assert all(v == 3 for v in b.values()) and all(a[k] < b[k] for k in a)
     assert harm.q_range(world, poor) < 13 and harm.q_range(world, best) > 24
@@ -31,7 +31,7 @@ def test_a_perfect_pear_blowpipe_beats_a_poor_driftwood_one(world):
 
 
 def test_each_kind_has_its_own_qualities_and_they_are_only_told_in_words(world):
-    spear, bow = give(world, "ash spear", 5, "ash"), give(world, "yew bow", 5, "yew")
+    spear, bow = give(world, "ash spear", 7, "ash"), give(world, "yew bow", 7, "yew")
     assert "force" in gear.of(world, spear)["a"] and "range" not in gear.of(world, spear)["a"] and "range" in gear.of(world, bow)["a"]
     assert "have to use it" in gear.tell(world, give(world, "blowpipe", 3, "ash")) or True
     said = gear.tell(world, spear, True)
@@ -168,7 +168,7 @@ def test_a_blow_lands_where_it_was_aimed_or_not_at_all(world):
 def test_a_head_can_be_fitted_to_a_spear_already_made(world, play):
     world.set("place", "shop")
     i = actions.make_item(world, "ash spear", "made", ["spear"], "player", "player", "pack", "ash")
-    was = gear.forge(world, i, "ash spear", 5, "ash")["a"]
+    was = gear.forge(world, i, "ash spear", 7, "ash")["a"]
     h = actions.make_item(world, "fine spear head", "material", ["head", "spearhead"], "player", "player", "pack", "steel")
     head = gear.forge(world, h, "spear head", 5, "", metal_made=True)["a"]
     for _ in range(6):

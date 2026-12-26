@@ -44,7 +44,7 @@ def journal(w):
                 continue
             grouped.setdefault(cap(x["title"]), []).append(x["body"])
         out[tab] += [dict(title=t, sub="", body="", notes=b) for t, b in grouped.items()]
-    seen_prices = [dict(title=cap(p["name"]), sub=rules.money(p["pence"]), body="", notes=[]) for p in w.all("SELECT name,pence FROM prices WHERE known=1 ORDER BY place,pence")]
+    seen_prices = [dict(title=cap(p["name"]), sub=rules.money(p["copper"]), body="", notes=[]) for p in w.all("SELECT name,copper FROM prices WHERE known=1 ORDER BY place,copper")]
     out["prices"] = seen_prices + out["prices"]
     for e in w.all("SELECT category,title,hollin_common_knowledge AS text FROM lore WHERE discovered_by_player=1 AND hollin_common_knowledge<>'' ORDER BY category,entry_id"):
         out["known"].append(dict(title=e["title"], sub=e["category"], body=e["text"], notes=[]))

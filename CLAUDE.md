@@ -1,6 +1,6 @@
 # Hollin: how it fits together
 
-GitHub `main` is the game. Every change starts from the newest `main`, goes on its own branch, and is merged when the player says so. Nothing is built only on the PC.
+GitHub `main` is the game. Every change starts from the newest `main`, goes on its own branch, and is put up as a pull request. The builder chat reviews and approves it; the chat that wrote it does not merge it. Nothing is built only on the PC.
 
 | Part | Where it lives | Who looks after it |
 | :--- | :--- | :--- |

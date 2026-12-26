@@ -97,6 +97,8 @@ class Director:
         try:
             if c.facts or c.seen.lines or not folk:
                 await self._narrate(text, c, emit, visible)
+            elif self._quiet_page():
+                await self._narrate(text, c, emit, visible, glimpse=True)
             if react:
                 await self._scene(await react, folk, emit, visible, c)
         finally:
@@ -118,16 +120,25 @@ class Director:
         return True
 
     # ------------------------------------------------------------ narration
-    async def _narrate(self, text, c, emit, visible):
+    def _quiet_page(self):
+        """Talk has run on for a while with nothing but voices: time for a glimpse of where it is happening."""
+        last = self.w.val("SELECT MAX(turn) FROM lines WHERE kind='narration' AND visible=1")
+        return self.w.turn - (last or 0) >= config.GLIMPSE_EVERY > 0
+
+    async def _narrate(self, text, c, emit, visible, glimpse=False):
         w = self.w
         await emit("narration_start")
         out = ""
         try:
-            async for t in self.llm.speak(config.NARRATOR_MODEL, *prompts.narrator_messages(w, c.facts, c.seen.lines, text), effort="low"):
+            async for t in self.llm.speak(config.NARRATOR_MODEL, *prompts.narrator_messages(w, [prompts.TALK] if glimpse else c.facts, c.seen.lines, text), effort="low"):
                 out += t
                 await emit("delta", text=t)
         except Declined:
             out = ""
+        if not out.strip() and glimpse:  # nothing happened, so nothing is lost
+            await emit("replace", text="")
+            await emit("end")
+            return
         if not out.strip():  # the bare facts will always do
             out = " ".join(c.facts + c.seen.lines) or "Nothing happens."
             await emit("replace", text=out)

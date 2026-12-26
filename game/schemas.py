@@ -58,6 +58,7 @@ class Reaction(BaseModel):
     deed_to: str = Field(description="'player' or a name; empty if none")
     deed_copper: float = Field(description="any sum involved, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     someone: Someone | None = Field(default=None, description="only for tell_of_someone; otherwise null")
+    own: str = Field(default="", description="what is on your own mind that you might bring up or ask of whoever is here, one sentence; empty if nothing")
     regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. Almost always 0")
 
 

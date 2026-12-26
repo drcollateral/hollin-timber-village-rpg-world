@@ -266,7 +266,7 @@ def strike(w, who, target, it, kill, c, shot=None, paces=1, at=""):
         if broke:
             facts.append(broke)
         elif natural <= 3 and gear.q(w, it, "grip") <= 0 and who == "player" and "grip" in (f or dict(names={}))["names"]:
-            w.x("UPDATE items SET holder_type='place',holder_id=?,slot='' WHERE id=?", w.here, it["id"])
+            w.x("UPDATE items SET holder_type='place',holder_id=?,slot='',inside=0 WHERE id=?", w.here, it["id"])
             facts.append(f"The {it['name']} slips out of your hand.")
     _known(w, who, target, r["ok"])
     return facts

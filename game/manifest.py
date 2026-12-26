@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import gear, harm, rules, sim, wild
+from . import carry, gear, harm, rules, sim, wild
 from .db import asleep
 
 
@@ -11,12 +11,21 @@ def qty(it):
 
 
 def items_at(world, place):
-    return world.all("SELECT * FROM items WHERE holder_type='place' AND holder_id=? AND hidden=0 AND qty>0 ORDER BY id", place)
+    """What lies there, and what is in any container there that the player has seen into."""
+    return world.all("SELECT * FROM items WHERE holder_type='place' AND holder_id=? AND hidden=0 AND qty>0 AND (inside=0 OR inside IN (SELECT value FROM json_each(?))) ORDER BY id", place, json.dumps(world.get("opened", [])))
+
+
+def lying(world, place, inside=True):
+    """The same in words: what is in a container is named with it."""
+    rows = items_at(world, place)
+    held = lambda b: [i for i in rows if i["inside"] == b["id"]] if inside else []
+    return [(i, qty(i) + (f" (in it: {', '.join(qty(x) for x in held(i))})" if held(i) else "")) for i in rows if not i["inside"]]
 
 
 def carried(world, slot=None):
     q = "SELECT * FROM items WHERE holder_type='player' AND qty>0"
-    return world.all(q + (" AND slot=?" if slot else "") + " ORDER BY id", *([slot] if slot else []))
+    rows, shut = world.all(q + (" AND slot=?" if slot else "") + " ORDER BY id", *([slot] if slot else [])), carry.shut(world)
+    return [i for i in rows if i["inside"] not in shut]  # not what is in a thing the player has never opened
 
 
 def npc_items(world, nid, visible_only=True):
@@ -59,12 +68,12 @@ def scene(world, viewer="player"):
     if hz and not hz[3]:
         L.append(f"On the ground: {hz[1]['sight'][str(hz[2])]}")
     hands = [f"{qty(i)} in {i['slot']}" for i in carried(world) if "hand" in i["slot"]]
-    worn = [qty(i) for i in carried(world, "worn")] + [f"{qty(i)} at the belt" for i in carried(world, "belt")]
+    worn = [qty(i) for i in carried(world, "worn")] + [f"{qty(i)} at the belt" for i in carried(world, "belt")] + [f"{qty(i)} on the back" for i in carried(world, "back")]
     seen_by = world.npc(viewer) if viewer != "player" else None
     called = me["name"] if not seen_by or seen_by["knows_player"] else "The stranger"
     L.append(f"{called} (the player, {me['pronouns']}): hands: {', '.join(hands) or 'empty'}; wearing {', '.join(worn) or 'nothing of note'}.")
     if viewer == "player":
-        L.append(f"  in the bag: {', '.join(qty(i) for i in carried(world, 'pack')) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me) + harm.words(world)) or 'well enough'}.")
+        L.append(f"  put away: {'; '.join(carry.stowed(world)) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me) + carry.words(world) + harm.words(world)) or 'well enough'}.")
         k = wild.quarry(world)
         if k:
             L.append(f"In sight: a {k['name']}, about {k['paces']} paces off{', hurt' if k['depth'] else ''}.")
@@ -76,9 +85,9 @@ def scene(world, viewer="player"):
         its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
         hurt = harm.words(world, n["id"])
         L.append(f"{who}: {n['doing']}. Has: {', '.join(its) or 'nothing in hand'}.{' Hurt: ' + ', '.join(hurt) + '.' if hurt else ''}")
-    here = items_at(world, p["id"])
+    here = lying(world, p["id"], v is None)
     if here:
-        L.append("Things here: " + "; ".join(qty(i) + (f" [{world.npc(i['owner'])['name']}'s]" if i["owner"] and world.npc(i["owner"]) and (v or world.npc(i["owner"])["known_name"]) else "") for i in here) + ".")
+        L.append("Things here: " + "; ".join(said + (f" [{world.npc(i['owner'])['name']}'s]" if i["owner"] and world.npc(i["owner"]) and (v or world.npc(i["owner"])["known_name"]) else "") for i, said in here) + ".")
     return "\n".join(L)
 
 
@@ -91,9 +100,9 @@ def referee_view(world):
         L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}")
     L.append("\n[THINGS WITHIN REACH]")
     for i in carried(world):
-        L.append(f"i{i['id']} = {qty(i)}, player's {i['slot']} {J(i['tags'])}")
+        L.append(f"i{i['id']} = {qty(i)}, player's {i['slot'] if not i['inside'] else 'bag, inside i' + str(i['inside'])} {J(i['tags'])}")
     for i in items_at(world, here):
-        L.append(f"i{i['id']} = {qty(i)}, here ({i['kind']}) {J(i['tags'])}")
+        L.append(f"i{i['id']} = {qty(i)}, here{', inside i' + str(i['inside']) if i['inside'] else ''} ({i['kind']}) {J(i['tags'])}")
     if wild.quarry(world):
         L.append(f"q = the {wild.quarry(world)['name']} in sight")
     elif (world.get("trail") or {}).get("place") == here:

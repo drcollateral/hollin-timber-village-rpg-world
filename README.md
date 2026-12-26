@@ -37,6 +37,8 @@ You start as a beginner who can make a few simple things. Everything past that i
 - **Not knowing how.** You can try to make anything. Without being shown, it is harder, never comes out better than plain (good, on a natural 20), and takes many tries to work out. Or find someone who knows, who is willing, and who thinks your hands are ready, and make one with them beside you.
 - **Parts.** A thing made of several parts, like a stool or a knife, gets a roll for each part, then one for fitting them together. The main part decides how good the whole is, but never more than two levels above the worst of the rest. It is **perfect only if every part and the fitting are all perfect**.
 - **Other makers** follow the same rules, so a masterwork by somebody else can really exist somewhere.
+- **Carrying.** One thing in each hand, three tools at the belt, one long thing on the back, a few small things in the pockets, and the rest in real bags, sacks and boxes, each with its own room. What is in a bag goes where the bag goes. A heavy load makes you slower and tires you.
+- **Belongings**, in the Journal, lists all you have, by where it is, and where you last saw what you left. If somebody has moved it since, you will not know until you go back.
 - **Money** is copper, silver and gold: 100 copper make a silver, 100 silver make a gold. A day's work is worth about 40 copper.
 - **Selling.** Quality is a fact, but worth is up to the buyer. A perfect spoon is still a spoon to most people. Nothing in the rules decides who wants what: ask around. If somebody honestly knows of a person elsewhere, that person is really there. If they were only talking, nobody is.
 

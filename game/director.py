@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, config, lives, prompts, rules, sim, social, table, vectors, view
+from . import actions, carry, config, lives, prompts, rules, sim, social, table, vectors, view
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -110,6 +110,7 @@ class Director:
                 await emit("busy", text="Elsewhere, the day goes on.")
                 await self._offscreen(start, w.minute)
             self._names_and_places(visible)
+            carry.notice(w)
             await emit("state", state=view.state(w))
             await emit("open")
             await self._chronicle(visible, [sim.label(n) for n in folk])

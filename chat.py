@@ -1,5 +1,5 @@
 """Play Hollin from a command line instead of the browser. The game must be running.
-    chat.py begin NAME PRONOUNS | chat.py act < words.txt | chat.py state | chat.py journal [tab] | chat.py log [n] | chat.py almanac
+    chat.py begin NAME PRONOUNS | chat.py act < words.txt | chat.py state | chat.py things | chat.py journal [tab] | chat.py log [n] | chat.py almanac
 Prints only what the game would show the player."""
 import json, os, sys
 from websockets.sync.client import connect
@@ -12,7 +12,7 @@ def scene(s):
     m = s["me"]
     print(f"\n[{s['when']} | {s['place']['name']} | {s['weather']}, {s['light']} | {m['coin']} | {', '.join(m['body'])}]")
     print("With you:", "; ".join(f"{p['name']} ({p['doing']})" for p in s["present"]) or "nobody")
-    print("Carrying:", "; ".join([h["name"] + " in " + h["where"] for h in s["hands"]] + s["belt"] + s["bag"] + s["worn"]) or "nothing")
+    print("Carrying:", "; ".join([h["name"] + " in " + h["where"] for h in s["hands"]] + s["belt"] + s["back"] + s["bag"] + s["worn"]) or "nothing")
     print("Here:", "; ".join(s["here"]) or "nothing")
     print("Ways:", "; ".join(f"{w['name']} {w['minutes']}m" for w in s["ways"]))
     print("Working on:", "; ".join(f"{w['name']} {w['done']}%" for w in s["work"]) or "nothing")
@@ -36,12 +36,13 @@ def main():
             while (m := json.loads(ws.recv()))["type"] != "state":
                 pass
             s = m["state"]
-        elif cmd == "journal":
+        elif cmd in ("journal", "things"):
+            rest = ["things"] if cmd == "things" else rest
             for t in s["journal"]:
                 if not rest or t["id"] == rest[0]:
                     print("##", t["name"])
                     for e in t["entries"]:
-                        print("-", e["title"], "|", e["sub"], "|", e["body"], "|", " / ".join(e["notes"]))
+                        print("-", e["title"], "|", e["sub"], "|", e["body"], "|", " / ".join(e["notes"])) if cmd == "journal" else print(f"{e['title']}{' (' + e['sub'] + ')' if e['sub'] else ''}: {'; '.join([*([e['body']] if e['body'] else []), *e['notes']]) or 'nothing'}")
             return
         elif cmd == "log":
             for r in hello["log"][-int(rest[0] if rest else 30):]:

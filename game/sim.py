@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import craft, harm, people, rules, social, vectors
+from . import carry, craft, harm, people, rules, social, vectors
 from .db import asleep, in_hollin
 
 STEP = 10  # minutes
@@ -273,7 +273,7 @@ def body(world, minutes, seen, activity):
     if sleeping:
         me["fatigue"] = max(0, me["fatigue"] - minutes * .2)
     else:
-        me["fatigue"] = min(100, me["fatigue"] + minutes * (.12 if activity in ("work", "travel") else .08))
+        me["fatigue"] = min(100, me["fatigue"] + minutes * (.12 * (carry.TIRING[carry.burden(world)] if activity == "travel" else 1) if activity in ("work", "travel") else .08))
     p, w = world.place(world.here), world.get("weather")
     t = rules.temperature(world, world.minute, w)
     warm = world.val("SELECT COUNT(*) FROM items WHERE holder_type='player' AND slot='worn' AND tags LIKE '%\"warm\"%'")

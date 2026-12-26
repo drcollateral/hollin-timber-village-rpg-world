@@ -4,7 +4,7 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import config, craft, gear, harm, rules, sim, social, vectors
+from . import carry, config, craft, gear, harm, rules, sim, social, vectors
 from .db import in_hollin
 from .llm import Declined, TurnError, block
 
@@ -96,7 +96,7 @@ def _bury(w, n):
     me, here = w.me, w.place(w.here)
     near = [x["id"] for x in w.present()]
     known = bool(near) or in_hollin(here)
-    w.x("UPDATE items SET holder_type='place',holder_id=?,slot='',owner='' WHERE holder_type='player'", w.here)
+    w.x("UPDATE items SET holder_type='place',holder_id=?,slot='',owner='',inside=0 WHERE holder_type='player'", w.here)
     w.x("UPDATE items SET owner='' WHERE owner='player'")
     w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,notes) VALUES(?,'fixture','[]','place',?,'','','',?)",
         f"grave of {me['name']}" if known else f"bones of {me['name']}", _ground(w), f"{me['name']}, died {rules.stamp(w, w.minute).rsplit(',', 1)[0]}")
@@ -172,11 +172,14 @@ def begin(w, name, pronouns, trade, where):
     for l in w.all("SELECT * FROM links WHERE hidden_dc=0 AND (a=? OR b=?)", spot, spot):
         w.x("UPDATE links SET known=1 WHERE id=?", l["id"])
         w.x("UPDATE places SET known=1 WHERE id=?", l["b"] if l["a"] == spot else l["a"])
-    for it in [("belt knife", "tool", ["cut", "carve"], "steel"), ("tinderbox", "tool", ["fire"], ""), ("heel of bread", "food", ["food"], ""), ("wool coat", "clothing", ["warm"], "wool"), ("leather boots", "clothing", ["boots"], "leather"), *kit]:
+    for it in [("belt knife", "tool", ["cut", "carve"], "steel"), ("tinderbox", "tool", ["fire"], ""), ("canvas bag", "container", [], "canvas"), ("heel of bread", "food", ["food"], ""), ("wool coat", "clothing", ["warm"], "wool"), ("leather boots", "clothing", ["boots"], "leather"), *kit]:
         slot = "worn" if it[1] == "clothing" else "belt" if "knife" in it[0] else "pack"
         i = make_item(w, it[0], it[1], it[2], "player", "player", slot, it[3])
         if len(it) > 4:
             w.x("UPDATE items SET qty=? WHERE id=?", it[4], i)
+    w.set("left", {})
+    w.set("opened", [])
+    carry.arrange(w)
     w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible) VALUES(?,?,?,'','narration',?,1)", w.turn, w.minute, spot,
         f"{name} has come in off the road. It is {rules.stamp(w, w.minute)}. This is {w.place(spot)['name']}: {w.place(spot)['description']}")
 

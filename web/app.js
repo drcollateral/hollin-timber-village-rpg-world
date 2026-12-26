@@ -62,7 +62,7 @@ function draw(s) {
     ...list("With you", s.present.map(p => [p.name, p.doing])),
     ...list("In hand", s.hands.map(h => [h.name, h.where])),
     ...list("Working on", s.work.map(w => [w.name, `about ${w.left} h left`, w.done])),
-    ...list("On you", [...s.belt.map(x => [x, "belt"]), ...s.bag.map(x => [x, "bag"]), ...s.worn.map(x => [x, "worn"])]),
+    ...list("On you", [...s.belt.map(x => [x, "belt"]), ...s.back.map(x => [x, "back"]), ...s.bag.map(x => [x, "bag"]), ...s.worn.map(x => [x, "worn"])]),
     ...list("Purse", [[s.me.coin], ...(s.me.owed ? [[s.me.owed, "owed by the shop"]] : [])]),
     ...list("You are", s.me.body.map(b => [b])),
     ...list("Skills", s.skills.map(k => [k.name[0].toUpperCase() + k.name.slice(1), `${k.level}, ${k.word}`, k.done])),

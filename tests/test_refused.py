@@ -46,3 +46,10 @@ def test_looking_listening_and_a_gesture_are_always_something(world):
         c = actions.Ctx(world)
         actions.perform(world, act(verb), c)
         assert c.happened, verb
+
+
+def test_nobody_is_shown_what_the_player_has_not_got(world):
+    shirts(world)
+    c = actions.Ctx(world)
+    actions.perform(world, act("show", "i999999", to="odrun", outward="Clev holds out a gold ring."), c)
+    assert not c.happened and not any("gold ring" in x for x in seen(world))

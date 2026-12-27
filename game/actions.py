@@ -123,7 +123,7 @@ def owner_name(w, it):
 
 
 # ------------------------------------------------------------ the acts
-SEEING = ("look", "search", "show", "gesture", "wait")  # these are done even when they change nothing
+SEEING = ("look", "search", "gesture", "wait")  # these are done even when they change nothing
 
 
 def perform(w, act, c):

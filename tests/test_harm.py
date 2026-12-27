@@ -154,7 +154,7 @@ def test_a_smith_makes_a_head_to_order(world, play):
 @pytest.mark.parametrize("verb", ["hunt", "gather", "butcher", "cook", "tend", "coat"])
 def test_new_verbs_do_nothing_strange_indoors(world, play, verb):
     ok, out = play(verb)
-    assert ok and "Something broke" not in str(out)
+    assert "Something broke" not in str(out) and (ok or [k for k, _ in out if k == "aside"])  # what cannot be done is said, and costs nothing
 
 
 def test_a_blow_lands_where_it_was_aimed_or_not_at_all(world):

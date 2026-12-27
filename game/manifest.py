@@ -111,6 +111,7 @@ def referee_view(world):
         L.append(f"q = the {wild.quarry(world)['name']} in sight")
     elif (world.get("trail") or {}).get("place") == here:
         L.append(f"There is a blood trail here from a wounded {world.get('trail')['name']}; hunt follows it.")
+    L.append(f"\n[WHERE THE PLAYER IS]\n{here} = {world.place(here)['name']}")
     L.append("\n[WAYS OUT]")
     L += [f"{e['id']} = {e['name']} ({e['kind']}, about {e['minutes']} min)" for e in exits(world)]
     L.append("\n[OTHER PLACES THE PLAYER KNOWS]")

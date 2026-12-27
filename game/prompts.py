@@ -296,6 +296,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 
 - Use only ids listed in the view. If the player refers to something that is not there, leave the act out and say so in 'aside' in one plain sentence.
 - Keep to what the player said. Do not add acts they did not ask for. Order matters: going somewhere comes before speaking there. People and goods at a place you are sending the player to are not listed yet, so 'to' may then be a plain name.
+- go is for another place. Walking over to somebody who is here is go with that person as target. To go somewhere and come back in one turn, the second go has the id of the place the player is in now.
 - Spoken words go in a say act, word for word where the player gave words. If they only described what they say ("ask Odrun about ash"), write a short plain line in first person that does that and adds nothing.
 - Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.
 - An ordinary easy thing just happens: use the plain verb. Use attempt, with an honest difficulty, only when it could fail and failing would matter. Convincing or deceiving people is never an attempt; the people themselves decide.

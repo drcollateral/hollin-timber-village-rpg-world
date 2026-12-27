@@ -100,7 +100,7 @@ class Director:
                 elif looks.grown(who):
                     w.set("asked", dict(npc=who["id"], turn=w.turn))
                     c.addressed.append(who["id"])
-            if c.seen.cut:
+            if c.seen.cut or c.stuck:  # what they meant to do there cannot be done here
                 break
         for r in c.rolls:
             record(w, r, "", "roll", 1, witnesses=[])

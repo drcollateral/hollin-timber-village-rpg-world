@@ -108,6 +108,9 @@ class Director:
         for n in c.addressed:  # people do not wander off in the middle of being spoken to
             w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + 15, n)
 
+        if not c.happened and not c.seen.cut:  # none of it could be done: say why, and let it cost nothing
+            await emit("aside", text=" ".join(dict.fromkeys(c.facts)) or "Nothing comes of that.")
+            return False
         owners.recognise(w)
         visible = [f"{w.me['name']} (typed): {text}"]
         folk = [] if c.seen.dead or c.seen.cut == "rescued" else [n for n in w.present() if looks.grown(n) or not w.grown_only]

@@ -16,6 +16,7 @@ class Ctx:
     def __init__(self, world):
         self.w, self.facts, self.rolls, self.minutes = world, [], [], 0
         self.seen, self.spoke, self.arrived, self.addressed, self.did = sim.Seen(), False, False, [], False
+        self.happened = False  # whether anything the player tried came to anything
         self.unseen, self.became = False, {}  # one taken off a stack is a new thing, and is meant by the same id for the rest of the turn
 
     def fact(self, s):
@@ -122,12 +123,20 @@ def owner_name(w, it):
 
 
 # ------------------------------------------------------------ the acts
+SEEING = ("look", "search", "show", "gesture", "wait")  # these are done even when they change nothing
+
+
 def perform(w, act, c):
     fn = globals()["do_" + act.verb]
     if act.verb != "take":
         act = act.model_copy(update={k: c.became.get(getattr(act, k), getattr(act, k)) for k in ("target", "weapon")})
-    c.did, c.unseen = True, False
+    c.unseen = False
+    mark = lambda: (w.con.total_changes, c.minutes, len(c.rolls), len(c.addressed), c.spoke)
+    was = mark()
     fn(w, act, c)
+    if act.verb not in SEEING and act.advance not in ("bare", "ask") and mark() == was:
+        return  # it was refused: nothing in the world is different, so there was nothing for anybody to see
+    c.did = c.happened = True
     if act.verb not in ("say", "go") and not c.unseen and act.outward.strip() and not c.seen.cut:
         c.line(act.outward.strip())
 

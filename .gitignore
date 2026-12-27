@@ -13,3 +13,5 @@ packets.db-journal
 *.index
 *.index-wal
 *.index-shm
+book/out/
+book/prints/

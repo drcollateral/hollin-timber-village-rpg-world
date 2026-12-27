@@ -360,6 +360,17 @@ def do_put_down(w, a, c):
     if not it or it["holder_type"] != "player":
         c.fact("You are not carrying that.")
         return
+    way = next((e for e in manifest.exits(w) if a.to and a.to in (e["id"], e["to"])), None)
+    if way:  # thrown through to the next room
+        if way["minutes"] > 1:
+            c.fact(f"That is too far to throw the {it['name']}.")
+        elif carry.size(it) >= carry.LARGE:
+            c.fact(f"The {it['name']} is too big to throw there.")
+        else:
+            move_item(w, it, "place", way["to"], "", a.quantity if a.quantity >= 1 else None)
+            c.fact(f"You throw the {it['name']}, and it lands out of reach: {way['name']}.")
+            c.pass_time(1)
+        return
     move_item(w, it, "place", w.here, "", a.quantity if a.quantity >= 1 else None)
     c.fact(f"You have put down the {it['name']}{', with what is in it' if carry.within(w, it['id']) else ''}.")
     c.pass_time(1)
@@ -735,7 +746,7 @@ def _start(w, a, c):
             c.fact("There are things in it." if carry.within(w, stock["id"]) else f"The {stock['name']} is not something you can use up for that.")
             return None
         if not J(rec["materials"]):  # the next one will want one like it
-            rec = {**rec, "materials": json.dumps({(gear.words(stock["material"] or "") or J(stock["tags"]) or [stock["name"]])[0]: 1})}
+            rec = {**rec, "materials": json.dumps({alter.stuff(stock): 1})}
     picked, owner = gather(w, needs, name, c, stock["id"] if stock else 0, take=False)
     if picked is None:
         return None

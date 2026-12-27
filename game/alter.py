@@ -5,6 +5,7 @@ import re
 
 from . import craft, gear, manifest, parts, rules
 
+CLOTH = {"wool", "linen", "canvas", "hemp", "cloth"}
 NEVER = {"food", "drink", "remedy", "carcass", "coin"}
 FEATURE = {"neck", "neckline", "sleeve", "hem", "collar", "cuff", "waist", "handle", "grip", "edge", "rim", "lid", "side", "leg", "back", "pattern", "carving", "leaf", "leave", "flower", "letter", "initial", "name"}
 MEND = re.compile(r"\b(mend|repair|patch|darn|fix)(ed|ing|s|es)?\b")
@@ -38,7 +39,16 @@ def plain(name):
 
 def of_it(it):
     """What a thing is itself made of, so that it is not asked for again."""
-    return set(json.loads(it["tags"] or "[]")) | set(gear.words(f"{it['name']} {it['material'] or ''}"))
+    ws = set(json.loads(it["tags"] or "[]")) | set(gear.words(f"{it['name']} {it['material'] or ''}"))
+    if not it["material"] and craft.stuff_of([it]) == "cloth" and not ws & CLOTH:  # cloth of a kind nobody wrote down may be any of them
+        ws |= CLOTH
+    return ws
+
+
+def stuff(it):
+    """The one word for what it is made of. Never its own name: thread out of a shirt is not made of 'low v-necked shirt'."""
+    ws = gear.words(it["material"] or "") or json.loads(it["tags"] or "[]") or [x for x in gear.words(it["name"]) if x in CLOTH | {"leather", "hide"} | set(gear.WOODS)]
+    return ws[0] if ws else {"cloth": "wool", "leather": "leather"}.get(craft.stuff_of([it])) or _noun(plain(it["name"])) or "wood"
 
 
 def plan(w, it):

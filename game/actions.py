@@ -13,6 +13,8 @@ J = json.loads
 class Ctx:
     """Collects what one turn did."""
 
+    stuck = False  # true once they have set out for somewhere and could not go
+
     def __init__(self, world):
         self.w, self.facts, self.rolls, self.minutes = world, [], [], 0
         self.seen, self.spoke, self.arrived, self.addressed, self.did = sim.Seen(), False, False, [], False
@@ -185,19 +187,31 @@ def route(w, dest):
         return None, g
 
 
+def _where(w, ref):
+    """The place meant, by its id, by a way out of here, or by its plain name. Only what the player knows of."""
+    bare = lambda s: re.sub(r"^(the|a|an) ", "", (s or "").strip().lower())
+    ways, known = manifest.exits(w), w.all("SELECT id,name FROM places WHERE known=1")
+    for e in ways:
+        if ref in (e["id"], e["to"]):
+            return e["to"]
+    return next((p["id"] for p in known if p["id"] == ref), None) or next((p["id"] for p in known if ref and bare(p["name"]) == bare(ref)), None) or next((e["to"] for e in ways if ref and bare(e["name"]) == bare(ref)), None)
+
+
 def do_go(w, a, c):
-    dest = None
-    for e in manifest.exits(w):
-        if a.target in (e["id"], e["to"]):
-            dest = e["to"]
-    if not dest:
-        p = w.place(a.target)
-        dest = p["id"] if p and p["known"] else None
-    if not dest or dest == w.here:
-        c.fact("You are already there." if dest else "You know of no way there from here.")
+    who = person(w, a.target) or (person(w, a.to) if not a.target else None)
+    if who:  # a few steps across the room are not a journey
+        c.fact(f"You go over to {sim.label(who)}.")
+        c.addressed.append(who["id"])
+        c.line(f"{w.me['name']} comes over to {who['name']}.")
+        c.pass_time(1)
         return
-    path, g = route(w, dest)
+    dest = _where(w, a.target)
+    if dest == w.here:
+        c.fact("You are already there.")
+        return
+    path, g = route(w, dest) if dest else (None, None)
     if not path:
+        c.stuck = True
         c.fact("You know of no way there from here.")
         return
     if not _get_away(w, c):

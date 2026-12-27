@@ -4,7 +4,7 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import carry, config, craft, gear, harm, looks, parts, rules, sim, social, vectors
+from . import carry, config, craft, gear, harm, parts, rules, sim, social, vectors
 from .db import in_hollin
 from .llm import Declined, TurnError, block
 
@@ -181,7 +181,7 @@ def begin(w, name, pronouns, trade, where):
             w.x("UPDATE items SET qty=? WHERE id=?", it[4], i)
     w.set("left", {})
     w.set("opened", [])
-    looks.begin_again(w)
+    w.set("scars", [])
     carry.arrange(w)
     w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible) VALUES(?,?,?,'','narration',?,1)", w.turn, w.minute, spot,
         f"{name} has come in off the road. It is {rules.stamp(w, w.minute)}. This is {w.place(spot)['name']}: {w.place(spot)['description']}")

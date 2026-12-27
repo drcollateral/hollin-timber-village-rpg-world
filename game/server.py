@@ -10,7 +10,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import backup, config, looks, rules, table, view
+from . import backup, config, rules, table, view
 from .director import Director
 from .llm import TurnError
 
@@ -55,15 +55,6 @@ def create_app(world, llm, saves=True, trouble=None, box=None, writer=None):
                 await asyncio.to_thread(backup.save, world.turn, rules.stamp(world, world.minute))
             except Exception as e:
                 await emit("notice", text=f"The turn is kept, but the git backup failed: {e}")
-
-    async def look(age, text):
-        """How the player's character looks: set once, between turns."""
-        async with lock:
-            bad = "There is nobody to describe." if not world.get("begun") or world.get("dead") else looks.put(world, age, text)
-            await emit("look_no" if bad else "notice", text=bad or "That is how you look from now on.")
-            if not bad:
-                await save()
-            await emit("state", state=view.state(world))
 
     async def play(text, new=None):
         async with lock:
@@ -114,8 +105,6 @@ def create_app(world, llm, saves=True, trouble=None, box=None, writer=None):
                 m = await s.receive_json()
                 if m.get("type") == "begin":
                     await begin(str(m.get("name", "")), str(m.get("pronouns", "")))
-                elif m.get("type") == "look":
-                    await look(str(m.get("age", "")), str(m.get("text", "")))
                 elif m.get("type") in ("act", "new_life") and world.get("begun"):
                     new = [str(m.get(k, "")) for k in ("name", "pronouns", "trade", "where")] if m["type"] == "new_life" else None
                     if not new and not str(m.get("text", "")).strip():

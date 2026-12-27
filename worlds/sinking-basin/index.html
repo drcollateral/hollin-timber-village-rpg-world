@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forty miles sinking</title>
+<meta name="claude:search" content="A 3D simulation of an invented 40-mile desert basin that is slowly sinking, zooming from the cliffs down to one tarred basket house at true scale. Play 200 years as hollows open, flood and turn to gardens, and change how one village chooses its next home. Ochre desert, blue water, woven red lids. A sinkhole simulator and worldbuilding model.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Hind:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8ed3df,#0e3442);--ink:light-dark(#2b1509,#fff1d8);--sand:light-dark(#f4b942,#3a1f0f);--panel:light-dark(#fff,#1d120b);--hot:light-dark(#b3261e,#ff8a6b);--sea:light-dark(#1477ab,#58b6e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Hind,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}p{margin:0;max-width:66ch}
+header,.ctl,section{padding-inline:max(5vw,16px)}
+header{background:var(--sky);padding-top:20px}header p{margin-top:4px}
+#stage{position:relative;height:clamp(360px,60vh,700px);background:var(--sky);overflow:hidden}
+#stage canvas{display:block;touch-action:pan-y;cursor:grab}
+#stage canvas:focus-visible{outline:3px solid var(--hot);outline-offset:-4px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.tag{position:absolute;left:0;top:0;font-size:14px;font-weight:600;line-height:1.2;background:var(--panel);padding:4px 8px 2px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.tag.me{background:var(--hot);color:light-dark(#fff,#2b1509)}
+.ctl{background:var(--panel);padding-block:14px 26px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px/1 Hind,sans-serif;min-height:44px;padding:4px 15px 0;border:2px solid var(--ink);border-radius:6px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true],#play{background:var(--ink);color:var(--panel)}#play{min-width:104px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input{height:44px;margin:0;width:100%;accent-color:var(--hot)}
+.zoom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+#cap{min-height:3em}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px;margin:0}
+dt{font:700 clamp(24px,3vw,34px)/1.05 "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}dd{margin:2px 0 0;line-height:1.3}
+.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+#chart{display:block;width:100%;height:64px}#chart text{fill:var(--ink);font:600 13px Hind,sans-serif}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 28px;align-items:end}.set label{display:block}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:24px 0 28px;max-width:1240px}.parts p{margin-top:6px}
+section{padding-block:clamp(32px,5vw,60px)}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.set,.parts{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:minmax(0,1fr)}.tag{font-size:13px;padding-inline:6px}#stage{height:clamp(320px,46vh,440px)}#cap{min-height:4.6em}}
+</style></head><body>
+<header><h1>Forty miles sinking</h1><p>The whole basin is going down, one hollow at a time. Follow a village that falls, floats, and starts again.</p></header>
+<div id="stage"><div id="msg" role="status">Laying out the desert…</div></div>
+<div class="ctl">
+<div class="row"><button data-v="turn" aria-pressed="true">Whole basin</button><button data-v="slab" aria-pressed="false">District</button><button data-v="village" aria-pressed="false">Village</button><button data-v="house" aria-pressed="false">One house</button><button id="lid" aria-pressed="false">Lift the lid</button></div>
+<div class="zoom"><label for="zoom">40 miles</label><input id="zoom" type="range" min="0" max="1" step="0.001" value="0"><span>40 feet</span></div>
+<p id="cap" aria-live="polite">Hollows sag, collapse, flood, and slowly fill in as gardens. The red label is our village.</p>
+<div class="time"><button id="play">Play</button><div><svg id="chart" role="img" aria-label="Each block is one home. The red marks are falls."></svg><input id="t" type="range" min="0" max="200" step="0.05" value="0" aria-label="Year"></div></div>
+<dl class="nums"><div><dt id="n1"></dt><dd id="d1"></dd></div><div><dt id="n2"></dt><dd>falls survived so far</dd></div><div><dt id="n3"></dt><dd>hauled since the start</dd></div><div><dt id="n4"></dt><dd>the basin floor has dropped</dd></div></dl>
+<div class="set"><div><label for="haul">After each fall, they haul the houses <b id="o2"></b></label><input id="haul" type="range" min="1" max="4" step="0.25" value="1.5"></div><button id="listen" aria-pressed="true">Ask the Listener</button><button id="hold" aria-pressed="false">Reinforce the ground</button></div>
+</div>
+<section><h2>What the simulation shows</h2>
+<div class="parts">
+<div><h3>The land has a life cycle</h3><p>A hollow sags for decades, drops in a few years, and floods. Then sand and silt fill it until it is green enough to plant. Somewhere in the basin, all of this is always happening.</p></div>
+<div><h3>Listening beats digging</h3><p>Turn the Listener off and the village settles wherever it happens to stop. Across 20 test villages that meant about 11 falls in 200 years, against 7 with a Listener. Reinforcing alone only got it down to 9.</p></div>
+<div><h3>Reinforcing only buys years</h3><p>Brush and trunks help against small holes under the village. When a whole district goes down, they make no difference.</p></div>
+<div><h3>The cliffs seem to grow</h3><p>The rim isn’t rising. The floor drops about 2 feet a year here, so each generation looks up at slightly taller cliffs.</p></div>
+</div>
+<p>The world is invented, and so are its rates. Sinkholes in salt ground are real, but nothing on Earth sinks this widely this fast. From far away, heights are stretched and villages enlarged; up close, everything is true to size. Falls and hauls are slowed down so you can see them.</p></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),stage=$('stage'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k)};
+const rnd=(i,j=0)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},D=Math.PI/180,MI=5280;
+
+/* ---- the sinking, in miles and years ---- */
+const RIM=20,FALL=2,HAUL=1.4,DROP=2/MI; // years shown for coming to rest, then hauling; floor drop per year
+const pits=[];for(let i=0;pits.length<210;i++){const q=Math.sqrt(rnd(i,1))*18.3,f=rnd(i,2)*2*Math.PI;if(q<3.4)continue;pits.push({x:Math.cos(f)*q,z:Math.sin(f)*q,R:.45+.75*rnd(i,3)**1.6,d:.028+.045*rnd(i,4),at:-170+370*rnd(i,5),wob:rnd(i,6)*6})}
+const phase=(p,t)=>{const a=t-p.at;return{k:.22*sm(-32,0,a)**2+.78*sm(0,3,a),silt:sm(24,85,a),old:sm(95,170,a)}};
+const sound=(x,z,t)=>{let end=1e9;for(const p of pits){if(Math.hypot(x-p.x,z-p.z)>p.R+.3)continue;if(p.at>t)end=Math.min(end,p.at);else if(t-p.at<85)return 0}return end-t};
+const life=(x,z,t,held)=>Math.min((8+18*rnd(Math.round(x*50),Math.round(z*50)))*(held?25/18:1),sound(x,z,t));
+const plan=(x,z,haul,held,ear,seed=0)=>{const L=[];let t0=0;while(t0<200){const len=Math.max(3.2,life(x,z,t0,held)),s={t0,x,z,brk:t0+len,next:t0+len+FALL+HAUL},c=[];for(let i=0;i<16;i++){const a=i/16*2*Math.PI+rnd(L.length,seed)*.4,X=x+Math.cos(a)*haul,Z=z+Math.sin(a)*haul,q=Math.hypot(X,Z);if(q<17.9&&q>3.3)c.push([X,Z,life(X,Z,s.next,held)])}
+ const n=ear?c.reduce((a,b)=>b[2]>a[2]?b:a):c[Math.floor(rnd(L.length+3,seed+7)*c.length)];s.dir=Math.atan2(n[1]-z,n[0]-x);L.push(s);[x,z]=n;t0=s.next}return L};
+const where=(L,t)=>{let n=0;while(n<L.length-1&&t>=L[n].next)n++;const s=L[n],nx=L[n+1],h=t>s.brk+FALL&&nx?sm(0,1,(t-s.brk-FALL)/HAUL):0;return{n,s,h,x:h?mix(s.x,nx.x,h):s.x,z:h?mix(s.z,nx.z,h):s.z,since:t-s.brk}};
+const[SX,SZ]=[...Array(24)].map((_,i)=>[-7.5+Math.cos(i)*(.4+i*.06),6.2+Math.sin(i)*(.4+i*.06)]).reduce((a,b)=>life(...b,0,false)>life(...a,0,false)?b:a);
+const st={t:0,haul:1.5,held:false,ear:true};let path=plan(SX,SZ,1.5,false,true),me=where(path,0),playing=false,view='turn',lidUp=false,sim3d=null;
+
+/* ---- page ---- */
+const miles=x=>(Math.round(x*100)/100)+(x===1?' mile':' miles');
+const chart=()=>{const s=$('chart'),w=s.clientWidth||300,X=t=>Math.min(200,t)/200*(w-16)+8;s.setAttribute('viewBox',`0 0 ${w} 64`);
+ s.innerHTML=path.map((p,i)=>{const a=X(p.t0),b=X(p.brk);return`<rect x="${a}" y="22" width="${Math.max(1,b-a-3)}" height="30" rx="3" style="fill:var(--ink);opacity:${i%2?.55:.8}"/>`+(p.brk<200?`<rect x="${b-2}" y="16" width="5" height="42" style="fill:var(--hot)"/>`:'')}).join('')+'<text x="8" y="12">Each block is one home. Red marks a fall.</text><line id="now" y1="14" y2="62" style="stroke:var(--sea);stroke-width:4"/>';hand()};
+const hand=()=>{const n=$('now');if(n){const x=st.t/200*(($('chart').clientWidth||300)-16)+8;n.setAttribute('x1',x);n.setAttribute('x2',x)}};
+const caption=()=>{const s=me.since;
+ if(s>=0&&s<1.3)return'The ground gives way. The houses drop with it, tip, and roll upright on their stones.';
+ if(s>=1.3&&s<FALL)return'They come to rest afloat in the hole. Hatches open and ropes go out.';
+ if(me.h)return`Everyone hauls. The houses are dragged ${miles(st.haul)} to ${st.ear?'the ground the Listener chose':'whatever ground is nearest'}.`;
+ if(view==='turn')return'Hollows sag, collapse, flood, and slowly fill in as gardens. The red label is our village.';
+ if(s>-1.5)return'The ground is groaning. People climb inside and shut the hatches.';
+ if(view==='slab')return'The land around the village. The blue hollows are young, and the green ones are old enough to plant.';
+ if(view==='house')return lidUp?'Inside: beds around the wall, a hanging fire that stays level, and stones packed under the floor.':'One family’s home, dug into the sand. The marks around the lid stand for falls.';
+ return'Eight cork houses around a well, on ground that everyone knows is temporary.'};
+const ui=()=>{me=where(path,st.t);const c=caption();if($('cap').textContent!==c)$('cap').textContent=c;
+ $('n1').textContent='Year '+Math.floor(st.t+1e-6);$('d1').textContent=me.since>=0?'between homes':'in home number '+(me.n+1);$('n2').textContent=path.filter(p=>p.brk<=st.t).length;$('n3').textContent=miles(Math.round((me.n+me.h)*st.haul*4)/4);$('n4').textContent=Math.round(st.t*DROP*MI)+' feet';$('t').value=st.t;$('play').textContent=playing?'Pause':st.t>=200?'Play again':'Play';hand()};
+const redo=()=>{path=plan(SX,SZ,st.haul,st.held,st.ear);$('o2').textContent=miles(st.haul);chart();ui();sim3d?.dirty()};
+$('play').onclick=()=>{playing=!playing;if(playing&&st.t>=200)st.t=0;ui();sim3d?.wake()};
+$('t').oninput=e=>{playing=false;st.t=+e.target.value;ui();sim3d?.dirty()};
+$('haul').oninput=e=>{st.haul=+e.target.value;redo()};
+$('hold').onclick=e=>{st.held=!st.held;e.currentTarget.setAttribute('aria-pressed',st.held);redo()};
+$('listen').onclick=e=>{st.ear=!st.ear;e.currentTarget.setAttribute('aria-pressed',st.ear);redo()};
+$('lid').onclick=e=>{lidUp=!lidUp;e.currentTarget.setAttribute('aria-pressed',lidUp);if(lidUp)sim3d?.go('house');ui();sim3d?.dirty()};
+const cro=new ResizeObserver(chart);cro.observe($('chart'));
+
+/* ---- the cork house, in feet ---- */
+function makeHouse(T){const S=new T.Group();
+/* materials */
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+const threads=(x,w,h,s,a)=>{for(let p=0;p<w/s;p++)for(let q=0;q<h/s;q++){x.fillStyle=(p+q)%2?`rgba(35,12,0,${a})`:`rgba(255,240,210,${a*.7})`;x.fillRect(p*s,q*s,s,s)}};
+const bump=canvas(128,128,(x,w,h)=>{x.fillStyle='#888';x.fillRect(0,0,w,h);for(let p=0;p<16;p++)for(let q=0;q<16;q++){x.fillStyle=(p+q)%2?'#ddd':'#333';x.fillRect(p*8+1,q*8+1,6,6)}});bump.colorSpace=T.NoColorSpace;
+// lid cloth: v=0 at the rim. Each house shape in the wide band is a remembered fall.
+const lidTex=canvas(2048,1024,(x,w,h)=>{const Y=k=>h*(1-k);x.fillStyle='#a8372a';x.fillRect(0,0,w,h);const band=(a,b,c)=>{x.fillStyle=c;x.fillRect(0,Y(b),w,h*(b-a))};
+ band(0,.05,'#f3dfb1');band(.05,.075,'#2a1712');band(.13,.15,'#f3dfb1');band(.15,.33,'#ecd3a0');band(.33,.35,'#2a1712');band(.44,.56,'#1f6470');band(.56,.58,'#f3dfb1');band(.7,.73,'#f3dfb1');band(.8,1,'#d99a35');
+ for(let i=0;i<48;i++){const a=i*w/48,s=w/48;x.fillStyle='#a8372a';x.beginPath();x.moveTo(a,Y(.05));x.lineTo(a+s/2,Y(.005));x.lineTo(a+s,Y(.05));x.fill();x.fillStyle='#f3dfb1';x.beginPath();x.moveTo(a,Y(.5));x.lineTo(a+s/2,Y(.455));x.lineTo(a+s,Y(.5));x.lineTo(a+s/2,Y(.545));x.fill();x.fillStyle='#2a1712';x.fillRect(a+s*.42,Y(.42),s*.16,h*.045)}
+ for(let i=0;i<24;i++){const a=(i+.5)*w/24,y=Y(.225);x.save();x.translate(a,y);x.rotate([0,.5,-.4,1][i%4]);x.fillStyle='#2a1712';x.beginPath();x.arc(0,0,27,0,Math.PI);x.fill();x.fillStyle='#a8372a';x.beginPath();x.ellipse(0,-3,27,20,0,Math.PI,0);x.fill();x.restore()}
+ threads(x,w,h,8,.13)});
+const cloth=(a,b,c)=>canvas(256,256,(x,w,h)=>{x.fillStyle=a;x.fillRect(0,0,w,h);x.fillStyle=b;for(const y of[14,28,108,142,220])x.fillRect(0,y,w,8);x.fillStyle=c;for(let i=0;i<8;i++){x.beginPath();x.moveTo(i*32,68);x.lineTo(i*32+16,48);x.lineTo(i*32+32,68);x.lineTo(i*32+16,88);x.fill();x.fillRect(i*32+8,172,16,22)}threads(x,w,h,4,.13)});
+const M=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:.95,...o}),cloths=[cloth('#a8372a','#f3dfb1','#1f6470'),cloth('#ecd3a0','#a8372a','#2a1712'),cloth('#1f6470','#f3dfb1','#d99a35')].map(t=>M('#fff',{map:t,side:T.DoubleSide}));
+const shell=[],SM=(c,o)=>{const m=M(c,o);shell.push(m);return m}; // these get sliced
+const bT=(x,y)=>{const t=bump.clone();t.repeat.set(x,y);t.needsUpdate=true;return t};
+const tarM=SM('#2b211d',{roughness:.5,bumpMap:bT(60,2),bumpScale:2}),hullIn=SM('#c08a4c',{side:T.DoubleSide,bumpMap:bT(60,2),bumpScale:3}),lidM=SM('#fff',{map:lidTex,bumpMap:bT(70,16),bumpScale:2.5}),lidIn=SM('#d9ab68',{side:T.DoubleSide,bumpMap:bT(50,14),bumpScale:3}),ropeS=SM('#dcb273',{bumpMap:bT(90,2),bumpScale:5}),woodS=SM('#8a5a33',{side:T.DoubleSide}),bedS=SM('#fff',{map:cloths[1].map,side:T.DoubleSide}),earthS=SM('#fff',{vertexColors:true}),wetS=SM('#1688c4',{roughness:.35,transparent:true,opacity:.93});
+const rope=M('#dcb273'),wood=M('#6b4022'),plank=M('#9a6a3f'),clay=M('#b5532f'),clay2=M('#d98c4d'),stoneM=M('#948d88',{flatShading:true}),dark=M('#1c1210',{side:T.DoubleSide}),skin=M('#6f4327'),ember=new T.MeshBasicMaterial({color:'#ffa033'}),flame=new T.MeshBasicMaterial({color:'#ff6a1f'}),leaf=M('#7d8f45'),fur=M('#efe3cd'),wool=[M('#2f2a55'),M('#a8372a'),M('#e6c88d'),M('#1f6470')];
+
+/* the house, in feet. Rim at y=0, hull 7 by 6, lid 4.25 high. phi=0 is +x, positive toward the viewer */
+const A=7,Cc=6,L=4.25,house=new T.Group(),tilt=new T.Group();S.add(tilt);tilt.add(house);
+const P={};for(const n of['hull','stones','floor','rooms','belt','lid','cap']){P[n]=new T.Group();house.add(P[n])}
+const front=[];const add=(g,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+const at=(f,q)=>[Math.cos(f*D)*q,Math.sin(f*D)*q];const hideCut=(o,z)=>{if(z>-.25)front.push(o);return o};
+const V2=(x,y)=>new T.Vector2(x,y),V3=(...p)=>new T.Vector3(...p),cyl=(a,b,h,n=10)=>new T.CylinderGeometry(a,b,h,n),ballG=new T.SphereGeometry(1,16,12);
+const tube=(pts,w,m,g,closed=false,seg=pts.length*4)=>add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),seg,w,6,closed),m);
+// hull: rope coils show as ridges through the tar
+const hp=[];for(let k=0;k<=220;k++){const u=k/220*Math.PI/2,b=.055*Math.abs(Math.sin(k/220*26*Math.PI));hp.push(V2(Math.sin(u)*(A+b),-Math.cos(u)*(Cc+b)))}
+add(P.hull,new T.LatheGeometry(hp,72),tarM);
+const ell=(a,c,s,n=40)=>[...Array(n+1)].map((_,k)=>{const u=k/n*Math.PI/2;return V2(Math.sin(u)*a,s*Math.cos(u)*c)});
+add(P.hull,new T.LatheGeometry(ell(6.65,5.65,-1),72),hullIn);
+for(let i=0;i<16;i++){const f=i*22.5+11,o=tube([...Array(12)].map((_,k)=>{const u=(.12+k/11*.88)*Math.PI/2,[x,z]=at(f,Math.sin(u)*6.56);return V3(x,-Math.cos(u)*5.56,z)}),.085,wood,P.hull);hideCut(o,Math.sin(f*D))}
+const caps=[];const capBand=(o,i,m,g)=>{const mir=p=>[...p.map(q=>V2(-q.x,q.y)).reverse(),...p.slice(1)],h=new T.Shape([...mir(o),...mir(i).reverse()]),c=add(g,new T.ShapeGeometry(h),m,0,0,.01);caps.push(c)};
+capBand(ell(7.03,6.03,-1),ell(6.65,5.65,-1),dark,P.hull);
+// stones
+for(let i=0;i<150;i++){const y=-5.25+2.05*Math.sqrt(rnd(i,1)),q=6.1*Math.sqrt(Math.max(0,1-(y/5.55)**2))*Math.sqrt(rnd(i,2)),[x,z]=at(rnd(i,3)*360,q),o=add(P.stones,new T.IcosahedronGeometry(1,1),stoneM,x,y,z);o.scale.set(.42+.2*rnd(i,4),.3+.14*rnd(i,5),.4+.2*rnd(i,6));o.rotation.y=i;hideCut(o,z-.3)}
+// floor
+const FY=-2.85,FR=5.72;add(P.floor,cyl(FR,FR,.16,64),woodS,0,FY,0);const fc=add(P.floor,new T.BoxGeometry(FR*2,.16,.02),plank,0,FY,0);caps.push(fc);
+for(let i=-6;i<=6;i++){const x=i*.85,l=Math.sqrt(FR*FR-x*x);for(const s of[-1,1])hideCut(add(P.floor,new T.BoxGeometry(.035,.02,l),dark,x,FY+.085,s*l/2),s)}
+{const o=add(P.floor,new T.BoxGeometry(1.7,.06,1.5),plank,-1.6,FY+.1,-3.6);add(o,new T.TorusGeometry(.16,.035,6,14),rope,0,.05,.4).rotation.x=Math.PI/2}
+{const o=add(P.floor,new T.RingGeometry(0,2.5,48),M('#fff',{map:canvas(512,512,(x,w)=>{const cs=['#a8372a','#f3dfb1','#1f6470','#ecd3a0','#a8372a','#2a1712','#d99a35'];cs.forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc(256,256,256*(1-i/7.5),0,7);x.fill()});x.fillStyle='#2a1712';for(let i=0;i<28;i++){const f=i*Math.PI/14;x.beginPath();x.arc(256+Math.cos(f)*172,256+Math.sin(f)*172,7,0,7);x.fill()}threads(x,512,512,6,.12)}),side:T.DoubleSide}),0,FY+.1,0);o.rotation.x=-Math.PI/2;o.material.clippingPlanes=null;shell.push(o.material)}
+// shelf: one ring, open by the hatch
+const sector=(pts,a,b)=>new T.LatheGeometry(pts.map(p=>V2(...p)),Math.max(6,Math.round((b-a)/5)),(90-b)*D,(b-a)*D),SY=-1.2;
+add(P.rooms,sector([[3.95,SY-.14],[6.48,SY-.14],[6.5,SY],[3.95,SY],[3.95,SY-.14]],8,312),woodS);
+for(const s of[-1])caps.push(add(P.rooms,new T.BoxGeometry(2.5,.14,.02),plank,s*5.22,SY-.07,0));
+for(let f=8;f<=312;f+=30.4){const[x,z]=at(f,4.05);hideCut(add(P.rooms,cyl(.08,.1,1.5),wood,x,-2.05,z),z)}
+[[186,226,1],[229,268,0],[271,309,2],[100,140,2],[52,94,0]].forEach(([a,b,c],i)=>{const g=new T.Group();P.rooms.add(g);if(a<180)front.push(g);
+ add(g,sector([[4.2,SY],[4.12,SY+.2],[4.3,SY+.33],[6.2,SY+.33],[6.4,SY+.1],[6.4,SY]],a,b),cloths[c]);const[x,z]=at(a+4,5.3);const p=add(g,new T.CapsuleGeometry(.24,1.1,6,14),cloths[(c+1)%3],x,SY+.5,z);p.rotation.set(0,-(a+4)*D,Math.PI/2,'YXZ');const e=at(b-5,5.2),q=add(g,cyl(.3,.3,1.5,16),cloths[(c+2)%3],e[0],SY+.62,e[1]);q.rotation.set(0,-(b-5)*D,Math.PI/2,'YXZ')});
+// stores under the shelf
+const jar=(g,x,y,z,s,m)=>{const j=new T.Group();j.position.set(x,y,z);j.scale.setScalar(s);g.add(j);add(j,new T.LatheGeometry([[0,0],[.3,.02],[.52,.4],[.55,.7],[.4,1.05],[.22,1.2],[.22,1.32],[.3,1.38]].map(p=>V2(...p)),20),m);add(j,cyl(.24,.2,.12,14),wood,0,1.4,0);const t=add(j,new T.TorusGeometry(.55,.05,6,20),rope,0,.62,0);t.rotation.x=Math.PI/2;return j};
+[190,201,212,236,247,258,284,296,20,40,75,110,150].forEach((f,i)=>{const[x,z]=at(f,4.75);hideCut(i%4===3?(()=>{const o=add(P.rooms,ballG,wool[2],x,FY+.5,z);o.scale.set(.58,.5,.5);add(o,new T.TorusGeometry(.28,.1,6,12),rope,0,.95,0).rotation.x=Math.PI/2;return o})():jar(P.rooms,x,FY+.08,z,.72+.2*rnd(i,8),i%2?clay:clay2),z)});
+// lid, with a real hatch hole and smoke hole
+const lidPt=(f,t,k=0)=>V3(Math.cos(f)*Math.cos(t)*(6.98+k),.12+Math.sin(t)*(L-.12+k),Math.sin(f)*Math.cos(t)*(6.98+k));
+const HF=-24*D,HT=.62,hc=lidPt(HF,HT),hn=V3(hc.x/49,(hc.y-.12)/L**2,hc.z/49).normalize(),TOP=Math.acos(.75/6.98);
+const lidGeo=(k)=>{const NF=144,NT=56,p=[],uv=[],ix=[];for(let j=0;j<=NT;j++)for(let i=0;i<=NF;i++){const f=i/NF*2*Math.PI,t=j/NT*TOP,q=lidPt(f,t,k+(k===0?.045*Math.abs(Math.sin(j/NT*22*Math.PI)):0));p.push(q.x,q.y,q.z);uv.push(i/NF,j/NT)}
+ for(let j=0;j<NT;j++)for(let i=0;i<NF;i++){const m=lidPt((i+.5)/NF*2*Math.PI,(j+.5)/NT*TOP);if(m.distanceTo(hc)<1.42)continue;const a=j*(NF+1)+i,b=a+1,c=a+NF+1,d=c+1;ix.push(a,c,b,b,c,d)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g};
+lidM.side=T.DoubleSide;add(P.lid,lidGeo(0),lidM);add(P.lid,lidGeo(-.2),lidIn);
+const arcL=k=>[...Array(33)].map((_,i)=>{const t=i/32*TOP;return V2(Math.cos(t)*(6.98+k),.12+Math.sin(t)*(L-.12+k))});
+for(const s of[-1,1]){const a=arcL(0).map(q=>V2(q.x*s,q.y)),b=arcL(-.2).map(q=>V2(q.x*s,q.y)).reverse(),m=add(P.lid,new T.ShapeGeometry(new T.Shape([...a,...b])),rope,0,0,.01);m.material=M('#e8c184',{side:T.DoubleSide});caps.push(m)}
+for(let i=0;i<16;i++){const f=i*22.5+11;if(Math.abs(f-336)<14)continue;hideCut(tube([...Array(10)].map((_,k)=>lidPt(f*D,k/9*TOP,-.29)),.075,wood,P.lid),Math.sin(f*D))}
+const hoop=(q,y,w,m,g)=>{const o=add(g,new T.TorusGeometry(q,w,10,96),m,0,y,0);o.rotation.x=Math.PI/2;return o};
+const coam=new T.Group();coam.position.copy(hc);P.lid.add(coam);coam.up.set(0,1,0);coam.lookAt(hc.clone().add(hn));
+add(coam,new T.TorusGeometry(1.5,.16,10,40),rope,0,0,.02);add(coam,new T.TorusGeometry(1.36,.09,8,40),wood,0,0,-.08);add(coam,new T.TorusGeometry(1.5,.2,10,40),rope,0,0,-.3);
+const door=new T.Group();door.position.set(0,1.55,.12);coam.add(door);{const d=add(door,cyl(1.52,1.52,.14,40),plank,0,-1.55,.05);d.rotation.x=Math.PI/2;const t=add(door,new T.TorusGeometry(.8,.05,6,30),rope,0,-1.55,.14);t.castShadow=false;for(const y of[-1,0,1])add(door,new T.BoxGeometry(2.5-Math.abs(y)*.6,.13,.07),wood,0,-1.55+y*.8,.15);add(door,new T.TorusGeometry(.18,.04,6,14),rope,0,-2.85,.2)}
+for(let k=0;k<3;k++){const o=add(P.lid,cyl(.06,.06,1.5),wood,...lidPt(HF,.29-k*.115,.16).toArray());o.rotation.set(0,-HF+Math.PI/2,Math.PI/2,'YXZ')}
+hoop(.8,L-.02,.13,rope,P.lid);
+// smoke cap
+add(P.cap,new T.ConeGeometry(1.35,.75,28,1,true),cloths[0],0,L+.95,0);add(P.cap,ballG,rope,0,L+1.34,0).scale.setScalar(.13);for(const f of[45,135,225,315]){const[x,z]=at(f,.8);add(P.cap,cyl(.05,.05,.75),wood,x,L+.3,z)}
+// belt, loops and lacing
+hoop(7.13,-.12,.26,ropeS,P.belt);hoop(7.1,-.62,.17,ropeS,P.belt);
+for(const s of[-1,1])for(const[y,w,q]of[[-.12,.26,7.13],[-.62,.17,7.1]])caps.push(add(P.belt,new T.CircleGeometry(w,16),rope,s*q,y,.012));
+for(let i=0;i<12;i++){const f=i*30+15,[x,z]=at(f,7.36),o=add(P.belt,new T.TorusGeometry(.42,.075,8,20),rope,x,-.62,z);o.rotation.y=-f*D;hideCut(o,z)}
+for(const h of[0,1])hideCut(tube([...Array(49)].map((_,i)=>{const f=(h?180:0)+i/48*180;return i%2?lidPt(f*D,.13,.1):(([x,z])=>V3(x,-.05,z))(at(f,7.42))}),.04,rope,P.belt,false,220),h?-1:1);
+// hanging things stay level
+const swings=[];const swing=(x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);P.rooms.add(g);swings.push(g);return g};
+const cord=(g,a,b,w=.025)=>{const v=b.clone().sub(a),o=add(g,cyl(w,w,v.length(),5),rope,...a.clone().add(b).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(V3(0,1,0),v.normalize());return o};
+for(const f of[190,270,350]){const[x,z]=at(f,1.1);cord(P.rooms,V3(x,L-.38,z),V3(0,2.9,-.4))}
+const fire=swing(0,2.9,-.4);for(const f of[30,150,270]){const[x,z]=at(f,.68);cord(fire,V3(0,0,0),V3(x,-3.7,z))}
+add(fire,new T.SphereGeometry(.75,28,10,0,7,Math.PI/2,Math.PI/2),M('#8a4a2a',{side:T.DoubleSide}),0,-3.62,0).scale.y=.6;{const o=add(fire,new T.TorusGeometry(.75,.06,8,30),wood,0,-3.62,0);o.rotation.x=Math.PI/2}
+for(let i=0;i<9;i++){const[x,z]=at(i*40,.35*rnd(i,1)+.1);add(fire,new T.IcosahedronGeometry(.13,0),i%2?ember:dark,x,-3.66,z)}
+[[0,.75,.2],[.18,.5,.13],[-.17,.45,.13]].forEach(([x,h,w])=>{const o=add(fire,new T.ConeGeometry(w,h,9),flame,x,-3.45+h/2,0);o.castShadow=false;const p=add(fire,new T.ConeGeometry(w*.5,h*.55,8),ember,x,-3.5+h*.28,.06);p.castShadow=false});
+const glow=new T.PointLight('#ffb36b',26,16,1.6);glow.position.set(0,-2.6,0);fire.add(glow);
+[[205,3.6,0],[232,4.2,1],[255,3.5,2],[290,4,1],[315,2.9,0],[60,3.8,2],[130,3.8,1]].forEach(([f,q,k])=>{const[x,z]=at(f,q),y=.12+(L-.5)*Math.sqrt(1-(q/6.7)**2)-.1,g=swing(x,y,z);hideCut(g,z);cord(g,V3(0,0,0),V3(0,-.7,0));
+ if(k===0){add(g,new T.SphereGeometry(.42,18,8,0,7,Math.PI/2,Math.PI/2),M('#c99a55',{side:T.DoubleSide,bumpMap:bT(16,6),bumpScale:4}),0,-.72,0);for(let i=0;i<5;i++){const[a,b]=at(i*72,.2);add(g,ballG,clay2,a,-.72,b).scale.setScalar(.14)}}
+ else if(k===1){for(let i=0;i<9;i++){const o=add(g,new T.ConeGeometry(.06,.75,5),leaf,(rnd(i,f)-.5)*.3,-1.05,(rnd(f,i)-.5)*.3);o.rotation.set(Math.PI+(rnd(i,2)-.5)*.5,0,(rnd(i,3)-.5)*.5)}add(g,cyl(.1,.1,.12),rope,0,-.75,0)}
+ else{const o=add(g,ballG,wood,0,-1.1,0);o.scale.set(.26,.46,.2);add(g,cyl(.08,.13,.2),wood,0,-.68,0)}});
+{const g=swing(...lidPt(HF-34*D,.62,-.35).toArray());cord(g,V3(0,0,0),V3(0,-.35,0));add(g,new T.ConeGeometry(.17,.32,16),M('#d9a520',{metalness:.6,roughness:.35}),0,-.5,0)}
+// people
+const person=(g,x,y,z,h,ry,w,scarf,sit)=>{const p=new T.Group();p.position.set(x,y,z);p.rotation.y=ry;p.scale.setScalar(h/5.5);g.add(p);const top=sit?1.75:4.35;
+ add(p,new T.LatheGeometry((sit?[[0,0],[1.25,.02],[1.3,.3],[.85,.75],[.62,1.2],[.6,1.6],[.3,1.85],[0,1.9]]:[[0,.1],[.82,.1],[.72,1.2],[.5,2.7],[.56,3.6],[.62,4.1],[.3,4.4],[0,4.45]]).map(q=>V2(...q)),20),w);
+ if(!sit){for(const s of[-.25,.25])add(p,ballG,skin,s,.1,.2).scale.set(.15,.12,.3);const b=add(p,new T.TorusGeometry(.51,.07,6,20),scarf,0,2.75,0);b.rotation.x=Math.PI/2}
+ for(const s of[-1,1]){const a=add(p,new T.CapsuleGeometry(.15,sit?.75:1.25,4,10),w,s*(sit?.62:.7),top-(sit?.55:.95),.2);a.rotation.set(sit?-.7:-.3,0,s*.22);add(p,ballG,skin,s*(sit?.55:.82),top-(sit?1:1.75),sit?.72:.45).scale.setScalar(.15)}
+ add(p,cyl(.15,.18,.3),skin,0,top+.15,0);add(p,ballG,skin,0,top+.62,.03).scale.set(.37,.45,.4);const hd=add(p,new T.SphereGeometry(.47,20,12,0,7,0,1.75),scarf,0,top+.68,-.07);hd.rotation.x=-.28;const fl=add(p,new T.ConeGeometry(.42,.95,12),scarf,0,top+.2,-.24);fl.scale.z=.5;return p};
+{const a=at(205,2.7);person(P.rooms,a[0],FY+.1,a[1],5.3,Math.PI/2+.4,wool[3],wool[2],1);const b=at(272,3.1);person(P.rooms,b[0],FY+.08,b[1],5.6,.35,wool[0],wool[1]);const c=at(302,4.3);person(P.rooms,c[0],SY+.1,c[1],3.6,-.6,wool[2],wool[1],1);const d=at(48,2.9);front.push(person(P.rooms,d[0],FY+.1,d[1],5.2,-2.3,wool[1],wool[2],1))}
+
+
+
+for(const c of caps)c.visible=false;glow.intensity=0;
+return{root:tilt,P,swings,door,glow,person,M,add,wood,rope,fur,wool,ballG,cyl,leaf,stoneM,clay,cord,V3,canvas,skinOf:[cloths,lidM]}}
+
+async function build(){
+const T=await import('three'),C=h=>new T.Color(h),V3=(...p)=>new T.Vector3(...p);
+const r=new T.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,2e6),root=new T.Group();S.add(root);S.fog=new T.FogExp2('#8ed3df',1e-6);
+S.add(new T.HemisphereLight('#e2f6ff','#c98a4a',1.6));const sun=new T.DirectionalLight('#fff0d0',3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);S.add(sun,sun.target);
+const big=new T.Group();root.add(big); // miles; height is stretched when seen from afar
+const bowl=q=>-.02-.1*(1-(q/RIM)**2)-.05*(1-sm(.6,2.6,q));
+const std=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:1,...o});
+const polar=(rs,n,y,col,m)=>{const p=[],c=[],ix=[],k=new T.Color();rs.forEach((q,j)=>{for(let i=0;i<=n;i++){const f=i/n*2*Math.PI;p.push(Math.cos(f)*q,y(q,f,j),Math.sin(f)*q);col(k,q,f,j);c.push(k.r,k.g,k.b);if(j<rs.length-1&&i<n){const a=j*(n+1)+i,b=a+n+1;ix.push(a,a+1,b,a+1,b+1,b)}}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();const o=new T.Mesh(g,m||std('#fff',{vertexColors:true,side:T.DoubleSide}));o.receiveShadow=true;return o};
+// the rim cliffs
+const ns=(f,a)=>Math.sin(f*7+a)*.5+Math.sin(f*17+a*2)*.3+Math.sin(f*41+a)*.2;
+const rr=[19.7,20.05,20.2,20.24,20.5,20.55,20.9,21,21.5,22.5,24,26,29,29],rh=[-.2,.0,.1,.17,.18,.27,.29,.36,.38,.4,.38,.4,.38,-.75],rc=['#c9742f','#c9742f','#b4532f','#d98a52','#a8472b','#d98a52','#a8472b','#dc9a58','#e6a34f','#eba546','#eba546','#e6a34f','#e6a34f','#7b3b22'];
+const cl=polar(rr,360,(q,f,j)=>rh[j]*(j<13?1+.16*ns(f,1):1)+(j>7&&j<13?.02*ns(f*3,j):0),(k,q,f,j)=>k.set(rc[j]).multiplyScalar(1+.08*ns(f*2,j)));{const p=cl.geometry.attributes.position;for(let i=0;i<p.count;i++){const j=Math.floor(i/361),f=(i%361)/360*2*Math.PI,q=rr[j]+(j>0&&j<9?.28*ns(f,2)+.28*.4:0);p.setX(i,Math.cos(f)*q);p.setZ(i,Math.sin(f)*q)}cl.geometry.computeVertexNormals()}cl.castShadow=true;big.add(cl);
+// the floor: a grid whose points each hollow pulls down
+const GN=300,GS=2*20.4/GN,gp=[],guv=[],gid=new Int32Array((GN+1)**2).fill(-1),gi=[];for(let j=0;j<=GN;j++)for(let i=0;i<=GN;i++){const x=i*GS-20.4,z=j*GS-20.4;if(Math.hypot(x,z)<20.7){gid[j*(GN+1)+i]=gp.length/3;gp.push(x,0,z);guv.push(x*MI/70,z*MI/70)}}
+for(let j=0;j<GN;j++)for(let i=0;i<GN;i++){const a=gid[j*(GN+1)+i],b=gid[j*(GN+1)+i+1],c=gid[(j+1)*(GN+1)+i],d=gid[(j+1)*(GN+1)+i+1];if(a>=0&&b>=0&&c>=0&&d>=0)(i+j)%2?gi.push(a,c,b,b,c,d):gi.push(a,c,d,a,d,b)}
+const gg=new T.BufferGeometry(),NV=gp.length/3,base=new Float32Array(NV),hs=new Float32Array(NV),raw=new Float32Array(NV);gg.setAttribute('position',new T.Float32BufferAttribute(gp,3));gg.setAttribute('uv',new T.Float32BufferAttribute(guv,2));gg.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(NV*3),3));gg.setIndex(gi);
+const wav=(x,z)=>.007*Math.sin(x*1.3+z*.7)*Math.sin(z*1.1-x*.5)+.004*Math.sin(x*3.1+1)*Math.sin(z*2.7+x);
+for(let i=0;i<NV;i++){const x=gp[i*3],z=gp[i*3+2];base[i]=bowl(Math.hypot(x,z))+wav(x,z)}
+const each=(x,z,q,fn)=>{const a=Math.max(0,Math.floor((x-q+20.4)/GS)),b=Math.min(GN,Math.ceil((x+q+20.4)/GS)),c=Math.max(0,Math.floor((z-q+20.4)/GS)),d=Math.min(GN,Math.ceil((z+q+20.4)/GS));for(let j=c;j<=d;j++)for(let i=a;i<=b;i++){const n=gid[j*(GN+1)+i];if(n>=0)fn(n)}};
+for(const p of pits){p.v=[];p.w=[];each(p.x,p.z,p.R*1.4,n=>{const x=gp[n*3]-p.x,z=gp[n*3+2]-p.z,q=Math.hypot(x,z)*(1+.11*Math.sin(Math.atan2(z,x)*3+p.wob)),w=1-sm(.45,1.08,q/p.R);if(w>0){p.v.push(n);p.w.push(w)}})}
+const cut={value:[new T.Vector3(0,0,0),new T.Vector3(0,0,0)]},shift={value:new T.Vector3()},ground=std('#fff',{vertexColors:true});
+ground.onBeforeCompile=q=>{q.uniforms.cut=cut;q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vFloor;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFloor=position.xz;');q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vFloor;uniform vec3 cut[2];').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfor(int i=0;i<2;i++)if(cut[i].z>0.&&distance(vFloor,cut[i].xy)<cut[i].z)discard;')};
+const floor=new T.Mesh(gg,ground);floor.frustumCulled=false;floor.receiveShadow=floor.castShadow=true;big.add(floor);
+const lake=new T.Mesh(new T.CircleGeometry(2.3,72).rotateX(-Math.PI/2),std('#2f9fc9',{roughness:.3}));big.add(lake);
+const pools=new T.InstancedMesh(new T.CircleGeometry(1,40).rotateX(-Math.PI/2),std('#1b86bd',{roughness:.35}),pits.length);pools.frustumCulled=false;big.add(pools);
+const O=new T.Object3D(),col=new T.Color(),cA=C('#efaa4b'),cB=C('#b4622f'),cC=C('#6f9438'),cS=C('#fff3e2');let floorSig='';
+const sample=(a,x,z)=>{const u=clamp((x+20.4)/GS,0,GN-.001),w=clamp((z+20.4)/GS,0,GN-.001),i=Math.floor(u),j=Math.floor(w),g=(I,J)=>{const n=gid[J*(GN+1)+I];return n<0?0:a[n]};return mix(mix(g(i,j),g(i+1,j),u-i),mix(g(i,j+1),g(i+1,j+1),u-i),w-j)};
+const pads=()=>{const s=me.since,o=s>=0?path[me.n+1]:path[me.n-1];return[path[me.n],o]};
+const moveFloor=()=>{const pd=pads(),sig=st.t.toFixed(3)+pd.map(p=>p?p.x+','+p.z:'').join();if(sig===floorSig)return;floorSig=sig;raw.set(base);const wet=new Float32Array(NV),grn=new Float32Array(NV);
+ pits.forEach((p,i)=>{const{k,silt,old}=phase(p,st.t),dd=p.d*k*(1-.6*silt)*(1-.8*old);for(let n=0;n<p.v.length;n++){raw[p.v[n]]-=dd*p.w[n];wet[p.v[n]]+=k*p.w[n]*(1-silt);grn[p.v[n]]+=k*p.w[n]*silt*(1-.75*old)}
+  const on=k>.4&&silt<.9;O.position.set(p.x,sample(base,p.x,p.z)-p.d*(k*.6+silt*.45),p.z);O.rotation.set(0,0,0);O.scale.setScalar(on?p.R*.93:1e-5);O.updateMatrix();pools.setMatrixAt(i,O.matrix)});pools.instanceMatrix.needsUpdate=true;hs.set(raw);
+ for(const p of pd)if(p){p.y=sample(raw,p.x,p.z);pits.forEach(q=>{const{k,silt}=phase(q,st.t);if(k>.4&&silt<.9&&Math.hypot(p.x-q.x,p.z-q.z)<q.R*.93+.25)p.y=Math.max(p.y,sample(base,q.x,q.z)-q.d*(k*.6+silt*.45)+.0055)});each(p.x,p.z,.56,n=>{const d=Math.hypot(gp[n*3]-p.x,gp[n*3+2]-p.z);hs[n]=mix(p.y,hs[n],sm(.48,.56,d))})}
+ const P=gg.attributes.position,c=gg.attributes.color;for(let i=0;i<NV;i++){P.setY(i,hs[i]);const x=gp[i*3],z=gp[i*3+2],q=Math.hypot(x,z);col.copy(cA).lerp(cB,clamp(.13+.13*Math.sin(x*.9+z*1.4)*Math.sin(z*.8-x*.4)+.75*wet[i])).lerp(cC,clamp(grn[i]*.95)).lerp(cS,(1-sm(2.2,3.1,q))*.95);for(const p of pd)if(p){const d=Math.hypot(x-p.x,z-p.z);if(d<1)col.lerp(cA,1-sm(.4,1,d))}c.setXYZ(i,col.r,col.g,col.b)}P.needsUpdate=c.needsUpdate=true;gg.computeVertexNormals()};
+// where our village has lived
+const trail=new T.InstancedMesh(new T.CylinderGeometry(1,1,.25,18),new T.MeshBasicMaterial({color:'#fff3e2'}),40),legs=new T.InstancedMesh(new T.BoxGeometry(1,.2,1),new T.MeshBasicMaterial({color:'#fff3e2'}),40);for(const o of[trail,legs]){o.frustumCulled=false;root.add(o)}
+
+/* the village, in feet */
+const H=makeHouse(T),{M,add,wood,rope,person,wool,ballG,cyl}=H,hero=H.root;
+hero.traverse(o=>{if(o.material&&o.material.clippingPlanes)o.material.clippingPlanes=null});
+const plain=()=>{const g=new T.Group(),h=new T.Group();g.add(h);for(const n of['hull','belt','lid','cap']){const c=H.P[n].clone(true);h.add(c)}return g};
+const spots=[[17,13],[-19,9],[1,-22],[31,-15],[-30,-25],[56,12],[-58,16],[24,-58]];
+const village=new T.Group();root.add(village);
+const rosy=[[0,'#ffffff'],[1,'#ffd9a8'],[2,'#a9d6dd'],[3,'#ffc2b0']];
+const homes=spots.map(([x,z],i)=>{const g=i?plain():hero;g.rotation.y=0;const spin=new T.Group();spin.add(g);village.add(spin);let door=H.door;
+ if(i){const tint=C(rosy[i%4][1]);g.traverse(o=>{if(o.isMesh&&o.material.map&&o.geometry.attributes.position.count>5000){o.material=o.material.clone();o.material.color.copy(tint)}});const lid=g.children[0].children[2];lid.traverse(o=>{if(o.type==='Group'&&Math.abs(o.position.y-1.55)<.01&&o!==lid)door=o});for(const c of g.children[0].children)c.rotation.y=rnd(i,7)*2-1}
+ return{g,spin,x,z,door,near:Math.hypot(x,z)<42}});
+const folk=[...Array(18)].map((_,i)=>{const h=spots[i%8],a=rnd(i,1)*6.3,g=person(village,0,0,0,i%5===4?3.7:5.3+.5*rnd(i,2),rnd(i,3)*6,wool[i%4],wool[(i+1)%4]);return{g,x:h[0]+Math.cos(a)*11,z:h[1]+Math.sin(a)*11,ry:g.rotation.y,i}});
+const goats=[...Array(5)].map((_,i)=>{const g=new T.Group();village.add(g);const b=add(g,new T.CapsuleGeometry(.48,1.15,4,10),H.fur,0,1.7,0);b.rotation.z=Math.PI/2;for(const a of[-.6,.6])for(const c of[-.24,.24])add(g,cyl(.09,.07,1.4,6),H.fur,a,.7,c);add(g,cyl(.2,.3,.9),H.fur,1.05,2.25,0).rotation.z=-.6;add(g,new T.CapsuleGeometry(.2,.4,4,8),H.fur,1.5,2.65,0).rotation.z=1.1;for(const c of[-.12,.12])add(g,new T.ConeGeometry(.06,.6,6),wood,1.25,3.05,c).rotation.z=.6;return{g,x:62+rnd(i,1)*22,z:-34+rnd(i,2)*24,ry:rnd(i,3)*6}});
+const tow=homes.map(h=>{const o=add(village,cyl(.13,.13,1,6),rope);return o});
+// two slab tops: the one lived on, and the last or next one
+const sandTex=H.canvas(512,512,(x,w)=>{x.fillStyle='#fff';x.fillRect(0,0,w,w);for(let i=0;i<9000;i++){const v=200+rnd(i,1)*55|0;x.fillStyle=`rgba(${v},${v*.93|0},${v*.8|0},.5)`;x.fillRect(rnd(i,2)*w,rnd(i,3)*w,2+rnd(i,4)*5,1.5)}});
+const PR=[];for(let i=0;i<=62;i++)PR.push(i*1.25);for(let i=1;i<=26;i++)PR.push(77.5+Math.pow(i/26,1.7)*1125);
+const roll=(x,z)=>{const q=Math.hypot(x,z);return(1.1*Math.sin(x*.021+z*.013)*Math.sin(z*.019-x*.008)+.35*Math.sin(x*.07+z*.05)*Math.sin(z*.06))*sm(60,200,q)*(1-sm(850,1100,q))};
+const hole=(x,z,k)=>{const q=Math.hypot(x,z)+2.5*Math.sin(Math.atan2(z,x)*5);return-22*k*(1-sm(20,52,q))};
+const mkSlab=()=>{const g=new T.Group();root.add(g);
+ const top=polar(PR,150,()=>0,k=>k.set('#efaa4b'),std('#fff',{vertexColors:true,map:sandTex,side:T.DoubleSide})),p=top.geometry.attributes.position,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){uv[i*2]=p.getX(i)/70;uv[i*2+1]=p.getZ(i)/70}top.geometry.setAttribute('uv',new T.BufferAttribute(uv,2));sandTex.wrapS=sandTex.wrapT=T.RepeatWrapping;ground.map=sandTex;top.frustumCulled=false;g.add(top);
+ const water=polar(PR.slice(0,46),110,()=>0,k=>k.set('#fff'),std('#1b86bd',{roughness:.3,transparent:true,opacity:.92}));water.frustumCulled=false;g.add(water);
+ const wl=new T.Group();g.add(wl);const ring=add(wl,new T.TorusGeometry(2.6,.75,8,22),H.stoneM,0,.4,0);ring.rotation.x=Math.PI/2;for(const a of[-1,1])for(const c of[-1,1]){const q=add(wl,cyl(.22,.26,9),wood,a*2.6,4.3,c*1.3);q.rotation.z=a*.16}add(wl,cyl(.25,.25,6.5),wood,0,8.6,0).rotation.z=Math.PI/2;add(wl,cyl(.08,.08,6,5),rope,0,5.6,0);
+ const pal=new T.Group();g.add(pal);const lf=M('#4d8a35',{side:T.DoubleSide});for(let i=0;i<9;i++){const a=2.3+rnd(i,1)*1.1,q=105+rnd(i,2)*70,o=new T.Group();o.position.set(Math.cos(a)*q,roll(Math.cos(a)*q,Math.sin(a)*q)-1.5,Math.sin(a)*q);o.scale.setScalar(.8+.5*rnd(i,3));pal.add(o);add(o,cyl(.5,.8,22,7),wood,0,11,0);for(let k=0;k<9;k++){const u=new T.Group();u.position.y=22;u.rotation.y=k*.698;o.add(u);const l=add(u,new T.ConeGeometry(1.5,12,4),lf,5.2,-.6,0);l.rotation.z=-1.85;l.scale.z=.35}}
+ const rk=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),H.stoneM,160);for(let i=0;i<160;i++){const a=rnd(i,1)*6.3,q=85+Math.pow(rnd(i,2),1.6)*900,x=Math.cos(a)*q,z=Math.sin(a)*q;O.position.set(x,roll(x,z)-1.4,z);O.rotation.set(i,i*2,0);const s=.5+1.8*rnd(i,3)**3;O.scale.set(s*1.4,s,s);O.updateMatrix();rk.setMatrixAt(i,O.matrix)}rk.castShadow=true;g.add(rk);
+ return{g,top,water,wl,pal,rk,sig:''}};
+const two=[mkSlab(),mkSlab()];
+const RY=2.83; // the belt sits this far above the waterline
+const shape=(s,k,wy,pits)=>{const sig=[k,wy,...pits.flat()].map(x=>(+x).toFixed(2)).join();if(sig===s.sig)return;s.sig=sig;const p=s.top.geometry.attributes.position,c=s.top.geometry.attributes.color,w=s.water.geometry.attributes.position,a=C('#efaa4b'),b=C('#a9602b');
+ const pit=(x,z,y)=>{for(const h of pits){const dx=x-h[0],dz=z-h[1];if(dx*dx+dz*dz>58)continue;const sn=Math.sin(h[3]),cs=Math.cos(h[3]),A=7.12,Cc=6.12,qa=sn*sn/A/A+cs*cs/Cc/Cc,qb=2*dx*sn*cs*(1/A/A-1/Cc/Cc),qc=dx*dx*(cs*cs/A/A+sn*sn/Cc/Cc)+dz*dz/A/A-1,d=qb*qb-4*qa*qc;if(d>0)y=Math.min(y,h[2]+(-qb-Math.sqrt(d))/2/qa)}return y};
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=hole(x,z,k),y=-1.5+roll(x,z)+h-.15*sm(1000,1125,Math.hypot(x,z));p.setY(i,Math.hypot(x,z)<78?pit(x,z,y):y);col.copy(a).lerp(b,clamp(-h/18)*.8);c.setXYZ(i,col.r,col.g,col.b)}p.needsUpdate=c.needsUpdate=true;s.top.geometry.computeVertexNormals();
+ s.water.visible=wy>-90;if(s.water.visible){for(let i=0;i<w.count;i++)w.setY(i,pit(w.getX(i),w.getZ(i),wy));w.needsUpdate=true;s.water.geometry.computeVertexNormals()}};
+// other villages, enlarged from afar
+const others=[...Array(16)].map((_,i)=>{const f=i*2.4,q=5+12.5*Math.sqrt(rnd(i,1));return plan(Math.cos(f)*q,Math.sin(f)*q,1+rnd(i,3)*1.6,i%2>0,i%3>0,i+20)}),dots=new T.InstancedMesh(new T.SphereGeometry(1,14,6,0,7,0,Math.PI/2),M('#a8372a'),16*5),dots2=new T.InstancedMesh(new T.CylinderGeometry(1.03,1.03,.22,14),M('#f3dfb1'),16*5);for(const d of[dots,dots2]){d.frustumCulled=false;d.castShadow=true;root.add(d)}
+
+/* labels */
+let pick=[];const choose=()=>{const best=f=>{let b=null,m=0;for(const p of pits){const v=f(phase(p,st.t),st.t-p.at)*p.R/(1+.12*Math.hypot(p.x-(dist<9*MI?me.x:4),p.z-(dist<9*MI?me.z:7))*(dist<9*MI?6:1));if(v>m){m=v;b=p}}return b};pick=[best((q,a)=>a>4&&a<30?1:0),best((q,a)=>q.silt*(1-q.old)>.85?1:0),best((q,a)=>a>-9&&a<-.5?1:0)]};
+const mk=(s,at,on,me)=>{const e=document.createElement('div');e.className='tag'+(me?' me':'');e.textContent=s;stage.append(e);return{e,at,on}};
+const far=()=>dist>9*MI,top=(x,z,y=0)=>V3(x*MI,((sample(hs,x,z)-st.t*DROP)*E+y)*MI,z*MI);
+const tags=[mk('Our village',()=>village.position.clone().add(V3(0,34*village.scale.x,0)),()=>dist>900,1),...['Young hollow, flooded','Old hollow, now a garden','About to go'].map((s,k)=>mk(s,()=>{const p=pick[k];return top(p.x,p.z,.12*E*.2)},()=>dist>2.2*MI&&!!pick[k])),mk('Salt lake',()=>top(0,0,.05),far),
+ mk('Cliffs of the rim',()=>V3(20.6*Math.cos(-.5)*MI,.4*E*MI,20.6*Math.sin(-.5)*MI),far)];
+
+/* camera: distance runs from 62 miles to 40 feet */
+const FARD=66*MI,NEARD=44,distOf=z=>FARD*Math.pow(NEARD/FARD,z),Zs={turn:0,slab:.335,village:.785,house:1};
+let Z=0,dist=FARD,E=5,focus=0,az=.55,tiltBy=0,W=1,Hh=1,lift=0,rot=0;const target=V3(0,0,0),v=V3(0,0,0);
+const setHome=()=>{const near=dist<4*MI,s=me.since,cur=two[me.n%2],oth=two[(me.n+1)%2],k=sm(0,1.2,s),falling=s>=0,wY=falling&&s>.4?mix(-23.5,-16,sm(.4,1.1,s)):-99,tilts=[];
+ const vs=Math.max(1,dist*.000145),put=(o,p)=>{o.position.set(p.x*MI,((p.y??0)-st.t*DROP)*E*MI+1.5,p.z*MI);o.rotation.y=-p.dir};
+ cur.g.visible=dist<4*MI;put(cur.g,path[me.n]);cur.at=[path[me.n].x,path[me.n].z];
+ const o2=s>=0?path[me.n+1]:path[me.n-1];oth.g.visible=!!o2&&dist<4*MI;oth.at=null;if(o2){put(oth.g,o2);oth.at=[o2.x,o2.z]}
+ [cur,oth].forEach((q,i)=>cut.value[i].set(q.at?q.at[0]:0,q.at?q.at[1]:0,q.at&&dist<4*MI?1100/MI:0));
+ for(const q of two){q.pal.visible=q.rk.visible=q.wl.visible=q.top.visible=dist<4*MI;q.water.visible=q.water.visible&&dist<4*MI}
+ const nx=path[me.n+1],turn=nx?Math.atan2(Math.sin(nx.dir-me.s.dir),Math.cos(nx.dir-me.s.dir))*sm(.86,1,me.h):0;rot=me.s.dir+turn;village.position.set(me.x*MI,(me.h?mix(sample(hs,me.x,me.z),me.h<.5?me.s.y:nx.y,Math.abs(me.h*2-1)**4):me.s.y)*E*MI-st.t*DROP*E*MI+1.5,me.z*MI);village.rotation.y=-rot;village.scale.setScalar(vs);if(vs>1.02)village.position.y+=2*vs;
+ const dents=[];homes.forEach((h,i)=>{const kk=h.near?mix(1,.78,k*(1-me.h)):1,x=h.x*kk,z=h.z*kk;let y=0,a=0;
+  if(h.near&&falling){const g=hole(x,z,k);y=g;if(wY>-90)y=Math.max(y,wY+RY);y=mix(y,1.2,sm(0,.14,me.h));a=Math.sign(h.x||1)*.62*Math.sin(Math.PI*sm(0,1.4,s))+.15*Math.sin(s*9+i)*sm(.5,.9,s)*(1-sm(1.3,1.9,s))}
+  if(me.h){const q=me.h;y+=q<1?(4.2*sm(0,.08,q)*(1-sm(.93,1,q))):0;a+=.06*Math.sin(q*60+i)}
+  h.spin.position.set(x,y,z);h.spin.rotation.z=a;if(!i){for(const w of H.swings)w.rotation.z=-a}
+  const shut=sm(-1.4,-.9,s)*(1-sm(1.3,1.8,s));h.door.rotation.x=mix(-1.95,0,shut);if(!me.h)dents.push([x,z,y,a])});
+ if(near){shape(cur,falling?k:0,wY,dents);if(oth.g.visible)shape(oth,s>=0?0:1,s>=0?-99:-16,[]);}
+ cur.wl.position.y=falling?-24*k:-1.5;if(k>.7)cur.wl.visible=false;oth.wl.visible=oth.wl.visible&&s>=0;
+ const inside=s>-1.1&&s<1.5;for(const p of folk){p.g.visible=!inside&&dist<3*MI;const h=me.h>0&&me.h<1?1:0,lane=homes[p.i%8],hx=lane.x+24+(p.i/8|0)*5,q=h?sm(0,.1,me.h)*(1-sm(.92,1,me.h)):0;p.g.position.set(mix(p.x*(s>1.2&&!h?1:1),hx,q),-1.5+(falling&&!h?hole(p.x,p.z,k)*(Math.hypot(p.x,p.z)<52?1:1)+(Math.hypot(p.x,p.z)<46?99:0):0)*(q?0:1),mix(p.z,lane.z+(p.i%3-1)*2.4,q));if(p.g.position.y>50)p.g.visible=false;p.g.rotation.y=mix(p.ry,Math.PI/2,q);p.g.rotation.z=q*-.18}
+ for(const g of goats){g.g.position.set(g.x,-1.5,g.z);g.g.rotation.y=g.ry;g.g.visible=dist<3*MI}
+ tow.forEach((o,i)=>{const h=homes[i];o.visible=me.h>.06&&me.h<.95&&dist<3*MI;if(o.visible){o.position.set(h.x+16.5,3,h.z);o.scale.y=21;o.rotation.z=Math.PI/2-.03}});
+ for(const n of['rooms','floor','stones'])H.P[n].visible=dist<1500;H.glow.intensity=dist<700?22:0;
+ H.P.lid.position.y=H.P.cap.position.y=8.5*lift;H.P.belt.position.y=0};
+const paint=()=>{const big1=sm(.25*MI,18*MI,dist);E=mix(1,5,big1);big.scale.set(MI,MI*E,MI);
+ moveFloor();floor.position.y=pools.position.y=-st.t*DROP;lake.position.y=bowl(0)+.022-st.t*DROP;choose();setHome();
+ const lw=dist*.0011;for(let i=0;i<40;i++){const on=i<=me.n&&dist>1.5*MI,p=path[i],n=path[i+1];if(on&&i<me.n){O.position.copy(top(p.x,p.z,.02*E*.3));O.rotation.set(0,0,0);O.scale.set(lw*3,lw*3,lw*3)}else O.scale.setScalar(1e-5);O.updateMatrix();trail.setMatrixAt(i,O.matrix);
+  if(on&&i<me.n){const a=top(p.x,p.z,.02*E*.3),b=top(n.x,n.z,.02*E*.3);O.position.copy(a).lerp(b,.5);O.scale.set(lw,lw,a.distanceTo(b));O.lookAt(b.clone().add(O.position).sub(a.clone().lerp(b,.5)))}else O.scale.setScalar(1e-5);O.updateMatrix();legs.setMatrixAt(i,O.matrix)}trail.instanceMatrix.needsUpdate=legs.instanceMatrix.needsUpdate=true;O.rotation.set(0,0,0);
+ const ds=Math.max(7,dist*.00105);dots.visible=dots2.visible=dist>.3*MI;let n=0;for(const L of others){const p=where(L,st.t),c=top(p.x,p.z);for(let j=0;j<5;j++){const a=j*1.257,q=j?ds*2.5:0;O.position.set(c.x+Math.cos(a)*q,c.y+ds*.2,c.z+Math.sin(a)*q);O.rotation.y=0;O.scale.set(ds,ds*.7,ds);O.updateMatrix();dots.setMatrixAt(n,O.matrix);dots2.setMatrixAt(n++,O.matrix)}}dots.instanceMatrix.needsUpdate=dots2.instanceMatrix.needsUpdate=true;
+ // camera
+ const kz=sm(.015,.3,Z)*(1-focus),vp=village.position,hz=homes[0].spin.position,nearH=sm(.8,1,Z);v.set(hz.x*nearH,(hz.y+1)*nearH+3*(1-nearH),hz.z*nearH).applyAxisAngle(V3(0,1,0),-rot);
+ target.set((vp.x+v.x)*kz,mix(-.5*MI,vp.y+v.y,kz),(vp.z+v.z)*kz);
+ const pol=clamp(mix(mix(.86,mix(1.36,1.33,nearH),sm(.1,.75,Z)),.98,focus)-(lift*.5*nearH)+tiltBy,.12,1.5),fitK=Math.max(1,mix(1.5,1.12,Z)/(W/Hh)),dd=dist*fitK;
+ root.position.copy(target).multiplyScalar(-1);cam.position.set(Math.sin(pol)*Math.cos(az)*dd,Math.cos(pol)*dd,Math.sin(pol)*Math.sin(az)*dd);cam.lookAt(0,0,0);cam.near=dist*.004;cam.updateProjectionMatrix();
+ const sd=dist*1.5;sun.position.set(.5,.75,.62).multiplyScalar(sd*2);const sc=sun.shadow.camera;sc.left=sc.bottom=-sd*.62;sc.right=sc.top=sd*.62;sc.near=sd*.2;sc.far=sd*4.5;sc.updateProjectionMatrix();sun.shadow.normalBias=sd*.0011;
+ const sky=C(getComputedStyle(stage).backgroundColor);S.background=sky;S.fog.color.copy(sky);S.fog.density=Math.min(9e-6,.3/dist);r.render(S,cam);
+ const used=[];for(const g of tags){let on=g.on();if(on){v.copy(g.at()).add(root.position).project(cam);const w=g.e.offsetWidth,h=g.e.offsetHeight,x=clamp((v.x+1)/2*W-w/2,4,W-w-4);let y=(1-v.y)/2*Hh-h;on=v.z<1&&Math.abs(v.x)<1.02&&y>0&&y<Hh-h&&!used.some(q=>x<q[0]+q[2]+3&&q[0]<x+w+3&&y<q[1]+q[3]+3&&q[1]<y+h+3);if(on){used.push([x,y,w,h]);g.e.style.transform=`translate(${x}px,${y}px)`}}g.e.style.visibility=on?'visible':'hidden'}};
+
+/* loop: runs only while something moves */
+let raf=0,last=0,need=true,fly=null;
+const pace=()=>mix(5,.55,sm(.1,.75,Z));
+const loop=n=>{raf=0;const dt=Math.min(.06,(n-last)/1000);last=n;let more=false;
+ if(playing){st.t=Math.min(200,st.t+dt*pace());if(st.t>=200)playing=false;ui();need=true;more=playing}
+ if(fly){const k=sm(0,1,(n-fly.t0)/fly.ms);Z=mix(fly.z0,fly.z1,k);focus=mix(fly.f0,fly.f1,k);tiltBy=mix(fly.p0,0,k);$('zoom').value=Z;need=true;if(k>=1)fly=null;more=true}
+ const lw=lidUp?1:0;if(Math.abs(lift-lw)>.002){lift=still()?lw:lift+(lw-lift)*(1-Math.exp(-5*dt));need=more=true}else lift=lw;
+ if(need){need=false;dist=distOf(Z);paint()}if(more||need)kick()};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)},dirty=()=>{need=true;kick()},wake=()=>{last=performance.now();dirty()};
+const press=n=>document.querySelectorAll('[data-v]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===n));
+const go=n=>{view=n;press(n);if(n!=='house'&&lidUp){lidUp=false;$('lid').setAttribute('aria-pressed',false)}const z1=Zs[n],f1=n==='throat'?1:0;fly={t0:performance.now(),ms:still()?1:900+2600*Math.abs(z1-Z),z0:Z,z1,f0:focus,f1,p0:tiltBy};ui();wake()};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('zoom').oninput=e=>{fly=null;Z=+e.target.value;view=Z<.2?'turn':Z<.62?'slab':Z<.9?'village':'house';press(view);ui();dirty()};
+const el=r.domElement;el.tabIndex=0;el.setAttribute('role','img');el.setAttribute('aria-label','3D view of the basin. Left and right arrow keys turn it, up and down tilt it.');
+let drag=null;el.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(!drag)return;az+=(e.clientX-drag[0])*.006;if(e.pointerType!=='touch')tiltBy=clamp(tiltBy-(e.clientY-drag[1])*.004,-1,.5);drag=[e.clientX,e.clientY];dirty()};el.onpointerup=el.onpointercancel=()=>drag=null;
+el.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.07],ArrowDown:[0,.07]}[e.key];if(!d)return;e.preventDefault();az+=d[0];tiltBy=clamp(tiltBy+d[1],-1,.5);dirty()});
+const size=()=>{W=stage.clientWidth;Hh=stage.clientHeight;r.setSize(W,Hh);cam.aspect=W/Hh;dirty()};
+$('msg').remove();stage.prepend(el);size();const ro=new ResizeObserver(size);ro.observe(stage);
+const mo=new MutationObserver(dirty);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',dirty);
+sim3d={dirty,wake,go}}
+const start=async d=>{if(d&&d.haul){Object.assign(st,d);$('haul').value=st.haul;$('hold').setAttribute('aria-pressed',st.held);$('listen').setAttribute('aria-pressed',st.ear)}redo();try{await build()}catch(e){console.error(e);const m=$('msg');if(m)m.textContent='The 3D view could not load here. The timeline and settings below still work.'}};
+window.claude?.hot?.snapshot(()=>({...st}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script></body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sinking basin</title>
+<meta name="claude:search" content="An interactive 3D cutaway of an invented desert basin where people live in tarred basket houses that ride sinkholes down and float. Drag to turn the block, look inside a sliced house, play thirty years, and switch reinforcement on to see the ground last longer. Ochre desert, pink salt and blue water under a bright sky. A geology explainer, sinkhole diorama and worldbuilding model.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Hind:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8ed3df,#0e3442);--ink:light-dark(#2b1509,#fff1d8);--sand:light-dark(#f4b942,#3a1f0f);--panel:light-dark(#fff,#1d120b);--hot:light-dark(#b3261e,#ff8a6b);--on:light-dark(#fff,#2b1509)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Hind,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}
+header,.ctl,section{padding-inline:max(5vw,16px)}
+header{background:var(--sky);padding-top:24px}header p{margin-top:8px}
+#stage{position:relative;height:clamp(340px,58vh,640px);background:var(--sky);overflow:hidden}
+#stage canvas{display:block;touch-action:pan-y!important;cursor:grab}
+#stage canvas:focus-visible{outline:3px solid var(--hot);outline-offset:-4px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.tag{position:absolute;left:0;top:0;font-size:14px;font-weight:600;line-height:1.2;background:var(--panel);padding:4px 8px 2px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.ctl{background:var(--panel);padding-block:18px 24px;display:grid;gap:14px}
+.now{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:16px;align-items:start;min-height:3.4em}
+#yr{font:700 38px/1 "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px/1 Hind,sans-serif;min-height:44px;padding:4px 16px 0;border:2px solid var(--ink);border-radius:6px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true],#play{background:var(--ink);color:var(--panel)}
+#hold[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input{flex:1 1 220px;height:44px;margin:0;accent-color:var(--hot)}
+section{padding-block:clamp(32px,5vw,60px)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:26px 0 30px;max-width:1240px}
+.parts p{margin-top:6px}
+@media(max-width:640px){.parts{grid-template-columns:minmax(0,1fr)}#stage{height:clamp(300px,44vh,420px)}.now{grid-template-columns:minmax(0,1fr);gap:4px;min-height:8em}.tag{font-size:13px;padding-inline:6px}}
+</style></head><body>
+<header><h1>The sinking basin</h1><p>The ground here always gives way in the end, so these people live in sealed baskets that can fall with it. Drag to turn the block, then play time forward.</p></header>
+<div id="stage"><div id="msg" role="status">Building the desert…</div></div>
+<div class="ctl">
+<div class="now"><div id="yr">Year 0</div><p id="cap" aria-live="polite">Eight basket houses sit half-buried around a new well. Below, spring water is already touching the salt.</p></div>
+<div class="row"><button id="play">Play</button><input id="t" type="range" min="0" max="30" step="0.1" value="0" aria-label="Year"></div>
+<div class="row"><button id="hold" aria-pressed="false">Reinforce the ground</button><button data-v="basin" aria-pressed="true">Whole basin</button><button data-v="cut" aria-pressed="false">Underground</button><button data-v="village" aria-pressed="false">Village</button><button data-v="house" aria-pressed="false">One house</button></div>
+</div>
+<section><h2>A house that knows how to fall</h2><div class="parts" style="margin-bottom:52px">
+<div><h3>Round, so it never catches</h3><p>There are no corners to dig in and no walls to split. When the ground tears, the basket slides and rolls as one piece. Iraq’s round quffa boats, woven and sealed with tar, were built much like this.</p></div>
+<div><h3>Heavy at the bottom</h3><p>Stones under the floor pull it upright again, like a weighted toy. Jars and beds stay low for the same reason.</p></div>
+<div><h3>Everything important hangs</h3><p>The fire bowl swings on cords, so it stays level while the house tips. A leaning flame is also the first sign the ground is moving.</p></div>
+<div><h3>What it can’t survive</h3><p>A sudden deep drop, a hole that closes over it, or a second house landing on top. The belt loops are there so neighbors can haul it out fast.</p></div>
+</div><h2>Every part of this happens somewhere</h2>
+<div class="parts">
+<div><h3>Water dissolves the salt</h3><p>Springs from the hills run along the top of a buried salt bed and hollow it out. Along the Dead Sea, thousands of sinkholes have opened this way in recent decades.</p></div>
+<div><h3>The surface creeps downhill</h3><p>Here it slides about 10 feet a year on wet clay and salt. Colorado’s Slumgullion landslide has been creeping for about 300 years, up to roughly 20 feet a year.</p></div>
+<div><h3>The crust splits into slabs</h3><p>As it slides, the crust pulls apart along cracks. In Utah’s Canyonlands, blocks of rock are slowly splitting and moving on a layer of salt.</p></div>
+<div><h3>Dunes cover what is left</h3><p>Watch the old hut at the back disappear. In Chinguetti, Mauritania, sand has been burying the old town Watch the old house at the back disappear..</p></div>
+<div><h3>Reinforcing buys time, not safety</h3><p>Palm trunks and brush spread the weight, and a hand-dug ditch leads rain away. In this model the village gets 25 years instead of 18.</p></div>
+<div><h3>Old sinks become gardens</h3><p>A hollow that has settled holds shade, damp and soil. The palms at the far end grow where an earlier village once stood.</p></div>
+</div>
+<p>The people are invented. Years are illustrative, and heights, houses and the depth of the hole are enlarged so you can see them.</p>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),stage=$('stage');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
+const sm=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k)};
+let t=0,held=false,playing=false,scene3d=null;
+const end=()=>held?25:18; // the year the ground gives way
+
+/* captions */
+const say=()=>{const Y=end(),f=t/Y;
+ if(t<1)return'Eight basket houses sit half-buried around a new well. Below, spring water is already touching the salt.';
+ if(f<.4)return'Good years. Nothing shows on the surface, but a pocket of water is growing in the salt.';
+ if(f<.72)return held?'A dip appears. The village lays palm trunks across it and digs a ditch uphill.':'A dip appears by the well. The houses lean with it, but nothing cracks.';
+ if(f<.95)return held?'The trunks keep the dip shallow. The hollow underneath keeps growing.':'The dip is now a bowl. People move the heavy jars low and check the lashings.';
+ if(f<1)return'The ground is groaning. Everyone climbs inside and ties the lids down.';
+ if(t<Y+1.3)return'The crust drops. The houses slide in with it, tip, and roll upright on their stone ballast.';
+ if(t<Y+2)return'They come to rest in the hole, afloat and dry inside. Lids open, and people throw out ropes.';
+ if(t<Y+4.4)return'One by one, the houses are hauled out and dragged uphill.';
+ return'The same houses, dug in on new ground. Look underneath: water is already at work on the salt there.'};
+const ui=()=>{$('yr').textContent='Year '+Math.floor(t+1e-6);const c=say();if($('cap').textContent!==c)$('cap').textContent=c;$('t').value=t;$('play').textContent=playing?'Pause':t>=30?'Play again':'Play';scene3d?.update()};
+let last=0;const tick=n=>{if(!playing)return;t=Math.min(30,t+Math.min(.1,(n-last)/1000)*1.5);last=n;if(t>=30)playing=false;ui();if(playing)requestAnimationFrame(tick)};
+$('play').onclick=()=>{playing=!playing;if(playing){if(t>=30)t=0;last=performance.now();requestAnimationFrame(tick)}ui()};
+$('t').oninput=e=>{playing=false;t=+e.target.value;ui()};
+$('hold').onclick=e=>{held=!held;e.currentTarget.setAttribute('aria-pressed',held);ui()};
+
+async function build(){
+const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+const css=n=>getComputedStyle(n).backgroundColor;
+const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);
+S.add(new T.HemisphereLight('#dff4ff','#c98a4a',1.7));
+const sun=new T.DirectionalLight('#fff0d0',3);sun.position.set(-9,13,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;
+Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,far:45});S.add(sun);
+
+/* ground, 1 unit = about 100 ft. u is a place on the sliding crust. */
+const X=10,Z=6,creep=()=>t*.1;
+const flat=x=>-.06*x;
+const noise=(a,b)=>Math.sin(a*1.7+b*.9)*Math.sin(b*1.3-a*.6)*.07+Math.sin(a*4.1+1)*Math.sin(b*3.7)*.025;
+const HZ=5.6,OLD=[5,-2.4],NEW=[-3.8,5.5];
+const dissolve=(u,z)=>{const a=Math.hypot(u,z-HZ),b=Math.hypot(u-OLD[0],z-OLD[1]),c=Math.hypot(u-NEW[0],z-NEW[1]);
+ return 2.3*clamp(t/end())*(1-sm(.5,2.5,a))+1.2*(1-sm(.4,1.9,b))+.75*sm(16,30,t)*(1-sm(.2,1.7,c))};
+const sag=(u,z)=>{const Y=end(),a=Math.hypot(u,z-HZ),b=Math.hypot(u-OLD[0],z-OLD[1]);
+ const slow=(held?.4:.65)*(t/Y)**2*(1-sm(.2,2.2,a)),fall=1.95*(1-sm(.95,1.75,a));
+ return Math.min(dissolve(u,z),mix(slow,fall,sm(Y,Y+1.2,t))+1.1*(1-sm(.5,1.75,b)))};
+const rnd=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)};
+const crack=(u,z)=>{const g=3.1,i=Math.floor(u/g),j=Math.floor(z/g);let a=9,b=9;
+ for(let p=i-1;p<=i+1;p++)for(let q=j-1;q<=j+1;q++){const d=Math.hypot((p+.15+.7*rnd(p,q))*g-u,(q+.15+.7*rnd(q+9,p))*g-z);if(d<a){b=a;a=d}else if(d<b)b=d}
+ return 1-sm(0,.09+.0065*t,b-a)};
+const dune=(x,z,x0,z0,h,w)=>{const dz=z-z0,dx=x-x0-.28*dz*dz;const f=dx<0?sm(-2.6,0,dx):1-sm(0,.8,dx);return h*f*Math.exp(-(dz*dz)/w)};
+const dunes=(x,z)=>dune(x,z,-5.6+.3*t,-3.8,1.15,1.7)+dune(x,z,-1+.3*t,-5.2,.6,.7);
+const hill=(x,z)=>sm(-7,-10,x)*(3.1+.9*Math.sin(z*1.1+1)+.35*Math.sin(z*3.1));
+const ditch=(u,z)=>{if(!held)return 0;const a=Math.hypot(u,z-HZ);return u<-.2?sm(5,7,t)*(1-sm(.05,.17,Math.abs(a-2.75)))*(1-sm(end(),end()+2,t)):0};
+const solid=(x,z)=>{const u=x-creep();return flat(x)+noise(u,z)-sag(u,z)};
+const HR=.42,sock={x:0,y:9};
+const ground=(x,z)=>{const u=x-creep(),H=hill(x,z);return solid(x,z)+H+dunes(x,z)-(H>.1?0:.2*crack(u,z)+.16*ditch(u,z))};
+
+// the sliced house sits in a round socket at the front edge
+const height=(x,z)=>{const g=ground(x,z),q=HR*HR-(x-sock.x)**2-(z-Z)**2;return q>0?Math.min(g,sock.y-Math.sqrt(q)):g};
+const poolOn=()=>t>end()+.5,poolY=()=>solid(creep(),HZ)+.34*sm(end()+.5,end()+1.2,t);
+// water stops at the outside of the sliced hull, so the house stays dry
+const wet=(x,z,y)=>{const q=HR*HR-(x-sock.x)**2-(z-Z)**2;return q>0?Math.min(y,sock.y-Math.sqrt(q)):y};
+const poolTop=(x,z)=>{const h=height(x,z);return poolOn()&&z===Z&&Math.abs(x-creep())<1.3&&ground(x,z)<poolY()?Math.max(h,wet(x,z,poolY())):h};
+
+/* top surface */
+const NX=230,NZ=140,top=new T.PlaneGeometry(2*X,2*Z,NX,NZ).rotateX(-Math.PI/2),tp=top.attributes.position;
+top.setAttribute('color',new T.BufferAttribute(new Float32Array(tp.count*3),3));
+const C=h=>new T.Color(h),sand=C('#eba546'),dark=C('#7a3f1c'),rock=C('#b4532f'),pale=C('#f7c871'),green=C('#6f9a3a'),col=new T.Color();
+const topM=new T.Mesh(top,new T.MeshStandardMaterial({vertexColors:true,roughness:1}));topM.receiveShadow=true;topM.castShadow=true;S.add(topM);
+/* cut faces: strips between two depths, all round the block */
+const rim=[];const side=(n,f,shade)=>{for(let i=0;i<=n;i++)rim.push([...f(i/n),shade,i===n])};
+side(230,k=>[mix(-X,X,k),Z],1);side(90,k=>[X,mix(Z,-Z,k)],.86);side(120,k=>[mix(X,-X,k),-Z],.78);side(90,k=>[-X,mix(-Z,Z,k)],.82);
+const crustB=(x,z)=>flat(x)-.62-sag(x-creep(),z),saltT=(x,z)=>flat(x)-.74-dissolve(x-creep(),z),saltB=x=>-.035*x-4,floor=()=>-5.3;
+const inSalt=k=>(x,z)=>Math.min(saltT(x,z),mix(flat(x)-.74,saltB(x),k));
+const strips=[[poolTop,height,'#1688c4'],[height,crustB,'#c9742f'],[crustB,saltT,'#1688c4'],[saltT,inSalt(.3),'#fff0ea'],[inSalt(.3),inSalt(.38),'#e58f8a'],[inSalt(.38),inSalt(.68),'#fbdcd3'],[inSalt(.68),inSalt(.76),'#e58f8a'],[inSalt(.76),saltB,'#fff0ea'],[saltB,floor,'#5d3a3c']].map(([a,b,h])=>{
+ const g=new T.BufferGeometry(),n=rim.length,p=new T.BufferAttribute(new Float32Array(n*6),3),c=new Float32Array(n*6),ix=[],k=C(h);
+ rim.forEach(([, ,s,stop],i)=>{for(let j=0;j<2;j++)c.set([k.r*s,k.g*s,k.b*s],i*6+j*3);if(!stop)ix.push(i*2,i*2+1,i*2+2,i*2+2,i*2+1,i*2+3)});
+ g.setAttribute('position',p);g.setAttribute('color',new T.BufferAttribute(c,3));g.setIndex(ix);
+ const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));m.frustumCulled=false;S.add(m);return{a,b,p}});
+
+/* things on the ground */
+const mat=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:1,flatShading:true,...o});
+const cloth=[mat('#7b2d26'),mat('#f3e3c3'),mat('#24606b')],wood=mat('#5a331b'),leaf=mat('#4d8a35',{side:T.DoubleSide}),skin=mat('#2b1b3d');
+const add=(g,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+/* house: runners, deck, bent ribs, one long woven skin that becomes an awning */
+const weave=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=a;x.fillRect(0,0,256,256);x.fillStyle=b;
+ for(const y of[26,38,118,130,142,222])x.fillRect(0,y,256,y===130?6:7);for(let k=0;k<16;k++){x.beginPath();x.moveTo(k*16,78);x.lineTo(k*16+8,64);x.lineTo(k*16+16,78);x.lineTo(k*16+8,92);x.fill()}
+ for(let p=0;p<64;p++)for(let q=0;q<64;q++){x.fillStyle=(p+q)%2?'rgba(40,15,0,.17)':'rgba(255,240,210,.12)';x.fillRect(p*4,q*4,4,4)}
+ const m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;m.anisotropy=8;return new T.MeshStandardMaterial({map:m,roughness:1,side:T.DoubleSide})};
+const skins=[weave('#a63a2b','#f6dfae'),weave('#ecd6a4','#8c2f25'),weave('#246a75','#f3d89b')],reed=weave('#c99a55','#a87637'),pole=mat('#6b4022');
+/* cork house, built with hull radius 1: a tarred bowl, a rope belt, a lashed lid, stones in the bottom */
+const tar=weave('#3a2a24','#553d31'),rope=mat('#dcb273'),stone=mat('#8a8480'),clay=mat('#b5532f'),ember=new T.MeshBasicMaterial({color:'#ff7a2e'}),blank=mat('#1c1210');
+tar.map.wrapS=reed.map.wrapS=T.RepeatWrapping;tar.map.repeat.x=reed.map.repeat.x=3;for(const m of skins){m.map.wrapS=T.RepeatWrapping;m.map.repeat.set(3,.8)}
+const LID=.62,bowl=(r,n=18)=>[...Array(n+1)].map((_,k)=>new T.Vector2(Math.sin(k/n*Math.PI/2)*r,-Math.cos(k/n*Math.PI/2)*r));
+const lid=(r,h,n=16)=>[...Array(n+1)].map((_,k)=>new T.Vector2(Math.cos(k/n*Math.PI/2)*r,.02+Math.sin(k/n*Math.PI/2)*h));
+const lathe=(p,half,n=40)=>new T.LatheGeometry(p,half?n/2:n,half?Math.PI/2:0,half?Math.PI:Math.PI*2);
+const ring=(r,w,half)=>{const g=new T.TorusGeometry(r,w,8,half?24:44,half?Math.PI:Math.PI*2);g.rotateX(-Math.PI/2);return g}; // half ring lies at z<0
+const band=(a,b)=>{const h=new T.Shape(),all=p=>[...p.map(q=>new T.Vector2(-q.x,q.y)).reverse(),...p.slice(1)];h.setFromPoints([...all(a),...all(b).reverse()]);return new T.ShapeGeometry(h)};
+const PARTS=[0,1].map(h=>({hull:lathe(bowl(1),h),lid:lathe(lid(.98,LID),h),belt:ring(1.02,.07,h),belt2:ring(.985,.045,h),lash:ring(.62,.022,h)}));
+const loop=new T.TorusGeometry(.085,.02,6,12),hatch=new T.CylinderGeometry(.25,.27,.07,16),hatchIn=new T.CylinderGeometry(.19,.19,.08,16),ball=new T.IcosahedronGeometry(1,1),cap=new T.ConeGeometry(.2,.13,10),cordG=new T.CylinderGeometry(.01,.01,1,5);
+const inside=b=>{ // the half you can see into
+ add(b,lathe(bowl(.92),1),reed);add(b,lathe(lid(.92,LID-.05),1),reed);
+ const w=add(b,band(bowl(1),bowl(.92)),blank,0,0,.012),l=add(b,band(lid(.98,LID).reverse(),lid(.92,LID-.05).reverse()),rope,0,0,.012);w.material.side=l.material.side=T.DoubleSide;
+ for(let i=0;i<34;i++){const a=rnd(i,1)*Math.PI,y=-.84+.3*rnd(i,2),q=Math.sqrt(Math.max(0,.86**2-y*y))*Math.sqrt(rnd(i,4))*.9,o=add(b,ball,stone,Math.cos(a)*q,y,-Math.sin(a)*q-.02);o.scale.setScalar(.075+.045*rnd(i,6));o.rotation.y=i}
+ const F=-.43,fr=Math.sqrt(.92**2-F*F),fl=add(b,new T.CylinderGeometry(fr,fr,.045,30,1,false,Math.PI/2,Math.PI),wood,0,F,0);fl.receiveShadow=true;
+ add(b,new T.BoxGeometry(fr*2,.045,.02),wood,0,F,0);
+ // sleeping shelf round the back wall
+ add(b,lathe([[.6,-.16],[.9,-.16],[.915,-.1],[.6,-.1],[.6,-.16]].map(p=>new T.Vector2(...p)),1),wood);
+ for(const [a,m]of[[.5,0],[1.15,2],[1.95,1],[2.6,0]]){const o=add(b,new T.CapsuleGeometry(.075,.3,4,10),skins[m],Math.cos(a)*.74,-.03,-Math.sin(a)*.74);o.rotation.set(0,a+Math.PI/2,Math.PI/2,'YXZ')}
+ for(const [x,z,q]of[[-.62,-.2,.12],[-.45,-.42,.1],[.6,-.3,.11]]){add(b,ball,clay,x,F+q,z).scale.set(q,q*1.15,q);add(b,new T.CylinderGeometry(q*.45,q*.35,q*.5,10),clay,x,F+q*2.25,z)}
+ for(const [x,z,c]of[[.33,-.3,1],[-.24,-.5,2]]){add(b,new T.ConeGeometry(.12,.33,10),skins[c],x,F+.18,z);add(b,ball,mat('#6f4327'),x,F+.4,z).scale.setScalar(.068)}
+ const swing=new T.Group();swing.position.set(0,LID-.04,-.1);b.add(swing);
+ for(const d of[-1,0,1]){const o=add(swing,cordG,rope,d*.06,-.31,d?0:-.05);o.scale.y=.6;o.rotation.z=d*.2}
+ add(swing,new T.SphereGeometry(.14,16,8,0,Math.PI*2,Math.PI/2,Math.PI/2),clay,0,-.6,0).material.side=T.DoubleSide;add(swing,ball,ember,0,-.6,0).scale.set(.1,.05,.1);add(swing,new T.ConeGeometry(.05,.13,7),ember,0,-.53,0);
+ return swing};
+const house=(i,half=0)=>{const g=new T.Group(),b=new T.Group(),h=PARTS[half],m=skins[i%3];g.add(b);
+ add(b,h.hull,tar);add(b,h.lid,m);add(b,h.belt,rope,0,.02,0);add(b,h.belt2,rope,0,.12,0);add(b,h.lash,rope,0,.02+LID*Math.sqrt(1-(.62/.98)**2)+.015,0);
+ for(let k=0;k<10;k++){const a=k*Math.PI/5+.3;if(half&&Math.sin(a)<.05)continue;const o=add(b,loop,rope,Math.cos(a)*1.09,-.03,-Math.sin(a)*1.09);o.rotation.y=a}
+ if(half){g.swing=inside(b)}else{add(b,cap,pole,0,LID+.12,0);add(b,new T.CylinderGeometry(.1,.1,.1,10),blank,0,LID+.03,0);
+  const d=new T.Group();d.rotation.y=(rnd(i,5)-.5)*.9;b.add(d);const q=new T.Group();q.position.set(0,.36,.77);q.rotation.x=.95;d.add(q);add(q,hatch,pole);add(q,hatchIn,blank);const c=add(q,hatch,pole,0,.2,-.29);c.rotation.x=-1.25;g.door=c;g.hole=q.children[1]}
+ b.scale.setScalar(HR);S.add(g);return g};
+const person=()=>{const g=new T.Group();add(g,new T.ConeGeometry(.055,.19,7),skin,0,.095,0);add(g,new T.SphereGeometry(.036,8,6),wood,0,.21,0);S.add(g);return g};
+const palm=s=>{const g=new T.Group();add(g,new T.CylinderGeometry(.03,.05,.9,6),wood,0,.45,0);for(let i=0;i<8;i++){const o=new T.Group();o.position.y=.9;o.rotation.y=i*.785;const l=add(o,new T.ConeGeometry(.075,.55,4),leaf,.23,-.03,0);l.rotation.z=-1.85;l.scale.z=.45;g.add(o)}g.scale.setScalar(s);S.add(g);return g};
+const huts=[[-.95,5.15],[-.05,4.4],[1.1,4.75],[-2,4.5],[-1,3.6],[1,3.55],[2.15,4.1],[.85,Z]].map(([u,z],i)=>({g:house(i,i===7?1:0),u,z,i}));
+const cutHouse=huts[7];
+const folk=huts.slice(0,7).flatMap(h=>[[.42,.42],[-.3,.5]].map(([a,b])=>({g:person(),u:h.u+a,z:Math.min(h.z+b,5.85),i:h.i,folk:1})));
+const well={g:new T.Group(),u:0,z:5.35,i:3,well:1};add(well.g,new T.TorusGeometry(.2,.06,6,14),mat('#d8b48a'),0,.05,0).rotation.x=Math.PI/2;
+for(const a of[-1,1])for(const b of[-1,1]){const p=add(well.g,new T.CylinderGeometry(.022,.022,.62),wood,a*.2,.29,b*.1);p.rotation.z=a*.18}
+add(well.g,new T.CylinderGeometry(.025,.025,.5),wood,0,.58,0).rotation.z=Math.PI/2;S.add(well.g);
+const palms=[[4.7,-2.6,1],[5.4,-2.1,.8],[5.1,-3.1,.9],[4.4,-1.8,.7],[5.7,-2.8,.65]].map(([u,z,s])=>({g:palm(s),u,z}));
+const ruin={g:house(1),u:-1.2,z:-3.8};
+const mats=[...Array(9)].map((_,i)=>{const o=add(S,new T.CylinderGeometry(.04,.05,1.15,7),wood);o.rotation.set(0,(rnd(i,3)-.5)*.16,Math.PI/2,'YXZ');return{o,z:4.95+i*.1}});
+const pool=new T.Mesh(new T.RingGeometry(0,.95,72,40).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:'#1688c4',roughness:.15,transparent:true,opacity:.92}));S.add(pool);r.localClippingEnabled=true;pool.material.clippingPlanes=[new T.Plane(new T.Vector3(0,0,-1),Z)];
+const drops=[...Array(34)].map((_,i)=>{const o=new T.Mesh(new T.SphereGeometry(.055,8,6),new T.MeshBasicMaterial({color:'#0a6fb0'}));S.add(o);return{o,k:i/34}});
+const sit=(o,x,z)=>o.position.set(x,height(x,z),z);
+
+/* labels */
+const v=new T.Vector3();
+const tags=[['Spring water',()=>[-7.6,flat(-7.6)-.75,Z],1],['Crust and clay',()=>[5.6,crustB(5.6,Z)+.35,Z],1],['Salt',()=>[4.6,-2.4,Z],1],['Bedrock',()=>[4.6,-4.65,Z],1],
+ ['Dissolved hollow',()=>{const x=creep();return[x,(crustB(x,Z)+saltT(x,Z))/2-.35,Z]},1,()=>t/end()>.3&&t<end()],
+ ['Village',()=>{const x=huts[1].g.position;return[x.x,x.y+1.1,x.z]}],['Old sink, now a garden',()=>[OLD[0]+creep(),1.1,OLD[1]]],['Dune',()=>[-5.6+.3*t,2,-3.8]],
+ ...[['Woven lid, lashed down',-.75,.8,0],['Rope belt with grab loops',1.5,.12,0],['Fire bowl on cords, always level',.85,.62,0],['Shelf beds',-.8,-.08,0],['Tarred basket hull',-1,-.62,0],['Stones keep it upright',1.05,-.72,0]].map(([s,x,y,z])=>[s,()=>cutHouse.g.children[0].localToWorld(v.set(x,y,z)).toArray(),0,0,'house'])
+].map(([s,at,cut,on,only])=>{const e=document.createElement('div');e.className='tag';e.textContent=s;stage.append(e);return{e,at,cut,on,only}});
+
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;ctl.minPolarAngle=.35;ctl.maxPolarAngle=1.62;
+const el=r.domElement;el.tabIndex=0;el.setAttribute('role','img');el.setAttribute('aria-label','3D cutaway of the desert basin. Left and right arrow keys turn it.');
+let W=1,H=1,queued=false;
+const draw=()=>{queued=false;S.background=C(css(stage));r.render(S,cam);const used=[];
+ for(const g of tags){const p=g.at();v.set(...p).project(cam);const w=g.e.offsetWidth,h=g.e.offsetHeight,x=clamp((v.x+1)/2*W-w/2,4,W-w-4),y=(1-v.y)/2*H-h/2;
+  const hit=used.some(q=>x<q[0]+q[2]+3&&q[0]<x+w+3&&y<q[1]+q[3]+3&&q[1]<y+h+3);
+  const show=(view==='house')===(g.only==='house')&&(!g.on||g.on())&&(!g.cut||cam.position.z>Z+2)&&Math.abs(v.x)<1&&y>0&&y<H-h&&!hit;
+  g.e.style.visibility=show?'visible':'hidden';if(show){used.push([x,y,w,h]);g.e.style.transform=`translate(${x}px,${y}px)`}}};
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};ctl.addEventListener('change',ask);
+const home=()=>cutHouse.g.position,seen=new T.Vector3();
+const views={get house(){const p=home();return[[p.x+.35,p.y+.5,p.z+2.75],[p.x,p.y-.02,p.z]]},basin:[[10.5,10.5,25],[0,-.9,0]],cut:[[2.5,1.2,20],[.8,-1.8,3]],village:[[3,6.5,16],[-.8,-.3,3.6]]};let view='basin',fly=0;
+const go=(n,now)=>{view=n;const id=++fly,[p,q]=views[n],b=new T.Vector3(...q),zoom=n==='house'?Math.max(1,.95/(W/H)):n==='village'?1:Math.max(1,1.5/(W/H)),a=new T.Vector3(...p).sub(b).multiplyScalar(zoom).add(b),p0=cam.position.clone(),q0=ctl.target.clone(),t0=performance.now();
+ if(now||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(a);ctl.target.copy(b);ctl.update();ask();return}
+ const step=m=>{if(id!==fly)return;const k=sm(0,900,m-t0);cam.position.lerpVectors(p0,a,k);ctl.target.lerpVectors(q0,b,k);ctl.update();ask();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ctl.addEventListener('start',()=>fly++);
+el.addEventListener('keydown',e=>{const d={ArrowLeft:-.15,ArrowRight:.15}[e.key];if(!d)return;e.preventDefault();fly++;cam.position.sub(ctl.target).applyAxisAngle(new T.Vector3(0,1,0),d).add(ctl.target);ctl.update();ask()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(o=>o.setAttribute('aria-pressed',o===b));go(b.dataset.v)});
+
+const place=()=>{const cr=creep(),Y=end(),f=sm(Y,Y+1.2,t);
+ for(const o of[...huts,...folk,well]){const a=Y+2+o.i*.15,m=sm(a,a+1.3,t),dz=o.z-HZ,near=Math.hypot(o.u,dz)<1.6,k=near?mix(1,.75,f*(1-m)):1,cut=o===cutHouse;
+  const x=o.u*k+cr-4.4*m,z=cut?Z:HZ+dz*k-.3*m;let y=ground(x,z);
+  if(o.folk)o.g.visible=t<Y-.6||t>Y+1.3;
+  if(!o.folk&&!o.well){y+=.02+.3*Math.sin(Math.PI*m);if(poolOn()&&Math.hypot(x-cr,z-HZ)<1.05)y=Math.max(y,poolY()+.04);
+   const lean=Math.sign(o.u||-1)*((near?.12*(t<Y?(t/Y)**2:1-m):0)+(near?.75:0)*Math.sin(Math.PI*sm(Y,Y+1.5,t))),roll=near?.16*Math.sin((t-Y)*9)*sm(Y+.3,Y+.8,t)*(1-sm(Y+1.2,Y+2.1,t)):0,tug=.22*Math.sin(Math.PI*m);
+   o.g.rotation.z=lean+roll+tug;if(o.g.swing)o.g.swing.rotation.z=-o.g.rotation.z;
+   if(o.g.door)o.g.door.visible=t<Y-.6||t>Y+1.3,o.g.hole.visible=o.g.door.visible}
+  o.g.position.set(x,y,z)}
+ sock.x=home().x;sock.y=home().y};
+const update=()=>{place();const cr=creep(),Y=end(),cc=top.attributes.color;
+ for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),u=x-cr,H=hill(x,z),d=dunes(x,z);tp.setY(i,height(x,z));
+  col.copy(sand).lerp(rock,clamp(H*.9)).lerp(pale,clamp(d*1.6));if(H<.1)col.lerp(dark,.8*crack(u,z)*(1-clamp(d*3))+.5*ditch(u,z));
+  col.lerp(dark,.45*clamp(sag(u,z)/1.9)*(Math.hypot(u,z-HZ)<3?1:0)).lerp(green,.75*(1-sm(.6,1.5,Math.hypot(u-OLD[0],z-OLD[1]))));cc.setXYZ(i,col.r,col.g,col.b)}
+ tp.needsUpdate=cc.needsUpdate=true;top.computeVertexNormals();
+ for(const s of strips){rim.forEach(([x,z],i)=>{const a=s.a(x,z);s.p.setXYZ(i*2,x,a,z);s.p.setXYZ(i*2+1,x,Math.min(a,s.b(x,z)),z)});s.p.needsUpdate=true}
+ pool.visible=poolOn();pool.position.set(cr,0,HZ);if(pool.visible){const p=pool.geometry.attributes.position,y=poolY();for(let k=0;k<p.count;k++)p.setY(k,wet(p.getX(k)+cr,p.getZ(k)+HZ,y)-.004);p.needsUpdate=true;pool.geometry.computeBoundingSphere()}
+ for(const o of palms)sit(o.g,o.u+cr,o.z);
+ const rx=ruin.u+cr;ruin.g.position.set(rx,solid(rx,ruin.z),ruin.z);ruin.g.rotation.z=.4;
+ mats.forEach(({o,z},i)=>{o.visible=held&&t>Y*.4+i*.25&&t<Y*.97;o.position.set(cr,height(cr,z)+.05,z)});
+ drops.forEach(({o,k})=>{const x=mix(-X,X,(k+t*.09)%1);o.position.set(x,crustB(x,Z)-.06,Z+.03)});
+ const mv=home().clone().sub(seen);seen.copy(home());if(view==='house'){cam.position.add(mv);ctl.target.add(mv);ctl.update()}ask()};
+const size=()=>{W=stage.clientWidth;H=stage.clientHeight;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();go(view,true)};
+$('msg').remove();stage.prepend(el);size();const ro=new ResizeObserver(size);ro.observe(stage);
+const mo=new MutationObserver(ask);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',ask);
+scene3d={update};ui()}
+build().catch(e=>{console.error(e);const m=$('msg');if(m)m.textContent='The 3D model could not load here. The year slider and captions below still tell the story.'});
+</script></body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cork house</title>
+<meta name="claude:search" content="A detailed interactive 3D model of an invented desert home: a round tarred basket built to fall into sinkholes and float. Turn it, cut it open, pull it apart, step inside, float it and tip it over. Woven red and cream lid, black hull, ochre sand and turquoise sky. An architecture cutaway, exploded view and worldbuilding explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Hind:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8ed3df,#0e3442);--ink:light-dark(#2b1509,#fff1d8);--sand:light-dark(#f4b942,#3a1f0f);--panel:light-dark(#fff,#1d120b);--hot:light-dark(#b3261e,#ff8a6b);--on:light-dark(#fff,#2b1509)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Hind,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}p{margin:0;max-width:66ch}
+header,.ctl,section{padding-inline:max(5vw,16px)}
+header{background:var(--sky);padding-top:22px}header p{margin-top:6px}
+#stage{position:relative;height:clamp(360px,62vh,680px);background:var(--sky);overflow:hidden}
+#stage canvas{display:block;touch-action:pan-y!important;cursor:grab}
+#stage canvas:focus-visible{outline:3px solid var(--hot);outline-offset:-4px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.tag{position:absolute;left:0;top:0;font-size:14px;font-weight:600;line-height:1.2;background:var(--panel);padding:4px 8px 2px;border-radius:4px;white-space:nowrap;pointer-events:none}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#wires line{stroke:var(--ink);stroke-width:1.5}
+.ctl{background:var(--panel);padding-block:16px 22px;display:grid;gap:12px}#cap{min-height:3em}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px/1 Hind,sans-serif;min-height:44px;padding:4px 16px 0;border:2px solid var(--ink);border-radius:6px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#tip{background:var(--hot);border-color:var(--hot);color:var(--on)}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+section{padding-block:clamp(32px,5vw,60px)}section>*{max-width:1240px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:24px 0 0}
+dt{font:700 clamp(34px,4.4vw,54px)/1 "Reem Kufi",sans-serif}dd{margin:6px 0 0}
+.alt{background:var(--sky)}
+ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}li p{margin-top:6px}
+.note{margin-top:26px}
+@media(max-width:760px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}ol{grid-template-columns:minmax(0,1fr)}.tag{font-size:13px;padding-inline:6px}#stage{height:clamp(320px,46vh,460px)}#cap{min-height:4.6em}}
+</style></head><body>
+<header><h1>The cork house</h1><p>A family home woven like a basket, sealed like a boat, and weighted to land upright when the desert opens under it.</p></header>
+<div id="stage"><div id="msg" role="status">Weaving the house…</div></div>
+<div class="ctl">
+<div class="row"><button data-v="out" aria-pressed="true">Outside</button><button data-v="cut" aria-pressed="false">Cut open</button><button data-v="parts" aria-pressed="false">Pulled apart</button><button data-v="in" aria-pressed="false">Step inside</button></div>
+<div class="row"><button id="tip">Tip it</button><button id="float" aria-pressed="false">Float it</button><button id="stones" aria-pressed="false">Take the stones out</button></div>
+<p id="cap" aria-live="polite">Dug into the sand, the house shows little more than its lid. The round wall below gives the wind and the ground nothing to grip.</p>
+</div>
+<section><h2>Small enough to haul, heavy enough to land well</h2>
+<dl><div><dt>14 ft</dt><dd>across, with just over 10 feet from the bottom of the hull to the top of the lid</dd></div>
+<div><dt>6.6 tons</dt><dd>loaded, and nearly half of that is stones</dd></div>
+<div><dt>3.2 ft</dt><dd>of hull under water when afloat, leaving almost 3 feet dry below the belt</dd></div>
+<div><dt>2.4×</dt><dd>harder to tip with the stones aboard than without them</dd></div></dl>
+<p class="note">Before a haul, the stones, stores and people come out. That leaves about 2.5 tons, which roughly 30 people can drag across sand. Fully loaded, it would take about 75.</p></section>
+<section class="alt"><h2>How a family builds one</h2>
+<ol>
+<li><h3>Coil the hull</h3><p>Palm fiber is twisted into thick rope, wound into a bowl from the bottom up, and stitched coil to coil. The whole settlement twists rope.</p></li>
+<li><h3>Rib and tar it</h3><p>Split palm ribs are bent inside to hold the curve. Hot tar from a natural seep goes on the outside, and is patched after every fall.</p></li>
+<li><h3>Load the stones</h3><p>Smooth stones are packed into the bottom and wedged tight. A loose stone in a fall is more dangerous than the fall.</p></li>
+<li><h3>Lay the floor</h3><p>Planks sit over the stones, with a trapdoor to reach them. This is the only sawn wood in the house, so it passes from hull to hull.</p></li>
+<li><h3>Fit the shelf</h3><p>One ring-shaped shelf serves as bed, bench and brace. Everyone sleeps with their back to the wall, already in place for a fall.</p></li>
+<li><h3>Lash on the lid</h3><p>The woven lid is laced to the rope belt all the way round. Cut the lacing and it lifts off, which is the way out if the hatch ends up underneath.</p></li>
+</ol>
+<p class="note">The people and the house are invented. Iraq’s round, tar-sealed quffa boats are the real relative. Weights and hauling numbers are estimates from assumed materials, and the floating figures are for fresh water; salty water would hold it higher.</p></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),stage=$('stage'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k)};
+const rnd=(i,j=0)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},D=Math.PI/180;
+let view='out',afloat=false,stones=true,api=null;
+const CAP={out:()=>afloat?(stones?'Afloat in a flooded sink, the hull sits about 3 feet deep. The tar keeps the water out and the stones keep the lid up.':'Without the stones it rides almost a foot higher and tips much more easily.'):'Dug into the sand, the house shows little more than its lid. The round wall below gives the wind and the ground nothing to grip.',
+ cut:()=>stones?'Stones at the bottom, stores at ankle height, beds against the wall, and only light things overhead. The fire hangs, so it never tips.':'With the stones gone, nothing holds the bottom down. This is how it is hauled, never how it is lived in.',
+ parts:()=>'Seven parts, from the smoke cap down to the tarred hull. Everything is tied or wedged, so any part can be replaced after a fall.',
+ in:()=>'Standing by the wall. Smoke leaves through the top, daylight comes in at the hatch, and every bed faces the fire. Drag to look around.'};
+const say=s=>{$('cap').textContent=s||CAP[view]()};
+
+async function build(){
+const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.localClippingEnabled=true;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,300),C=h=>new T.Color(h);
+const hemi=new T.HemisphereLight('#e2f6ff','#c98a4a',1.6);S.add(hemi);
+const sun=new T.DirectionalLight('#fff0d0',3.1);sun.position.set(14,24,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.05;Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,far:80});S.add(sun);
+const plane=new T.Plane(new T.Vector3(0,0,-1),0);
+
+/* materials */
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+const threads=(x,w,h,s,a)=>{for(let p=0;p<w/s;p++)for(let q=0;q<h/s;q++){x.fillStyle=(p+q)%2?`rgba(35,12,0,${a})`:`rgba(255,240,210,${a*.7})`;x.fillRect(p*s,q*s,s,s)}};
+const bump=canvas(128,128,(x,w,h)=>{x.fillStyle='#888';x.fillRect(0,0,w,h);for(let p=0;p<16;p++)for(let q=0;q<16;q++){x.fillStyle=(p+q)%2?'#ddd':'#333';x.fillRect(p*8+1,q*8+1,6,6)}});bump.colorSpace=T.NoColorSpace;
+// lid cloth: v=0 at the rim. Each house shape in the wide band is a remembered fall.
+const lidTex=canvas(2048,1024,(x,w,h)=>{const Y=k=>h*(1-k);x.fillStyle='#a8372a';x.fillRect(0,0,w,h);const band=(a,b,c)=>{x.fillStyle=c;x.fillRect(0,Y(b),w,h*(b-a))};
+ band(0,.05,'#f3dfb1');band(.05,.075,'#2a1712');band(.13,.15,'#f3dfb1');band(.15,.33,'#ecd3a0');band(.33,.35,'#2a1712');band(.44,.56,'#1f6470');band(.56,.58,'#f3dfb1');band(.7,.73,'#f3dfb1');band(.8,1,'#d99a35');
+ for(let i=0;i<48;i++){const a=i*w/48,s=w/48;x.fillStyle='#a8372a';x.beginPath();x.moveTo(a,Y(.05));x.lineTo(a+s/2,Y(.005));x.lineTo(a+s,Y(.05));x.fill();x.fillStyle='#f3dfb1';x.beginPath();x.moveTo(a,Y(.5));x.lineTo(a+s/2,Y(.455));x.lineTo(a+s,Y(.5));x.lineTo(a+s/2,Y(.545));x.fill();x.fillStyle='#2a1712';x.fillRect(a+s*.42,Y(.42),s*.16,h*.045)}
+ for(let i=0;i<24;i++){const a=(i+.5)*w/24,y=Y(.225);x.save();x.translate(a,y);x.rotate([0,.5,-.4,1][i%4]);x.fillStyle='#2a1712';x.beginPath();x.arc(0,0,27,0,Math.PI);x.fill();x.fillStyle='#a8372a';x.beginPath();x.ellipse(0,-3,27,20,0,Math.PI,0);x.fill();x.restore()}
+ threads(x,w,h,8,.13)});
+const cloth=(a,b,c)=>canvas(256,256,(x,w,h)=>{x.fillStyle=a;x.fillRect(0,0,w,h);x.fillStyle=b;for(const y of[14,28,108,142,220])x.fillRect(0,y,w,8);x.fillStyle=c;for(let i=0;i<8;i++){x.beginPath();x.moveTo(i*32,68);x.lineTo(i*32+16,48);x.lineTo(i*32+32,68);x.lineTo(i*32+16,88);x.fill();x.fillRect(i*32+8,172,16,22)}threads(x,w,h,4,.13)});
+const M=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:.95,...o}),cloths=[cloth('#a8372a','#f3dfb1','#1f6470'),cloth('#ecd3a0','#a8372a','#2a1712'),cloth('#1f6470','#f3dfb1','#d99a35')].map(t=>M('#fff',{map:t,side:T.DoubleSide}));
+const shell=[],SM=(c,o)=>{const m=M(c,o);shell.push(m);return m}; // these get sliced
+const bT=(x,y)=>{const t=bump.clone();t.repeat.set(x,y);t.needsUpdate=true;return t};
+const tarM=SM('#2b211d',{roughness:.5,bumpMap:bT(60,2),bumpScale:2}),hullIn=SM('#c08a4c',{side:T.DoubleSide,bumpMap:bT(60,2),bumpScale:3}),lidM=SM('#fff',{map:lidTex,bumpMap:bT(70,16),bumpScale:2.5}),lidIn=SM('#d9ab68',{side:T.DoubleSide,bumpMap:bT(50,14),bumpScale:3}),ropeS=SM('#dcb273',{bumpMap:bT(90,2),bumpScale:5}),woodS=SM('#8a5a33',{side:T.DoubleSide}),bedS=SM('#fff',{map:cloths[1].map,side:T.DoubleSide}),earthS=SM('#fff',{vertexColors:true}),wetS=SM('#1688c4',{roughness:.35,transparent:true,opacity:.93});
+const rope=M('#dcb273'),wood=M('#6b4022'),plank=M('#9a6a3f'),clay=M('#b5532f'),clay2=M('#d98c4d'),stoneM=M('#948d88',{flatShading:true}),dark=M('#1c1210',{side:T.DoubleSide}),skin=M('#6f4327'),ember=new T.MeshBasicMaterial({color:'#ffa033'}),flame=new T.MeshBasicMaterial({color:'#ff6a1f'}),leaf=M('#7d8f45'),fur=M('#efe3cd'),wool=[M('#2f2a55'),M('#a8372a'),M('#e6c88d'),M('#1f6470')];
+
+/* the house, in feet. Rim at y=0, hull 7 by 6, lid 4.25 high. phi=0 is +x, positive toward the viewer */
+const A=7,Cc=6,L=4.25,house=new T.Group(),tilt=new T.Group();S.add(tilt);tilt.add(house);
+const P={};for(const n of['hull','stones','floor','rooms','belt','lid','cap']){P[n]=new T.Group();house.add(P[n])}
+const front=[];const add=(g,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+const at=(f,q)=>[Math.cos(f*D)*q,Math.sin(f*D)*q];const hideCut=(o,z)=>{if(z>-.25)front.push(o);return o};
+const V2=(x,y)=>new T.Vector2(x,y),V3=(...p)=>new T.Vector3(...p),cyl=(a,b,h,n=10)=>new T.CylinderGeometry(a,b,h,n),ballG=new T.SphereGeometry(1,16,12);
+const tube=(pts,w,m,g,closed=false,seg=pts.length*4)=>add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),seg,w,6,closed),m);
+// hull: rope coils show as ridges through the tar
+const hp=[];for(let k=0;k<=220;k++){const u=k/220*Math.PI/2,b=.055*Math.abs(Math.sin(k/220*26*Math.PI));hp.push(V2(Math.sin(u)*(A+b),-Math.cos(u)*(Cc+b)))}
+add(P.hull,new T.LatheGeometry(hp,72),tarM);
+const ell=(a,c,s,n=40)=>[...Array(n+1)].map((_,k)=>{const u=k/n*Math.PI/2;return V2(Math.sin(u)*a,s*Math.cos(u)*c)});
+add(P.hull,new T.LatheGeometry(ell(6.65,5.65,-1),72),hullIn);
+for(let i=0;i<16;i++){const f=i*22.5+11,o=tube([...Array(12)].map((_,k)=>{const u=(.12+k/11*.88)*Math.PI/2,[x,z]=at(f,Math.sin(u)*6.56);return V3(x,-Math.cos(u)*5.56,z)}),.085,wood,P.hull);hideCut(o,Math.sin(f*D))}
+const caps=[];const capBand=(o,i,m,g)=>{const mir=p=>[...p.map(q=>V2(-q.x,q.y)).reverse(),...p.slice(1)],h=new T.Shape([...mir(o),...mir(i).reverse()]),c=add(g,new T.ShapeGeometry(h),m,0,0,.01);caps.push(c)};
+capBand(ell(7.03,6.03,-1),ell(6.65,5.65,-1),dark,P.hull);
+// stones
+for(let i=0;i<150;i++){const y=-5.25+2.05*Math.sqrt(rnd(i,1)),q=6.1*Math.sqrt(Math.max(0,1-(y/5.55)**2))*Math.sqrt(rnd(i,2)),[x,z]=at(rnd(i,3)*360,q),o=add(P.stones,new T.IcosahedronGeometry(1,1),stoneM,x,y,z);o.scale.set(.42+.2*rnd(i,4),.3+.14*rnd(i,5),.4+.2*rnd(i,6));o.rotation.y=i;hideCut(o,z-.3)}
+// floor
+const FY=-2.85,FR=5.72;add(P.floor,cyl(FR,FR,.16,64),woodS,0,FY,0);const fc=add(P.floor,new T.BoxGeometry(FR*2,.16,.02),plank,0,FY,0);caps.push(fc);
+for(let i=-6;i<=6;i++){const x=i*.85,l=Math.sqrt(FR*FR-x*x);for(const s of[-1,1])hideCut(add(P.floor,new T.BoxGeometry(.035,.02,l),dark,x,FY+.085,s*l/2),s)}
+{const o=add(P.floor,new T.BoxGeometry(1.7,.06,1.5),plank,-1.6,FY+.1,-3.6);add(o,new T.TorusGeometry(.16,.035,6,14),rope,0,.05,.4).rotation.x=Math.PI/2}
+{const o=add(P.floor,new T.RingGeometry(0,2.5,48),M('#fff',{map:canvas(512,512,(x,w)=>{const cs=['#a8372a','#f3dfb1','#1f6470','#ecd3a0','#a8372a','#2a1712','#d99a35'];cs.forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc(256,256,256*(1-i/7.5),0,7);x.fill()});x.fillStyle='#2a1712';for(let i=0;i<28;i++){const f=i*Math.PI/14;x.beginPath();x.arc(256+Math.cos(f)*172,256+Math.sin(f)*172,7,0,7);x.fill()}threads(x,512,512,6,.12)}),side:T.DoubleSide}),0,FY+.1,0);o.rotation.x=-Math.PI/2;o.material.clippingPlanes=null;shell.push(o.material)}
+// shelf: one ring, open by the hatch
+const sector=(pts,a,b)=>new T.LatheGeometry(pts.map(p=>V2(...p)),Math.max(6,Math.round((b-a)/5)),(90-b)*D,(b-a)*D),SY=-1.2;
+add(P.rooms,sector([[3.95,SY-.14],[6.48,SY-.14],[6.5,SY],[3.95,SY],[3.95,SY-.14]],8,312),woodS);
+for(const s of[-1])caps.push(add(P.rooms,new T.BoxGeometry(2.5,.14,.02),plank,s*5.22,SY-.07,0));
+for(let f=8;f<=312;f+=30.4){const[x,z]=at(f,4.05);hideCut(add(P.rooms,cyl(.08,.1,1.5),wood,x,-2.05,z),z)}
+[[186,226,1],[229,268,0],[271,309,2],[100,140,2],[52,94,0]].forEach(([a,b,c],i)=>{const g=new T.Group();P.rooms.add(g);if(a<180)front.push(g);
+ add(g,sector([[4.2,SY],[4.12,SY+.2],[4.3,SY+.33],[6.2,SY+.33],[6.4,SY+.1],[6.4,SY]],a,b),cloths[c]);const[x,z]=at(a+4,5.3);const p=add(g,new T.CapsuleGeometry(.24,1.1,6,14),cloths[(c+1)%3],x,SY+.5,z);p.rotation.set(0,-(a+4)*D,Math.PI/2,'YXZ');const e=at(b-5,5.2),q=add(g,cyl(.3,.3,1.5,16),cloths[(c+2)%3],e[0],SY+.62,e[1]);q.rotation.set(0,-(b-5)*D,Math.PI/2,'YXZ')});
+// stores under the shelf
+const jar=(g,x,y,z,s,m)=>{const j=new T.Group();j.position.set(x,y,z);j.scale.setScalar(s);g.add(j);add(j,new T.LatheGeometry([[0,0],[.3,.02],[.52,.4],[.55,.7],[.4,1.05],[.22,1.2],[.22,1.32],[.3,1.38]].map(p=>V2(...p)),20),m);add(j,cyl(.24,.2,.12,14),wood,0,1.4,0);const t=add(j,new T.TorusGeometry(.55,.05,6,20),rope,0,.62,0);t.rotation.x=Math.PI/2;return j};
+[190,201,212,236,247,258,284,296,20,40,75,110,150].forEach((f,i)=>{const[x,z]=at(f,4.75);hideCut(i%4===3?(()=>{const o=add(P.rooms,ballG,wool[2],x,FY+.5,z);o.scale.set(.58,.5,.5);add(o,new T.TorusGeometry(.28,.1,6,12),rope,0,.95,0).rotation.x=Math.PI/2;return o})():jar(P.rooms,x,FY+.08,z,.72+.2*rnd(i,8),i%2?clay:clay2),z)});
+// lid, with a real hatch hole and smoke hole
+const lidPt=(f,t,k=0)=>V3(Math.cos(f)*Math.cos(t)*(6.98+k),.12+Math.sin(t)*(L-.12+k),Math.sin(f)*Math.cos(t)*(6.98+k));
+const HF=-24*D,HT=.62,hc=lidPt(HF,HT),hn=V3(hc.x/49,(hc.y-.12)/L**2,hc.z/49).normalize(),TOP=Math.acos(.75/6.98);
+const lidGeo=(k)=>{const NF=144,NT=56,p=[],uv=[],ix=[];for(let j=0;j<=NT;j++)for(let i=0;i<=NF;i++){const f=i/NF*2*Math.PI,t=j/NT*TOP,q=lidPt(f,t,k+(k===0?.045*Math.abs(Math.sin(j/NT*22*Math.PI)):0));p.push(q.x,q.y,q.z);uv.push(i/NF,j/NT)}
+ for(let j=0;j<NT;j++)for(let i=0;i<NF;i++){const m=lidPt((i+.5)/NF*2*Math.PI,(j+.5)/NT*TOP);if(m.distanceTo(hc)<1.42)continue;const a=j*(NF+1)+i,b=a+1,c=a+NF+1,d=c+1;ix.push(a,c,b,b,c,d)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g};
+lidM.side=T.DoubleSide;add(P.lid,lidGeo(0),lidM);add(P.lid,lidGeo(-.2),lidIn);
+const arcL=k=>[...Array(33)].map((_,i)=>{const t=i/32*TOP;return V2(Math.cos(t)*(6.98+k),.12+Math.sin(t)*(L-.12+k))});
+for(const s of[-1,1]){const a=arcL(0).map(q=>V2(q.x*s,q.y)),b=arcL(-.2).map(q=>V2(q.x*s,q.y)).reverse(),m=add(P.lid,new T.ShapeGeometry(new T.Shape([...a,...b])),rope,0,0,.01);m.material=M('#e8c184',{side:T.DoubleSide});caps.push(m)}
+for(let i=0;i<16;i++){const f=i*22.5+11;if(Math.abs(f-336)<14)continue;hideCut(tube([...Array(10)].map((_,k)=>lidPt(f*D,k/9*TOP,-.29)),.075,wood,P.lid),Math.sin(f*D))}
+const hoop=(q,y,w,m,g)=>{const o=add(g,new T.TorusGeometry(q,w,10,96),m,0,y,0);o.rotation.x=Math.PI/2;return o};
+const coam=new T.Group();coam.position.copy(hc);P.lid.add(coam);coam.up.set(0,1,0);coam.lookAt(hc.clone().add(hn));
+add(coam,new T.TorusGeometry(1.5,.16,10,40),rope,0,0,.02);add(coam,new T.TorusGeometry(1.36,.09,8,40),wood,0,0,-.08);add(coam,new T.TorusGeometry(1.5,.2,10,40),rope,0,0,-.3);
+const door=new T.Group();door.position.set(0,1.55,.12);coam.add(door);{const d=add(door,cyl(1.52,1.52,.14,40),plank,0,-1.55,.05);d.rotation.x=Math.PI/2;const t=add(door,new T.TorusGeometry(.8,.05,6,30),rope,0,-1.55,.14);t.castShadow=false;for(const y of[-1,0,1])add(door,new T.BoxGeometry(2.5-Math.abs(y)*.6,.13,.07),wood,0,-1.55+y*.8,.15);add(door,new T.TorusGeometry(.18,.04,6,14),rope,0,-2.85,.2)}
+for(let k=0;k<3;k++){const o=add(P.lid,cyl(.06,.06,1.5),wood,...lidPt(HF,.29-k*.115,.16).toArray());o.rotation.set(0,-HF+Math.PI/2,Math.PI/2,'YXZ')}
+hoop(.8,L-.02,.13,rope,P.lid);
+// smoke cap
+add(P.cap,new T.ConeGeometry(1.35,.75,28,1,true),cloths[0],0,L+.95,0);add(P.cap,ballG,rope,0,L+1.34,0).scale.setScalar(.13);for(const f of[45,135,225,315]){const[x,z]=at(f,.8);add(P.cap,cyl(.05,.05,.75),wood,x,L+.3,z)}
+// belt, loops and lacing
+hoop(7.13,-.12,.26,ropeS,P.belt);hoop(7.1,-.62,.17,ropeS,P.belt);
+for(const s of[-1,1])for(const[y,w,q]of[[-.12,.26,7.13],[-.62,.17,7.1]])caps.push(add(P.belt,new T.CircleGeometry(w,16),rope,s*q,y,.012));
+for(let i=0;i<12;i++){const f=i*30+15,[x,z]=at(f,7.36),o=add(P.belt,new T.TorusGeometry(.42,.075,8,20),rope,x,-.62,z);o.rotation.y=-f*D;hideCut(o,z)}
+for(const h of[0,1])hideCut(tube([...Array(49)].map((_,i)=>{const f=(h?180:0)+i/48*180;return i%2?lidPt(f*D,.13,.1):(([x,z])=>V3(x,-.05,z))(at(f,7.42))}),.04,rope,P.belt,false,220),h?-1:1);
+// hanging things stay level
+const swings=[];const swing=(x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);P.rooms.add(g);swings.push(g);return g};
+const cord=(g,a,b,w=.025)=>{const v=b.clone().sub(a),o=add(g,cyl(w,w,v.length(),5),rope,...a.clone().add(b).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(V3(0,1,0),v.normalize());return o};
+for(const f of[190,270,350]){const[x,z]=at(f,1.1);cord(P.rooms,V3(x,L-.38,z),V3(0,2.9,-.4))}
+const fire=swing(0,2.9,-.4);for(const f of[30,150,270]){const[x,z]=at(f,.68);cord(fire,V3(0,0,0),V3(x,-3.7,z))}
+add(fire,new T.SphereGeometry(.75,28,10,0,7,Math.PI/2,Math.PI/2),M('#8a4a2a',{side:T.DoubleSide}),0,-3.62,0).scale.y=.6;{const o=add(fire,new T.TorusGeometry(.75,.06,8,30),wood,0,-3.62,0);o.rotation.x=Math.PI/2}
+for(let i=0;i<9;i++){const[x,z]=at(i*40,.35*rnd(i,1)+.1);add(fire,new T.IcosahedronGeometry(.13,0),i%2?ember:dark,x,-3.66,z)}
+[[0,.75,.2],[.18,.5,.13],[-.17,.45,.13]].forEach(([x,h,w])=>{const o=add(fire,new T.ConeGeometry(w,h,9),flame,x,-3.45+h/2,0);o.castShadow=false;const p=add(fire,new T.ConeGeometry(w*.5,h*.55,8),ember,x,-3.5+h*.28,.06);p.castShadow=false});
+const glow=new T.PointLight('#ffb36b',26,16,1.6);glow.position.set(0,-2.6,0);fire.add(glow);
+[[205,3.6,0],[232,4.2,1],[255,3.5,2],[290,4,1],[315,2.9,0],[60,3.8,2],[130,3.8,1]].forEach(([f,q,k])=>{const[x,z]=at(f,q),y=.12+(L-.5)*Math.sqrt(1-(q/6.7)**2)-.1,g=swing(x,y,z);hideCut(g,z);cord(g,V3(0,0,0),V3(0,-.7,0));
+ if(k===0){add(g,new T.SphereGeometry(.42,18,8,0,7,Math.PI/2,Math.PI/2),M('#c99a55',{side:T.DoubleSide,bumpMap:bT(16,6),bumpScale:4}),0,-.72,0);for(let i=0;i<5;i++){const[a,b]=at(i*72,.2);add(g,ballG,clay2,a,-.72,b).scale.setScalar(.14)}}
+ else if(k===1){for(let i=0;i<9;i++){const o=add(g,new T.ConeGeometry(.06,.75,5),leaf,(rnd(i,f)-.5)*.3,-1.05,(rnd(f,i)-.5)*.3);o.rotation.set(Math.PI+(rnd(i,2)-.5)*.5,0,(rnd(i,3)-.5)*.5)}add(g,cyl(.1,.1,.12),rope,0,-.75,0)}
+ else{const o=add(g,ballG,wood,0,-1.1,0);o.scale.set(.26,.46,.2);add(g,cyl(.08,.13,.2),wood,0,-.68,0)}});
+{const g=swing(...lidPt(HF-34*D,.62,-.35).toArray());cord(g,V3(0,0,0),V3(0,-.35,0));add(g,new T.ConeGeometry(.17,.32,16),M('#d9a520',{metalness:.6,roughness:.35}),0,-.5,0)}
+// people
+const person=(g,x,y,z,h,ry,w,scarf,sit)=>{const p=new T.Group();p.position.set(x,y,z);p.rotation.y=ry;p.scale.setScalar(h/5.5);g.add(p);const top=sit?1.75:4.35;
+ add(p,new T.LatheGeometry((sit?[[0,0],[1.25,.02],[1.3,.3],[.85,.75],[.62,1.2],[.6,1.6],[.3,1.85],[0,1.9]]:[[0,.1],[.82,.1],[.72,1.2],[.5,2.7],[.56,3.6],[.62,4.1],[.3,4.4],[0,4.45]]).map(q=>V2(...q)),20),w);
+ if(!sit){for(const s of[-.25,.25])add(p,ballG,skin,s,.1,.2).scale.set(.15,.12,.3);const b=add(p,new T.TorusGeometry(.51,.07,6,20),scarf,0,2.75,0);b.rotation.x=Math.PI/2}
+ for(const s of[-1,1]){const a=add(p,new T.CapsuleGeometry(.15,sit?.75:1.25,4,10),w,s*(sit?.62:.7),top-(sit?.55:.95),.2);a.rotation.set(sit?-.7:-.3,0,s*.22);add(p,ballG,skin,s*(sit?.55:.82),top-(sit?1:1.75),sit?.72:.45).scale.setScalar(.15)}
+ add(p,cyl(.15,.18,.3),skin,0,top+.15,0);add(p,ballG,skin,0,top+.62,.03).scale.set(.37,.45,.4);const hd=add(p,new T.SphereGeometry(.47,20,12,0,7,0,1.75),scarf,0,top+.68,-.07);hd.rotation.x=-.28;const fl=add(p,new T.ConeGeometry(.42,.95,12),scarf,0,top+.2,-.24);fl.scale.z=.5;return p};
+{const a=at(205,2.7);person(P.rooms,a[0],FY+.1,a[1],5.3,Math.PI/2+.4,wool[3],wool[2],1);const b=at(272,3.1);person(P.rooms,b[0],FY+.08,b[1],5.6,.35,wool[0],wool[1]);const c=at(302,4.3);person(P.rooms,c[0],SY+.1,c[1],3.6,-.6,wool[2],wool[1],1);const d=at(48,2.9);front.push(person(P.rooms,d[0],FY+.1,d[1],5.2,-2.3,wool[1],wool[2],1))}
+const outside=new T.Group();S.add(outside);
+
+/* ground or flooded sink, dented wherever the hull pushes into it */
+const G0=-1.5,R=26,bed=-10.5;let ang=0,by=0,F=0;
+const hullY=(x,z)=>{const s=Math.sin(ang),c=Math.cos(ang),a=A+.12,k=Cc+.12,qa=s*s/a/a+c*c/k/k,qb=2*x*s*c*(1/a/a-1/k/k),qc=x*x*(c*c/a/a+s*s/k/k)+z*z/a/a-1,d=qb*qb-4*qa*qc;return d>0?by+(-qb-Math.sqrt(d))/2/qa:99};
+const lump=(x,z)=>.22*Math.sin(x*.35+z*.2)*Math.sin(z*.31-x*.13)+.07*Math.sin(x*1.1+z*.7);
+const dry=(x,z)=>{const q=Math.hypot(x,z);return G0+lump(x,z)*sm(6,12,q)+.55*Math.exp(-((q-7.6)**2)/1.1)+sm(14,26,q)*(z<0?1.3:.2)};
+const sink=(x,z)=>{const q=Math.hypot(x,z)+.7*Math.sin(Math.atan2(z,x)*5)+.4*Math.sin(Math.atan2(z,x)*9);const lo=bed+.8+sm(17,21,q)*(G0-1.4-bed),hi=bed+.8+sm(13,18,q)*(G0+7.5-bed)+lump(x,z);return mix(hi,lo,sm(-3,11,z))};
+const land=(x,z)=>mix(Math.min(dry(x,z),hullY(x,z)),sink(x,z),F);
+const NA=128,NR=74,gp=[],gi=[];for(let j=0;j<=NR;j++)for(let i=0;i<=NA;i++){const q=j<46?j/46*9.2:mix(9.2,R,(j-46)/28),f=i/NA*2*Math.PI;gp.push(Math.cos(f)*q,0,Math.sin(f)*q);if(j<NR&&i<NA){const a=j*(NA+1)+i;gi.push(a,a+1,a+NA+1,a+1,a+NA+2,a+NA+1)}}
+const surf=m=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(gp,3));g.setIndex(gi);const o=new T.Mesh(g,m);o.receiveShadow=true;S.add(o);return o};
+const earth=surf(earthS),water=surf(wetS);earthS.side=T.DoubleSide;const eC=new T.Float32BufferAttribute(new Float32Array(gp.length),3);earth.geometry.setAttribute('color',eC);
+const strip=(n,m)=>{const g=new T.BufferGeometry(),ix=[];g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array((n+1)*6),3));for(let i=0;i<n;i++)ix.push(i*2,i*2+1,i*2+2,i*2+2,i*2+1,i*2+3);g.setIndex(ix);const o=new T.Mesh(g,m);o.frustumCulled=false;S.add(o);return o};
+const flat=c=>new T.MeshBasicMaterial({color:c,side:T.DoubleSide}),N=360,faces=[[strip(N,flat('#eba546')),x=>land(x,0),x=>land(x,0)-1],[strip(N,flat('#c9742f')),x=>land(x,0)-1,x=>-13],[strip(N,flat('#1688c4')),x=>Math.max(land(x,0),Math.min(G0,hullY(x,0))),x=>Math.min(G0,land(x,0))]];
+const skirt=strip(NA,flat('#c9742f'));
+const goat=(x,z)=>{const g=new T.Group();g.position.set(x,dry(x,z),z);g.rotation.y=2.5;outside.add(g);const b=add(g,new T.CapsuleGeometry(.48,1.15,6,14),fur,0,1.7,0);b.rotation.z=Math.PI/2;for(const a of[-.6,.6])for(const c of[-.24,.24])add(g,cyl(.09,.07,1.4),fur,a,.7,c);const n=add(g,cyl(.2,.3,.9),fur,1.05,2.25,0);n.rotation.z=-.6;const h=add(g,new T.CapsuleGeometry(.2,.4,4,10),fur,1.5,2.65,0);h.rotation.z=1.1;for(const c of[-.12,.12]){const o=add(g,new T.ConeGeometry(.06,.6,7),wood,1.25,3.05,c);o.rotation.z=.6;add(g,ballG,wool[1],1.25,2.62,c*2.2).scale.set(.06,.2,.1)}const t=add(g,new T.ConeGeometry(.1,.4,6),fur,-1.15,2.15,0);t.rotation.z=.6};
+goat(11.5,5.5);person(outside,9.9,dry(9.9,2.6),2.6,5.6,.7,wool[0],wool[1]);person(outside,-9.6,dry(-9.6,4.5),4.5,3.7,.9,wool[2],wool[3]);
+const paintLand=()=>{const p=earth.geometry.attributes.position,w=water.geometry.attributes.position,a=C('#eba546'),b=C('#c9742f'),d=C('#f6c66c'),c=new T.Color();for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=land(x,z);p.setY(i,y);if(F)w.setY(i,Math.min(G0,hullY(x,z)));c.copy(b).lerp(a,sm(G0-1.5,G0+.2,y)).lerp(d,.6*sm(G0+.2,G0+2,y));eC.setXYZ(i,c.r,c.g,c.b)}
+ p.needsUpdate=eC.needsUpdate=true;earth.geometry.computeVertexNormals();if(F){w.needsUpdate=true;water.geometry.computeVertexNormals()}
+ const cut=view==='cut';faces.forEach(([o,t,u],k)=>{o.visible=cut&&(k<2||F>0);if(!o.visible)return;const q=o.geometry.attributes.position;for(let i=0;i<=N;i++){const x=mix(-R,R,i/N),h=t(x);q.setXYZ(i*2,x,h,-.01);q.setXYZ(i*2+1,x,Math.min(h,u(x)),-.01)}q.needsUpdate=true});
+ const q=skirt.geometry.attributes.position;for(let i=0;i<=NA;i++){const f=i/NA*2*Math.PI,x=Math.cos(f)*R,z=Math.sin(f)*R,cz=cut?Math.min(z,0):z;q.setXYZ(i*2,x,cut&&z>.01?-13:land(x,z),cz);q.setXYZ(i*2+1,x,-13,cz)}q.needsUpdate=true};
+
+/* labels with leader lines: [text, point, label offset in px, part group] */
+const LB={out:[['Woven lid',()=>lidPt(100*D,.75),-120,-70,'lid'],['Hatch',()=>hc,70,-60,'lid'],['Smoke cap',()=>V3(0,L+1.3,0),0,-34,'cap'],['Rope belt and haul loops',()=>V3(...(([x,z])=>[x,-.3,z])(at(75,7.4))),-20,62,'belt'],['One mark for each fall',()=>lidPt(52*D,.32),110,40,'lid']],
+ cut:[['Hanging fire, always level',()=>V3(.1,-.6,-.4),0,-1,'rooms',.02,.06],['Ring shelf, for beds and bracing',()=>V3(-5.3,-.9,-.6),0,0,'rooms',.02,.2],['Stores kept low',()=>V3(-4.6,-2.2,-.9),0,0,'rooms',.02,.62],['Packed stones',()=>V3(1.5,-4.6,-.5),0,0,'stones',.98,.86],['Coiled rope hull, tarred',()=>V3(5.9,-3.1,0),0,0,'hull',.98,.7],['Hatch',()=>hc,0,0,'lid',.98,.1],['Floor with trapdoor',()=>V3(3.4,FY,0),0,0,'floor',.98,.52]],
+ parts:[['Smoke cap',()=>V3(1.2,L+.8,0),1,0,'cap',.97],['Woven lid and hatch',()=>V3(6.2,1.8,0),1,0,'lid',.97],['Belt, loops and lacing',()=>V3(7.1,-.3,0),1,0,'belt',.97],['Home: beds, fire, stores',()=>V3(6.2,-1,0),1,0,'rooms',.97],['Plank floor',()=>V3(5.6,FY,0),1,0,'floor',.97],['Three tons of stones',()=>V3(4.4,-4,0),1,0,'stones',.97],['Tarred hull',()=>V3(5.8,-3.3,0),1,0,'hull',.97]],in:[]};
+const NSV='http://www.w3.org/2000/svg',svg=document.createElementNS(NSV,'svg');svg.id='wires';svg.setAttribute('aria-hidden','true');
+const tags=Object.entries(LB).flatMap(([v,l])=>l.map(([s,pt,dx,dy,part,fx,fy])=>{const e=document.createElement('div');e.className='tag';e.textContent=s;const w=document.createElementNS(NSV,'line');svg.append(w);return{v,e,w,pt,dx,dy,part,fx,fy}}));
+
+/* camera and drawing */
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;const el=r.domElement;el.tabIndex=0;el.setAttribute('role','img');el.setAttribute('aria-label','3D model of the cork house. Left and right arrow keys turn it.');
+let W=1,H=1,queued=false,ex=0;const v=V3(0,0,0);
+const LIFT={cap:15.5,lid:11.5,belt:8.3,rooms:4.6,floor:.6,stones:-1.6,hull:-6.5};
+const draw=()=>{queued=false;S.background=C(getComputedStyle(stage).backgroundColor);r.render(S,cam);const used=[];
+ for(const g of tags){let on=g.v===view&&(g.part!=='stones'||stones)&&!(flying&&view!=='out');if(on){v.copy(g.pt());P[g.part].localToWorld(v);v.project(cam);const px=(v.x+1)/2*W,py=(1-v.y)/2*H,w=g.e.offsetWidth,h=g.e.offsetHeight;let x=g.fx!=null?g.fx*W-(g.fx>.5?w:0):px+g.dx*(W<600?.45:1)-w/2,y=g.fy!=null?g.fy*H:py+g.dy-h/2;
+   x=clamp(x,6,W-w-6);y=clamp(y,6,H-h-6);for(const q of used)if(x<q[0]+q[2]+4&&q[0]<x+w+4&&y<q[1]+q[3]+4&&q[1]<y+h+4)y=q[1]+q[3]+5;
+   on=v.z<1&&Math.abs(v.x)<1.05&&y<H-h;if(on){used.push([x,y,w,h]);g.e.style.transform=`translate(${x}px,${y}px)`;g.w.setAttribute('x1',clamp(px,x+4,x+w-4));g.w.setAttribute('y1',y+h/2);g.w.setAttribute('x2',px);g.w.setAttribute('y2',py)}}
+  g.e.style.visibility=on?'visible':'hidden';g.w.style.display=on?'':'none'}};
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};ctl.addEventListener('change',ask);
+const cams={out:[[13,9.5,25],[.4,.3,0],32],cut:[[1.5,3.2,29],[0,-.6,0],32],parts:[[19,17,68],[3,4.6,0],32],in:[[-3.1,.75,2.6],[-2.72,.68,2.2],72]};
+let fly=0,flying=false,rock=0,bob=0,run=0,tipping=false;
+const rest=()=>afloat?G0+(stones?6-3.17:6-2.28):0;
+const pose=()=>{const e=view==='parts'||ex>0?ex:0;ang=rock;by=mix(rest(),0,e)+bob;tilt.position.y=by;tilt.rotation.z=ang;for(const s of swings)s.rotation.z=-ang;
+ for(const n in P)P[n].position.y=LIFT[n]*ex;const show=ex<.02;earth.visible=skirt.visible=show;water.visible=show&&F>0;outside.visible=show&&!F&&view!=='cut';if(show)paintLand();else faces.forEach(f=>f[0].visible=false);ask()};
+const setup=()=>{F=afloat?1:0;const cut=view==='cut';for(const m of shell){m.clippingPlanes=cut?[plane]:null;m.clipShadows=true;m.needsUpdate=true}for(const c of caps)c.visible=cut;for(const o of front)o.visible=!cut;P.stones.visible=stones;
+ hemi.intensity=view==='in'?1.25:1.6;glow.intensity=view==='in'?22:view==='cut'?20:0;pose()};
+const fit=n=>{const[p,q,f]=cams[n],b=V3(...q),k=n==='in'?1:n==='parts'?Math.max(1,.72/(W/H)):Math.max(1,(n==='cut'?1.32:1.4)/(W/H)),a=V3(...p).sub(b).multiplyScalar(k).add(b);if(n==='in'){a.y+=rest();b.y+=rest()}return[a,b,f]};
+const go=(n,now)=>{const id=++fly,[a,b,f]=fit(n),p0=cam.position.clone(),q0=ctl.target.clone(),f0=cam.fov,e0=ex,e1=n==='parts'?1:0,t0=performance.now();ctl.minPolarAngle=n==='in'?.5:.3;ctl.maxPolarAngle=n==='in'?2.3:1.56;
+ const put=k=>{cam.position.lerpVectors(p0,a,k);ctl.target.lerpVectors(q0,b,k);cam.fov=mix(f0,f,k);cam.updateProjectionMatrix();if(e0!==e1){ex=mix(e0,e1,k);pose()}ctl.update();ask()};
+ if(now||still()){flying=false;put(1);return}flying=true;const step=m=>{if(id!==fly)return;const k=sm(0,1100,m-t0);flying=k<1;put(k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ctl.addEventListener('start',()=>{if(ex===0||ex===1){fly++;flying=false}});
+el.addEventListener('keydown',e=>{const d={ArrowLeft:-.15,ArrowRight:.15}[e.key];if(!d)return;e.preventDefault();fly++;flying=false;const q=ctl.target;if(view==='in'){const o=q.clone().sub(cam.position).applyAxisAngle(V3(0,1,0),-d);q.copy(cam.position).add(o)}else cam.position.sub(q).applyAxisAngle(V3(0,1,0),d).add(q);ctl.update();ask()});
+const hatch=k=>{door.rotation.x=mix(-1.95,0,k)};
+const settle=()=>{run++;tipping=false;rock=bob=0;hatch(0)};
+const tip=()=>{const id=++run,t0=performance.now(),amp=(afloat?.78:.3)*(stones?1:1.45),w=stones?2.5:1.75,decay=stones?.62:.34,len=stones?7.5:11;tipping=true;
+ say(stones?(afloat?'Over it goes. The hatch shuts, the fire hangs level, and the stones drag the bottom back down.':'The ground lurches. The hull rolls in its socket and comes back.'):'Without the stones it leans farther, swings slower and takes longer to settle.');
+ if(still()){rock=amp*.6;hatch(1);pose();setTimeout(()=>{if(id===run){settle();pose();say()}},2500);return}
+ const step=n=>{if(id!==run)return;const s=(n-t0)/1000,q=Math.max(0,s-.45);hatch(Math.min(sm(0,.4,s),1-sm(len-1.2,len-.4,s)));const fade=1-sm(len-2.5,len-.4,s);rock=-amp*1.35*Math.exp(-decay*q)*Math.sin(w*q)*fade;bob=afloat?-.35*Math.exp(-.5*q)*Math.sin(3.1*q)*fade:0;pose();if(s<len)requestAnimationFrame(step);else{settle();pose();say()}};requestAnimationFrame(step)};
+api={view:n=>{const was=view;view=n;settle();setup();say();go(n)},float:()=>{settle();setup();if(view==='parts')api.pick('out');else{say();go(view)}},stones:()=>{settle();setup();say();if(view==='in')go('in',true)},tip:()=>{if(view==='parts')api.pick(afloat?'out':'cut');tip()},
+ pick:n=>{document.querySelectorAll('[data-v]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===n));api.view(n)}};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>api.pick(b.dataset.v));
+$('float').onclick=e=>{afloat=!afloat;e.currentTarget.setAttribute('aria-pressed',afloat);api.float()};
+$('stones').onclick=e=>{stones=!stones;e.currentTarget.setAttribute('aria-pressed',!stones);api.stones()};
+$('tip').onclick=()=>api.tip();
+const size=()=>{W=stage.clientWidth;H=stage.clientHeight;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();go(view,true)};
+$('msg').remove();stage.prepend(el);stage.append(svg,...tags.map(g=>g.e));hatch(0);setup();size();const ro=new ResizeObserver(size);ro.observe(stage);
+const mo=new MutationObserver(ask);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',ask);document.fonts?.ready.then(ask)}
+build().catch(e=>{console.error(e);const m=$('msg');if(m)m.textContent='The 3D model could not load here. The dimensions and building steps are below.'});
+</script></body></html>

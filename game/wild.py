@@ -109,7 +109,7 @@ def habits(w, b):
     return 1 if re.search(r"hunt|trapp|poach|fowl|gamekeep", trade) else 0
 
 
-def way(w, a, c):
+def way(w, a, c, spent):
     """A way of hunting the player has worked out for themselves is a skill of its own, and grows with use as any other does."""
     name = re.sub(r"[^a-z' -]", "", (a.way or "").lower()).strip()[:40]
     if not name:
@@ -120,11 +120,12 @@ def way(w, a, c):
     if x["day"] != today:
         x.update(day=today, tries=0)
     good = min(5, x["level"]) + max(-2, min(2, a.way_helps))
-    if x["tries"] < craft.DAILY and x["level"] < craft.TOP:
-        x["tries"] += 1
-        x["hours"] += craft.POINT
-        if x["hours"] >= craft.NEED[x["level"]]:
-            x["hours"] -= craft.NEED[x["level"]]
+    if x["level"] < craft.TOP:
+        hours, once = craft.worth(spent, craft.DAILY - x["tries"])
+        x["tries"] += once
+        x["hours"] = round(x["hours"] + hours, 2)
+        while x["level"] < craft.TOP and x["hours"] >= craft.NEED[x["level"]]:
+            x["hours"] = round(x["hours"] - craft.NEED[x["level"]], 2)
             x["level"] += 1
             c.rolls.append(f"{name.capitalize()} is now {x['level']}: you are {craft.word(x['level'])}")
     w.set("player", me)
@@ -155,7 +156,7 @@ def _seek(w, a, p, c):
         w.set("sign", None)
         b = r.choices(about or pool, [(6 - x["size"]) * (1 + land.numbers(w, p, x)) for x in about or pool])[0]
     knack, n = habits(w, b), land.numbers(w, p, b)
-    got = c.roll("hunt", "woodcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a, c) - (2 if w.get("weather")["rain"] > 1 else 0))
+    got = c.roll("hunt", "woodcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a, c, c.minutes - before) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
     read = 3 if got["ok"] and got["margin"] >= 5 else 2 if got["ok"] else 1
     what = f"a {b['name']}" if b["known"] else f"an animal you do not know, about the size of {LIKE[b['size']]}"
     if not about:
@@ -198,9 +199,10 @@ def _nothing_about(w, p, b, read, what, c):
 
 
 def _creep(w, a, k, c):
+    before = c.minutes
     c.pass_time(10)
     wind = w.get("weather")["wind"]
-    r = c.roll("creep", "woodcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a, c))
+    r = c.roll("creep", "woodcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before), spent=c.minutes - before)
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
         c.fact(f"You are about {k['paces']} paces from the {k['name']} now.")
@@ -237,12 +239,13 @@ def catch(w, a, c):
     if not free_hand(w):
         c.fact(f"You have no hand free to hold the {k['name']} with.")
         return
+    before = c.minutes
     c.pass_time(1)
     if help_:
         t = craft.quality(w, it)  # a poor net has holes in it
         help_ += 0 if t is None else max(-1, min(2, t - 2))
     dc = 9 + k["wary"] // 2 + (k["paces"] - 3) + 3 * k["alert"] - (2 if k["depth"] else 0)
-    r = c.roll("catch", "woodcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a, c) + help_)
+    r = c.roll("catch", "woodcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before) + help_, spent=c.minutes - before)
     if not r["ok"]:
         c.fact(f"The {k['name']} is out of your reach before you have hold of it.")
         if k["fierce"] >= 2:
@@ -353,12 +356,13 @@ def charge(w, k, c):
 
 
 def _follow(w, k, c):
+    before = c.minutes
     c.pass_time(40)
     if c.seen.cut:
         return
     w.set("trail", None)
     hours = (w.minute - k["minute"]) / 60
-    r = c.roll("track", "woodcraft", 14 - 2 * k["depth"] + int(hours) + (3 if w.get("weather")["rain"] else 0), f"Following the {k['name']}")
+    r = c.roll("track", "woodcraft", 14 - 2 * k["depth"] + int(hours) + (3 if w.get("weather")["rain"] else 0), f"Following the {k['name']}", spent=c.minutes - before)
     if not r["ok"]:
         c.fact("The blood thins out to a drop here and there, and then to nothing.")
         return

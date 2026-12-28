@@ -156,6 +156,7 @@ def perform(w, act, c):
     mark = lambda: (w.con.total_changes, c.minutes, len(c.rolls), len(c.addressed), c.spoke)
     was = mark()
     fn(w, act, c)
+    wild.loose(w, c)
     if act.verb not in SEEING and mark() == was:
         return  # it was refused: nothing in the world is different, so there was nothing for anybody to see
     c.did = c.happened = True
@@ -989,7 +990,15 @@ def do_hold_flame_low(w, a, c):
 
 
 # ------------------------------------------------------------ fighting, hunting, mending
+def do_catch(w, a, c):
+    wild.catch(w, a, c)
+
+
 def do_attack(w, a, c):
+    held = item(w, a.target)
+    if held and held["kind"] == "animal":
+        wild.dispatch(w, held, c)
+        return
     it = item(w, a.weapon)
     form = gear.of(w, it)["form"] if it else None
     if form in gear.BATCH:  # an arrow named instead of the bow: look for the bow
@@ -1041,6 +1050,9 @@ def do_gather(w, a, c):
 
 def do_butcher(w, a, c):
     it = item(w, a.target) or next((i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] == "carcass"), None)
+    if it and it["kind"] == "animal":
+        wild.dispatch(w, it, c)
+        it = item(w, f"i{it['id']}")
     wild.butcher(w, it, c)
 
 

@@ -1600,7 +1600,7 @@ Falling villages. A desert bowl forty miles across whose floor sinks two feet a 
 
 **What will kill you.** A deep drop without warning, a hole that closes over, or a neighbour's house arriving on top. Villages with a Listener fall about every thirty years and villages without about every twenty, which is worth paying for and is not safety.
 
-**The neighbours.** Downbright, 350 miles north, buys their tar and regards falling as bad workmanship. They regard digging down on purpose as an illness. Camel Ford sells them lentils on the road there. Hardest to forgive are the Rimmers, sixty cousins who climbed out in 1094, live in stone houses at the top of the stair, and claim not to know them.
+**The neighbours.** Downbright, 350 miles north, buys their tar and regards falling as bad workmanship. They regard digging down on purpose as an illness. Camel Ford sells them lentils on the road there. Hardest to forgive are the Edgers, sixty cousins who climbed out in 1094, live in stone houses at the top of the stair, and claim not to know them.
 
 **Nobody knows why.** Since last spring four villages in the middle have heard nothing: no groan, no tick, not a goose awake. Their Listeners are accused of going deaf. A family there has started a wall, knee high so far, and nobody has told them to stop.
 
@@ -2974,7 +2974,7 @@ Salt boats on a pink lake. The lake is the pink of a cat's tongue. Salt cutters 
 
 **Clothes.** Before wading, a cutter is rubbed from armpits to toes with nut butter and pulls on patched cotton drawers. Ashore, people wear loose indigo gowns, which show salt crust and get brushed constantly.
 
-**Getting about.** Flat boats painted green and yellow carry everything across the lake. Strangers try to swim for fun, bob like corks, get brine in their eyes and have to be towed in shouting.
+**Getting about.** Flat boats, tarred black and soon hung with white salt, carry everything across the lake. Strangers try to swim for fun, bob like corks, get brine in their eyes and have to be towed in shouting.
 
 **Their animals.** Donkeys carry the sacks. Each wears cloth boots against salt sores, and an old donkey too stiff to work is given the shade beside the water jar until it dies.
 
@@ -3446,7 +3446,7 @@ Winter market. When the lake freezes, clear as a window, a market moves out onto
 
 **How they use the land.** Black ice a yard thick serves as road, square and larder. Stalls are pegged with bone stakes, blocks are cut for windbreaks, and each long crack is marked with fir branches so nobody drives into it.
 
-**Their houses.** Booths are felt stretched on birch frames and set on sled runners, so the whole street can move when a crack opens. Lying abed, you can watch fish pass under your pillow.
+**Their houses.** Booths are bright cloth and felt stretched on birch poles and set on sled runners, so the whole street can move when a crack opens. Lying abed, you can watch fish pass under your pillow.
 
 **Everyday food.** Shaved frozen whitefish dipped in salt and crushed juniper, rye dumplings, and tea with a lump of butter in it. Fish is served so hard that it is planed, like wood.
 
@@ -3466,7 +3466,7 @@ Winter market. When the lake freezes, clear as a window, a market moves out onto
 
 **Getting about.** Skates for people, sledges for goods, both fast. Newcomers walk in small careful steps, staring down at half a mile of dark water, and are overtaken by grandmothers carrying cabbages.
 
-**Their animals.** Shaggy ponies with spiked shoes pull the sledges. Each wears a collar rope long enough to haul it out again, and is given warm mash at night before its driver eats anything.
+**Their animals.** Dogs in pairs pull the light sledges, furs mostly. Shaggy ponies with spiked shoes take the heavy ones, and each wears a collar rope long enough to haul it out again, and is given warm mash at night before its driver eats anything.
 
 **In the wild.** Small round seals, the only ones for a thousand miles that have never seen salt water. They pop up in stallholders' water holes, look over the merchandise, and leave.
 
@@ -3885,7 +3885,7 @@ Canyon city. A river has cut a mile down through striped rock, and the city goes
 
 **What they make best.** Leather whips and pack harness are the finest work here. A master braider like Yorun plaits sixteen strands of hide so evenly that a mule will walk on for the sound of it alone.
 
-**Clothes.** Short kilts over padded knee bands, and tall felt caps that take the knock from falling pebbles. Women and men alike carry a shawl, because the rim has frost while the river swelters.
+**Clothes.** Short belted coats, wrapped knees, and stiff wide hats that take the knock from falling pebbles. Mail runners make do with a headband. Women and men alike carry a shawl, because the rim has frost while the river swelters.
 
 **Getting about.** Stairs, mules and a few rope lifts for freight. Newcomers think going down is the easy part and set off briskly. Next morning they cannot bend their legs and must be carried to breakfast.
 
@@ -3939,7 +3939,7 @@ Lakes between dunes. White dunes, and for four months of the year a clear blue p
 
 **How they use the land.** They camp where last year's pools lay deepest, since dunes walk a few strides yearly. Cassava goes in the damp hollows, and goats graze the green fringe behind the sand.
 
-**Their houses.** Palm thatch houses stand on long posts that can be pulled up and reset. When a dune arrives at the back wall, the family moves. One house has travelled six miles.
+**Their houses.** Palm thatch houses stand on long posts that can be pulled up and reset. When a dune arrives at the back wall, the family rolls up its matting walls, puts them on its heads and moves in single file. One house has travelled six miles.
 
 **Everyday food.** Cassava bread, goat curd and fish. In the wet months the fish is fresh from the pool. The rest of the year it is dried, hard enough to be sharpened.
 
@@ -3955,7 +3955,7 @@ Lakes between dunes. White dunes, and for four months of the year a clear blue p
 
 **What they make best.** Basket makers weave creels that hold water for an hour, long enough to walk a live fish from a dying pool to a deep one. Sanna's last two hours.
 
-**Clothes.** Loose white cotton, covered head to ankle, with a flap across the mouth. Soles are bare, because sandals fill up, and the white sand stays cool even at noon.
+**Clothes.** Loose cotton in indigo, ochre or stripes, belted up out of the wet, with a long sash to tie across the mouth when the sand blows. Soles are bare, because sandals fill up, and the white sand stays cool even at noon.
 
 **Getting about.** Walkers follow the ridge of each dune and steer by the wind's ripples. Strangers mark their way with footprints, which are gone in an hour, or by a pool, which moves.
 

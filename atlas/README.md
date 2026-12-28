@@ -21,7 +21,7 @@ GitHub shows the pages as code. From this folder run `python -m http.server 8094
 Run everything from this folder. It needs Python with Pillow, NumPy and SciPy, and Node.
 
 - **A chapter:** edit its file in `book/entries`, `plain`, `powers`, `history` or `wild`, then run `python book/pack.py`.
-- **A picture:** put a 3:2 PNG at `book/art_user/NAME.png` (NAME as in `book/plan.json`), then run `python book/pack.py`. It takes the place of the drawn one. `the-paintbox.png` is the first, brought by the player.
+- **A picture:** put a PNG of any shape at `book/art_user/NAME.png` (NAME as in `book/plan.json`), then run `python book/pack.py`. It takes the place of the drawn one. Upright pictures get a tall plate. The five there were brought by the player.
 - **A new people:** `book/add_settling.py` shows every file it touches.
 - **A map:** `python board/draw2.py NAME`, then `board/pack.py` and `board/plain.py`. After `board/pack.py`, put back each map's `b` in `board/site/maps.json` and the full map in `board/site/g/`; the page loads the maps in those bundles.
 

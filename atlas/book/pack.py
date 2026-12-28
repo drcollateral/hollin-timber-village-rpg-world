@@ -74,7 +74,7 @@ def md(part):
     return '\n'.join(x)
 for u in (B/'art_user').glob('*.png'):  # pictures the user brought: they take the place of the drawn ones
     from PIL import Image; import io
-    I=Image.open(u).convert('RGB').resize((1200,800),Image.LANCZOS); o=io.BytesIO(); I.save(o,'WEBP',quality=84,method=6); art[u.stem]='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><image width="1200" height="800" href="data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()+'"/></svg>'; print('user picture',u.stem,len(art[u.stem]))
+    I=Image.open(u).convert('RGB').copy(); k9=1200/max(I.size); w9,h9=round(I.width*k9),round(I.height*k9); I=I.resize((w9,h9),Image.LANCZOS); o=io.BytesIO(); I.save(o,'WEBP',quality=84,method=6); art[u.stem]='<svg xmlns="http://www.w3.org/2000/svg" width="'+str(w9)+'" height="'+str(h9)+'" viewBox="0 0 '+str(w9)+' '+str(h9)+'"><image width="'+str(w9)+'" height="'+str(h9)+'" href="data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()+'"/></svg>'; print('user picture',u.stem,len(art[u.stem]))
 S=B/'site'; intro="# The Traveller's Encyclopedia\n\nAn invented world, about as advanced as our 1400 to 1700. No guns, engines or working magic. Five parts: the powers, the past, 65 peoples, ordinary places, and the empty places where nobody lives, told only through explorers who contradict each other: treat those claims as what somebody said, not as fact.\n"
 S.joinpath('encyclopedia.md').write_text(intro+''.join(f'\n# PART {i+1}: {n}\n'+md(k) for i,(k,n) in enumerate(zip(PO,('THE POWERS','THE PAST','THE PEOPLES','ORDINARY PLACES','THE EMPTY PLACES')))),encoding='utf8')
 print('export words',len(S.joinpath('encyclopedia.md').read_text(encoding='utf8').split()))

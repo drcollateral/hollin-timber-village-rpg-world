@@ -82,7 +82,7 @@ def put(w, it_id, g):
 
 def copy(w, old, new):
     """A part of a stack is as good as the stack it came from."""
-    for key in ("gear", "worth", "graded", "plant", "carcass"):
+    for key in ("gear", "worth", "graded", "plant", "carcass", "alive"):
         d = w.get(key, {})
         if str(old) in d:
             w.set(key, {**d, str(new): d[str(old)]})

@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
                "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture",
-               "attack", "hunt", "gather", "butcher", "cook", "tend", "coat", "wash", "fit", "take_apart", "alter"]
+               "attack", "hunt", "catch", "gather", "butcher", "cook", "tend", "coat", "wash", "fit", "take_apart", "alter"]
 
 
 class Act(BaseModel):
@@ -25,9 +25,9 @@ class Act(BaseModel):
     tools: list[str] = Field(description="for alter, and for new work with no recipe: tool tags needed, from the list given")
     parts: list[str] = Field(default_factory=list, description="for new work with no recipe: the separate parts of a thing made of more than one, the most important first, e.g. blade, guard, grip, pommel; empty for a thing all in one piece. For fit: ids of the parts to use, the ones the player named")
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
-    weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
+    weapon: str = Field(default="", description="for attack and catch: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
-    way: str = Field(default="", description="for hunt: only if the player describes a particular way of doing it that they have worked out themselves, more than plain walking, waiting, sneaking or following: two to four plain words for it, the same words as in WAYS OF THEIR OWN if it is one of those. Otherwise empty")
+    way: str = Field(default="", description="for hunt and catch: only if the player describes a particular way of doing it that they have worked out themselves, more than plain walking, waiting, sneaking or following: two to four plain words for it, the same words as in WAYS OF THEIR OWN if it is one of those. Otherwise empty")
     way_helps: int = Field(default=0, description="for way: how much it would truly help with this animal on this ground, by plain sense: -2 it would drive it off, 0 no difference, 2 a great deal")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 

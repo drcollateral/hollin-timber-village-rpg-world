@@ -44,6 +44,8 @@ def slung(it):
 
 
 def size(it):
+    if it["kind"] == "animal" or it["kind"] == "carcass" and "small" in (it["tags"] or ""):  # wild.py: what can be held in one hand
+        return MIDDLING
     if it["kind"] in ("fixture", "carcass"):
         return HUGE if it["kind"] == "fixture" or not re.search(r"hare|rabbit|bird|fowl|squirrel|duck|goose", it["name"]) else MIDDLING
     if it["kind"] == "material" and TIMBER & set(json.loads(it["tags"] or "[]")):

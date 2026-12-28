@@ -6,7 +6,7 @@ import re
 from . import craft, gear, manifest, parts, rules
 
 CLOTH = {"wool", "linen", "canvas", "hemp", "cloth"}
-NEVER = {"food", "drink", "remedy", "carcass", "coin"}
+NEVER = {"food", "drink", "remedy", "carcass", "animal", "coin"}
 FEATURE = {"neck", "neckline", "sleeve", "hem", "collar", "cuff", "waist", "handle", "grip", "edge", "rim", "lid", "side", "leg", "back", "pattern", "carving", "leaf", "leave", "flower", "letter", "initial", "name"}
 MEND = re.compile(r"\b(mend|repair|patch|darn|fix)(ed|ing|s|es)?\b")
 

@@ -211,6 +211,79 @@ def _creep(w, a, k, c):
     w.set("quarry", k)
 
 
+REACH = 6  # paces: the last rush, or a net or a pole at arm's length
+HOLDS = (("net", 3), ("noose", 2), ("snare", 2), ("loop", 2), ("hook", 2), ("crook", 2))  # what helps to take hold of an animal, and by how much
+
+
+def catch(w, a, c):
+    """Take an animal alive. It is woodcraft and knowing the animal, not a blow: the nearer and the calmer it is, the better."""
+    from .actions import free_hand, into_hands, item, make_item
+    k = quarry(w)
+    if not k:
+        c.fact("There is no animal in sight to take hold of.")
+        return
+    if k["size"] > 2:
+        c.fact(f"The {k['name']} is far too big and strong to be held.")
+        return
+    if k["paces"] > REACH:
+        c.fact(f"The {k['name']} is {k['paces']} paces off, too far to take hold of.")
+        return
+    it = item(w, a.weapon)
+    help_ = next((n for x, n in HOLDS if it and x in gear.words(it["name"])), 0)
+    if help_ and "hand" not in it["slot"]:
+        got = into_hands(w, it, 1)
+        it = w.one("SELECT * FROM items WHERE id=?", got) if got else None
+        help_ = help_ if it and "hand" in it["slot"] else 0
+    if not free_hand(w):
+        c.fact(f"You have no hand free to hold the {k['name']} with.")
+        return
+    c.pass_time(1)
+    if help_:
+        t = craft.quality(w, it)  # a poor net has holes in it
+        help_ += 0 if t is None else max(-1, min(2, t - 2))
+    dc = 9 + k["wary"] // 2 + (k["paces"] - 3) + 3 * k["alert"] - (2 if k["depth"] else 0)
+    r = c.roll("catch", "woodcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a, c) + help_)
+    if not r["ok"]:
+        c.fact(f"The {k['name']} is out of your reach before you have hold of it.")
+        if k["fierce"] >= 2:
+            charge(w, k, c)
+        else:
+            startle(w, k, c, 2, "")
+        return
+    w.set("quarry", None)
+    w.set("taken", {**w.get("taken", {}), w.here: w.get("taken", {}).get(w.here, 0) + k["size"]})
+    iid = make_item(w, f"live {k['name']}", "animal", ["alive"], "place", w.here, "", notes="hurt" if k["depth"] else "")
+    w.set("alive", {**w.get("alive", {}), str(iid): dict(id=k["id"], name=k["name"], depth=k["depth"], tip=k.get("tip", 0))})
+    got = into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid))
+    if not got:
+        c.fact(f"You have hold of the {k['name']}, but you cannot carry it on top of all you have.")
+        return
+    c.became["q"] = f"i{got}"
+    c.fact(f"You have the {k['name']}, alive, in your {w.val('SELECT slot FROM items WHERE id=?', got)}.")
+    if k["fierce"] >= 2 and not help_ and r["margin"] < 5:
+        x = harm.add_wound(w, "player", 1, "edge")
+        c.fact(f"It has bitten or clawed you: {harm.DEPTH[1]} to the {x['where']}.")
+
+
+def dispatch(w, it, c):
+    """Kill an animal that is held. It takes no luck."""
+    k = w.get("alive", {}).get(str(it["id"])) or dict(id="", name=it["name"].removeprefix("live "), depth=0, tip=0)
+    c.pass_time(1)
+    w.x("UPDATE items SET name=?,kind='carcass',tags=?,notes='clean killed' WHERE id=?", f"dead {k['name']}", json.dumps(["carcass", "small"]), it["id"])
+    w.set("carcass", {**w.get("carcass", {}), str(it["id"]): dict(id=k["id"], torn=False, tip=k["tip"])})
+    w.set("alive", {i: x for i, x in w.get("alive", {}).items() if i != str(it["id"])})
+    c.fact(f"You kill the {k['name']}. It is quickly done.")
+
+
+def loose(w, c):
+    """A live animal that is neither held nor shut in anything does not wait about."""
+    for it in w.all("SELECT * FROM items WHERE kind='animal' AND holder_type='place' AND inside=0 AND qty>0 AND owner IN ('','player')"):
+        w.x("UPDATE items SET qty=0 WHERE id=?", it["id"])
+        w.set("alive", {i: x for i, x in w.get("alive", {}).items() if i != str(it["id"])})
+        if it["holder_id"] == w.here:
+            c.fact(f"The {it['name'].removeprefix('live ')} is loose, and off and gone.")
+
+
 def startle(w, k, c, by, warn):
     k["alert"] += by
     k["minute"] = w.minute
@@ -303,7 +376,7 @@ def kill(w, k, depth, c, line):
     taken = w.get("taken", {})
     taken[w.here] = taken.get(w.here, 0) + k["size"]
     w.set("taken", taken)
-    iid = make_item(w, f"dead {k['name']}", "carcass", ["carcass"], "place", w.here, "", notes=f"{'badly torn' if depth >= 4 and k['size'] < 3 else 'clean killed' if depth <= 2 else 'killed'}")
+    iid = make_item(w, f"dead {k['name']}", "carcass", ["carcass"] + ["small"] * (k["size"] <= 2), "place", w.here, "", notes=f"{'badly torn' if depth >= 4 and k['size'] < 3 else 'clean killed' if depth <= 2 else 'killed'}")
     w.set("carcass", {**w.get("carcass", {}), str(iid): dict(id=k["id"], torn=depth >= 4 and k["size"] < 3, tip=k.get("tip", 0))})
     c.fact(line)
 

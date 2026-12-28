@@ -445,3 +445,85 @@ You go in at your own door, leaving it open for the little lamplight from the ro
 You cross the dark rafts from your house, the logs creaking and dipping a little under your boots, and step into the low warmth of the Achard bakehouse, where the air smells of quinoa. Fermin Achard is mixing meal and water for the morning. You take the bird out of the canvas bag and hold it out under the lamp, plucked and gutted and clean, the skin whole all over. You offer it for thirty copper and ask for the bill, the bones and the fat back, if that will not cut into your thirty, and for the feet as well.
 
 Fermin Achard: "That's a lovely clean bird, Juna, and there's your thirty, not a copper less. You may have the bill and the feet now, and the bones when I've eaten it, if you'll come by tomorrow evening. The fat cooks with the bird, so that stays on, but whatever's left in the pan afterwards you're welcome to along with the bones."
+
+## Turn 42, 8:19 pm
+
+**I pay for a cake and head home, this fuel situation is a real problem**
+
+You count six copper into Fermin Achard's keeping and take a flat quinoa cake hot off the salt slab. You carry it home across the dark rafts with the fuel trouble on your mind. There are two hundred houses here, and many have already let their stoves go out for the night to save what they burn. Only some still show a thread of smoke or a line of light under the door. Stacks of dung cakes sit under covers against the wet, guarded like food. Nothing that burns grows out here. All of it comes in by llama, or off the backs of llamas.
+
+Inside your own house the stove is cold, with grey ash lying in it. Beside it stands the basket of dung cakes, three gone. The bones, the meat, the lump of fat and the pink feathers are where you put them down. You are tired, and your hands are cold except where the cake rests. It is 8:23 pm, and you have not yet eaten it.
+
+## Turn 43, 8:23 pm
+
+**I pack the meat in salt tonight**
+
+*(To slice the raw flamingo thin and pack it in clean salt so that it keeps: fieldcraft, 2+2+1 = 5 against 8: not done)*
+
+Just outside your door you knock the clean dry crust off the tops of the logs with the back of your knife, where the salt stands above the wet, and bring it in by the double handful until there is enough. It finds the small cuts on your fingers from the plucking. By the little lamplight from the row, coming through the open door, you slice the meat thin with the dull blade, which drags and catches. On the bare boards against the wall, away from the bed, you lay salt, then meat, then salt again, until all of it is buried under a low white heap.
+
+It is not all right. Some of the pieces have been left too thick, and some of the salt has gone in damp. The quinoa cake waits on top of the cold stove, uneaten. Outside, the town is quiet, and it is late.
+
+## Turn 44, 9:03 pm
+
+**I redo the meat: I dig it out, slice it all up thin first, then pack it again in dry salt**
+
+*(To slice every piece of the salted flamingo thin and pack it again in dry salt so that it keeps: fieldcraft, 6+1+0 = 7 against 8: not done)*
+
+You dig into the heap with your fingers and find the meat by feel, piece after cold, tacky piece, brushing each one off. The used salt, grey and clotted, goes out of the door. On a clean board of the floor you spread everything flat and take the knife back through the fat pieces, slowly, the dull edge sawing more than cutting. Outside, you break new crust from the tops of the logs and rub it between your palms until it is fine and grits dryly, then build it all up again: a bed of salt, a row of meat, salt over that.
+
+It very nearly answers. Most of the slices are thin enough to droop over your finger. But three or four from the thickest part are still plump in the middle, where the blade slid off, and near the end two of them lie lapped one on the other with no salt between. By 9:43 pm fewer doorways along the row show any light. On the stove the quinoa cake has lost the last of its warmth.
+
+## Turn 45, 9:43 pm
+
+**Also I eat the cake**
+
+You sit down on the boards beside the dead stove and bite into the cold quinoa cake. It is dense and a little salty, and it takes a good deal of chewing before each mouthful will go down. This is the first food you have had since early morning, and you eat it to the end, picking the last crumbs out of your palm.
+
+## Turn 46, 9:53 pm
+
+**I go to sleep, trying to wake up at 5:30 am**
+
+You wake on the mat with your coat wrapped round you and the cold on your face. The room is grey. A thin, dull light stands in the gap around the loose door, and the wind pushes at it so that it knocks softly and settles. Over by the wall the salt still humps pale above the meat. The stove has given nothing all night, because nothing was lit in it. Your fingers are stiff and slow to close, but the sleep has done you good.
+
+Beyond the planks the raft town is beginning to stir under a covered sky. The logs groan against one another as somebody walks along the row, and each step comes up faintly through the boards beneath you. Farther off an iron stove door clanks open and shuts again. Then another door bangs, and a cough carries across on the wind from one of the two hundred houses. It is 5:30 am on the 12th of Nutting.
+
+## Turn 47, 5:30 am
+
+**Look over the huts and think about my list, prio things that will include warmth, also put all of my bones and bills and such into the basket**
+
+You gather the flamingo bones, both bills and both pairs of feet and lay them in the basket on top of the dung cakes. They settle with a dry little clatter. Then you pull the loose door open and step out into the half light, where the wind finds your face and hands at once. Under the logs the picks are knocking. Wenceslao Ticona and Heriberto Quilca are just leaving, off along the row.
+
+You look down the lines of raft houses for smoke. The low Achard bakehouse is lit, its chimney trailing sideways in the wind above the big stove. Most of the other pipes stand bare against the cloud. No smoke shows yet at the Ticona smithy, none at the Salas lamp house. At the fuel house the stacks sit under their covers. Beyond the rafts, grey puddles lie in the hollows of the salt. Close by, the underside of the lying board shows a long raised splinter, one that would hiss and catch on water.
+
+## Turn 48, 5:35 am
+
+**Alright go down that list one at a time. First Fermin's bakehouse: I buy a hot cake, eat it by the stove, and ask him to keep me the leg tendons along with the bones**
+
+You step out of the wind into the Achard bakehouse, and the warmth meets your face at the door, thick with the smell of quinoa. Fermin Achard has been asleep, and he wakes. Six copper buys you a cake, which leaves you 3 silver 6 copper.
+
+You eat it on your feet beside the stove. It is almost too hot to hold, so you shift it from one hand to the other and blow across it between bites. The outside has a dry crackle of salt from the slab, and the middle steams. By the last mouthful your fingers bend easily again and your cheeks have begun to sting with the heat.
+
+Fermin Achard: "Morning, Juna, you're about early. The leg strings? By all means, I've no use for them myself, I'd only be pushing them to the side of the board. Come by this evening when I've eaten and they'll be put by with your bones."
+
+## Turn 49, 5:51 am
+
+**Next on the list, the smithy: I warm up by Fermin's stove until people are up, fetch my board from home, then ask Wenceslao what he'd charge to sharpen my knife, whether I could borrow a salt pick, and to look at the underside of my board**
+
+You give it a quarter of an hour beside Fermin Achard's slab, turning your hands over in the heat, then take the warmth out with you into the wind. It is a short walk home over the logs, your face stiffening on the way. There is no board there to take. You pull your coat close and go back out along the row.
+
+The Ticona smithy stands open on one side, and the cold comes straight in. The hearth on its salt blocks is not yet lit. Pick heads and saw blades lie along the bench, dull in the grey daylight, beside the long tongs and the charcoal sack. Wenceslao Ticona is up and about, his hands empty.
+
+Wenceslao Ticona: "What you need is that edge taken back properly, Juna, not scraped at, and I'll do it for 4 copper. I've no old pick to lend you: what's on that bench is other people's, waiting on me. And what board? You've nothing in your hands, so bring it in and I'll turn it over and look."
+
+## Turn 50, 6:13 am
+
+**I pay Wenceslao the 4 copper to sharpen my knife, then I fetch my mirror board from home and bring it back for him to look at the underside**
+
+You count 4 copper over to Wenceslao Ticona, which leaves you 3 silver 2 copper. He takes your belt knife and works it on his stone with water, the blade going round and back with a wet, gritty hiss, while the wind comes in cold at the open side. Then he tries it on a shaving and gives it back to you with a proper edge.
+
+You go home along the row for your mirror board and carry it back to the smithy, the long flat board in your right hand. You bring it up to Wenceslao's bench and show it to him.
+
+Wenceslao Ticona: Wenceslao Ticona tilts the board to the light and runs his thumb along the front edge.
+
+"So there's your board, Juna. Top's splintered where a knife's been dragged across it, underneath is smooth, front edge has gone soft and furred with salt, and the nose is square. That's as much as a smith can tell you; wood's not my trade, it's Quiteria Dorn who carves."

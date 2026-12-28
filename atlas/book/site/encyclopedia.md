@@ -704,7 +704,7 @@ Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kin
 
 **How they use the land.** Salt is floor, street, cupboard and money. In the dry months they saw it into blocks. In the wet they flood squares of it on purpose, to grow clean new salt over whatever has been spilled.
 
-**Their houses.** Each family has one raft of nine logs with a plank house on top, roped to its neighbours. Logs last eighty years here because nothing rots in salt. Doors are hung loose, or they jam when the town lifts.
+**Their houses.** Each family has one raft of nine logs with a plank house on top, roped to its neighbours. A log lasts about eighty years here, because nothing rots in salt, and then it goes soft from the middle. The first rafts are nearly all replaced by now, one log at a time. Doors are hung loose, or they jam when the town lifts.
 
 **Everyday food.** Flat quinoa cakes baked on a hot salt slab, goat's cheese, and dried llama so well salted already that nobody has ever put a salt cellar on a table.
 
@@ -716,7 +716,7 @@ Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kin
 
 **What is only found here.** Mirror brine, scooped from under the crust, where it lies as clear and heavy as oil. Glassmakers and dyers pay silver for it. One bucket keeps a side of beef sweet for three years.
 
-**Buying and selling.** Salt goes out in blocks stamped with a raft's mark. Rope, tea and firewood come in. A buyer licks the block and names a price. If he licks twice, the price goes up.
+**Buying and selling.** Salt goes out in blocks stamped with a raft's mark. Rope, tea, firewood and new logs come in. A buyer licks the block and names a price. If he licks twice, the price goes up. The logs are fetched by the town's own caravan: oxen in rawhide boots haul them on long two-wheeled carts from the forest below the eastern edge, some three weeks out and four weeks back. The loggers who go with it cut the trees themselves and pay the forest people in salt.
 
 **What they make best.** Rope. A Level rope is laid from llama wool and soaked in brine, so that it tightens as it dries. The best ropemaker, Osk, can say which raft a scrap came from by the smell.
 

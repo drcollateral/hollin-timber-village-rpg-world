@@ -33,4 +33,4 @@ The planet's raw data (`globe/sim/out`, about 500 MB) is not kept here. `board/d
 
 ## Jobs
 
-`atlas/book/professions/professions.json` lists the jobs a character could have in each of the 65 places: 14 found only there, and 141 ordinary trades with letters saying what the land must have. `make.py` (run from `atlas/`) builds it from the text files beside it. Nothing in the game reads it yet.
+`atlas/book/professions/professions.json` lists the jobs a character could have in each of the 65 places: 14 or more found only there, and 141 ordinary trades with letters saying what the land must have. `make.py` (run from `atlas/`) builds it from the text files beside it. Nothing in the game reads it yet.

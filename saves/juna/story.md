@@ -537,3 +537,13 @@ From the smithy you carried the board out, and by 6:58 am you were on the open s
 An hour of following prints gave you nothing. At 11:39 am there was another, about 55 paces off. Through a slow hour you closed to 33, 19, 11 and 6. At 12:29 pm it lifted its head to listen. You lay still, then went on to 3 paces. At 12:40 pm your hands went out, and that one got away too.
 
 Now, at 1:00 pm, the gale that has blown all morning still drags at your coat. The cloud is mostly broken and the puddles have dwindled to almost nothing. Only old tracks remain. You have taken no birds. A bit tired and only a little hungry, you lift the board from the salt.
+
+## Turn 52, 3:03 pm
+
+**I take my knife and sand down that splinter, then I hunt until I get at least one flamingo, can't go home empty handed**
+
+At 1:01 pm you sit down on the open salt in the gale with the board across your knees. You hold your keen knife upright and draw it along the grain, scraping and never cutting, over the torn place on top where the splinter once lifted. Pale curls of wood come off and the wind whips them away. After twenty minutes you run your palm over the spot and nothing catches. It has gone very well.
+
+Then you walk for an hour into the blow, reading the salt as it dries. At 2:21 pm there is a flamingo about 35 paces off, unaware of you. You stretch out on your front along the board and work nearer: 14 paces, then 8, 4, and at last 3. It takes forty minutes, and the last two creeps are close things.
+
+At 3:03 pm your hand goes out, and this time it closes round the leg. The bird is alive in your bare grip, its wings thrashing in the gale. You pay your respects as you always do, and break its neck quickly and cleanly. It goes into the canvas bag. You are somewhat tired and a little hungry, not cold, and you take up the board.

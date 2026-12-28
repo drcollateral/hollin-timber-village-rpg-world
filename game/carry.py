@@ -6,7 +6,7 @@ import json
 import math
 import re
 
-from . import craft, rules
+from . import craft, land, rules
 
 # how much each kind of container holds, in small things
 SPACE = dict(pouch=3, bag=12, satchel=10, haversack=16, knapsack=24, rucksack=24, pack=24, creel=12, quiver=24, sack=20, basket=12, box=12, chest=60, trunk=60, crate=30, barrel=40, bucket=8, bin=40, cupboard=60, coffer=30)
@@ -21,7 +21,7 @@ LONG = {"spear", "bow", "longbow", "staff", "pole", "blowpipe", "pike", "pitchfo
 TIMBER = {"larch", "ash", "alder", "sycamore", "pear"}
 HEAVY = re.compile(r"\b(iron|steel|stone|lead|clay|water|flour|grain|meal|coal|carcass)\b")
 TIMBERS = re.compile(r"\b(oak|larch|ash)\b")  # heavy as a plank or a pole in the rough; a bow or a stick made of it is not
-LIGHT = re.compile(r"\b(wool|linen|canvas|straw|wicker|feather|hemp|bark|paper|basket)\b")
+LIGHT = re.compile(r"\b(wool|linen|canvas|straw|wicker|feathers?|hemp|bark|paper|basket)\b")
 POCKETS, BELT, SLINGS = 4, 3, 2
 
 
@@ -46,8 +46,11 @@ def slung(it):
 def size(it):
     if it["kind"] == "animal" or it["kind"] == "carcass" and "small" in (it["tags"] or ""):  # wild.py: what can be held in one hand
         return MIDDLING
+    if it["kind"] == "food" and it["name"].startswith("plucked "):  # a whole bird
+        return HUGE if land.TALL.search(it["name"]) else MIDDLING
     if it["kind"] in ("fixture", "carcass"):
-        return HUGE if it["kind"] == "fixture" or not re.search(r"hare|rabbit|bird|fowl|squirrel|duck|goose", it["name"]) else MIDDLING
+        small = re.search(r"hare|rabbit|squirrel", it["name"]) or land.bird(it["name"].removeprefix("dead ")) and not land.TALL.search(it["name"])
+        return HUGE if it["kind"] == "fixture" or not small else MIDDLING
     if it["kind"] == "material" and TIMBER & set(json.loads(it["tags"] or "[]")):
         return LARGE
     w = noun(it)

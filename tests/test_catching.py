@@ -103,7 +103,7 @@ def test_it_can_be_killed_and_dressed(near, monkeypatch):
     b = bird(near)
     assert "You kill the flamingo." in c.text and b["name"] == "dead flamingo" and b["kind"] == "carcass" and carry.size(b) == carry.MIDDLING
     actions.make_item(near, "knife", "tool", ["cut", "carve"], "player", "player", "belt")
-    assert "is dressed" in do(near, act("butcher", f"i{b['id']}")).text and not bird(near)
+    assert "is dressed" in do(near, act("butcher", f"i{b['id']}", detail="skin")).text and not bird(near)
 
 
 def test_dressing_it_kills_it_first(near, monkeypatch):
@@ -111,7 +111,7 @@ def test_dressing_it_kills_it_first(near, monkeypatch):
     actions.make_item(near, "knife", "tool", ["cut", "carve"], "player", "player", "belt")
     do(near, act("catch", "q"))
     t = do(near, act("butcher", f"i{bird(near)['id']}")).text
-    assert "You kill the flamingo." in t and "is dressed" in t
+    assert "You kill the flamingo." in t and "one whole bird still" in t
 
 
 def test_put_down_it_goes_and_in_a_sack_it_stays(near, monkeypatch):

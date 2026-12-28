@@ -385,16 +385,75 @@ def kill(w, k, depth, c, line):
     c.fact(line)
 
 
-def butcher(w, it, c):
+CUT_UP = {"cut", "joint", "piece", "meat", "quarter", "carve"}
+
+
+def whole(w, it):
+    """The kind of bird that a plucked one is, or None. It goes by the name, so that one from a shop is as good as the player's own."""
+    if not it or it["kind"] != "food" or not it["name"].startswith("plucked "):
+        return None
+    name = it["name"].removeprefix("plucked ")
+    return w.one("SELECT * FROM beasts WHERE lower(name) IN (?,?) ORDER BY id", name, name.removesuffix("s")) or dict(id="", name=name, size=1, meat=2, hide="")
+
+
+def bundles(size, r, torn):
+    """How many bundles of feathers fit to use a bird gives. A small one gives one if it is plucked well enough. One the size of a goose gives one, or two if it is done very well."""
+    if size == 1:
+        return int(r["ok"] and not torn)
+    return max(0, size - 1 + (r["margin"] >= 5) - (r["margin"] <= -5) - bool(torn))
+
+
+def pluck(w, it, k, b, c):
+    """A bird is plucked and gutted, and is one whole bird still, skin and all."""
+    from .actions import into_hands, make_item
+    c.pass_time(15 * b["size"] ** 2, "work")
+    r = c.roll("butcher", "fieldcraft", 9 + b["size"], f"Plucking the {b['name']}", 0, False)
+    fair = not k["torn"] and r["margin"] > -5
+    w.x("UPDATE items SET name=?,kind='food',tags=?,notes=? WHERE id=?", f"plucked {b['name']}", json.dumps(["food", "raw"] + (["tainted"] if k["tip"] else [])),
+        "whole, gutted, " + ("the skin clean and unbroken" if fair and r["margin"] >= 5 else "the skin on" if fair else "the skin torn"), it["id"])
+    w.set("carcass", {i: x for i, x in w.get("carcass", {}).items() if i != str(it["id"])})
+    n = bundles(b["size"], r, k["torn"])
+    if n:
+        f = make_item(w, f"bundle of {b['name']} feathers", "material", ["feathers"], "place", w.here, "")
+        w.x("UPDATE items SET qty=? WHERE id=?", n, f)
+        into_hands(w, w.one("SELECT * FROM items WHERE id=?", f), n)
+    c.fact(f"The {b['name']} is plucked and gutted, and is one whole bird still{'' if fair else ', though the skin is torn'}. " +
+           (f"Its feathers make {'a bundle' if n == 1 else f'{n} bundles'}." if n else "The feathers are too few or too spoiled to be worth keeping."))
+
+
+def joint(w, it, b, c):
+    """A plucked bird cut up for the pot."""
+    from .actions import make_item
+    c.pass_time(5 * b["size"], "work")
+    meals = max(1, b["meat"])
+    m = make_item(w, f"raw {b['name']}", "food", json.loads(it["tags"]), "place", w.here, "", notes="raw meat")
+    w.x("UPDATE items SET qty=? WHERE id=?", meals, m)
+    w.x("UPDATE items SET qty=qty-1 WHERE id=?", it["id"])
+    c.fact(f"The {b['name']} is cut up: about {meals} meal{'s' if meals > 1 else ''} of meat.")
+
+
+def butcher(w, it, c, how=""):
     from .actions import into_hands, make_item, reach_tags
-    k = w.get("carcass", {}).get(str(it["id"])) if it else None
+    k, how = w.get("carcass", {}).get(str(it["id"])) if it else None, set(gear.words(how or ""))
+    plucked = whole(w, it)
+    if plucked and reach_tags(w) & {"cut", "carve"}:
+        if how & CUT_UP:
+            joint(w, it, plucked, c)
+        else:  # it is worth most whole, so it is never cut up by mistake
+            c.fact(f"The {it['name']} is plucked and gutted already, and whole. It is not cut up unless you say so.")
+        return
     if not k:
-        c.fact("There is nothing here to skin or cut up.")
+        c.fact("You have no knife to do it with." if plucked else "There is nothing here to skin or cut up.")
         return
     if not reach_tags(w) & {"cut", "carve"}:
         c.fact("You have no knife to do it with.")
         return
     b = w.one("SELECT * FROM beasts WHERE id=?", k["id"])
+    if land.bird(b["name"], b["hide"]) and not how & {"skin", "flay"}:
+        pluck(w, it, k, b, c)
+        if how & CUT_UP:
+            joint(w, w.one("SELECT * FROM items WHERE id=?", it["id"]), b, c)
+        return
     c.pass_time(15 * b["size"] ** 2, "work")
     r = c.roll("butcher", "fieldcraft", 9 + b["size"], f"Dressing the {b['name']}", 0, False)
     meals = max(1, round(b["meat"] * (1 if r["ok"] else .6)))
@@ -409,17 +468,20 @@ def butcher(w, it, c):
 
 def cook(w, it, c):
     from .actions import into_hands, make_item, reach_tags
-    if not it or "raw" not in J(it["tags"]):
+    bird = whole(w, it)
+    if not it or "raw" not in J(it["tags"]) and not bird:
         c.fact("There is nothing raw here to cook.")
     elif not reach_tags(w) & {"fire", "flame"} and not {"home", "warm"} & set(w.place(w.here)["tags"]):
         c.fact("There is no fire here to cook on.")
     else:
-        n = min(it["qty"], 8)
-        c.pass_time(40)
+        n = used = min(it["qty"], 8)
+        if bird:  # one whole bird at a time
+            used, n = 1, max(1, bird["meat"])
+        c.pass_time(60 if bird else 40)
         tags = [t for t in J(it["tags"]) if t != "raw"] + ["hot"]
-        m = make_item(w, it["name"].replace("raw ", "cooked "), "food", tags, "place", w.here, "", notes="cooked meat")
+        m = make_item(w, f"cooked {bird['name']}" if bird else it["name"].replace("raw ", "cooked "), "food", tags, "place", w.here, "", notes="cooked meat")
         w.x("UPDATE items SET qty=? WHERE id=?", n, m)
-        w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
+        w.x("UPDATE items SET qty=qty-? WHERE id=?", used, it["id"])
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", m), n)
         c.fact(f"You cook {n:g} meal{'s' if n > 1 else ''} of it.")
 

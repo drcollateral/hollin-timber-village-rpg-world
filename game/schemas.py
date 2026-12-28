@@ -27,6 +27,8 @@ class Act(BaseModel):
     careful: bool = Field(description="for work: true only if the player says they take care, go slowly, or pick over the wood. It takes longer")
     weapon: str = Field(default="", description="for attack: id of the thing used; empty for bare hands. For coat: id of the blade, dart or arrow it goes on. For tend: id of what is put on the wound, if any")
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
+    way: str = Field(default="", description="for hunt: only if the player describes a particular way of doing it that they have worked out themselves, more than plain walking, waiting, sneaking or following: two to four plain words for it, the same words as in WAYS OF THEIR OWN if it is one of those. Otherwise empty")
+    way_helps: int = Field(default=0, description="for way: how much it would truly help with this animal on this ground, by plain sense: -2 it would drive it off, 0 no difference, 2 a great deal")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 
 

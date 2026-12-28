@@ -1,8 +1,9 @@
 """Hunting, trapping what can be eaten, and plants with a use. The beasts and plants are rows in the world, so that more can be added to it."""
 import json
 import math
+import re
 
-from . import gear, harm, manifest, rules, sim
+from . import craft, gear, harm, land, manifest, rules, sim
 from .db import in_hollin
 
 J = json.loads
@@ -14,6 +15,11 @@ BEASTS = [("hare", "hare", 1, ["open", "forest"], 11, 0, 3, "hare skin", [5, 21]
 PLANTS = [("moss", "bog moss", "a soft pale moss", ["bog", "water"], [], 8, "dressing", 1, 1), ("yarrow", "yarrow", "a feathery plant with a flat white head", ["open", "road"], [6, 7, 8, 9], 9, "staunch", 2, 1),
           ("nuts", "hazelnuts", "brown nuts", ["forest"], [8, 9, 10], 8, "food", 1, 1), ("bramble", "brambles", "black berries", ["forest", "road"], [8, 9], 8, "food", 1, 1)]
 SIZE_DC = {1: 2, 2: 1, 3: 0, 4: 0}
+COLD, FOUND = 360, 4         # minutes until tracks are no longer worth following; how much must be read before the animal itself is come upon
+GOAL = dict(water="the water", cover="the thickest cover", grazing="where it feeds")
+DOING = dict(water=("It was feeding in the shallows as it went.", "It had stood a long while in one place, resting."), cover=("It was nosing about for food and in no hurry.", "It had lain down here a while."),
+             grazing=("It was feeding as it went, in no hurry.", "It had lain down here a while.", "It was moving steadily, without stopping."))
+LIKE = {1: "a hare", 2: "a fox", 3: "a deer", 4: "a boar"}
 
 
 def base(w):
@@ -64,14 +70,21 @@ def _wild(w):
     return None if p["indoor"] or p["kind"] in ("village", "town") else p
 
 
-def _lives_here(w, p):
-    h, near = rules.tod(w.minute) // 60, w.near(30, p["id"])
-    out = []
-    for b in w.all("SELECT * FROM beasts"):
-        a, z = J(b["hours"])
-        if set(J(b["tags"])) & set(p["tags"]) and (a <= h < z if a < z else h >= a or h < z) and (not b["area"] or b["area"] in near):
-            out.append(b)
-    return out
+def _awake(w, b):
+    h, (a, z) = rules.tod(w.minute) // 60, J(b["hours"])
+    return a <= h < z if a < z else h >= a or h < z
+
+
+def _belongs(w, p):
+    """Every animal that lives in country like this, whether or not any are about just now."""
+    near = w.near(30, p["id"])
+    return [b for b in w.all("SELECT * FROM beasts") if set(J(b["tags"])) & set(p["tags"]) and (not b["area"] or b["area"] in near)]
+
+
+def sign(w):
+    """What has been read of an animal's tracks here, while it is fresh enough to go on with."""
+    s = w.get("sign")
+    return s if s and s["place"] == w.here and w.minute - s["minute"] <= COLD else None
 
 
 def hunt(w, a, c):
@@ -81,46 +94,113 @@ def hunt(w, a, c):
         here = w.place(w.here)
         c.fact("There is nothing to hunt here." + ("" if here["indoor"] or here["kind"] not in ("village", "town") else " Game is out beyond the houses."))
     elif k:
-        _creep(w, k, c)
+        _creep(w, a, k, c)
     elif (w.get("trail") or {}).get("place") == w.here:
         _follow(w, w.get("trail"), c)
     else:
         _seek(w, a, p, c)
 
 
+def habits(w, b):
+    """What the player's trade is worth with this animal: a good deal to whoever caught it for a living, something to any hunter."""
+    trade = w.get("trade", "")
+    if set(gear.words(trade)) & set(gear.words(b["name"])) - {"wild", "red", "great", "little", "common", "black", "white", "grey"}:
+        return 3
+    return 1 if re.search(r"hunt|trapp|poach|fowl|gamekeep", trade) else 0
+
+
+def way(w, a, c):
+    """A way of hunting the player has worked out for themselves is a skill of its own, and grows with use as any other does."""
+    name = re.sub(r"[^a-z' -]", "", (a.way or "").lower()).strip()[:40]
+    if not name:
+        return 0
+    me, today = w.me, rules.day(w.minute)
+    ways = me.setdefault("ways", {})
+    x = ways.setdefault(name, dict(level=0, hours=0, day=today, tries=0))
+    if x["day"] != today:
+        x.update(day=today, tries=0)
+    good = min(5, x["level"]) + max(-2, min(2, a.way_helps))
+    if x["tries"] < craft.DAILY and x["level"] < craft.TOP:
+        x["tries"] += 1
+        x["hours"] += craft.POINT
+        if x["hours"] >= craft.NEED[x["level"]]:
+            x["hours"] -= craft.NEED[x["level"]]
+            x["level"] += 1
+            c.rolls.append(f"{name.capitalize()} is now {x['level']}: you are {craft.word(x['level'])}")
+    w.set("player", me)
+    return good
+
+
 def _seek(w, a, p, c):
+    """Look for an animal, or for what it has left behind. Every look tells something true, and what is told adds up until the animal itself is found."""
     before = c.minutes
-    c.pass_time(max(60, min(a.minutes or 90, 360)))
+    c.pass_time(max(20, min(a.minutes or 60, 360)))
     if c.seen.cut:
         return
-    here = _lives_here(w, p)
-    want = [b for b in here if a.detail and set(gear.words(a.detail)) & set(gear.words(b["name"]))]
-    if a.detail and not want and any(set(gear.words(a.detail)) & set(gear.words(b["name"])) for b in w.all("SELECT * FROM beasts WHERE known=1")):
-        c.fact(f"You see no sign of any {a.detail} here at this hour.")
+    named = set(gear.words(a.detail or ""))
+    pool = _belongs(w, p)
+    want = [b for b in pool if named & set(gear.words(b["name"]))]
+    if named and not want and any(named & set(gear.words(b["name"])) for b in w.all("SELECT * FROM beasts WHERE known=1")):
+        c.fact(f"You see no sign that any {a.detail} ever comes here.")
         return
-    pool = want or here
+    pool = want or pool
     if not pool:
         c.fact("You see no sign of anything worth following.")
         return
-    r = rules.rng(w, "game", w.here, w.minute)
-    b = r.choices(pool, [6 - x["size"] for x in pool])[0]
-    taken = w.get("taken", {}).get(w.here, 0)
-    longer = min(3, (c.minutes - before) // 90)
-    got = c.roll("hunt", "woodcraft", b["wary"] + min(5, taken), "Finding game", longer - (2 if w.get("weather")["rain"] > 1 else 0))
-    if not got["ok"]:
-        c.fact("You find old tracks and droppings, and nothing that made them.")
+    about = [b for b in pool if _awake(w, b) and land.abroad(w, p, b)]
+    s, r = sign(w), rules.rng(w, "game", w.here, w.minute)
+    b = next((x for x in about if s and x["id"] == s["id"]), None)
+    if not b:
+        s = None
+        w.set("sign", None)
+        b = r.choices(about or pool, [(6 - x["size"]) * (1 + land.numbers(w, p, x)) for x in about or pool])[0]
+    knack, n = habits(w, b), land.numbers(w, p, b)
+    got = c.roll("hunt", "woodcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a, c) - (2 if w.get("weather")["rain"] > 1 else 0))
+    read = 3 if got["ok"] and got["margin"] >= 5 else 2 if got["ok"] else 1
+    what = f"a {b['name']}" if b["known"] else f"an animal you do not know, about the size of {LIKE[b['size']]}"
+    if not about:
+        _nothing_about(w, p, b, max(read, 2 if knack >= 3 else 1), what, c)
         return
-    paces = max(12, 55 - 4 * got["margin"] - r.randint(0, 8))
+    s = s or dict(place=w.here, id=b["id"], score=0, told=[])
+    s["score"] += read + (n == 3) + (knack >= 3) + min(3, (c.minutes - before) // 90)
+    s["minute"] = w.minute
+    if s["score"] < FOUND:
+        fixed = rules.rng(w, "sign", w.here, b["id"], rules.day(w.minute))
+        compass, goal = fixed.choice(("north", "east", "south", "west")), land.wants(b)
+        clues = [f"Tracks of {what}, not many hours old.", f"They head {compass}, towards {GOAL[goal]}.", fixed.choice(DOING[goal])]
+        new = clues[len(s["told"]):len(s["told"]) + read]
+        s["told"] += new
+        w.set("sign", s)
+        c.fact("You have not seen the animal itself. " + (" ".join(new) or "The trail is plain, and fresher the further you follow it."))
+        return
+    w.set("sign", None)
+    paces = max(12, min(70, 55 - 4 * got["margin"] - r.randint(0, 8)))
     w.set("quarry", dict(id=b["id"], name=b["name"], size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, alert=0, depth=0, place=w.here, minute=w.minute))
     if not b["known"]:
         w.x("UPDATE beasts SET known=1 WHERE id=?", b["id"])
     c.fact(f"You have come on a {b['name']}, about {paces} paces off. It has not noticed you.")
 
 
-def _creep(w, k, c):
+def _nothing_about(w, p, b, read, what, c):
+    """There is none here to find. The ground says so, and to whoever reads it well, why."""
+    L = [f"You find only old tracks of {what}, days old, and nothing fresh."]
+    if read >= 2:
+        if not _awake(w, b):
+            a = J(b["hours"])[0]
+            L.append(f"It is not abroad at this hour; it comes out {'in the morning' if 4 <= a < 11 else 'in the middle of the day' if a < 15 else 'towards evening' if 11 <= a < 20 else 'at night'}.")
+        elif land.wants(b) == "water" and land.numbers(w, p, b) < 2:
+            L.append("It comes for standing water, and there is " + ("hardly any" if land.standing(w, p) else "none") + " on this ground now.")
+        else:
+            L.append("None has come by today.")
+    if read >= 3 and land.numbers(w, p, b) < 2:
+        L.append("There are few of them on this ground as things stand.")
+    c.fact(" ".join(L))
+
+
+def _creep(w, a, k, c):
     c.pass_time(10)
     wind = w.get("weather")["wind"]
-    r = c.roll("creep", "woodcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}")
+    r = c.roll("creep", "woodcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a, c))
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
         c.fact(f"You are about {k['paces']} paces from the {k['name']} now.")
@@ -140,6 +220,7 @@ def startle(w, k, c, by, warn):
             w.set("trail", dict(k))
             c.fact(f"The wounded {k['name']} is gone into cover, leaving blood behind it.")
         else:
+            w.set("sign", dict(place=w.here, id=k["id"], score=1, told=[], minute=w.minute))
             c.fact(f"The {k['name']} is off and gone.")
     else:
         w.set("quarry", k)

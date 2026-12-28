@@ -40,8 +40,12 @@ def test_out_to_the_flats_to_look_for_birds(town, play):
     out = next(e for e in manifest.exits(town) if e["to"] == "zz_out")
     assert out["minutes"] == 15 and "Testham" in out["name"] and out["id"] in manifest.referee_view(town)
     before = town.minute
+    town.set("wet", 60)  # after rain: these birds come for standing water
     assert play(f"go {out['id']}; hunt test wader")[0]
-    assert town.here == "zz_out" and town.minute >= before + 75
+    assert town.here == "zz_out" and town.minute >= before + 35
+    for _ in range(3):  # looking adds up until the bird itself is found
+        if not town.get("quarry"):
+            assert (town.get("sign") or {}).get("id") == "b1" and play("hunt test wader")[0]
     assert (town.get("quarry") or {}).get("name") == "test wader"
     assert play("go zz")[0] and town.here == "zz"
 

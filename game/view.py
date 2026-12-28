@@ -6,7 +6,7 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 import json
 
 from . import almanac as book
-from . import callings, carry, craft, harm, lives, llm, looks, manifest, rules, sim, wild
+from . import callings, carry, craft, feats, harm, lives, llm, looks, manifest, rules, sim, wild
 
 TABS = [("things", "Belongings"), ("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
 
@@ -62,7 +62,10 @@ def journal(w):
             who = w.npc(w.get("lessons", {}).get(r["id"], ""))
             out["craft"].append(dict(title=cap(r["name"]), sub=f"about {r['hours']:g} hour{'' if r['hours'] == 1 else 's'}; {', '.join(f'{n:g} {m}' for m, n in json.loads(r['materials']).items()) or 'whatever is to hand'}",
                                      body="" if r["known"] else f"You do not properly know how to make this yet: {round(100 * craft.grasp(w, r))}% of the way.", notes=[*([f"{who['name']} has agreed to show you."] if who and not r["known"] else []), *([f"You have made {made[r['output']]}."] if r["output"] in made else [])]))
-    return [dict(id=k, name=label, entries=out[k]) for k, label in TABS]
+    tabs = [dict(id=k, name=label, entries=out[k]) for k, label in TABS]
+    if w.get("feats"):  # no empty page, which would be a hint
+        tabs.insert([k for k, _ in TABS].index("craft") + 1, dict(id="feats", name="Feats", entries=feats.earned(w)))
+    return tabs
 
 
 def map_(w):

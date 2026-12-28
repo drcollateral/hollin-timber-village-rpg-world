@@ -274,6 +274,15 @@ def strike(w, who, target, it, kill, c, shot=None, paces=1, at=""):
             w.x("UPDATE items SET holder_type='place',holder_id=?,slot='',inside=0 WHERE id=?", w.here, it["id"])
             facts.append(f"The {it['name']} slips out of your hand.")
     _known(w, who, target, r["ok"])
+    if c and "player" in (who, target):
+        from . import feats
+        other, foe = w.npc(target if who == "player" else who), w.get("foe") or {}
+        came = foe.get("npc") == other["id"] and not foe.get("began")  # they came at the player, and not the other way about
+        foe = dict(foe_skill=skill(w, other["id"]), foe_armed=bool(in_hand(w, other["id"])))
+        if came and who == "player" and r["ok"] and kind == "fighting":
+            feats.saw(w, c, "defended", r, bare=not it, **foe)
+        elif came and target == "player" and not r["ok"]:
+            feats.saw(w, c, "evaded", missed_by=-r["margin"], bare=not in_hand(w, "player"), **foe)
     return facts
 
 
@@ -306,6 +315,9 @@ def tend(w, who, healer, bonus, c=None):
         n = w.npc(healer)
         r = rules.roll(w, "tend", (6 if "herbs" in n["roles"] or any(k in n["trade"].lower() for k in ("heal", "herb", "midwife", "surgeon", "leech")) else 1) + bonus, dc)
     if r["ok"]:
+        if c and healer == "player":
+            from . import feats
+            feats.saw(w, c, "tended", r, depth=x["depth"], gone_bad=bool(x["bad"]), own=who == "player", dressing=max(0, bonus))
         x["dressed"], x["care"] = True, max(x["care"], min(5, 1 + r["margin"] // 3 + max(0, bonus)))
         store(w, who, b)
         return f"The wound in {whom} {x['where']} is cleaned and bound, and the bleeding has stopped."

@@ -1,7 +1,7 @@
 """Taking what is somebody else's. Whether anybody sees it is decided there and then; the owner finds out later, or never.
 
 An entry in `missing` is a thing the player took from an owner who did not see it go. It lapses when the thing is back, or has been given to them."""
-from . import gear, manifest, rules, social, vectors
+from . import feats, gear, manifest, rules, social, vectors
 from .db import asleep
 
 HERE = 720  # minutes either side of a loss in which having been seen about counts
@@ -29,6 +29,8 @@ def took(w, it, got, sly, c):
         r = c.roll("sly", "footing", 11 + min(5, len(eyes)) + (2 if there else 0), "Taking it unseen")
         seen = [] if r["ok"] else eyes
         c.unseen = r["ok"]
+        if r["ok"]:
+            feats.saw(w, c, "unseen", r, watchers=len(eyes), owner_there=there)
         c.fact("Nobody looks round." if r["ok"] else f"{label(eyes[0])} sees you do it.")
         if not r["ok"]:
             c.addressed.append(n["id"] if there else eyes[0]["id"])

@@ -3,7 +3,7 @@ import json
 import math
 import re
 
-from . import craft, gear, harm, land, manifest, rules, sim
+from . import craft, feats, gear, harm, land, manifest, rules, sim
 from .db import in_hollin
 
 J = json.loads
@@ -183,7 +183,8 @@ def _seek(w, a, p, c):
         return
     w.set("sign", None)
     paces = max(12, min(70, 55 - 4 * got["margin"] - r.randint(0, 8)))
-    w.set("quarry", dict(id=b["id"], name=b["name"], size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, alert=0, depth=0, place=w.here, minute=w.minute))
+    w.set("quarry", dict(id=b["id"], name=b["name"], size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, first=paces, alert=0, depth=0, place=w.here, minute=w.minute))
+    feats.saw(w, c, "found", got, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, new=not b["known"], numbers=n)
     if not b["known"]:
         w.x("UPDATE beasts SET known=1 WHERE id=?", b["id"])
     c.fact(f"You have come on a {b['name']}, about {paces} paces off. It has not noticed you.")
@@ -214,6 +215,7 @@ def _creep(w, a, k, c):
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
         c.fact(f"You are about {k['paces']} paces from the {k['name']} now.")
+        feats.saw(w, c, "neared", r, size=k["size"], wary=k["wary"], fierce=k["fierce"], paces=k["paces"], first=k.get("first", k["paces"]), alert=k["alert"])
     else:
         startle(w, k, c, 2 if r["margin"] <= -5 else 1, f"The {k['name']} has its head up, and is listening.")
         return
@@ -272,6 +274,7 @@ def catch(w, a, c):
         return
     c.became["q"] = f"i{got}"
     c.fact(f"You have the {k['name']}, alive, in your {w.val('SELECT slot FROM items WHERE id=?', got)}.")
+    feats.saw(w, c, "caught", r, size=k["size"], wary=k["wary"], fierce=k["fierce"], paces=k["paces"], alert=k["alert"], tool=bool(help_), animal=k["name"])
     if k["fierce"] >= 2 and not help_ and r["margin"] < 5:
         x = harm.add_wound(w, "player", 1, "edge")
         c.fact(f"It has bitten or clawed you: {harm.DEPTH[1]} to the {x['where']}.")
@@ -338,7 +341,13 @@ def shoot(w, k, it, shot, c):
     tip = gear.of(w, shot or it).get("tip") if (shot or it) else None
     if tip:
         k["tip"] = max(k.get("tip", 0), tip)
-    if depth >= {1: 1, 2: 3, 3: 4, 4: 5}[k["size"]]:
+    dead = depth >= {1: 1, 2: 3, 3: 4, 4: 5}[k["size"]]
+    seen = dict(size=k["size"], wary=k["wary"], fierce=k["fierce"], alert=k["alert"], depth=depth, killed=dead)
+    if far:
+        feats.saw(w, c, "shot", r, paces=k["paces"], **seen)
+    elif not f or f["skill"] == "fighting":
+        feats.saw(w, c, "struck", r, charging=bool(k.get("charging")), bare=not it, **seen)
+    if dead:
         kill(w, k, depth, c, f"The {k['name']} drops where it stood.")
         return
     c.fact(f"You hit the {k['name']}: {harm.DEPTH[depth]}. It is not down.")
@@ -375,6 +384,7 @@ def _follow(w, k, c):
     if not r["ok"]:
         c.fact("The blood thins out to a drop here and there, and then to nothing.")
         return
+    feats.saw(w, c, "tracked", r, size=k["size"], depth=k["depth"], hours=hours)
     if k["depth"] + 2 * k.get("tip", 0) + (hours >= 1) >= k["size"] + 1:
         kill(w, k, k["depth"], c, f"You come on the {k['name']} lying dead.")
         return
@@ -465,6 +475,8 @@ def butcher(w, it, c, how=""):
         return
     c.pass_time(15 * b["size"] ** 2, "work")
     r = c.roll("butcher", "fieldcraft", 9 + b["size"], f"Dressing the {b['name']}", 0, False)
+    if r["ok"]:
+        feats.saw(w, c, "dressed", r, size=b["size"])
     meals = max(1, round(b["meat"] * (1 if r["ok"] else .6)))
     m = make_item(w, f"raw {b['name']}", "food", ["food", "raw"] + (["tainted"] if k["tip"] else []), "place", w.here, "", notes="raw meat")
     w.x("UPDATE items SET qty=?,holder_id=? WHERE id=?", meals, w.here, m)
@@ -523,6 +535,7 @@ def gather(w, a, c):
         c.fact("You look for a good while and come back with nothing.")
         return
     n = 1 + max(0, got["margin"]) // 4
+    feats.saw(w, c, "gathered", got, count=n, new=not x["known"])
     name = x["name"] if x["known"] else x["looks"]
     i = make_item(w, name, "food" if x["known"] and x["use"] == "food" else "remedy", ["food", "plant"] if x["known"] and x["use"] == "food" else ["plant"], "place", w.here, "", notes="" if x["known"] else "you do not know what this is")
     w.x("UPDATE items SET qty=? WHERE id=?", n, i)

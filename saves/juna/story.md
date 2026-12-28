@@ -561,3 +561,17 @@ Then the slower work, joint by joint. You free the bill and the feet, draw the l
 Tipped to the light, the right upper wing bone runs straight and even, very fine, and so do a thigh bone and one leg splint. Both long lower leg bones are good. The left upper wing bone is poor, thin and pitted, and one thick forewing bone is no better. None is flawless.
 
 While you work, Rosenda Mayta, Saturnina Poma, Ulises Paredes, Heriberto Quilca, Benat Urrutz, Ilario Penhale, Oyelle Sabban, Casilda Umbert and Nuria Castell come along.
+
+## Turn 54, 5:16 pm
+
+**I slice up the bird and preserve it in salt, sort the black feathers out of the bundles and keep the pink ones, then take my fat to Veronka and ask if she'd buy it**
+
+*(To slice the fresh flamingo thin and pack every piece in dry salt so that it keeps: fieldcraft, 5+9+4 = 18 against 8: done)*
+
+With the gale shoving at the loose door and rain ticking on the planks, you set the bundle down and get to the meat. The keen knife goes through it smoothly, and each slice comes away thin. You scoop salt from the dry heap in the house, then duck out for more from under the lip of the logs, where the rain has not reached. Grain by gritty grain it goes over every side. It comes out cleanly, better than you hoped: every piece thin, buried, none touching its neighbour.
+
+Your fingers sting a little as you pick through the feathers. The black ones are few, long and stiff, and you lay them in a small bunch of their own, apart from the pink.
+
+A lump of fat in each hand, cool and slick, you make the short wet walk along Quillamar to the Salas lamp house. Inside it is dim and warm and smells of hot fat. The rendering pot sits on its little stove, twists of wick hang from their cord, and filled lamps stand in a row behind the lip of their plank. You hold out a pale yellow lump for Veronka Salas to see.
+
+Veronka Salas: "Is it getting late? Bird fat, that is, off your own birds, I should think. It's soft stuff, Juna, it burns quick and runs, so I'd not put it in a lamp that has to last a night, but for a short one it'll do. I'd give you five copper for the two lumps, and no more than that." Veronka Salas goes on filling the lamp in front of her.

@@ -30,3 +30,7 @@ The planet's raw data (`globe/sim/out`, about 500 MB) is not kept here. `board/d
 ## Next to other branches
 
 `claude/hopeful-ride-133sw2` keeps an older copy of the text, the first draft with 64 peoples, in `book/`. `atlas/book/site/encyclopedia.md` is the newer one. The Settling in this folder is a reworked version of the Veshti from `claude/loving-clarke-wjqbnv`.
+
+## Jobs
+
+`atlas/book/professions/professions.json` lists the jobs a character could have in each of the 65 places: 14 found only there, and 141 ordinary trades with letters saying what the land must have. `make.py` (run from `atlas/`) builds it from the text files beside it. Nothing in the game reads it yet.

@@ -549,16 +549,25 @@ def cook(w, it, c):
             rec = w.get("body", {}).get(str(it["id"])) or {}
             size = bodies.own(w, it, rec)
             used, n = 1, bodies.meals(bird["meat"], size)
+        start = c.minutes
         c.pass_time(60 if bird else 40)
+        r = c.roll("cook", "cooking", 9 + bool(bird), f"Cooking the {it['name'].removeprefix('raw ')}", 0, False)
+        t = craft.tier(w.me["skills"]["cooking"], sum(r["dice"]), r["margin"], False)
+        c.rolls[-1] += f": {craft.TIERS[t]}"
+        craft.bench_hours(w, (c.minutes - start) / 60, 9 + bool(bird), c, r, "cooking")
+        lost = int(t == 0 and n > 1)  # burnt past eating
+        n -= lost
+        feats.saw(w, c, "cooked", r, tier=t, meals=n, whole=bool(bird))
         tags = [t for t in J(it["tags"]) if t != "raw"] + ["hot"]
         m = make_item(w, f"cooked {bird['name']}" if bird else it["name"].replace("raw ", "cooked "), "food", tags, "place", w.here, "", notes="cooked meat")
         w.x("UPDATE items SET qty=? WHERE id=?", n, m)
+        bodies.grade(w, m, t)
         w.x("UPDATE items SET qty=qty-? WHERE id=?", used, it["id"])
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", m), n)
         rest, key = [], f"{it['id']}:{it['qty']:g}"
         if bird and bird["id"]:
             rest = bodies.skeleton(w, bird, size, rec.get("born", key), rec.get("bones"), cooked=True, its=rec) + bodies.ends(w, bird, size, list(rec.get("off", [])), rec.get("born", key), rec=rec)
-        c.fact(f"You cook {n:g} meal{'s' if n > 1 else ''} of it." + (f" Put by from it: {', '.join(rest)}." if rest else ""))
+        c.fact(f"You cook {n:g} meal{'s' if n > 1 else ''} of it. It is {craft.TIERS[t]} cooking." + (" Some of it is burnt past eating." if lost else "") + (f" Put by from it: {', '.join(rest)}." if rest else ""))
 
 
 # ------------------------------------------------------------ plants

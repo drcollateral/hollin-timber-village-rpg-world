@@ -35,10 +35,12 @@ SHOTS = dict(bow="arrow", blowpipe="dart")               # what each one throws
 RANGE = dict(bow=50, blowpipe=18, sling=30)
 METAL = {"sword": 2, "knife": 2, "axe": 2, "spear": 1, "arrow": 1}   # what an all-wood one lacks in bite
 BATCH = {"dart": 12, "arrow": 12}
-FAMILY = dict(tube={"blowpipe"}, long={"spear", "staff", "bow", "axe", "arrow"}, heavy={"club", "staff"}, all=set(FORMS))
+FAMILY = dict(tube={"blowpipe"}, long={"spear", "staff", "bow", "axe", "arrow"}, heavy={"club", "staff"}, point={"dart", "arrow", "knife", "spear"}, all=set(FORMS))
 WOODS = dict(pear=[("tube", dict(hit=1, force=1))], ash=[("long", dict(tough=1, guard=1))], yew=[("long", dict(force=1, range=1))], oak=[("heavy", dict(force=1, tough=1))],
              elder=[("tube", dict(range=1)), ("all", dict(tough=-1))], hazel=[("long", dict(guard=1, force=-1))], larch=[("all", dict(hit=-1))], alder=[("all", dict(tough=-1))],
              birch=[("tube", dict(hit=-1))], sycamore=[("tube", dict(force=1))], driftwood=[("all", dict(hit=-1, tough=-1, range=-1, force=-1, quiet=-1))])
+BONES = dict(bone=[("point", dict(force=1)), ("tube", dict(hit=1)), ("all", dict(tough=-1))], antler=[("heavy", dict(force=1)), ("point", dict(tough=1))], horn=[("long", dict(force=1, tough=1)), ("point", dict(force=-1))],
+             shell=[("point", dict(force=1)), ("all", dict(tough=-2))])  # hard and light, and it snaps; antler is the tough one, and horn gives and springs back
 SAY = dict(hit=("pulls badly to one side", "is a little off true", "runs true", "goes exactly where you mean it to"), guard=("is slow and awkward", "is a little clumsy", "is quick to hand", "moves as if it weighed nothing"),
            force=("has almost no bite", "bites less than it should", "bites well", "bites deeper than you would believe"), keeps=("goes dull almost at once", "dulls quickly", "holds its edge", "hardly seems to dull"),
            tough=("feels ready to give", "has a weakness somewhere", "is sturdy", "feels unbreakable"), grip=("slips in the hand", "is not easy to hold on to", "sits well in the hand", "might have been made for your hand"),
@@ -103,7 +105,7 @@ def _make(w, it_id, form, t, material, metal, metal_made, shaft, parts):
     for k in FORMS[form]["names"]:
         made = next((parts[p] for p in PART.get(k, ()) if p in parts), next(iter(parts.values()), t))
         v = TIER_LEVEL[t if t == PERFECT else min(made, PERFECT - 1)] + (0 if t == PERFECT else r.choice((-1, 0, 0, 0, 1)) + r.uniform(-.3, .3))
-        for family, change in WOODS.get(material, []):
+        for family, change in (WOODS.get(material) or BONES.get(material, [])):
             if form in FAMILY[family]:
                 v += change.get(k, 0)
         a[k] = v
@@ -148,7 +150,7 @@ def tell(w, it, expert=False):
     g = of(w, it)
     if not g["form"] or not g["a"]:
         return ""
-    seen = 9 if expert else g.get("uses", 0) + w.me["skills"].get("woodwork", 0) // 3
+    seen = 9 if expert else g.get("uses", 0) + max(w.me["skills"].get(s, 0) for s in ("woodwork", "bonework", "metalwork")) // 3
     order = sorted(g["a"], key=lambda k: (-abs(g["a"][k]), k))
     shown = [k for i, k in enumerate(order) if g["a"][k] and i <= seen]
     if not shown:

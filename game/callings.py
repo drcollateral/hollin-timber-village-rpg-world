@@ -21,6 +21,12 @@ TRADES = {
 }
 # Any other trade is worked out from its words, the first line that fits: as one of the six, or with skills and a kit of its own.
 WORDS = [
+    (r"cobbl|shoe|saddl|glove|tann|furrier|leather|parchment", ({"leatherwork": 3, "notice": 1, "labour": 2}, [NEEDLE])),
+    (r"tailor|weav|seam|spinn|dyer|lace|quilt|basket|rope|embroid|felt|sail.?mak", ({"needlework": 3, "notice": 2, "labour": 1}, [NEEDLE])),
+    (r"\bbone(?!.?sett)|\bhorn.?(work|carv|er)|\bantler|ivory|scrimshaw|comb.?mak", ({"bonework": 3, "notice": 2, "labour": 1}, [])),
+    (r"smith|smelt|founder|cutler|farrier|foundry", ({"metalwork": 3, "labour": 2, "notice": 1}, [])),
+    (r"mason|stone.?(carv|cut|work)|brick.?(mak|lay)|potter|tiler|kiln|glass|plaster", ({"clay and stone": 3, "labour": 2, "notice": 1}, [])),
+    (r"\bcook|bak(er|ing)|brew|distill|cheese|butcher|confection", ({"cooking": 3, "labour": 2, "notice": 1}, [])),
     (r"carpent|joiner|wright|turner|cooper|carver|bowyer|fletcher|woodwork|coffin", "woodworker"),
     (r"herb|heal|midwife|leech|surgeon|forag|apothecar|physician|nurse|mushroom", "herb gatherer"),
     (r"hunt|trapp|fowler|gamekeep|archer|falcon|rat.?catch", "hunter"),
@@ -28,10 +34,9 @@ WORDS = [
     (r"fish|eel|ferry|boat|sail|oyster|clam|net.?maker|diver|pilot", (dict(footing=2, labour=2, fieldcraft=1, notice=1), [ROPE])),
     (r"drover|carter|shepherd|herd|cattle|muleteer|wagon|teamster|groom|ostler", "drover"),
     (r"guard|watchman|soldier|constable|bailiff|warden|gate.?keep", (dict(fighting=3, notice=2, footing=1), [("ash staff", "tool", [], "ash")])),
-    (r"tailor|weav|seam|spinn|dyer|cobbl|shoe|saddl|glove|tann|furrier|lace|quilt", (dict(notice=3, labour=2, healing=1), [NEEDLE])),
     (r"pedlar|peddl|merchant|trader|chandler|shop|grocer|monger|hawker|tinker|broker|factor", "pedlar"),
     (r"clerk|scribe|teach|school|priest|reeve|steward|notary|reckon|toll|innkeep|publican|tavern|alewife|map", (dict(notice=4, footing=1, healing=1), [])),
-    (r"smith|mason|quarr|min(er|ing)|dig(ger|ging)|salt|porter|haul|thatch|brick|potter|mill|bak|brew|farm|plough|garden|labour|smelt|kiln|rope", (dict(labour=4, footing=1, notice=1), [])),
+    (r"quarr|min(er|ing)|dig(ger|ging)|salt|porter|haul|thatch|brick|mill|farm|plough|garden|labour", (dict(labour=4, footing=1, notice=1), [])),
 ]
 PLAIN = (dict(labour=2, notice=2, footing=1, fieldcraft=1), [])
 COMMON_PLANT, COMMON_BEAST = 12, 14  # how hard to find a thing may be and still be known to all who live by it

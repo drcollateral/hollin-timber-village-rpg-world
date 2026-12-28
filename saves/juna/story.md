@@ -272,7 +272,7 @@ The dung cake has burned down to a low red glow, and it is dark outside. You til
 
 ## Turn 27, 8:23 pm
 
-**I lay down the canvas bag, I add another cake make sure my clothes are hanging best I can, then I sleep, trying to wake up at 5:30 pm ish**
+**I lay down the canvas bag, I add another cake make sure my clothes are hanging best I can, then I sleep, trying to wake up at 5:30 ish**
 
 You wake rested on the sleeping mat as the first grey light comes into the room. It is still raining, and a breeze now pushes it against the plank wall in soft bursts and stirs the loose door on its side.
 

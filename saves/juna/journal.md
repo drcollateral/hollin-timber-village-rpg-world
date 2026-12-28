@@ -3,11 +3,12 @@
 
 ## Belongings
 
-- **At the belt**: 1 of 3. belt knife: poor quality, sound, dull edge.
+- **In hand**: mirror board: poor quality, sound.
+- **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: nearly empty. tinderbox: plain quality, sound.
-- **The load**: easily carried. Purse: 3 silver 6 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:30 am; mirror board, last seen 12th of Nutting, 5:30 am; bundle of pink feathers (x2), last seen 12th of Nutting, 5:30 am; salted raw flamingo (x2), last seen 12th of Nutting, 5:30 am; set of flamingo bones, last seen 12th of Nutting, 5:30 am; flamingo bill, last seen 12th of Nutting, 5:30 am; lump of flamingo fat, last seen 12th of Nutting, 5:30 am; pair of flamingo feet, last seen 12th of Nutting, 5:30 am.
+- **The load**: easily carried. Purse: 3 silver 2 copper.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:30 am; bundle of pink feathers (x2), last seen 12th of Nutting, 5:30 am; salted raw flamingo (x2), last seen 12th of Nutting, 5:30 am; set of flamingo bones, last seen 12th of Nutting, 5:30 am; flamingo bill, last seen 12th of Nutting, 5:30 am; lump of flamingo fat, last seen 12th of Nutting, 5:30 am; pair of flamingo feet, last seen 12th of Nutting, 5:30 am.
 
 ## People
 
@@ -21,7 +22,7 @@
 - **Leocadia Arrieta**: 56, caravan leader, who takes the log carts to the forest, settles the price with the forest people and decides whose raft gets each log. A small upright woman with a white plait, a tally stick pushed through her belt and salt cracks across her knuckles.
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
 - **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
-- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap.
+- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.
 - **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
 - **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
 - **Saturnina Poma**: 31, trader with the carts, and sewer of wool coats and hide boots. A thin woman in a coat too big for her sits on a sack with a curved needle stuck through her collar.
@@ -51,11 +52,11 @@
 - **Stacking dung cakes**: Fermin offered Juna six copper and another cake hot off the slab for an hour stacking his dung cakes dry under the cover.; Fermin paid Juna 6 copper and gave him a cake for stacking his dung cakes.
 - **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.; Fermin Achard paid 30 copper for a plucked and gutted flamingo with its skin whole.
 - **Dung cakes**: Juna paid twelve copper, the full price, for one basket of Sabela Ormaechea's dung cakes, leaving the coins on the boards in the fuel house.
-- **Sharpening a knife**: Wenceslao Ticona said he would take the knife's edge back properly for 4 copper.
+- **Sharpening a knife**: Wenceslao Ticona said he would take the knife's edge back properly for 4 copper.; Juna paid Wenceslao Ticona 4 copper, and the belt knife came back with a proper edge.
 
 ## Timber
 
-- **Mirror board**: After rain, when a thin film lies over the flat and the birds cannot tell sky from floor, you lie face down on the board's wetted top and draw yourself slowly by your fingertips until close enough to take one bird by the leg, though standing up frights every bird for miles and on dry salt the board only drags.; Its wet top is slippery under your boots, the square nose catches on ridges, the long tail knocks, and the flat underside sticks where the film is thinnest.
+- **Mirror board**: After rain, when a thin film lies over the flat and the birds cannot tell sky from floor, you lie face down on the board's wetted top and draw yourself slowly by your fingertips until close enough to take one bird by the leg, though standing up frights every bird for miles and on dry salt the board only drags.; Its wet top is slippery under your boots, the square nose catches on ridges, the long tail knocks, and the flat underside sticks where the film is thinnest.; Wenceslao Ticona said the top is splintered where a knife has been dragged across it, the underneath is smooth, the front edge has gone soft and furred with salt, and the nose is square.
 - **Riding the board**: Your feet found their places, one just ahead of the middle and one well back but short of the tail, and the plank carried you upright, in time until it stopped of its own accord.
 - **Your footing**: Your back foot lands late when you are tired, you bend at the waist more than the knees, your head goes out past your toes, and when you outrun the board it shoots out behind you.
 - **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.

@@ -515,3 +515,15 @@ You give it a quarter of an hour beside Fermin Achard's slab, turning your hands
 The Ticona smithy stands open on one side, and the cold comes straight in. The hearth on its salt blocks is not yet lit. Pick heads and saw blades lie along the bench, dull in the grey daylight, beside the long tongs and the charcoal sack. Wenceslao Ticona is up and about, his hands empty.
 
 Wenceslao Ticona: "What you need is that edge taken back properly, Juna, not scraped at, and I'll do it for 4 copper. I've no old pick to lend you: what's on that bench is other people's, waiting on me. And what board? You've nothing in your hands, so bring it in and I'll turn it over and look."
+
+## Turn 50, 6:13 am
+
+**I pay Wenceslao the 4 copper to sharpen my knife, then I fetch my mirror board from home and bring it back for him to look at the underside**
+
+You count 4 copper over to Wenceslao Ticona, which leaves you 3 silver 2 copper. He takes your belt knife and works it on his stone with water, the blade going round and back with a wet, gritty hiss, while the wind comes in cold at the open side. Then he tries it on a shaving and gives it back to you with a proper edge.
+
+You go home along the row for your mirror board and carry it back to the smithy, the long flat board in your right hand. You bring it up to Wenceslao's bench and show it to him.
+
+Wenceslao Ticona: Wenceslao Ticona tilts the board to the light and runs his thumb along the front edge.
+
+"So there's your board, Juna. Top's splintered where a knife's been dragged across it, underneath is smooth, front edge has gone soft and furred with salt, and the nose is square. That's as much as a smith can tell you; wood's not my trade, it's Quiteria Dorn who carves."

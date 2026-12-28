@@ -74,7 +74,7 @@ class World:
             from . import carry, coins, parts, shop
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or bags or not self.get("makers") or shop.old(self) or parts.old(self):
+            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self):
                 self.begin()
                 try:
                     if money:
@@ -95,10 +95,12 @@ class World:
 
     def makers(self):
         """Settle once how good each maker in the world is, and what they still have by them that is worth keeping."""
-        from . import build, craft
+        from . import build, callings, craft
         if not self.get("makers"):
             self.set("makers", build.load_seed()["makers"])
             craft.years_past(self)
+        if self.get("neighbours") is None:
+            callings.known_at_home(self)
 
     def upgrade(self):
         """Bring a world up to the present rules without changing anything that has happened in it."""

@@ -419,3 +419,29 @@ The belt knife is dull, and you have to work it patiently to open the bird witho
 While you start on the second, the sky goes grey toward dusk and the air turns cool. Lamps come on along the rows. The town of two hundred houses is coming home, and many people pass you, their weight creaking the rafts. Saturnina Poma walks down a row in freshly soled boots too long for her, stamping to try the seams. Jacinto Belaunde is trying to sell something off the carts, and picks knock under the logs.
 
 At 7:06 pm, in the half light, two clean pale birds lie side by side on the logs, plucked and gutted, their skins whole. Your hands are tired.
+
+## Turn 39, 7:06 pm
+
+**I need to finish the bird, I need the bones, all of them, the bill, and I want to carve out the fat**
+
+*(To take one plucked flamingo apart: the fat carved out, the meat off, all the bones and the bill freed whole: fieldcraft, 4+7+1 = 12 against 11: done)*
+
+You sit on the bare logs just outside your house and take one plucked bird across your knees. The other stays whole in the bag. Dusk goes to dark while you work, and by 8:06 pm you are seeing by a neighbour's lamp along the row. You carve out the fat first, pale yellow, piece by piece, and press it all into one lump that would fit in your fist. Your fingers turn slippery with it, then cold.
+
+The belt knife is dull, so you go slowly, cutting the meat away into a pile and feeling for each joint before you part it. Everything comes off. The long thin leg bones come free unbroken, and the wing bones after them, hollow and very light in your hand. Last is the bill, heavy and crooked with its black tip, and you have it whole. You are tired.
+
+Along the row people are going in for the night, and the town of two hundred houses grows quiet. Looking closely by the lamplight, you see that several rafts have the salt crust broken away along one side, while on the other three it is still left hard against the logs.
+
+## Turn 40, 8:06 pm
+
+**I put the rest of the stuff into my house before I head over. I bring the whole bird to Fermin and request the bill and bones and fat if it won't cut into my 30c**
+
+You go in at your own door, leaving it open for the little lamplight from the row, and find your way by feel. The mirror board goes down along the long clear stretch of floor, with a flat knock of wood. After it you set down the heap of raw meat, wet and cool; the bones, which click lightly against one another; the heavy crooked bill; the lump of fat, slick under your fingers; and the two bundles of pink feathers, which weigh next to nothing. The one whole bird stays in the canvas bag. Your hands are cold and you are tired. At 8:13 pm you stand at the door again, the bag on your back, about to go across to the bakehouse.
+
+## Turn 41, 8:13 pm
+
+**I bring the whole bird to Fermin and request the bill and bones and fat if it won't cut into my 30c**
+
+You cross the dark rafts from your house, the logs creaking and dipping a little under your boots, and step into the low warmth of the Achard bakehouse, where the air smells of quinoa. Fermin Achard is mixing meal and water for the morning. You take the bird out of the canvas bag and hold it out under the lamp, plucked and gutted and clean, the skin whole all over. You offer it for thirty copper and ask for the bill, the bones and the fat back, if that will not cut into your thirty, and for the feet as well.
+
+Fermin Achard: "That's a lovely clean bird, Juna, and there's your thirty, not a copper less. You may have the bill and the feet now, and the bones when I've eaten it, if you'll come by tomorrow evening. The fat cooks with the bird, so that stays on, but whatever's left in the pan afterwards you're welcome to along with the bones."

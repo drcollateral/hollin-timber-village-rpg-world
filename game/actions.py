@@ -1060,7 +1060,7 @@ def do_butcher(w, a, c):
     if it and it["kind"] == "animal":
         wild.dispatch(w, it, c)
         it = item(w, f"i{it['id']}")
-    wild.butcher(w, it, c)
+    wild.butcher(w, it, c, a.detail)
 
 
 def do_cook(w, a, c):

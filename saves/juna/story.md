@@ -527,3 +527,13 @@ You go home along the row for your mirror board and carry it back to the smithy,
 Wenceslao Ticona: Wenceslao Ticona tilts the board to the light and runs his thumb along the front edge.
 
 "So there's your board, Juna. Top's splintered where a knife's been dragged across it, underneath is smooth, front edge has gone soft and furred with salt, and the nose is square. That's as much as a smith can tell you; wood's not my trade, it's Quiteria Dorn who carves."
+
+## Turn 51, 1:00 pm
+
+**I go on a hunt for 6 hours**
+
+From the smithy you carried the board out, and by 6:58 am you were on the open salt under cloud, a fresh wind blowing and water lying only in the low places. After an hour of walking you came on flamingo prints a few hours old, leading east toward whatever wet was left. At 8:58 am you saw the bird, some 50 paces away and unaware of you. Face down on the board, you crept in to 20 paces, then 12, then 4, then 3. It took forty minutes and went almost without a fault. At 9:39 am you grabbed, and it was out of reach before your fingers could close. It rose and was gone.
+
+An hour of following prints gave you nothing. At 11:39 am there was another, about 55 paces off. Through a slow hour you closed to 33, 19, 11 and 6. At 12:29 pm it lifted its head to listen. You lay still, then went on to 3 paces. At 12:40 pm your hands went out, and that one got away too.
+
+Now, at 1:00 pm, the gale that has blown all morning still drags at your coat. The cloud is mostly broken and the puddles have dwindled to almost nothing. Only old tracks remain. You have taken no birds. A bit tired and only a little hungry, you lift the board from the salt.

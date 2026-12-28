@@ -258,6 +258,7 @@ def do_go(w, a, c):
             c.fact(f"You have stopped at {b_['name']}.")
             break
     here = w.place(w.here)
+    wild.outskirts(w)
     c.arrived = True
     c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {c.seen.minutes} minutes.")
     c.line(f"{w.me['name']} comes in." if here["indoor"] else f"{w.me['name']} comes along.")

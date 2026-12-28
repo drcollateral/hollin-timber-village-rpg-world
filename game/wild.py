@@ -1,7 +1,9 @@
 """Hunting, trapping what can be eaten, and plants with a use. The beasts and plants are rows in the world, so that more can be added to it."""
 import json
+import math
 
 from . import gear, harm, manifest, rules, sim
+from .db import in_hollin
 
 J = json.loads
 # id, name, size (1 hare, 2 fox, 3 deer, 4 boar), place tags, wary (difficulty of finding and nearing it), fierce (0 runs, 3 comes at you), weight in meals, skin, hours, known
@@ -26,6 +28,37 @@ def quarry(w):
     return k if k and k["place"] == w.here and w.minute - k["minute"] <= 60 else None
 
 
+LANDS = dict(forest="the woods round", bog="the wet ground round", rock="the rocky ground round", high="the high ground round", water="the waterside by", low="the low ground round", open="the open ground round")
+
+
+def outskirts(w):
+    """The open country beside the village or town the player stands in. Where the world has none within half an hour it is put there, once, with the land's own tags.
+    Hollin has its own woods, and a hamlet is so small that its fields are the place itself."""
+    p = w.place(w.here)
+    if p["indoor"] or p["kind"] not in ("village", "town") or in_hollin(p):
+        return
+    ways, far, todo = {}, {p["id"]: 0}, [p["id"]]
+    for l in w.all("SELECT a,b,minutes FROM links WHERE minutes<=30 AND hidden_dc=0"):
+        ways.setdefault(l["a"], []).append((l["b"], l["minutes"])); ways.setdefault(l["b"], []).append((l["a"], l["minutes"]))
+    while todo:
+        x = todo.pop()
+        for y, m in ways.get(x, []):
+            if far[x] + m <= 30 and far[x] + m < far.get(y, 99):
+                q = w.place(y)
+                if not q["indoor"] and q["kind"] not in ("hamlet", "village", "town", "road"):
+                    return
+                far[y] = far[x] + m
+                todo.append(y)
+    tags = [t for t in LANDS if t in p["tags"]] or ["open"]
+    if not set(tags) - {"water", "low"}:
+        tags.append("open")
+    name, turn = f"{LANDS[tags[0]]} {p['name']}", rules.rng(w, "outskirts", p["id"]).random() * 2 * math.pi
+    said = "Trees begin" if "forest" in tags else "The ground lies open"
+    w.x("INSERT OR IGNORE INTO places(id,name,kind,x,y,vx,vy,known,visited,indoor,tags,description,details) VALUES(?,?,?,?,?,NULL,NULL,0,0,0,?,?,'[]')", f"{p['id']}_out", name, "woods" if "forest" in tags else "country",
+        round(p["x"] + .7 * math.cos(turn), 2), round(p["y"] + .7 * math.sin(turn), 2), json.dumps(tags), f"{said} beyond the last houses of {p['name']}, and the way back is in plain sight.")
+    w.x("INSERT INTO links(a,b,minutes,kind,known,hidden_dc,label_ab,label_ba) VALUES(?,?,15,'path',1,0,?,?)", p["id"], f"{p['id']}_out", name, p["name"])
+
+
 def _wild(w):
     p = w.place(w.here)
     return None if p["indoor"] or p["kind"] in ("village", "town") else p
@@ -45,7 +78,8 @@ def hunt(w, a, c):
     """Find something, or creep nearer to what has been found, or follow what was wounded."""
     p, k = _wild(w), quarry(w)
     if not p:
-        c.fact("There is nothing to hunt here.")
+        here = w.place(w.here)
+        c.fact("There is nothing to hunt here." + ("" if here["indoor"] or here["kind"] not in ("village", "town") else " Game is out beyond the houses."))
     elif k:
         _creep(w, k, c)
     elif (w.get("trail") or {}).get("place") == w.here:

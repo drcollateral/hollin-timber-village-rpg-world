@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, carry, config, lives, looks, owners, prompts, rules, shop, sim, social, table, vectors, view
+from . import actions, carry, config, lives, looks, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -71,6 +71,7 @@ class Director:
         w.set("turn", w.turn + 1)
         w.set("long_gap", 0)
         shop.fetch(w)
+        wild.outskirts(w)
         looks.reckon(w)
         try:
             ruling = await self.llm.ask(Ruling, config.REFEREE_MODEL, *prompts.referee_messages(w, text), effort=config.REFEREE_EFFORT)

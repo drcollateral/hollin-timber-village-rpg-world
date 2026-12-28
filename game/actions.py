@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, carry, craft, gear, harm, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, carry, craft, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -713,9 +713,17 @@ def reach_tags(w):
 def do_work(w, a, c):
     minutes = a.minutes or 180
     minutes = max(30, min(minutes, 600))
-    if a.target == "shop" or (not a.target and not a.detail):
+    hired = jobs.meant(w, a)
+    if hired:
+        jobs.do(w, a, hired, c)
+        return
+    if re.fullmatch(r"h\d+", a.target) or not a.target and not a.detail and w.here != "shop":
+        open_ = [x for x in jobs.view(w) if x.startswith("h")]
+        c.fact("Nobody has offered you work to do here." + (f" There is this: {'; '.join(x.split(' = ', 1)[1] for x in open_)}." if open_ else ""))
+        return
+    if a.target == "shop" or not a.target and not a.detail:
         if w.here != "shop":
-            c.fact("Shop work is done in the woodshop.")
+            c.fact("The woodshop's work is done in the woodshop.")
             return
         if not w.get("shop_hand", True):
             c.fact("You are not one of the shop's hands. That is for Odrun Pask to say." if w.npc("odrun")["known_name"] else "You are not one of the shop's hands.")
@@ -1135,6 +1143,8 @@ def deed(w, npc, r, c=None):
         return people.take_order(w, npc, r.deed_ref, r.deed_copper)
     if r.deed == "take_best_order" and to_player:
         return people.take_order(w, npc, r.deed_ref, r.deed_copper, True)
+    if r.deed == "offer_work" and r.job and to_player:
+        return jobs.offer(w, npc, r.job, allowed)
     if r.deed == "take_on" and npc["id"] == "odrun" and to_player and not w.get("shop_hand", True):
         w.set("shop_hand", True)
         return f"{name} will have you in the shop.", f"You have taken {me['name']} on as a hand in the shop, at the usual 40 copper a day."

@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, callings, carry, config, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
+from . import actions, callings, carry, config, jobs, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -91,6 +91,8 @@ class Director:
             actions.perform(w, act, c)
             if c.seen.cut or c.stuck:  # what they meant to do there cannot be done here
                 break
+        if not c.seen.cut:
+            jobs.settle(w, c)
         for r in c.rolls:
             record(w, r, "", "roll", 1, witnesses=[])
             await emit("roll", text=r)

@@ -269,3 +269,119 @@ You try a curve. Halfway round, the edge finds the grain and runs off along it, 
 You work on for an hour while the rain drums on the roof. Where you push hardest the knife goes suddenly deep and leaves ragged gouges, some crossing others. What you meant cannot be found among them.
 
 The dung cake has burned down to a low red glow, and it is dark outside. You tilt the board to what light there is. It is still one piece, and the underside is just as it was, but the top is scored and splintered from your practice. It is poor work now. Your hands are stiff, you are tired, and your wet things are still drying.
+
+## Turn 27, 8:23 pm
+
+**I lay down the canvas bag, I add another cake make sure my clothes are hanging best I can, then I sleep, trying to wake up at 5:30 pm ish**
+
+You wake rested on the sleeping mat as the first grey light comes into the room. It is still raining, and a breeze now pushes it against the plank wall in soft bursts and stirs the loose door on its side.
+
+The stove has burned out. Where the two cakes glowed there is only pale ash, light as flour, and no warmth comes off it.
+
+On the pegs, your thinner things have dried and hang stiffly in the shapes they were left in. The wool coat is dry too, all but the thick seams, which are cool and a little damp between finger and thumb. The boots by the stove have gone hard at the creases, and inside they are still slightly damp.
+
+Through the walls come the small early noises of a town getting up: a door knocking shut, the scrape of a pot, someone coughing a few rafts off, the hollow tread of feet on wet boards.
+
+## Turn 28, 5:31 am
+
+**I eat and savor my bread then get ready for a hunt**
+
+You take the heel of bread slowly. The crust is hard and has to be worked between your back teeth before it gives, and the middle, tight and chewy, turns faintly sweet the longer you hold it in your mouth. Rain taps at the plank wall while you chew. You make the last piece last, and then it is gone.
+
+You pull on your things. The wool coat settles its weight across your shoulders, rough at the neck, with one cool line where a thick seam has not quite dried. The boots are stubborn. Their hard creases fight your heels, then give with a creak, and inside there is a slight damp around your toes. You swing the canvas bag up over your shoulder, and the tinderbox knocks once against your side and lies still. The belt knife is at your belt.
+
+The loose door stirs in the breeze and lets in the smell of wet wood.
+
+## Turn 29, 5:41 am
+
+**I lick my finger and hold it up, trying to find the wind direction**
+
+You lean out at the open door, lick a finger and hold it up into the rain. One side of it turns cold at once, the side toward the east, and stays cold. The breeze is steady. It comes out of the east, where the rain clouds have stood, and carries the rain away toward the west.
+
+From here at the edge of town the flat lies under a grey light, a wide sheet of shallow water. The wind roughens it all over, so the sky shows in it only in broken, shifting pieces. Behind you the rows of rafts sit low and wet in the rain.
+
+## Turn 30, 5:42 am
+
+**I head east, I walk and walk until I see my first mingo, I plan to hunt traditionally for now**
+
+*(Reading the ground: woodcraft, 3+1+5 = 9 against 14: not done)*
+
+You walk east into the breeze, and go on walking. The water lies over the flat in one broad shallow sheet, and each step pushes through it with a slosh and finds the hard cracked salt underneath. There is no tree or stone to walk toward and leave behind, only the grey line ahead, which comes no nearer. The rain thins to a fine drizzle. The light fills out into full day. When you look back, the town has sunk to a low dark smudge.
+
+Then, ahead, there is a flamingo.
+
+It is about seventy paces off, standing on one thin red-pink leg, with the other folded up under it. Its body is a pale rose, almost white in this grey light, with a deeper red along the folded wing and a little black showing at the tail end. The long neck bends all the way down, so that the head hangs upside down with the heavy, crooked, black-tipped bill just under the surface. The leg does not shift and the body does not sway. Only the head moves, a little, side to side, sifting, while the wind wrinkles the water and breaks its pink reflection into pieces. It has not noticed you.
+
+## Turn 31, 7:31 am
+
+**I very slowly creep up on it on my stomach on the raft, I perfectly hover on top of the water, I'm completely silent, I use my fingers to dash left and right as to avoid the mingos gaze**
+
+*(Creeping nearer to the flamingo: woodcraft, 3+8+5 = 16 against 13: done)*
+
+You lie face down on the mirror board and draw yourself along by your fingertips. The water is only a finger joint deep, so the thin plank does not truly float. It slides, touches, scrapes softly on the salt, and slides again. Your fingers ache with cold as they find the cracks and pull. Drizzle comes steadily out of the east into your face. Splinters from last night's carving stand up along the scored top and snag at your coat.
+
+The long neck is down and the bill is sifting. When the head swings your way you stop. It comes up, streaming, and the bird stands tall on one leg, showing you the side of its face and the black end of the bill. Water drips from it in separate drops. You slide a little to the left. The neck folds down again.
+
+At the next stop it only pauses with the bill under, then sweeps on. At another it lifts the folded leg, sets it in the water without a splash and draws up the other. The rings spread toward you, small and quickly broken by the wind.
+
+Ten minutes of this, and seventy paces have become about forty-two. The head is down, swinging gently. It has not noticed you.
+
+## Turn 32, 7:41 am
+
+**I continue, this is the final push, if I reach it I will grab its leg then its neck, and I will pay my respects as I snap its neck humanely**
+
+*(Creeping nearer to the flamingo: woodcraft, 6+8+5 = 19 against 13: done)*
+
+*(Creeping nearer to the flamingo: woodcraft, 10+8+5 = 23 against 13: done)*
+
+*(Creeping nearer to the flamingo: woodcraft, 3+5+5 = 13 against 13: done)*
+
+*(Creeping nearer to the flamingo: woodcraft, 1+6+5 = 12 against 13: not done)*
+
+The creeping goes on for forty minutes. You pull with your fingertips, stop when the head swings round, pull again. The splintery board scrapes softly over the salt in its finger joint of cold water, and the drizzle and breeze come into your face. Forty-two paces become sixteen. Sixteen become six, and each pull now is very small. Six become three.
+
+The head comes up. From flat on the water the bird is tall, the one thin leg rising in front of you to the pale body overhead, the long neck standing above that against the grey sky. You can see the small yellow eye in the side of its face, and the heavy crooked bill with its black tip. A drop swells at the end of the bill, hangs, and falls. The ring it makes spreads on the water. The other leg stays folded. The standing one is there, red-pink and knobbed at the joint, one lunge from your hand. The flamingo is listening. You lie dead still, your cold hand out over the water, and the next drop gathers on the bill.
+
+## Turn 33, 8:21 am
+
+**I grab its leg then its neck, and I will pay my respects as I snap its neck humanely**
+
+*(To catch the flamingo by the leg, then the neck, and kill it quickly: woodcraft, 2+2+2 = 6 against 11: not done)*
+
+You drive off from the board and throw your hand at the standing leg. The thin plank shoots back over the wet salt, and a splinter snags your sleeve and drags at your arm. Your cold fingers reach the shin, slide down the wet skin and close on water. You come down on your front with a flat slap, and the cold soaks through at once.
+
+The flamingo bursts upward, unhurt, its wings opening black and deep red. It runs across the shallows, beating hard, its feet smacking up a line of splashes, and then the splashes stop. It rises east into the breeze with its neck stretched out ahead and its legs trailing behind. You are on your knees beside the board, water running from your hands and face, while the bird shrinks, small and pink against the grey cloud, until you can no longer see it.
+
+## Turn 34, 8:23 am
+
+**I continue this time in a diff direction than that flamingo flew**
+
+*(Reading the ground: woodcraft, 8+10+5 = 23 against 14: done)*
+
+You get up soaked, gather the board and turn south, leaving the east to the bird that got away. The breeze finds your left cheek now and stays there. For an hour there is only the splash of your own steps, the salt crunching under the water, and drizzle beading cold on your face and hands. Ahead and to either side, grey sky meets grey shallows with nothing between.
+
+Then part of that grey has an edge. A pale, rounded shape, the very colour of the drizzle, which you had taken for nothing at all, is suddenly a flamingo, about seventeen paces off. It is asleep on one leg, its long neck laid back and its bill tucked deep among the feathers. You sink at once, flat on the board, and the cold water laps at its edges. The soft mound of the bird stays just as it was. It has not noticed you.
+
+## Turn 35, 3:29 pm
+
+**Simulate the next 6 hours of hunting**
+
+At 9:23 am the sleeper is seventeen paces away. You inch in until six remain, then three. At 9:45 am your hand shuts round the leg, and then the neck. You hold still for a moment and give the bird its due. Then you break the neck, cleanly and fast. That is one.
+
+An hour of walking through the drizzle turns up nothing but tracks, a few hours old, their edges going soft and vanishing into the wet salt.
+
+At 11:45 am another shows, fifty paces out. You spend fifty minutes worming toward it and get right up to three paces. At 12:37 pm your fingers touch the leg and slide off it. The flamingo takes to the air, unhurt. It was that close: a hair. Somewhere in all this the drizzle has given up. The cloud is breaking, pieces of blue lie in the shallows, and the breeze is beginning to dry your coat.
+
+At 1:37 pm you find one wide awake, fifty-eight paces off, and it lets you come. At 2:09 pm you take it by the leg and kill it as you did the first, with the same respect. That is two. You carry the pair slung by their legs, and set them down behind the board whenever you need to creep.
+
+Another hour gives only tracks, on ground where the game is warier now. You are a little hungry, and tired, though not badly. Then, at 3:29 pm, there is a flamingo thirty-five paces ahead, feeding, its head down. It has not marked you. You lay the two birds behind you and sink onto your front on the plank.
+
+## Turn 36, 4:12 pm
+
+**I finish this flamingo hunt hopefully with a 3rd flamingo on my belt**
+
+From 3:30 pm you creep for forty minutes, face down on the board. The breeze has dropped to almost nothing, and every small scrape of the wood carries. Thirty-five paces become fourteen, then eight, then four, then three.
+
+The water has gone so smooth that it holds the whole sky, and the bird upside down in it. The flamingo feeds on and never looks up.
+
+At 4:12 pm you lunge for the leg and get it plainly wrong. Your hand comes down short, on nothing but water. The flamingo goes up in a clatter of wings and spray, flies off low, and keeps going until it is gone. Behind you the two dead birds lie where you left them on the wet salt, dry side up. You are tired, and a little hungry.

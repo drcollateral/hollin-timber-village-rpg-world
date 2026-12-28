@@ -225,6 +225,10 @@ def _where(w, ref):
     return next((p["id"] for p in known if p["id"] == ref), None) or next((p["id"] for p in known if ref and bare(p["name"]) == bare(ref)), None) or next((e["to"] for e in ways if ref and bare(e["name"]) == bare(ref)), None)
 
 
+def _minutes(n):
+    return "1 minute" if n == 1 else f"{n} minutes"
+
+
 def do_go(w, a, c):
     who = person(w, a.target) or (person(w, a.to) if not a.target else None)
     if who:  # a few steps across the room are not a journey
@@ -244,7 +248,7 @@ def do_go(w, a, c):
         return
     if not _get_away(w, c):
         return
-    me, start = w.me, w.here
+    me, start, before = w.me, w.here, c.minutes
     for here, there in zip(path, path[1:]):
         minutes = g[here][there]["weight"]
         a_, b_ = w.place(here), w.place(there)
@@ -278,7 +282,7 @@ def do_go(w, a, c):
             break
     here = w.place(w.here)
     c.arrived = True
-    c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {c.seen.minutes} minutes.")
+    c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {_minutes(c.minutes - before)}.")
     c.line(f"{w.me['name']} comes in." if here["indoor"] else f"{w.me['name']} comes along.")
     for n in w.present():
         if not n["is_local"] and not n["known_name"]:
@@ -914,10 +918,10 @@ def do_sharpen(w, a, c):
 
 
 def do_wait(w, a, c):
-    m = max(5, min(a.minutes or 10, 720))
+    m, before = max(5, min(a.minutes or 10, 720)), c.minutes
     c.pass_time(m, "idle")
-    if c.minutes >= 20:
-        c.fact(f"{c.minutes} minutes go by.")
+    if c.minutes - before >= 20:
+        c.fact(f"{c.minutes - before} minutes go by.")
 
 
 def do_sleep(w, a, c):
@@ -930,11 +934,12 @@ def do_sleep(w, a, c):
     if w.here not in ("loft",) and not w.place(w.here)["indoor"]:
         c.fact("You lie down where you are, on the ground.")
     w.set("asleep", True)
+    before = c.minutes
     c.pass_time(min(m, 720), "sleep", True)
     w.set("asleep", False)
     if c.seen.cut in ("dead", "rescued"):
         return
-    c.fact(f"You slept {c.minutes / 60:.1f} hours. It is {rules.stamp(w, w.minute)}. Weather: {rules.weather_words(w, w.minute, w.get('weather'))}.")
+    c.fact(f"You slept {(c.minutes - before) / 60:.1f} hours. It is {rules.stamp(w, w.minute)}. Weather: {rules.weather_words(w, w.minute, w.get('weather'))}.")
     me = w.me
     if me.get("stage", -1) >= 0:
         c.fact("You wake with a pounding head, short of breath, and very unwilling to move.")

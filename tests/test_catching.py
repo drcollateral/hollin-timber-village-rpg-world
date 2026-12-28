@@ -11,7 +11,7 @@ def near(flat):  # noqa: F811
     """A flamingo three paces off, and somebody with empty hands who catches them for a living."""
     flat.x("DELETE FROM items WHERE holder_type='player'")
     flat.set("trade", "flamingo catcher")
-    flat.set("player", {**flat.me, "fatigue": 0, "cold": 0, "skills": {**flat.me["skills"], "woodcraft": 3}})
+    flat.set("player", {**flat.me, "fatigue": 0, "cold": 0, "skills": {**flat.me["skills"], "fieldcraft": 3}})
     sight(flat)
     return flat
 
@@ -58,7 +58,7 @@ def test_a_fair_chance_for_whoever_does_it_for_a_living_and_a_long_shot_for_othe
         return sum(a + b + bonus >= dc for a in range(1, 11) for b in range(1, 11)) / 100
     trade = chance()
     near.set("trade", "cobbler")
-    near.set("player", {**near.me, "skills": {**near.me["skills"], "woodcraft": 0}})
+    near.set("player", {**near.me, "skills": {**near.me["skills"], "fieldcraft": 0}})
     other = chance()
     assert .6 <= trade <= .85 and .1 <= other <= .35
 

@@ -9,7 +9,7 @@ from .callings import TRADES
 from .db import in_hollin
 from .llm import Declined, TurnError, block
 
-SKILLS = ("woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing")
+SKILLS = ("woodwork", "timber", "fieldcraft", "labour", "notice", "footing", "fighting", "shooting", "healing")
 SIMPLE = ("spoon", "whistle", "stick", "mallet", "handle")
 # what somebody who does not know Hollin would call the people in it, from their looks alone
 STRANGERS = dict(

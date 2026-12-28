@@ -69,12 +69,14 @@ class World:
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
         if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
-            from . import carry, coins, looks, parts, shop
+            from . import carry, coins, looks, parts, shop, skills
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or looks.old(self):
+            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or looks.old(self) or skills.old(self):
                 self.begin()
                 try:
+                    if skills.old(self):  # first, before anything looks for a skill by name
+                        skills.rename(self)
                     if money:
                         coins.convert(self)
                     if rows:

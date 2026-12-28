@@ -25,7 +25,7 @@ def town(world):
     world.set("place", "zz")
     world.set("minute", 3 * 1440 + 600)
     me = world.me
-    me["skills"]["woodcraft"] = 10
+    me["skills"]["fieldcraft"] = 10
     world.set("player", me)
     return world
 

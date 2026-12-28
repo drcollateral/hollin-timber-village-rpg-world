@@ -6,7 +6,7 @@ MONTHS = ["Thaw", "Mud", "Sowing", "Leaf", "Shearing", "Hay", "Harvest", "Nuttin
 MEAN_TEMP = [3, 6, 9, 13, 16, 18, 16, 11, 6, 1, -2, 0]
 SUNRISE = [6.9, 6.2, 5.4, 4.7, 4.1, 3.9, 4.4, 5.4, 6.3, 7.2, 7.9, 7.6]
 SUNSET = [17.6, 18.4, 19.2, 20.0, 20.6, 20.8, 20.1, 18.9, 17.7, 16.6, 16.1, 16.7]
-SKILLS = ["woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
+SKILLS = ["woodwork", "timber", "fieldcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
 DIFFICULTY = {"easy": 8, "ordinary": 11, "hard": 14, "very_hard": 17, "extreme": 20}
 
 

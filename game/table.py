@@ -18,7 +18,7 @@ from typing import Literal
 import networkx as nx
 from pydantic import BaseModel, Field
 
-from . import coins, config, llm as claude, parts, rules, sim, vectors
+from . import coins, config, llm as claude, parts, rules, sim, skills, vectors
 from .db import World
 from .llm import Declined, TurnError, block
 
@@ -69,7 +69,7 @@ class Thing(BaseModel):
 
 class Detail(BaseModel):
     text: str = Field(description="what somebody looking closely would see, one plain sentence")
-    skill: Literal["woodwork", "timber", "woodcraft", "labour", "notice", "footing"]
+    skill: Literal["woodwork", "timber", "fieldcraft", "labour", "notice", "footing"]
     dc: int = Field(description="8 to 20")
 
 
@@ -191,7 +191,7 @@ class Box:
         ids = [i for i, in self.con.execute("SELECT id FROM packets WHERE state='ready' ORDER BY id") if i not in but]
         for i in ids:
             p, k, b = self.con.execute("SELECT place,kind,body FROM packets WHERE id=?", (i,)).fetchone()
-            yield dict(id=i, place=p, kind=k, body=coins.packet(J(zlib.decompress(b))))
+            yield dict(id=i, place=p, kind=k, body=skills.packet(coins.packet(J(zlib.decompress(b)))))
 
     def take_pen(self, who, seconds=900):
         """Only one table writes at a time, whether from the game or from expand.py."""
@@ -210,7 +210,7 @@ class Box:
 
     def read(self, k):
         r = self.con.execute("SELECT place,kind,state,body FROM packets WHERE id=?", (k,)).fetchone()
-        return dict(packet=k, place=r[0], kind=r[1], state=r[2], body=coins.packet(J(zlib.decompress(r[3]))) if r[3] else None) if r else None
+        return dict(packet=k, place=r[0], kind=r[1], state=r[2], body=skills.packet(coins.packet(J(zlib.decompress(r[3])))) if r[3] else None) if r else None
 
     def seen(self, k):
         self.con.execute("INSERT OR IGNORE INTO reviewed VALUES(?)", (k,))

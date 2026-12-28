@@ -12,11 +12,11 @@ from . import rules
 ROPE, NEEDLE, BILLHOOK = ("fathom of rope", "material", ["rope"], "hemp"), ("needle and thread", "tool", ["sew"], ""), ("billhook", "tool", ["cut", "split"], "ash and iron")
 # skills, six points in all, and what they carry. Everyone has a knife, a coat, boots, bread and a tinderbox.
 TRADES = {
-    "woodworker": (dict(woodwork=2, timber=1, woodcraft=1, labour=1, notice=1), []),
-    "hunter": (dict(woodcraft=2, shooting=2, notice=1, footing=1), [("hunting bow", "tool", [], "ash"), ("arrow", "tool", [], "ash", 6)]),
+    "woodworker": (dict(woodwork=2, timber=1, fieldcraft=1, labour=1, notice=1), []),
+    "hunter": (dict(fieldcraft=2, shooting=2, notice=1, footing=1), [("hunting bow", "tool", [], "ash"), ("arrow", "tool", [], "ash", 6)]),
     "drover": (dict(labour=2, footing=1, fighting=2, notice=1), [("ash staff", "tool", [], "ash")]),
     "labourer": (dict(labour=3, footing=1, fighting=1, timber=1), [BILLHOOK]),
-    "herb gatherer": (dict(healing=2, woodcraft=2, notice=2), [("pot of salve", "remedy", ["salve"], "")]),
+    "herb gatherer": (dict(healing=2, fieldcraft=2, notice=2), [("pot of salve", "remedy", ["salve"], "")]),
     "pedlar": (dict(notice=2, footing=2, labour=1, healing=1), [NEEDLE, ROPE]),
 }
 # Any other trade is worked out from its words, the first line that fits: as one of the six, or with skills and a kit of its own.
@@ -24,8 +24,8 @@ WORDS = [
     (r"carpent|joiner|wright|turner|cooper|carver|bowyer|fletcher|woodwork|coffin", "woodworker"),
     (r"herb|heal|midwife|leech|surgeon|forag|apothecar|physician|nurse|mushroom", "herb gatherer"),
     (r"hunt|trapp|fowler|gamekeep|archer|falcon|rat.?catch", "hunter"),
-    (r"sawyer|woodcut|fell(er|ing)|logger|charcoal|forester|wood.?ward|raft", (dict(timber=3, labour=2, woodcraft=1), [BILLHOOK])),
-    (r"fish|eel|ferry|boat|sail|oyster|clam|net.?maker|diver|pilot", (dict(footing=2, labour=2, woodcraft=1, notice=1), [ROPE])),
+    (r"sawyer|woodcut|fell(er|ing)|logger|charcoal|forester|wood.?ward|raft", (dict(timber=3, labour=2, fieldcraft=1), [BILLHOOK])),
+    (r"fish|eel|ferry|boat|sail|oyster|clam|net.?maker|diver|pilot", (dict(footing=2, labour=2, fieldcraft=1, notice=1), [ROPE])),
     (r"drover|carter|shepherd|herd|cattle|muleteer|wagon|teamster|groom|ostler", "drover"),
     (r"guard|watchman|soldier|constable|bailiff|warden|gate.?keep", (dict(fighting=3, notice=2, footing=1), [("ash staff", "tool", [], "ash")])),
     (r"tailor|weav|seam|spinn|dyer|cobbl|shoe|saddl|glove|tann|furrier|lace|quilt", (dict(notice=3, labour=2, healing=1), [NEEDLE])),
@@ -33,7 +33,7 @@ WORDS = [
     (r"clerk|scribe|teach|school|priest|reeve|steward|notary|reckon|toll|innkeep|publican|tavern|alewife|map", (dict(notice=4, footing=1, healing=1), [])),
     (r"smith|mason|quarr|min(er|ing)|dig(ger|ging)|salt|porter|haul|thatch|brick|potter|mill|bak|brew|farm|plough|garden|labour|smelt|kiln|rope", (dict(labour=4, footing=1, notice=1), [])),
 ]
-PLAIN = (dict(labour=2, notice=2, footing=1, woodcraft=1), [])
+PLAIN = (dict(labour=2, notice=2, footing=1, fieldcraft=1), [])
 COMMON_PLANT, COMMON_BEAST = 12, 14  # how hard to find a thing may be and still be known to all who live by it
 
 NO_TRADE = re.compile(r"\b(wife|widow(er)?|husband|daughter|son|mother|father|sister|brother|aunt|uncle|cousin|orphan|child|boy|girl|lad|lass|baby|pupil|prisoner|fugitive|stranger|guest|visitor|traveller|nobody|none)\b")

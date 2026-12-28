@@ -6,7 +6,7 @@ from game import actions, craft, wild
 from test_catching import near, sight  # noqa: F401
 from test_hunting import flat  # noqa: F401
 
-SKILL = "woodcraft"
+SKILL = "fieldcraft"
 
 
 def learned(w):

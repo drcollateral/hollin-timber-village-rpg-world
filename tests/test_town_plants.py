@@ -14,7 +14,7 @@ def town(world):
     world.x("UPDATE places SET kind='town', indoor=0, tags='[\"river\"]' WHERE id=?", world.here)
     world.set("minute", rules.day(world.minute) * 1440 + 11 * 60)
     me = world.me
-    me["skills"]["woodcraft"] = 10
+    me["skills"]["fieldcraft"] = 10
     world.set("player", me)
     return world
 

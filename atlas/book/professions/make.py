@@ -1,7 +1,7 @@
 """Builds professions.json from list.txt + more*.txt (jobs of one place), common.txt (ordinary trades, by what the land has) and land.txt.
 A letter is a point of skill. '*' = starts out knowing the local plants, '~' = the local beasts and fish."""
 import json,re,sys,glob,os
-K=dict(W='woodwork',T='timber',C='woodcraft',L='labour',N='notice',F='footing',G='fighting',S='shooting',H='healing')
+K=dict(W='woodwork',T='timber',C='fieldcraft',L='labour',N='notice',F='footing',G='fighting',S='shooting',H='healing')
 D='book/professions/'; names={s:n for n,s in json.load(open('book/plan.json',encoding='utf8'))['order']}
 read=lambda f:[l for l in open(D+f,encoding='utf-8-sig').read().replace('\r','').split('\n') if l.strip() and l[0]!='#']
 def kit(k):

@@ -44,7 +44,7 @@ def took(w, it, got, sly, c):
 def from_person(w, a, who, c):
     """Lifting something off somebody. Returns False if they have no such thing."""
     from .actions import into_hands
-    from .sim import label
+    from .sim import label, wake
     want = set(gear.words(a.target)) - {"a", "the", "their", "his", "her"}
     it = next((i for i in manifest.npc_items(w, who["id"]) if want and want <= set(gear.words(i["name"]))), None)
     if not it:
@@ -65,7 +65,7 @@ def from_person(w, a, who, c):
         w.set("missing", w.get("missing", []) + [dict(item=got, name=it["name"], owner=who["id"], place=w.here, minute=w.minute, fact=None, noticed=False, told=False)])
     else:
         if out and not others:
-            w.x("UPDATE npcs SET doing='just woken, and not pleased', held_until=? WHERE id=?", w.minute + 30, who["id"])
+            wake(w, who)
         c.addressed.append(who["id"] if not out or not others else others[0]["id"])
         c.fact(f"{label(who)} catches you at it." if not out or not others else f"{label(others[0])} sees you at it.")
         c.line(f"{w.me['name']} reaches for {who['name']}'s {it['name']}, and is caught at it.")

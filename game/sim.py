@@ -78,6 +78,44 @@ def move_people(world, seen):
         settle_tools(world, n, tool)
 
 
+WOKEN = ("just woken, and not pleased", "just woken", "awake, and talking")
+
+
+def wake(world, n):
+    """Somebody asleep is woken. In the night they are not glad of it. False if they are past waking."""
+    if n["doing"].startswith(("lying senseless", "dead")):
+        return False
+    night = not 300 <= rules.tod(world.minute) < 1260
+    world.x("UPDATE npcs SET doing=?, held_until=MAX(held_until,?) WHERE id=?", WOKEN[0 if night else 1], world.minute + 30, n["id"])
+    world.set("woken", {**world.get("woken", {}), n["id"]: world.turn})
+    return True
+
+
+def keep_company(world, spoken_to):
+    """Whoever is spoken to stays, and stays awake: half an hour after the last words if they would be asleep by now, or until the player has gone."""
+    now, woken = world.minute, world.get("woken", {})
+    for nid in dict.fromkeys(spoken_to):
+        n = world.npc(nid)
+        if asleep(n):
+            if not wake(world, n):
+                continue
+            woken = world.get("woken", {})
+        elif nid in woken and woken[nid] < world.turn and n["doing"] in WOKEN:
+            world.x("UPDATE npcs SET doing=? WHERE id=?", WOKEN[2], nid)
+        due = asleep(dict(doing=scheduled(n, now)[1]))
+        world.x("UPDATE npcs SET held_until=MAX(held_until,?) WHERE id=?", now + (30 if due else 15), nid)
+    left = {}
+    for nid, turn in woken.items():
+        n = world.npc(nid)
+        if n and n["doing"] in WOKEN:
+            if n["place"] == world.here:
+                left[nid] = turn
+            else:
+                world.x("UPDATE npcs SET held_until=? WHERE id=?", now, nid)
+    if left != world.get("woken", {}):
+        world.set("woken", left)
+
+
 def label(npc):
     """The name the player has for someone. Strangers stay strangers until named."""
     return npc["name"] if npc["known_name"] else npc["epithet"][:1].upper() + npc["epithet"][1:]

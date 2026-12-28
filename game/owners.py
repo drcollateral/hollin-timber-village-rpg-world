@@ -44,7 +44,7 @@ def took(w, it, got, sly, c):
 def from_person(w, a, who, c):
     """Lifting something off somebody. Returns False if they have no such thing."""
     from .actions import into_hands
-    from .sim import label
+    from .sim import label, wake
     want = set(gear.words(a.target)) - {"a", "the", "their", "his", "her"}
     it = next((i for i in manifest.npc_items(w, who["id"]) if want and want <= set(gear.words(i["name"]))), None)
     if not it:
@@ -65,7 +65,7 @@ def from_person(w, a, who, c):
         w.set("missing", w.get("missing", []) + [dict(item=got, name=it["name"], owner=who["id"], place=w.here, minute=w.minute, fact=None, noticed=False, told=False)])
     else:
         if out and not others:
-            w.x("UPDATE npcs SET doing='just woken, and not pleased', held_until=? WHERE id=?", w.minute + 30, who["id"])
+            wake(w, who)
         c.addressed.append(who["id"] if not out or not others else others[0]["id"])
         c.fact(f"{label(who)} catches you at it." if not out or not others else f"{label(others[0])} sees you at it.")
         c.line(f"{w.me['name']} reaches for {who['name']}'s {it['name']}, and is caught at it.")
@@ -103,7 +103,8 @@ def hour(w):
             m["noticed"] = True
             where = w.place(m["place"])["name"]
             about = w.val("SELECT 1 FROM witness x JOIN lines l ON l.id=x.line_id WHERE l.place=? AND l.speaker=? AND l.minute BETWEEN ? AND ? LIMIT 1", m["place"], me, m["minute"] - HERE, m["minute"] + HERE)
-            vectors.remember(w, n["id"], f"Your {m['name']} has gone from {where}. You did not see who had it." + (f" {me} was about there that day, and so were others." if about else ""), "event")
+            some = _some(w, m)
+            vectors.remember(w, n["id"], f"Your {m['name']} has gone from {where}.{some} You did not see who had it." + (f" {me} was about there that day, and so were others." if about else ""), "event")
             social.add_fact(w, f"{n['name']}'s {m['name']} has gone missing from {where}.", 0, [n["id"]])
             if about:
                 social.shift(w, n["id"], "player", -.5)
@@ -113,9 +114,19 @@ def hour(w):
         w.set("missing", left)
 
 
+def _some(w, m):
+    """What was left for a thing that costs more. The owner picks it up when they find the thing gone."""
+    if not m.get("left"):
+        return ""
+    w.x("UPDATE npcs SET coin=coin+? WHERE id=?", m["left"], m["owner"])
+    return f" {rules.money(m['left'])} had been left in its place, and it costs {rules.money(m['due'])}."
+
+
 def _knows(w, m, n, how):
+    if not m["noticed"]:
+        how += _some(w, m)
     m["told"] = m["noticed"] = True
-    social.shift(w, n["id"], "player", -3)
+    social.shift(w, n["id"], "player", round(-3 * (1 - m.get("left", 0) / m["due"]), 2) if m.get("due") else -3)
     vectors.remember(w, n["id"], how, "event")
 
 

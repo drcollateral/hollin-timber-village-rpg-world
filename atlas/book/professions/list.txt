@@ -1,0 +1,65 @@
+skyfloor;*brine herb picker:HHCCNF:gathering bag,pot of salve;salt cutter:LLLNFF:salt pick;~flamingo catcher:CCNFFS:mirror board;raft roper:WLLFFN:fathom of rope
+ringstead;*ring bank gatherer:HHCCNN:gathering bag,water gourd;dry waller:LLLWNF:stone hammer;~gazelle driver:CCFFSN:throwing stick;camel leader:LLCNFG:camel stick
+brimwell;*burn healer:HHHCNN:pot of salve,roll of bandage;sulphur digger:LLLFNF:iron bar;~burrow trapper:CCCNNF:wire snare;acid potter:WNNLLH:bone smoother
+underchimney;*seed and root gatherer:HHCCNL:gathering bag,pot of salve;tunnel digger:LLLWNG:short pick;~pigeon netter:CCNFFS:net on a pole;millstone dresser:LLWWNN:stone hammer
+umbrel;*resin gatherer:HCCFFN:tapping knife,resin bowl;lacquer worker:WWWNNH:hair brush;~bat catcher:CCFFNN:pot of bird lime;goat keeper:CCLNGF:herding staff
+highposts;*cliff herb picker:HHCFFN:gathering bag,fathom of rope;bridge mender:WWFFLN:fathom of rope;~ledge fowler:CCFFSN:hair noose;tea carrier:LLFFFN:carrying pole
+rootspan;*rain wood gatherer:HHCCCN:gathering bag,pot of salve;root leader:TTCWFN:split bamboo guide;~pool fisher:CCCNNF:hand net;bee keeper:CCNNFH:smoke pot
+the-knives;*blade rock gatherer:HHCFFN:bark shoes,gathering bag;bark shoemaker:WWNNCF:bone awl;~gourd trapper:CCCFFN:narrow gourd;stone sounder:NNNLFF:small mallet
+whitestairs;*bath healer:HHHNNL:pot of salve,roll of bandage;stone dresser:LLWWNN:stone chisel;~gourd fowler:CCCNFL:hollow gourd;donkey driver:LLNNFC:driving stick
+rosewater;*shore herb picker:HHHCNF:pot of nut butter,gathering bag;pink salt raker:LLLFFN:salt rake;~stilt walker:CCFFFN:pair of stilts;boat sewer:WWWLNF:bone awl,palm cord
+lostwater;*reed marsh gatherer:HHCCNF:gathering bag,pot of salve;dugout poler:FFLLNC:long pole;~otter fisher:CCCNNF:fish basket;adze worker:WWWTLN:adze
+the-lamp;*thorn scrub gatherer:HHCCNN:gathering bag,water gourd;rim baker:LLWNNF:bread peel;~fox trapper:CCCNNF:wire snare;pit watchman:NNNGGF:ash staff
+glasshall;*heat healer:HHHNNL:pot of salve,water gourd;crystal cutter:LLLNFF:padded hammer;~cave fisher:CCNNFF:hand net;snow hauler:LLLFFC:sacking and rope
+undersky;*cave floor gatherer:HHCCFN:gathering bag,stone lamp;lamp carver:WWNNNL:stone chisel;~dark fisher:CCNNFF:funnel basket;swiftlet climber:FFFNLC:fathom of rope
+the-sea-s-well;*cay gatherer:HHCCNF:gathering bag,pot of salve;stone diver:FFLLNC:shell nose clip;~reef fisher:CCCSNF:fishing line;bird keeper:CCNNHF:bird glove
+stormlight;*storm healer:HHHNNF:pot of salve,roll of bandage;copper beater:LLWWNN:small hammer;~flash spearer:SSCCNN:fishing spear;glass digger:LLNNNF:hand spade
+thousand-stairs;*ledge gatherer:HHCFFN:gathering bag,pot of salve;mule courier:FFFLLN:mail satchel;~false ledge hunter:CCWFSN:slung net;clay digger:LLLNFF:short pick
+loom-bay;*cliff tallow scraper:HCCFFN:scraping knife,gathering bag;basket hull weaver:WWWNLF:splitting knife;~cormorant fisher:CCCNNF:lamp and cord;market rower:LLFFNN:long oar
+reedhome;*water herb picker:HHCCNN:gathering bag,pot of salve;reed boat plaiter:WWWLNC:reed sickle;~islet fowler:CCCSNF:hair noose;reed cutter:LLLFFC:reed sickle
+summerpools;*dune gatherer:HHCCNF:gathering bag,water gourd;creel weaver:WWWNNF:bone awl;~sleeping fish digger:CCNNLL:sand scoop;house mover:LLLWFF:fathom of rope
+rosecut;*crevice gatherer:HHCFFN:gathering bag,pot of salve;rock carver:WWLLNF:stone chisel;~hawk flier:CCCNNS:hawk glove;channel keeper:NNLLFW:hand spade
+tabletop;*summit gatherer:HHCCFF:gathering bag,pot of salve;cord twister:WWNNFL:twisting hook;~frog hunter:CCCNNF:gathering basket;rope climber:FFFLLN:fathom of rope
+the-smoke;*spray moss gatherer:HHCCFF:moss sack,pot of salve;net maker:WWWNNL:netting needle;~whirl stone hunter:SSCCFN:whirling stone;reed house builder:LLWWTF:reed sickle
+red-falls;*frost healer:HHHNNL:pot of salve,roll of bandage;red salt scraper:LLLFNN:bone scraper;~bird herder:CCCFNN:wide cloak;hide sewer:WWWNNH:bone needle,sinew thread
+bluefire;*mountain gatherer:HHCCFN:gathering bag,pot of salve;brimstone carrier:LLLFFN:carrying pole;~pig trapper:CCCGFN:pit stakes;bamboo shaver:WWWTNL:shaving knife
+kettle;*warm ground gatherer:HHCCNN:gathering bag,pot of salve;ground baker:LLWNNN:bread spade;~ptarmigan snarer:CCCNFF:hair noose;spout watcher:NNNFFL:hand bell
+fatwood;*bark gatherer:HHCCTF:bark knife,gathering bag;bark cloth maker:WWWNLL:grooved mallet;~honey hunter:CCCNFF:smoke pot;cattle herder:LLGGCN:herding staff
+the-rings;*circle gatherer:HHCCNF:gathering bag,water gourd;termite clay potter:WWLLNN:bone smoother;~barefoot tracker:CCCFFN:throwing spear;bead stringer:NNNWWC:bone needle
+downbright;*scrub gatherer:HHCCNN:gathering bag,water gourd;opal digger:LLLNNF:short pick;~burrow hunter:CCCNLG:digging stick;stone grinder:WWNNNL:wet sandstone
+the-perches;*cliff flower gatherer:HHCFFN:gathering bag,pot of salve;book binder:WWWNNN:bone folder;~eagle keeper:CCCFNS:bird glove;capstan hand:LLLFFN:fathom of rope
+cupwater;*crater gatherer:HHCCFN:gathering bag,pot of salve;palm rope plaiter:WWNLLF:twisting hook;~sea cliff fowler:CCFFFS:noose on a pole;vent salt gatherer:NNLLFH:bone scraper
+the-palette;*mud healer:HHHNNC:pot of blue mud,roll of bandage;jar potter:WWLLNN:bone smoother;~crane snarer:CCCNNF:horsehair snare;jar carrier:LLLFNN:driving stick
+the-paintbox;*hill herb gatherer:HHCCNF:gathering bag,pot of salve;clay treader:LLLWFN:clay spade;~stripe hunter:SSCCNF:hunting bow,arrows;stripe potter:WWWNNL:bone smoother
+sparkwater;*mangrove gatherer:HHCCNN:gathering bag,pot of salve;quiet boat builder:WWWTNL:adze;~night fisher:CCSSNF:fishing spear;ferry hand:LLFFNG:long oar
+twice-an-island;*tide marsh gatherer:HHCCNF:gathering bag,pot of salve;net knotter:WWNNNL:netting needle;~eel trapper:CCCNFF:wicker eel trap;sand guide:FFFNNN:probing staff
+highhang;*salt marsh gatherer:HHCCFN:gathering bag,pot of salve;mud boat builder:WWWTLF:caulking mallet;~weir fisher:CCCLLF:fish basket;hay cutter:LLLFFC:hay sickle
+ribtown;*fog coast gatherer:HHCCNN:gathering bag,pot of salve;wreck carpenter:WWWTLL:hand saw;~shore dog handler:CCCGNN:dog lead;lamp grinder:NNNWWL:polishing cloth
+the-walking-stones;*lake edge gatherer:HHCCNN:gathering bag,water gourd;stone tracker:NNNCFF:measuring cord;~tied stone hunter:CCCNSF:fathom of rope;clay scraper:LLLNFF:clay spade
+the-slump;*bog gatherer:HHCCNF:gathering bag,pot of salve;ivory digger:LLLNFF:iron bar;~reindeer driver:CCGGFN:herding staff;bone carver:WWWNNN:small chisel
+the-ringing-ice;*shore wood gatherer:HHCCTN:gathering bag,pot of salve;blade smith:WWWLLN:small hammer;~seal listener:CCNNNS:wooden ear trumpet,fishing spear;sledge hand:LLLFFG:pair of skates
+hoop;*island gatherer:HHCCNF:gathering bag,pot of salve;stick chart maker:NNNWWF:shell pouch;~kite fisher:CCCNSF:fishing kite;pearl diver:FFFLNN:shell nose clip
+backmask;*mangrove root gatherer:HHCCNF:gathering bag,pot of salve;mask carver:WWWWNN:carving knife;~otter keeper:CCCNNF:otter lead;comb honey taker:FFCCNH:smoke pot
+thumbprint;*palm garden gatherer:HHCCNN:gathering bag,pot of black mud;bed keeper:NNNLLH:ring of keys;~bird catcher:CCCNNF:light net;caravan loader:LLLFGN:fathom of rope
+mudspire;*side valley gatherer:HHCCFN:gathering bag,pot of salve;wall plasterer:LLLFFW:plaster float;~squab taker:CCFFNN:pigeon basket;lock carver:WWWNNN:carving knife
+skysteps;*terrace herb picker:HHCCFN:gathering bag,pot of salve;terrace waller:LLLFFN:stone hammer;~mudfish herder:CCCLNN:hand basket;duck keeper:CCNNFL:duck call
+the-orange-weeks;*fir wood gatherer:HHCCTN:gathering bag,pot of fir balm;felt maker:WWLLNN:fulling bat;~hill trapper:CCCNFF:wire snare;scarf dyer:WWNNNH:dye pot
+netting;*fog ridge gatherer:HHCCFN:gathering bag,water gourd;net mender:WWNNNF:netting needle;~dew pan trapper:CCCNNF:dropped net;water carrier:LLLFFN:carrying pole
+tidewood;*drowned wood gatherer:HHCCCF:gathering bag,pot of salve;rubber smoker:LLTTNW:tapping knife;~fruit drop archer:SSSCCN:hunting bow,arrows;fire canoe maker:WWWTTL:adze
+the-choir;*steppe gatherer:HHCCNN:gathering bag,pot of salve;fiddle maker:WWWNNN:carving knife;~eagle rider:CCSSFN:bird glove;camel wool comber:LLNNCF:wool comb
+hundred-wells;*pool side gatherer:HHCCNF:gathering bag,pot of salve;agave ropewright:WWLLNF:twisting hook;~pig driver:CCGGFN:throwing spear;bee log keeper:CCNNHW:smoke pot
+blackglass;*new land gatherer:HHCCFF:gathering bag,pot of salve;glass flaker:WWWNNN:antler point;~octopus fisher:CCCNNF:shell lure and line;ground tester:FFFNNL:probing staff
+starwell;*tundra gatherer:HHCCNF:gathering bag,pot of salve;boot sewer:WWWNNN:bone needle,sinew thread;~caribou hunter:SSCCFN:hunting bow,arrows;sled runner:LLFFGC:dog lead
+longsong;*water hole gatherer:HHCCNN:gathering bag,digging stick;board burner:WWWNNC:burning wire;~grass runner:CCCSFF:throwing stick;song guide:NNNFFC:pair of tapping sticks
+glowroof;*fern bank gatherer:HHCCNF:gathering bag,pot of salve;quiet joiner:WWWNNL:felted mallet;~thread fisher:CCCNNF:sinew threads;dark guide:NNNFFF:knotted cord
+hotsand;*warm slope gatherer:HHCCFN:gathering bag,pot of salve;shield bender:WWWTLG:shaving knife;~lizard hunter:CCGGSN:throwing spear;egg digger:LLLNNC:digging stick
+breathhold;*reef gatherer:HHCCFN:gathering bag,pot of salve;goggle carver:WWWNNN:carving knife;~bottom walker:FFFCCS:wooden goggles,fishing spear;sea silk spinner:NNNWWF:drop spindle
+ashgarden;*crack herb gatherer:HHCCNN:gathering bag,pot of salve;pit waller:LLLFNN:stone hammer;~ferret keeper:CCCNNF:hand net;vine dresser:TTCNLL:pruning knife
+skywell;*step garden gatherer:HHCCFN:gathering bag,pot of salve;stair mason:LLLWNF:stone chisel;~peafowl snarer:CCCNFF:hair noose;water drawer:LLLFFN:leather bucket
+parrot-wall;*clay and berry gatherer:HHHCCN:gathering bag,lump of clay;feather sewer:WWNNNC:bone needle;~hammock hunter:SSCCNN:hunting bow,arrows;river paddler:LLFFCN:paddle
+whale-door;*shore ice gatherer:HHCCNF:gathering bag,pot of salve;hide line cutter:WWWNNN:line knife;~breathing hole hunter:CCSSNN:fishing spear;dog driver:LLFFGC:dog lead
+kelproof;*shore gatherer:HHCCNF:gathering bag,pot of salve;eelgrass thatcher:LLWWFF:thatching needle;~weir keeper:CCCLNF:fish basket;amber comber:NNNCFF:sieve
+grassrope;*high pasture gatherer:HHCCFF:gathering bag,pot of salve;cable twister:LLLWWF:twisting hook;~wild wool rounder:CCFFLN:fathom of rope;shawl weaver:WWWNNN:hand loom
+saltcellar;*upper wood gatherer:HHCCTN:gathering bag,pot of salve;salt hewer:LLLLNF:salt pick;~lick hunter:SSCCNN:hunting bow,arrows;salt carver:WWWNNN:small chisel
+driftfold;*flood wood gatherer:HHCCNF:gathering bag,pot of salve;raft pole changer:LLLFFW:lashing knife;~stake fisher:CCCLNF:fish basket;peg boat builder:WWWTNL:adze
+the-settling;*tar and herb gatherer:HHCCNF:gathering bag,pot of tar salve;hull coiler:WWWLLN:tar brush;~new pond fowler:CCCSNF:light net;ground listener:NNNFFG:listening pole

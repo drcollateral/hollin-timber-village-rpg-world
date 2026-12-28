@@ -57,3 +57,32 @@ def test_a_place_the_player_has_never_heard_of_is_not_given_away(world):
         c = actions.Ctx(world)
         actions.perform(world, act("go", ref), c)
         assert world.here == "shop" and c.stuck and c.facts == ["You know of no way there from here."]
+
+
+def steps(w, *acts):
+    c = actions.Ctx(w)
+    for a in acts:
+        actions.perform(w, a, c)
+    return c, " ".join(c.facts)
+
+
+def test_a_walk_is_told_by_its_own_time(world):
+    """Talk, a cake, a goodbye and a door one minute off was told as a walk of 13 minutes."""
+    way = at_shop(world)
+    c, t = steps(world, act("wait", minutes=12), act("say", speech="Goodbye."), act("go", way["id"]))
+    assert world.here == way["to"] and c.minutes > 12 and f"{world.place(way['to'])['name']}, 1 minute." in t
+
+
+def test_there_and_back_are_two_walks(world):
+    way = at_shop(world)
+    c, t = steps(world, act("go", way["id"]), act("wait", minutes=15), act("go", "shop"))
+    assert c.minutes == 17 and t.count(", 1 minute.") == 2
+
+
+def test_waiting_and_sleeping_are_told_by_their_own_time(world):
+    at_shop(world)
+    _, t = steps(world, act("wait", minutes=30), act("wait", minutes=25), act("wait", minutes=10))
+    assert "30 minutes go by." in t and "25 minutes go by." in t and "65" not in t and t.count("go by") == 2
+    world.set("player", {**world.me, "fatigue": 90})
+    c, t = steps(world, act("wait", minutes=60), act("sleep", minutes=120))
+    assert f"You slept {(c.minutes - 60) / 60:.1f} hours." in t

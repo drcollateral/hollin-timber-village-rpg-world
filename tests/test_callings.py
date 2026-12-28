@@ -115,7 +115,7 @@ def test_pick_for_me_is_one_that_fits_the_place(dead):
 def test_who_lives_by_plants_or_beasts_knows_the_common_ones_there(dead):
     dead.x("INSERT INTO plants VALUES('p1','testwort','a leaf','[\"river\"]','[]',9,'heal',1,0,'zz'),('p2','rarewort','a root','[\"river\"]','[]',16,'heal',1,0,'zz'),('p3','farwort','a bud','[\"river\"]','[]',9,'heal',1,0,'yard')")
     dead.x("INSERT INTO beasts(id,name,size,tags,wary,fierce,meat,hide,hours,known,area) VALUES('b1','testdeer',3,'[\"river\"]',12,0,9,'','[0,24]',0,'zz')")
-    known = lambda t: {r["id"] for r in dead.all(f"SELECT id FROM {t} WHERE known=1 AND area<>''")}
+    known = lambda t: {r["id"] for r in dead.all(f"SELECT id FROM {t} WHERE known=1 AND area<>'' AND id NOT LIKE '%@%'")}  # what anybody living there knows by name is another matter
     begin(dead, "herb gatherer")
     assert known("plants") == {"p1"} and not known("beasts")
     begin(dead, "hunter")

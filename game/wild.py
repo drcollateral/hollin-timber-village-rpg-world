@@ -3,7 +3,7 @@ import json
 import math
 import re
 
-from . import bodies, craft, feats, gear, harm, land, manifest, rules, sim
+from . import bodies, craft, feats, gear, harm, land, life, manifest, rules, sim
 from .db import in_hollin
 
 J = json.loads
@@ -77,8 +77,7 @@ def _awake(w, b):
 
 def _belongs(w, p):
     """Every animal that lives in country like this, whether or not any are about just now."""
-    near = w.near(30, p["id"])
-    return [b for b in w.all("SELECT * FROM beasts") if set(J(b["tags"])) & set(p["tags"]) and (not b["area"] or b["area"] in near)]
+    return life.game(w, p)
 
 
 def sign(w):
@@ -146,7 +145,9 @@ def _seek(w, a, p, c):
         return
     named = set(gear.words(a.detail or ""))
     pool = _belongs(w, p)
-    want = [b for b in pool if named & set(gear.words(b["name"]))]
+    fits = {b["id"]: len(named & set(gear.words(b["name"]))) + 2 * (life.last(b["name"]) in {life.last(x) for x in named}) for b in pool}
+    best = max(fits.values(), default=0)  # what sort of animal it is counts for more than its colour or its size
+    want = [b for b in pool if best and fits[b["id"]] == best]
     if named and not want and any(named & set(gear.words(b["name"])) for b in w.all("SELECT * FROM beasts WHERE known=1")):
         c.fact(f"You see no sign that any {a.detail} ever comes here.")
         return
@@ -154,15 +155,15 @@ def _seek(w, a, p, c):
     if not pool:
         c.fact("You see no sign of anything worth following.")
         return
-    about = [b for b in pool if _awake(w, b) and land.abroad(w, p, b)]
+    about = [b for b in pool if _awake(w, b) and life.abroad(w, p, b)]
     s, r = sign(w), rules.rng(w, "game", w.here, w.minute)
     b = next((x for x in about if s and x["id"] == s["id"]), None)
     if not b:
         s = None
         w.set("sign", None)
-        b = r.choices(about or pool, [(6 - x["size"]) * (1 + land.numbers(w, p, x)) for x in about or pool])[0]
-    knack, n = habits(w, b), land.numbers(w, p, b)
-    got = c.roll("hunt", "fieldcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
+        b = r.choices(about or pool, [(6 - x["size"]) * (1 + life.numbers(w, p, x)) ** 2 for x in about or pool])[0]
+    knack, n = habits(w, b), life.numbers(w, p, b)
+    got = c.roll("hunt", "fieldcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0) + int(life.fear(w, w.here, b["id"]))), "Reading the ground", knack + way(w, a) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
     way_tried(w, a, got, c.minutes - before, c)
     read = 3 if got["ok"] and got["margin"] >= 5 else 2 if got["ok"] else 1
     what = f"a {b['name']}" if b["known"] else f"an animal you do not know, about the size of {LIKE[b['size']]}"
@@ -183,12 +184,57 @@ def _seek(w, a, p, c):
         return
     w.set("sign", None)
     paces = max(12, min(70, 55 - 4 * got["margin"] - r.randint(0, 8)))
-    its = bodies.born(w, b["id"], w.here, w.minute)
-    w.set("quarry", dict(id=b["id"], name=b["name"], **its, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, first=paces, alert=0, depth=0, place=w.here, minute=w.minute))
+    row, flock = life.of(w, w.here, b["id"]), life.together(w, p, b) - 1
+    its, *edge = (bodies.born(w, b["id"], w.here, w.minute, *([i] if i else []), fed=row["fed"] if row else .65, tint=life.tinted(b)) for i in range(min(3, flock + 1)))
+    w.set("quarry", dict(id=b["id"], name=b["name"], **its, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, first=paces, alert=0, depth=0, place=w.here, minute=w.minute, **({"flock": flock, "edge": [its, *edge]} if flock else {})))
     feats.saw(w, c, "found", got, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, new=not b["known"], numbers=n)
     if not b["known"]:
         w.x("UPDATE beasts SET known=1 WHERE id=?", b["id"])
-    c.fact(f"You have come on a {b['name']}, about {paces} paces off{', ' + seen if (seen := bodies.look(w, b, {**its, 'paces': paces})) else ''}. It has not noticed you.")
+    if flock:
+        c.fact(f"You have come on {'two' if flock == 1 else f'a flock of about {flock + 1}' if flock > 12 else flock + 1} {life.plural(b['name'])}, the nearest about {paces} paces off. They have not noticed you.{_edge(w, b, paces, [its, *edge])}")
+    else:
+        c.fact(f"You have come on a {b['name']}, about {paces} paces off{', ' + look if (look := bodies.look(w, b, {**its, 'paces': paces})) else ''}. It has not noticed you.")
+    if any(x[0]["id"] == b["id"] for x in life.nesting(w, p)):
+        c.fact("They have nests here.")
+
+
+def _edge(w, b, paces, them):
+    """What tells the nearest ones of a flock from one another."""
+    L = [look for x in them if (look := bodies.look(w, b, {**x, "paces": paces}))]
+    return f" Among those at the near edge: {'; '.join(L)}." if L else ""
+
+
+def _choose(w, b, k, said):
+    """Going for another one of those at the edge of a flock: by what it looks like, or simply another."""
+    words = set(gear.words(said or "")) - {"one", "of", "the", "its", "kind", "in", "a"}
+    them = k.get("edge", [])
+    if len(them) < 2 or not words:
+        return
+    fits = [(len(words & set(gear.words(bodies.look(w, b, {**x, "paces": min(k["paces"], bodies.NEAR)})))), x) for x in them]
+    best = max(fits, key=lambda x: x[0])
+    other = best[1] if best[0] else next((x for x in them if x["born"] != k["born"]), None) if words & {"another", "other", "different", "next"} else None
+    if other:
+        for x in ("s", "born", "fit", "hurt", "fed", "tint"):
+            k.pop(x, None)
+        k.update(other)
+
+
+def _put_up(w, k, c, why=""):
+    """All of a flock goes at once, and does not forget it. The first time or two they often come down again not far off."""
+    b = w.one("SELECT * FROM beasts WHERE id=?", k["id"])
+    bird, r = bool(b) and land.bird(b["name"], b["hide"]), rules.rng(w, "put up", k["id"], w.minute, w.get("rolls", 0))
+    scared, they = life.fear(w, w.here, k["id"]), life.plural(k["name"])
+    back = r.random() < (.65 if bird else .4) - .13 * scared
+    life.disturb(w, w.here, k["id"], k["flock"] + 1, not back)
+    if not back:
+        w.set("quarry", None)
+        c.fact(f"{why}The {they} {'go up all together' if bird else 'are all away at once'}, and are gone out of sight to the {r.choice(('north', 'south', 'east', 'west'))}.")
+        return
+    paces = min(130, k["paces"] + r.randint(35, 70))
+    its = [bodies.born(w, k["id"], w.here, w.minute, "again", i, fed=(life.of(w, w.here, k["id"]) or {}).get("fed", .65), tint=life.tinted(b)) for i in range(min(3, k["flock"] + 1))]
+    left = k["flock"]
+    w.set("quarry", {**{x: k[x] for x in ("id", "name", "size", "wary", "fierce", "place")}, **its[0], "paces": paces, "first": paces, "alert": 1, "depth": 0, "minute": w.minute, **({"flock": left, "edge": its} if left else {})})
+    c.fact(f"{why}The {they} {'go up all together, wheel round, and come down again' if bird else 'run, all together, and stop to look back'} about {paces} paces off. They are watchful now.")
 
 
 def _nothing_about(w, p, b, read, what, c):
@@ -198,11 +244,11 @@ def _nothing_about(w, p, b, read, what, c):
         if not _awake(w, b):
             a = J(b["hours"])[0]
             L.append(f"It is not abroad at this hour; it comes out {'in the morning' if 4 <= a < 11 else 'in the middle of the day' if a < 15 else 'towards evening' if 11 <= a < 20 else 'at night'}.")
-        elif land.wants(b) == "water" and land.numbers(w, p, b) < 2:
-            L.append("It comes for standing water, and there is " + ("hardly any" if land.standing(w, p) else "none") + " on this ground now.")
+        elif land.wants(b) == "water" and life.numbers(w, p, b) < 2:
+            L.append("It comes for standing water, and there is " + ("hardly any" if land.standing(w, p) == 1 else "none" if not land.standing(w, p) else "little to feed on in what there is") + " on this ground now.")
         else:
             L.append("None has come by today.")
-    if read >= 3 and land.numbers(w, p, b) < 2:
+    if read >= 3 and life.numbers(w, p, b) < 2:
         L.append("There are few of them on this ground as things stand.")
     c.fact(" ".join(L))
 
@@ -215,9 +261,11 @@ def seen(w, k):
 
 def _creep(w, a, k, c):
     before = c.minutes
+    if k.get("flock"):
+        _choose(w, w.one("SELECT * FROM beasts WHERE id=?", k["id"]), k, a.detail)
     c.pass_time(10)
     wind = w.get("weather")["wind"]
-    r = c.roll("creep", "fieldcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a), spent=c.minutes - before)
+    r = c.roll("creep", "fieldcraft", k["wary"] + eyes(k) - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a), spent=c.minutes - before)
     way_tried(w, a, r, c.minutes - before, c)
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
@@ -230,6 +278,11 @@ def _creep(w, a, k, c):
         return
     k["minute"] = w.minute
     w.set("quarry", k)
+
+
+def eyes(k):
+    """The more of them there are, the sooner one looks up."""
+    return min(3, int(math.log2(k.get("flock", 0) + 1) / 2))
 
 
 REACH = 6  # paces: the last rush, or a net or a pole at arm's length
@@ -281,9 +334,12 @@ def catch(w, a, c):
     if not got:
         c.fact(f"You have hold of the {k['name']}, but you cannot carry it on top of all you have.")
         return
+    life.taken(w, w.here, k["id"])
     c.became["q"] = f"i{got}"
     c.fact(f"You have the {k['name']}, alive, in your {w.val('SELECT slot FROM items WHERE id=?', got)}." + (f" It is {new}." if (new := seen(w, {**k, "paces": 0})) else ""))
     feats.saw(w, c, "caught", r, size=k["size"], wary=k["wary"], fierce=k["fierce"], paces=k["paces"], alert=k["alert"], tool=bool(help_), animal=k["name"])
+    if k.get("flock"):
+        _put_up(w, {**k, "flock": k["flock"] - 1}, c)
     if k["fierce"] >= 2 and not help_ and r["margin"] < 5:
         x = harm.add_wound(w, "player", 1, "edge")
         c.fact(f"It has bitten or clawed you: {harm.DEPTH[1]} to the {x['where']}.")
@@ -308,11 +364,26 @@ def loose(w, c):
             c.fact(f"The {it['name'].removeprefix('live ')} is loose, and off and gone.")
 
 
+LOUD = re.compile(r"\b(shout|yell|scream|holler|bellow|clap|whistl|bang|stamp|wav(e|es|ing)|jump|charg|run(s|ning)? at|throw)", re.I)
+
+
+def noise(w, c, words, loud):
+    """An animal in sight hears what is said and done as well as anybody does. words: what it looks like from outside; loud: whether it was said for others to hear."""
+    k = quarry(w)
+    if k and not k["depth"]:
+        by = 2 if LOUD.search(words) and k["paces"] <= 150 else 1 if loud and k["paces"] <= 40 else 0
+        if by:
+            startle(w, k, c, by, f"The {k['name']} has heard you: its head is up.")
+
+
 def startle(w, k, c, by, warn):
     k["alert"] += by
     k["minute"] = w.minute
-    if k["alert"] >= 2:
+    if k["alert"] >= 2 and k.get("flock") and not k["depth"]:
+        _put_up(w, k, c)
+    elif k["alert"] >= 2:
         w.set("quarry", None)
+        life.disturb(w, w.here, k["id"], k.get("flock", 0) + 1, True)
         if k["depth"]:
             w.set("trail", dict(k))
             c.fact(f"The wounded {k['name']} is gone into cover, leaving blood behind it.")
@@ -321,7 +392,7 @@ def startle(w, k, c, by, warn):
             c.fact(f"The {k['name']} is off and gone.")
     else:
         w.set("quarry", k)
-        c.fact(warn)
+        c.fact(warn if not k.get("flock") else f"One of the {life.plural(k['name'])} has its head up, and then another.")
 
 
 def shoot(w, k, it, shot, c):
@@ -411,6 +482,9 @@ def kill(w, k, depth, c, line):
     iid = make_item(w, f"dead {k['name']}", "carcass", ["carcass"] + ["small"] * (k["size"] <= 2), "place", w.here, "", notes=f"{'badly torn' if depth >= 4 and k['size'] < 3 else 'clean killed' if depth <= 2 else 'killed'}")
     w.set("carcass", {**w.get("carcass", {}), str(iid): dict(id=k["id"], torn=depth >= 4 and k["size"] < 3, tip=k.get("tip", 0), **(bodies.same(k) if "s" in k else bodies.born(w, k["id"], w.here, w.minute)))})
     c.fact(line)
+    life.taken(w, w.here, k["id"])
+    if k.get("flock") and not k.get("charging"):
+        _put_up(w, {**k, "flock": k["flock"] - 1}, c)
 
 
 CUT_UP = {"cut", "joint", "piece", "meat", "quarter", "carve"}
@@ -445,7 +519,7 @@ def pluck(w, it, k, b, c):
     if n and b["size"] > 1:
         n = max(1, n + (s >= .6) - (s <= -.6))
     if n:
-        f = make_item(w, f"bundle of {b['name']} feathers", "material", ["feathers"], "place", w.here, "", notes=bodies.feather_note(b, s))
+        f = make_item(w, f"bundle of {b['name']} feathers", "material", ["feathers"], "place", w.here, "", notes=bodies.feather_note(b, s) + (f"; {bodies.colour(k)}" if bodies.colour(k) else ""))
         bodies.grade(w, f, bodies.plumage(w, k, "feathers", k.get("born", it["id"])))
         w.x("UPDATE items SET qty=? WHERE id=?", n, f)
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", f), n)
@@ -574,6 +648,10 @@ def cook(w, it, c):
 def gather(w, a, c):
     from .actions import into_hands, make_item
     p = w.place(w.here)
+    if life.EGGY & set(re.findall(r"[a-z]+", (a.detail or "").lower())) and not p["indoor"]:
+        life.arrive(w)
+        life.eggs(w, p, set(re.findall(r"[a-z]+", a.detail.lower())), a.minutes or 60, c)
+        return
     settled = p["kind"] in ("village", "town")  # what grows round about is trodden out here: only what is written down for this very place
     if p["indoor"] or settled and not w.val("SELECT 1 FROM plants WHERE area=?", p["id"]):
         c.fact("Nothing grows here that is worth picking.")

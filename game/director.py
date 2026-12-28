@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, callings, carry, config, jobs, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
+from . import actions, callings, carry, config, jobs, life, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -96,6 +96,7 @@ class Director:
         w.set("long_gap", 0)
         shop.fetch(w)
         wild.outskirts(w)
+        life.arrive(w)
         try:
             ruling = await self.llm.ask(Ruling, config.REFEREE_MODEL, *prompts.referee_messages(w, text), effort=config.REFEREE_EFFORT)
         except Declined:
@@ -308,6 +309,7 @@ class Director:
             word = re.compile(rf"\b{re.escape(json.loads(e['keywords'])[0].lower())}\b")
             if any(word.search(v.lower()) and ({"yard", e["place_id"]} & near or by and by["is_local"]) for by, v in said):  # elsewhere the same word is only a word
                 w.x("UPDATE lore SET discovered_by_player=1 WHERE entry_id=?", e["entry_id"])
+        life.told(w, "\n".join(heard))
         for e in w.all("SELECT id,title,place_id FROM encyclopedia WHERE known=0"):
             if e["place_id"] in near and e["title"].lower().removeprefix("the ") in text and re.search(rf"\b{re.escape(e['title'].lower().removeprefix('the '))}s?\b", text):
                 w.x("UPDATE encyclopedia SET known=1 WHERE id=?", e["id"])

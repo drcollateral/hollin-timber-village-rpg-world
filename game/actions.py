@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, crafts, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, crafts, feats, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -164,6 +164,9 @@ def perform(w, act, c):
     mark = lambda: (w.con.total_changes, c.minutes, len(c.rolls), len(c.addressed), c.spoke)
     was = mark()
     fn(w, act, c)
+    if act.verb not in ("hunt", "attack", "catch", "go"):  # those see to it themselves
+        shouted = act.verb == "say" and act.speech.strip().endswith("!") and not act.quiet
+        wild.noise(w, c, f"{act.outward} {act.detail}" + " shout" * shouted, act.verb == "say" and not act.quiet)
     wild.loose(w, c)
     if act.verb not in SEEING and mark() == was:
         return  # it was refused: nothing in the world is different, so there was nothing for anybody to see
@@ -289,6 +292,7 @@ def do_go(w, a, c):
             break
     here = w.place(w.here)
     wild.outskirts(w)
+    life.arrive(w)
     c.arrived = True
     feats.saw(w, c, "walked", minutes=c.minutes - before, new=first)
     c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {_minutes(c.minutes - before)}.")

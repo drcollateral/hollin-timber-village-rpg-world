@@ -35,19 +35,19 @@ def grown(w, *key):
     return round(sum(r.uniform(-1, 1) for _ in range(2)) / 2, 2)
 
 
-def born(w, kind, *key, fed=.5):
+def born(w, kind, *key, fed=.65, tint=""):
     """All that is settled about one animal from the start: its size, how well it has thriven (-1, 0, 1), and an old hurt if it has one.
     What its bones, hide and feathers are like is drawn from the same key, so it is so already while it is alive. fed: 0 starved, 1 as well fed as can be."""
     key = ":".join(str(x) for x in (kind, *key))
     r = rules.rng(w, "its own body", key)
-    fit = r.choices((-1, 0, 1), (max(.02, .75 - fed), .5, max(.02, fed - .25)))[0]
+    fit = r.choices((-1, 0, 1), (max(.02, .9 - fed), .5, max(.02, fed - .4)))[0]
     hurt = f"{r.choice(('left', 'right'))} {r.choice(HURTS)}" if r.random() < .06 else ""
-    return dict(born=key, s=grown(w, key), fit=fit, hurt=hurt)
+    return dict(born=key, s=grown(w, key), fit=fit, hurt=hurt, **(dict(fed=round(fed, 2), tint=tint) if tint else {}))
 
 
 def same(k):
     """What goes with an animal from the sighting to the last bone."""
-    return {x: k[x] for x in ("s", "born", "fit", "hurt") if x in k}
+    return {x: k[x] for x in ("s", "born", "fit", "hurt", "fed", "tint") if x in k}
 
 
 def level(r, rec, n=1):
@@ -68,11 +68,21 @@ def look(w, b, k):
         L.append("going lame" if "leg" in k["hurt"] else "holding one wing crooked")
         if not land.bird(b["name"], b["hide"]):
             L[-1] = "going lame"
+    if colour(k):
+        L.append(colour(k))
     if k.get("born") and k.get("paces", 0) <= NEAR:
         t, coat = plumage(w, k, *coat_key(b, k)), "feathers" if land.bird(b["name"], b["hide"]) else "coat"
         L.append(("ragged and patchy in the " + coat, "dull in the " + coat, "", "sleek", "sleek, and very fine in the " + coat)[t])
         L.append({-1: "thin along the back", 1: "well fleshed"}.get(k.get("fit"), ""))
     return ", ".join(x for x in L if x)
+
+
+def colour(k):
+    """Some animals have their colour from what they eat: deep when they are well fed, and washed out when they are not."""
+    if not k.get("tint"):
+        return ""
+    fed = k.get("fed", .5) + .1 * k.get("fit", 0)
+    return ("almost white", f"pale, with only a flush of {k['tint']}", k["tint"], f"deep {k['tint']}")[(fed >= .3) + (fed >= .5) + (fed >= .75)]
 
 
 def coat_key(b, k):

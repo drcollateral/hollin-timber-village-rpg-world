@@ -1,4 +1,4 @@
-"""The water that stands on open ground after rain, and how many of each animal the land draws just now."""
+"""The water that stands on open ground after rain, and what draws an animal to a piece of ground."""
 import json
 import re
 
@@ -14,7 +14,6 @@ BIRD = re.compile(r"\b(\w*(?:bird|fowl|hawk|hen|gull|duck|goose|geese|finch|pige
                   r"anhinga|condor|flicker|hoatzin|soarer|tinamou|wheatear|ostrich|rhea|emu|cassowary)s?$")
 NOT_BIRDS = {"reed mongoose"}  # whatever it sounds like
 TALL = re.compile(r"\b(ostrich|rhea|emu|cassowary)")  # more than one hand can hold
-CHANCE = (.1, .45, .85, 1)   # that any are about on a given day: very sparse, sparse, some, common
 
 
 def soak(wet, weather, temp):
@@ -31,7 +30,8 @@ def standing(w, p):
     """0 none, 1 puddles, 2 wide shallow water, 3 flooded. Low ground gathers it, high ground and rock shed it."""
     t = p["tags"]
     v = w.get("wet", 0) * (1.4 if {"low", "bog"} & set(t) else .4 if {"high", "rock"} & set(t) else .7 if "forest" in t else 1)
-    return 0 if v < DAMP else 1 if v < SHALLOW else 2 if v < FLOOD else 3
+    n = 0 if v < DAMP else 1 if v < SHALLOW else 2 if v < FLOOD else 3
+    return max(2, n) if w.get("waters", {}).get(p["id"], {}).get("lasting") else n
 
 
 def water_words(w, p):
@@ -54,20 +54,3 @@ def wants(b):
     if WATERY.search(b["name"].lower()) or tags & {"water", "bog"} and not tags & {"forest", "open", "high"}:
         return "water"
     return "cover" if tags & {"forest", "dark"} and "open" not in tags else "grazing"
-
-
-def numbers(w, p, b):
-    """0 very sparse, 1 sparse, 2 some, 3 common."""
-    month, wet = rules.date(w, w.minute)[0] + 1, standing(w, p)
-    if wants(b) == "water":
-        return 3 if wet >= 2 else 2 if {"water", "bog"} & set(p["tags"]) else wet
-    if rules.temperature(w, w.minute, w.get("weather")) < -4:
-        return 1
-    if wants(b) == "cover":
-        return 3 if month in (8, 9) else 2  # nuts and mast on the ground
-    return 3 if 4 <= month <= 9 and wet else 2
-
-
-def abroad(w, p, b):
-    """Whether any are about here today. It holds all day, except that rain may bring them and drought take them."""
-    return rules.rng(w, "abroad", p["id"], b["id"], rules.day(w.minute)).random() < CHANCE[numbers(w, p, b)]

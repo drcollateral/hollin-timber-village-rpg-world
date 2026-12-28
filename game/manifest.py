@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import carry, gear, harm, jobs, land, looks, rules, sim, wares, wild
+from . import carry, gear, harm, jobs, land, life, looks, rules, sim, wares, wild
 from .db import asleep
 
 
@@ -66,6 +66,9 @@ def scene(world, viewer="player"):
          f"Weather: {rules.weather_words(world, now, w)}."]
     if not p["indoor"]:
         L.append(f"Standing water on the ground here: {land.water_words(world, p)}.")
+    alive = life.about(world, viewer != "player")
+    if alive:
+        L.append(f"Living things about (true, and there to be noticed; one of them now and then is enough, and none at all is often right): {'; '.join(alive)}.")
     hz = sim.hazard_here(world, p["id"])
     if hz and not hz[3]:
         L.append(f"On the ground: {hz[1]['sight'][str(hz[2])]}")
@@ -78,7 +81,7 @@ def scene(world, viewer="player"):
         L.append(f"  put away: {'; '.join(carry.stowed(world)) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me) + carry.words(world) + harm.words(world)) or 'well enough'}.")
         k = wild.quarry(world)
         if k:
-            L.append(f"In sight: a {k['name']}, about {k['paces']} paces off{', hurt' if k['depth'] else ''}{', ' + how if (how := wild.seen(world, k)) else ''}.")
+            L.append(f"In sight: {'a flock or herd of about ' + str(k['flock'] + 1) + ' ' + life.plural(k['name']) + '; the one gone for,' if k.get('flock') else 'a ' + k['name'] + ','} about {k['paces']} paces off{', hurt' if k['depth'] else ''}{', ' + how if (how := wild.seen(world, k)) else ''}.")
         s = wild.sign(world)
         if s and s["told"]:
             L.append(f"Sign found here: {' '.join(s['told'])}")

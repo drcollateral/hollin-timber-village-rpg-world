@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, gear, harm, jobs, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -157,6 +157,9 @@ def npc_messages(world, npc, ask, place=None):
     if mem:
         tail += ["", "[WHAT THIS BRINGS TO MIND, from your own past]"] + [f"- {m['text']}" for m in mem]
     tail += ["", f"[HOW THINGS STAND] {standing(world, npc, others) if place is None else ''}".rstrip()]
+    knows = life.talk(world, npc, spoken)
+    if knows:
+        tail += ["", "[THE ANIMALS OF THIS COUNTRY, as you know them. Say what fits the talk, in your own words, or nothing]"] + [f"- {x}" for x in knows]
     if gear.grinder(npc):
         tail += ["", f"[YOUR WORK] You put an edge on knives and tools for {rules.money(gear.grinding(npc))}, everything somebody hands you in one go. That is your price, and you say no other."]
     if lines:
@@ -352,6 +355,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - take is also for goods under FOR SALE HERE when the player helps themselves with nobody there to sell them, or means not to pay: target is the p: id, copper the coin they leave for it (the price of all they take, if they leave what it costs), 0 if they leave nothing. Coin put down later for what was taken here is pay with nobody in to. Never suggest any of this.
 - In a village or town, hunting, and anything done outside it, at its edge or out in the country round it, begins with go to the open country in WAYS OUT, unless the player is there already.
 - catch: taking hold of an animal to have it alive, by hand or with a net, noose or hook. target is q, weapon the id of the net or the like, if they use one; way and way_helps as for hunt. A grab, a snatch or a pounce to hold it is catch, and never attack. Coming nearer first is a hunt act before it. A caught animal is a thing they have: attack with its id as target kills it, put_down lets it go. Never suggest catching, or any way of doing it.
+- gather is also for looking for nests and taking eggs: detail then has the word eggs, and the bird's name if they say one.
 - hunt: looking for game, creeping nearer to what is in sight, reading or following tracks, scanning the country for animals, checking the ground or the water for signs of them, or following a blood trail; the engine knows which. If they do several of these for the same animal it is one hunt act. Never put a way of hunting in the player's mind: nothing in aside about how it might be done. detail is the kind of beast, if they name one. gather: looking for plants; detail is the plant, if named. butcher skins and cuts up a dead beast. A dead bird is plucked and gutted and stays one whole bird, unless they plainly say they skin it (detail skin) or cut it up (detail cut up); a plucked bird can be cut up later the same way. If they name parts of it they want, such as the feet, the bill, the bones or the fat, detail is those words; plucking it and then taking off the feet or the bill are two butcher acts, the first with no detail. A set of bones is one thing: to take one bone out of it, or to use one bone from it, take with the set as target and detail which bone (left upper leg); what they do with that bone comes after it, with the set's id as target. If they do not say which bone, do not choose for them. cook needs a fire.
 - tend: cleaning and binding a wound. target is the person, or empty for the player's own; weapon is what is put on it. coat: smearing a plant on a blade, dart or arrow; target is the plant, weapon the thing it goes on.
 - search is a slow deliberate look for what is hidden, twenty minutes or more. look is a glance or a closer look at one thing.

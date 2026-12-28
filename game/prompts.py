@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, gear, harm, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -64,12 +64,22 @@ def persona_block(world, npc):
         L.append(f"- {r['name']}: {r['note'] or 'no strong view'}." + (f" You owe them {rules.money(r['debt'])}." if r["debt"] else ""))
     if npc["is_local"]:
         for x in world.get("lives", []):
-            L.append(f"- {x['name']}: " + ("nine years a neighbour over the woodshop, and now dead or gone." if x["origin"] == "hollin" else "a stranger who came by the road, and is dead or gone.") + " You remember what you saw of them.")
+            L.append(f"- {x['name']}: " + ("nine years a neighbour over the woodshop, and now dead or gone." if x["origin"] == "hollin" else "a neighbour of yours for years, and now dead or gone." if npc["id"] in x.get("neighbours", []) else
+                                           "somebody from elsewhere, and dead or gone." if x["origin"] == "settled" else "a stranger who came by the road, and is dead or gone.") + " You remember what you saw of them.")
     else:
         area = world.all("SELECT text FROM area_lore WHERE place_id=? ORDER BY id", npc["home"])
         if area:
             L += ["", "[WHAT EVERYBODY WHERE YOU LIVE KNOWS]"] + [f"- {a['text']}" for a in area]
-    if npc["is_local"] and world.get("origin", "hollin") != "hollin":
+        for x in world.get("lives", []):
+            if npc["id"] in x.get("neighbours", []):
+                L.append(f"- {x['name']}: a neighbour of yours for years, and now dead or gone. You remember what you saw of them.")
+    if world.get("origin", "hollin") != "hollin" and names.neighbour(world, npc):
+        trade = world.get("trade", "")
+        L.append(f"- {me['name']} ({me['pronouns']}), {'an' if trade[:1] in tuple('aeiou') else 'a'} {trade}, who has lived here for years, a neighbour. You know them by sight, by their work and by ordinary dealings, no more. "
+                 "What sort of person they are is for them to show you. Do not invent shared history, habits or opinions for them.")
+    elif npc["is_local"] and world.get("origin") == "settled":
+        L.append(f"- {me['name'] if npc['knows_player'] else 'The stranger'} ({me['pronouns']}): somebody who does not live here. You know nothing of them but what you have seen and heard.")
+    elif npc["is_local"] and world.get("origin", "hollin") != "hollin":
         L.append(f"- {me['name'] if npc['knows_player'] else 'The stranger'} ({me['pronouns']}): somebody who came in off the road not long ago. You know nothing of them but what you have seen and heard since.")
     elif npc["is_local"]:
         L.append(f"- {me['name']} ({me['pronouns']}), who lives in the loft over the woodshop: nine years a neighbour. You know them by sight, by their work and by ordinary dealings, no more. "
@@ -151,16 +161,15 @@ def npc_messages(world, npc, ask, place=None):
         tail += ["", "[WHAT HAS JUST HAPPENED IN FRONT OF YOU]"] + [(f"{l['speaker']}: " if l["speaker"] else "") + l["text"] for l in lines]
     content.append(block("\n".join(tail)))
     content.append(block(ask))
+    for b in content[:-1]:
+        b["text"] = names.hidden(world, npc, b["text"])
     return system, [{"role": "user", "content": content}]
-
-
-SPOKEN = re.compile(r'["\u201c][^"\u201d]*["\u201d]')
 
 
 def worn(world, npc):
     """What this person has lately done with their hands and face while talking, and the phrases they keep using, so that they do not do it again."""
     rows = [r["text"] for r in world.all("SELECT text FROM lines WHERE speaker=? AND kind='voice' ORDER BY id DESC LIMIT 12", npc["name"])]
-    gestures = [g for g in (" ".join(SPOKEN.sub(" ", t).split()).strip(" .") for t in rows[:6]) if g]
+    gestures = [g for g in (" ".join(names.SPOKEN.sub(" ", t).split()).strip(" .") for t in rows[:6]) if g]
     count = {}
     for t in rows:
         words = re.findall(r"[a-z']+", t.lower())
@@ -186,6 +195,23 @@ def scene_for(world, npc):
     if not npc["knows_player"]:
         s = s.replace(f"{world.me['name']} (the player)", "A stranger (the player)")
     return s
+
+
+FEW = 4  # turns of talk before somebody new is no longer quite a stranger
+
+
+def exchanges(world, npc):
+    """In how many turns this person has spoken with the player there to hear it."""
+    return world.val("SELECT COUNT(DISTINCT v.turn) FROM lines v WHERE v.speaker=? AND v.kind='voice' AND v.id>? AND EXISTS("
+                     "SELECT 1 FROM lines l JOIN witness x ON x.line_id=l.id WHERE x.npc_id=? AND l.turn=v.turn AND l.place=v.place AND l.kind IN ('speech','act'))",
+                     npc["name"], world.get("life_from", 0), npc["id"]) or 0
+
+
+def new_to_them(world, npc):
+    """Whether the player is still a stranger to this person: no old neighbour, hardly spoken with, and not yet liked."""
+    if npc["is_local"] and world.get("origin", "hollin") == "hollin":
+        return False
+    return exchanges(world, npc) < FEW and (world.val("SELECT trust FROM relations WHERE a=? AND b='player'", npc["id"]) or 0) < 1
 
 
 def react_ask(world, npc, addressed):
@@ -237,7 +263,11 @@ def react_ask(world, npc, addressed):
         L.append("They do not work for you. If they ask for work and you would truly have them, use take_on. You have a living to make and have been let down before.")
     if harm.words(world):
         L.append("They are hurt. If you would see to it, use tend_wound.")
-    L.append("In 'own', put what is on your own mind that you might bring up with whoever is here: a question you would really ask them, something about your work or your day, an opinion, a thing you want from them. Empty if there is honestly nothing, or you would keep it to yourself.")
+    if new_to_them(world, npc):
+        L.append("You hardly know this person. In 'own', put what you might say to somebody new while you deal with them: who they are, where they have come from, the weather, the place, how the day is going. A favour or a job you would like done is not for now, and you keep it to yourself, unless they ask what there is to do: then it is a fair answer, so put it there. "
+                 "Only if somebody will come to harm, or something will be lost within the hour, put that there instead and set pressing. Empty if you would not trouble to talk.")
+    else:
+        L.append("In 'own', put what is on your own mind that you might bring up with whoever is here: a question you would really ask them, something about your work or your day, an opinion, a thing you want from them. Empty if there is honestly nothing, or you would keep it to yourself.")
     if fresh(world, npc):
         L.append("If others see you do something (manner), let it be part of the work or the moment. " + fresh(world, npc)[0])
     L.append("If it has truly come to blows, or you would start it, strike (to hurt or drive off) or strike_to_kill, with deed_to the person and deed_ref what you strike with, if anything. Nearly everybody, nearly always, would shout, back off, run (stance leave), give in or fetch help sooner. The rules decide whether you hit.")
@@ -253,8 +283,12 @@ def speak_ask(world, npc, reaction, deed_note, last):
     L.append(f"Now speak, to {reaction.addressing if reaction.addressing not in ('player', '') else who}." + (" You are cutting in." if reaction.stance == "interrupt" else ""))
     if reaction.own.strip():
         L.append(f"On your own mind, to bring up if it fits: {reaction.own.strip()}")
+    new = new_to_them(world, npc) and not reaction.pressing
+    if new:
+        L.append("You hardly know them. Deal with what is in front of you: the greeting, what they came for, who they are. Meet small talk with small talk. Do not ask a favour of them or any work, and do not hint at one, unless they have asked you what work there is: then tell them of it.")
+    L.append("Whenever you do ask somebody to do work for you, say in the same breath what you would give for it, or plainly that you have nothing to give.")
     lately = [r["text"] for r in world.all("SELECT text FROM lines WHERE speaker=? AND kind='voice' ORDER BY id DESC LIMIT 3", npc["name"])]
-    if len(lately) == 3 and not any("?" in t for t in lately):
+    if not new and len(lately) == 3 and not any("?" in t for t in lately):
         L.append("Lately you have only given answers. If there is anything you would ask them or tell them unprompted, now is a natural time.")
     if last:
         L.append("Others have spoken since then; you heard them. Answer what is in the air now, not what was a minute ago.")
@@ -293,7 +327,7 @@ def narrator_messages(world, facts, seen, player_text):
 REFEREE = """You are the referee of a grounded text roleplay. The player types freely. You turn that into a short list of acts for the rules engine, which decides what actually happens. You never narrate and never decide outcomes.
 
 - Use only ids listed in the view. If the player refers to something that is not there, leave the act out and say so in 'aside' in one plain sentence.
-- Keep to what the player said. Do not add acts they did not ask for. Order matters: going somewhere comes before speaking there. People and goods at a place you are sending the player to are not listed yet, so 'to' may then be a plain name.
+- Keep to what the player said. Do not add acts they did not ask for. Order matters: going somewhere comes before speaking there. People and goods at a place you are sending the player to are not listed yet, so 'to' may then be a plain name. In the same way, buy or eat after going somewhere takes a plain name in target, in the player's own words: loaf, or 'something to eat' if they did not say what. Never put the id of a thing listed here in its place. Getting something to eat at a shop or a stall is buy; add eat after it only if they say they eat it. A thing an earlier act of the same turn buys, makes, takes or is given has no id yet: in the acts after it, target is its plain name.
 - go is for another place. Walking over to somebody who is here is go with that person as target. To go somewhere and come back in one turn, the second go has the id of the place the player is in now.
 - Spoken words go in a say act, word for word where the player gave words. If they only described what they say ("ask Odrun about ash"), write a short plain line in first person that does that and adds nothing.
 - Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.
@@ -311,6 +345,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - Making something else entirely out of a finished thing they have (a sack out of a shirt) is work: target the thing used up, detail the new thing.
 - If the player has only a head and raw wood or a finished weapon to put it on, that is work on something new: its name (e.g. ash spear), about 1 hour, materials the tags of both.
 - take from a person: to is the person, target the plain name of what they are seen to have. quiet if it is meant not to be noticed; also when taking something of somebody else's on the sly.
+- take is also for goods under FOR SALE HERE when the player helps themselves with nobody there to sell them, or means not to pay: target is the p: id, copper the coin they leave for it (the price of all they take, if they leave what it costs), 0 if they leave nothing. Coin put down later for what was taken here is pay with nobody in to. Never suggest any of this.
 - hunt: looking for game, creeping nearer to what is in sight, or following a blood trail; the engine knows which. detail is the kind of beast, if they name one. gather: looking for plants; detail is the plant, if named. butcher skins and cuts up a dead beast; cook needs a fire.
 - tend: cleaning and binding a wound. target is the person, or empty for the player's own; weapon is what is put on it. coat: smearing a plant on a blade, dart or arrow; target is the plant, weapon the thing it goes on.
 - search is a slow deliberate look for what is hidden, twenty minutes or more. look is a glance or a closer look at one thing.

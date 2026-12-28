@@ -5,7 +5,7 @@ import json
 import random
 import re
 
-from . import carry, craft, gear, manifest, rules
+from . import callings, carry, craft, gear, manifest, rules
 
 METAL = {"blade", "blades", "head", "guard", "pommel", "iron"}   # smith's work, unless the thing itself is a wooden one
 WOODEN = {"mallet", "broom", "ladder", "stool", "box", "yoke", "bow"}
@@ -286,7 +286,7 @@ def smith(n):
 
 def upgrade(w):
     """Ways of fitting things together, loose parts on the smiths' shelves, and working lives for everybody who makes things."""
-    knows = set(KNOWN.get(w.get("trade", "woodworker"), ()))
+    knows = set(KNOWN.get(callings.like(w.get("trade", "woodworker")), ()))
     for t, names in craft.PARTS.items():
         w.x("INSERT INTO recipes(id,name,hours,dc,dc_unknown,materials,tools,output,known,teachers,sell,note) VALUES(?,?,?,11,15,'{}','[]',?,?,'[]',0,'')", f"fit-{t}", f"{t} fitting", .5 * len(names), f"{t} fitting", int(t in knows))
     base = w.get("base")

@@ -16,7 +16,7 @@ function ended(d) { // the life just finished, and the way into the next
   story.querySelector(".life")?.remove();
   const n = put(el("div", "life")), b = el("button", "", "Somebody new"), fill = (s, rows) => $(s).replaceChildren(...rows.map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; }));
   n.append(el("h2", "", d.life.name), el("p", "", d.life.account), el("small", "", d.life.stats.join(". ") + "."), b);
-  $("#lost").textContent = d.life.name; fill("#trade2", d.trades.map(t => [t, t])); fill("#where2", d.starts.map(s => [s.id, s.name]));
+  $("#lost").textContent = d.life.name; fill("#where2", d.starts.map(s => [s.id, s.name])); $("#where2").onchange = () => fill("#trade2", [["any", "pick for me"], ...d.starts.find(s => s.id === $("#where2").value).trades.map(t => [t, t])]); $("#where2").onchange();
   b.onclick = () => $("#again").showModal(); n.scrollIntoView({ block: "start" });
 }
 function setBusy(b, why) {

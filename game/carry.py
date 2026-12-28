@@ -49,6 +49,8 @@ def size(it):
     if it["kind"] == "material" and TIMBER & set(json.loads(it["tags"] or "[]")):
         return LARGE
     w = noun(it)
+    if w == "yoke" and re.search(r"\b(shoulder|water|milk)\b", it["name"].lower()):  # for one person and two pails, not for oxen
+        return LARGE
     if w in SIZE and not (w in TIMBER and it["kind"] != "material"):
         return SIZE[w]
     if space(it):

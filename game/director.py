@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, carry, config, lives, owners, prompts, rules, shop, sim, social, table, vectors, view
+from . import actions, callings, carry, config, lives, owners, prompts, rules, shop, sim, social, table, vectors, view
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -31,6 +31,8 @@ class Director:
             raise TurnError("There is somebody living this life already.")
         if where not in [s["id"] for s in lives.starts(w)] or pronouns not in ("she/her", "he/him", "they/them"):
             raise TurnError(lives.how_to(w))
+        if trade != "any" and trade not in callings.here(w, where):  # before a place is made ready for nothing
+            raise TurnError(lives.how_to(w))
         w.begin()
         try:
             if where == "new":
@@ -52,7 +54,7 @@ class Director:
         if w.get("dead"):
             who = lives.parse(w, text)
             if not who:
-                raise TurnError(lives.how_to(w))
+                raise TurnError(lives.how_to(w, text))
             return await self.new_life(who["name"], who["pronouns"], who["trade"], who["where"], emit)
         w.begin()
         try:
@@ -91,8 +93,7 @@ class Director:
         for r in c.rolls:
             record(w, r, "", "roll", 1, witnesses=[])
             await emit("roll", text=r)
-        for n in c.addressed:  # people do not wander off in the middle of being spoken to
-            w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + 15, n)
+        sim.keep_company(w, c.addressed)  # people do not wander off, or drop off, in the middle of being spoken to
 
         if not c.happened and not c.seen.cut:  # none of it could be done: say why, and let it cost nothing
             await emit("aside", text=" ".join(dict.fromkeys(c.facts)) or "Nothing comes of that.")

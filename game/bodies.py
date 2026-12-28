@@ -1,9 +1,11 @@
 """No two animals are the same size, and no two bones are equally good. How big this one was, and what comes off it."""
+import math
 import re
 from fractions import Fraction
 
 from . import craft, gear, land, rules
 
+HURTS, NEAR = ("upper wing", "lower leg"), 20  # where an old break is, and within how many paces more than size can be seen
 SPREAD = .067   # how much longer or shorter than the middle of its kind an animal can be
 HEAVIER = .3    # and how much more or less meat it has on it
 GRADES = (5, 20, 45, 22, 8)  # crude to fine, out of a hundred, as for anything nobody made
@@ -31,6 +33,50 @@ def grown(w, *key):
     """Its size within its kind: -1 the smallest there are, 0 the middle, 1 the biggest."""
     r = rules.rng(w, "its own size", *key)
     return round(sum(r.uniform(-1, 1) for _ in range(2)) / 2, 2)
+
+
+def born(w, kind, *key, fed=.5):
+    """All that is settled about one animal from the start: its size, how well it has thriven (-1, 0, 1), and an old hurt if it has one.
+    What its bones, hide and feathers are like is drawn from the same key, so it is so already while it is alive. fed: 0 starved, 1 as well fed as can be."""
+    key = ":".join(str(x) for x in (kind, *key))
+    r = rules.rng(w, "its own body", key)
+    fit = r.choices((-1, 0, 1), (max(.02, .75 - fed), .5, max(.02, fed - .25)))[0]
+    hurt = f"{r.choice(('left', 'right'))} {r.choice(HURTS)}" if r.random() < .06 else ""
+    return dict(born=key, s=grown(w, key), fit=fit, hurt=hurt)
+
+
+def same(k):
+    """What goes with an animal from the sighting to the last bone."""
+    return {x: k[x] for x in ("s", "born", "fit", "hurt") if x in k}
+
+
+def level(r, rec, n=1):
+    """How good some parts of it are. A thriving animal has better ones and a poor one worse, and no two parts are bound to be alike."""
+    tilt = .5 * (rec or {}).get("fit", 0)
+    return r.choices(range(5), [g * math.exp(tilt * (i - 2)) for i, g in enumerate(GRADES)], k=n)
+
+
+def plumage(w, rec, *key):
+    """How good its feathers are, or its hide."""
+    return level(rules.rng(w, *key), rec)[0]
+
+
+def look(w, b, k):
+    """What can be seen of it while it lives. From far off only its size, or that it goes lame; from near by, or in the hand, how it has thriven. A hint of what is in it, and no more."""
+    L = [word(k.get("s", 0))]
+    if k.get("hurt"):
+        L.append("going lame" if "leg" in k["hurt"] else "holding one wing crooked")
+        if not land.bird(b["name"], b["hide"]):
+            L[-1] = "going lame"
+    if k.get("born") and k.get("paces", 0) <= NEAR:
+        t, coat = plumage(w, k, *coat_key(b, k)), "feathers" if land.bird(b["name"], b["hide"]) else "coat"
+        L.append(("ragged and patchy in the " + coat, "dull in the " + coat, "", "sleek", "sleek, and very fine in the " + coat)[t])
+        L.append({-1: "thin along the back", 1: "well fleshed"}.get(k.get("fit"), ""))
+    return ", ".join(x for x in L if x)
+
+
+def coat_key(b, k):
+    return ("feathers" if land.bird(b["name"], b["hide"]) else "hide", k["born"])
 
 
 def own(w, it, rec=None):
@@ -77,7 +123,7 @@ def leg(b):
     return HIND[b["size"]], 0
 
 
-def bones(w, b, s, *key):
+def bones(w, b, s, *key, rec=None):
     """{"L": {bone: [length, width]}, "Q": {bone: {"left": level, "right": level} or [levels]}}, or None for what has none."""
     name = b["name"].lower()
     if BONELESS.search(name):
@@ -86,7 +132,7 @@ def bones(w, b, s, *key):
     m, L, Q = base * (1 + SPREAD * s), {}, {}
 
     def many(n):
-        return r.choices(range(5), GRADES, k=n)
+        return level(r, rec, n)
     if land.bird(name, b["hide"]):
         for bone, l1, w1, l2, w2 in PAIRS:
             if (l1 if tall else l2):
@@ -108,6 +154,14 @@ def bones(w, b, s, *key):
             Q["shell"] = many(1)
         else:
             Q["breastbone"], Q["neck"], Q["back"], Q["ribs"] = many(1), many(7), many(19), many(26)
+    if rec and rec.get("hurt"):  # it grew together crooked
+        side, bone = rec["hurt"].split(" ", 1)
+        bone = bone if bone in Q else "lower hind leg"
+        if bone in Q:
+            Q[bone][side] = 0
+    if rec and rec.get("torn"):  # and what did for it broke something
+        bone = r.choice([x for x, q in Q.items() if isinstance(q, dict)] or ["ribs"])
+        Q[bone] = {**Q[bone], r.choice(("left", "right")): 0} if isinstance(Q[bone], dict) else [0] + Q[bone][1:]
     return dict(of=b["name"], s=s, L=L, Q=Q)
 
 
@@ -236,10 +290,10 @@ def _make(w, name, n, material, note, t=None):
     return iid
 
 
-def ends(w, b, s, off, key, want=("bill", "feet")):
+def ends(w, b, s, off, key, want=("bill", "feet"), rec=None):
     """The bill and the feet of a bird, whichever are wanted and still on it. (what came off, in words)"""
     r, m, (_, tall), out = rules.rng(w, "ends", key), leg(b)[0] * (1 + SPREAD * s), leg(b), []
-    for part, t in zip(("bill", "feet"), r.choices(range(5), GRADES, k=2)):
+    for part, t in zip(("bill", "feet"), level(r, rec, 2)):
         if part not in want or part in off:
             continue
         if part == "bill":
@@ -251,9 +305,9 @@ def ends(w, b, s, off, key, want=("bill", "feet")):
     return out
 
 
-def skeleton(w, b, s, key, rec=None, cooked=False):
+def skeleton(w, b, s, key, rec=None, cooked=False, its=None):
     """The bones as one set. Those written down already are the ones that come out."""
-    rec = rec or bones(w, b, s, key)
+    rec = rec or bones(w, b, s, key, rec=its)
     if not rec:
         return []
     iid = _make(w, f"set of {b['name']} bones", 1, "bone", ("from a cooked animal; " if cooked else "") + tell(rec))

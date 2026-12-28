@@ -13,7 +13,8 @@ MASTERWORK, PERFECT = 7, 8
 WAGE = (.5, .8, 1, 1.1, 1.2, 1.25, 1.3, 1.4, 1.4)  # what the shop allows you for a piece made from its own stock
 SKILLED, EXPERT, MASTER, PRACTISED, TOP = 5, 7, 8, 5, 10
 NEED = (10, 15, 25, 40, 60, 90, 130, 180, 240, 300)  # hours of practice from each level to the next
-POINT, DAILY = 4, 3                          # other skills: hours one honest try is worth, and tries that count in a day. Hunting also counts by the hour
+POINT, DAILY = 4, 3                          # other skills: hours one try is worth when it comes off, and tries that count in a day. Hunting also counts by the hour
+CLEAR, NEAR = 5, -2                          # by how much a try comes off well, or only just fails
 EDGED = {"carve", "chisel", "cut", "gouge", "plane", "saw", "shape"}
 RIGHT = dict(wood="choice wood", edges="keen edges", light="daylight", clear="rested, fed and warm", care="unhurried", practised="a piece you know well")
 
@@ -37,36 +38,45 @@ def practise(w, skill, hours, c):
     w.set("player", me)
 
 
-def worth(minutes, tries_left):
-    """What a stretch of hunting teaches, as (hours, whether it uses up a try): one of the day's tries, or the time it really took, whichever is more. Never both."""
-    hours = minutes / 60
-    return (POINT, True) if tries_left > 0 and hours < POINT else (hours, False)
+def lesson(r, hard):
+    """How much of its full worth a try teaches, by how it went. A failure still teaches; what comes off teaches more, and most of all when it was hard and came off well."""
+    return 1.25 if hard and r["margin"] >= CLEAR else 1 if r["ok"] else .75 if r["margin"] >= NEAR else .5
 
 
-def tried(w, skill, dc, c, spent=0):
+def learned(got, spent, r, hard, easy=False):
+    """(hours of practice, the day's tries as they stand after). It counts as one of the day's tries or by the time it took, whichever teaches more, and never both.
+    The day's best tries are the ones that count: once there are enough, a better one takes the place of the worst, for the difference. So nothing is lost by failing first.
+    got is what each of them was worth; older saves have only how many there were, and those were all worth the same."""
+    got = [POINT] * got if isinstance(got, int) else list(got)
+    full = POINT * lesson(r, hard)
+    as_try = 0 if easy else full - (min(got) if len(got) >= DAILY else 0)
+    by_time = spent / 60 * min(1, lesson(r, hard)) * (1.25 if hard else .5 if easy else 1)
+    if by_time >= as_try:
+        return by_time, got
+    return as_try, sorted([*got, full], reverse=True)[:DAILY]
+
+
+def tried(w, skill, dc, c, r, spent=0):
     """A real try at something teaches a little, a few times a day. Things too easy for you teach nothing.
-    Where the time is what teaches, as in hunting, spent is the minutes it took, and those count when the day's tries are used up, as hours at the bench do."""
-    today, log = rules.day(w.minute), w.get("tried", {})
+    Where the time is what teaches, as in hunting, spent is the minutes it took."""
+    if skill == "woodwork":  # learned at the bench, by the hour
+        return
+    today, log, level = rules.day(w.minute), w.get("tried", {}), w.me["skills"].get(skill, 0)
     if log.get("day") != today:
         log = {"day": today}
-    level = w.me["skills"].get(skill, 0)
-    easy, left = dc < 6 + level, DAILY - log.get(skill, 0)
-    if spent and skill != "woodwork":
-        hours, once = worth(spent, 0 if easy else left)
-        if not once:
-            practise(w, skill, hours * (1.25 if dc >= level + 9 else .5 if easy else 1), c)
-            return
-    if skill == "woodwork" or easy or left <= 0:
-        return
-    log[skill] = log.get(skill, 0) + 1
-    w.set("tried", log)
-    practise(w, skill, POINT, c)
+    was = log.get(skill, [])
+    hours, got = learned(was, spent, r, dc >= level + 9, dc < 6 + level)
+    if hours > 0:
+        if got != was:
+            log[skill] = got
+            w.set("tried", log)
+        practise(w, skill, hours, c)
 
 
-def bench_hours(w, hours, dc, c):
-    """Hours at the wood. You learn faster beside the master of the shop, and from work that stretches you."""
+def bench_hours(w, hours, dc, c, r):
+    """Hours at the wood. You learn faster beside the master of the shop, from work that stretches you, and from work that goes as it should."""
     beside = any(n["id"] == "odrun" for n in w.present())
-    practise(w, "woodwork", hours * (1.25 if beside else 1) * (1.25 if dc >= w.me["skills"]["woodwork"] + 9 else 1), c)
+    practise(w, "woodwork", hours * min(1, lesson(r, False)) * (1.25 if beside else 1) * (1.25 if dc >= w.me["skills"]["woodwork"] + 9 else 1), c)
 
 
 def skills(w):

@@ -196,7 +196,7 @@ def fit(w, thing, ids, label, careful, c):
     c.rolls.append(f"The {it['name']} as a whole: {craft.TIERS[whole]}")
     c.fact(f"You fit the {thing} together. The fitting is {craft.TIERS[t]} work, and the whole of it {craft.TIERS[whole]}. If it does not suit you, it can be taken apart and fitted again.")
     c.line(f"{w.me['name']} fits a {thing} together. Anyone can see it is {craft.TIERS[whole]} work.")
-    craft.bench_hours(w, spent, rec["dc"], c)
+    craft.bench_hours(w, spent, rec["dc"], c, r)
     craft.study(w, rec, spent * (1.5 if guide else .5), c)
     craft.renown(w, it["name"], whole)
 

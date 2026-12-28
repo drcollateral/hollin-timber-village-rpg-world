@@ -30,7 +30,7 @@ class Ctx:
         bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
         r = rules.roll(self.w, stream, bonus, dc)
         self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
-        craft.tried(self.w, skill, dc, self, spent)
+        craft.tried(self.w, skill, dc, self, r, spent)
         return r
 
     def line(self, text, speaker="", kind="act", quiet_to=None):
@@ -734,7 +734,7 @@ def do_work(w, a, c):
         done = c.minutes - before
         r = c.roll("shopwork", "woodwork", 10, "The shop's work")
         craft.dull(w, done / 60)
-        craft.bench_hours(w, done / 60, 10, c)
+        craft.bench_hours(w, done / 60, 10, c, r)
         w.set("wages_due", round(w.get("wages_due", 0) + 40 * done / 480, 2))
         c.fact(f"You do {done / 60:.1f} hours of ordinary shop work at the bench. It goes {'very well' if r['margin'] >= 5 else 'well enough' if r['ok'] else 'badly, with a piece spoiled and done again'}.")
         return
@@ -771,7 +771,7 @@ def do_work(w, a, c):
         gain, q = -j["done"] * .5, -2
         c.fact(f"Something goes wrong with the {j['name']}: a split, and half of what was done has to be done again.")
     craft.worked(w, j["id"], spent, was, a.careful)
-    craft.bench_hours(w, spent, j["dc"], c)
+    craft.bench_hours(w, spent, j["dc"], c, r)
     craft.study(w, rec, spent * (1 if guide else .35 if r["ok"] else .2), c)
     done = max(0, min(j["hours"], j["done"] + gain / pace))
     j["quality"] += q

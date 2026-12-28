@@ -1,6 +1,6 @@
 """What the player's character may look up at any time: what is common knowledge where they come from.
 
-The first character has lived nine years in Hollin and has the almanac the world was made with. Anybody later came in off the road: they get what everybody says
+The first character has lived nine years in Hollin and has the almanac the world was made with. Anybody later came in off the road, or has lived for years where they began if their trade belongs there: they get what everybody says
 in the place where they began, and people they have not met are told of by their looks, as everywhere else."""
 import re
 
@@ -42,13 +42,15 @@ def read(w):
     if w.get("origin", "hollin") == "hollin":
         return book
     p, me, trade, old = began(w), w.me, w.get("trade", ""), sections(book)
+    settled = w.get("origin") == "settled"
+    came = "You have lived here for years." if settled else f"You came in off the road on the {rules.stamp(w, w.get('life_start', 0)).rsplit(',', 1)[0]}."
     L = [f"# {p['name'][:1].upper() + p['name'][1:] if not in_hollin(p) else 'Hollin'}, as anybody here knows it", "",
-         f"*You are {me['name']}{', ' + ('an ' if trade[:1] in tuple('aeiou') else 'a ') + trade if trade else ''}. You came in off the road on the {rules.stamp(w, w.get('life_start', 0)).rsplit(',', 1)[0]}.*", "", *nameless(w, [p["description"]])]
+         f"*You are {me['name']}{', ' + ('an ' if trade[:1] in tuple('aeiou') else 'a ') + trade if trade else ''}. {came}*", "", *nameless(w, [p["description"]])]
     if in_hollin(p):
         for h in ("The village", "Timber", "Within a day's walk", "Further off, which is only what people say"):
             L += ["", f"## {h}", "", *nameless(w, [x for x in old.get(h, []) if "Your loft" not in x])]
     else:
         said = nameless(w, [r["text"] for r in w.all("SELECT text FROM area_lore WHERE place_id=? ORDER BY id", p["id"])])
-        L += ["", "## What everybody here says", "", *([f"- {t}" for t in said] or ["You have not been here long enough to hear."])]
+        L += ["", "## What everybody here says", "", *([f"- {t}" for t in said] or ["Nothing out of the ordinary." if settled else "You have not been here long enough to hear."])]
     year = re.search(r"The months are .*?rest day\.", " ".join(old.get("Weather and the year", [])))
     return "\n".join([*L, "", "## Coin", "", "A hundred copper make a silver, and a hundred silver make a gold.", *(["", "## The year", "", year[0].replace("**", "")] if year else [])])

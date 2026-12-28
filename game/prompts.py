@@ -64,12 +64,22 @@ def persona_block(world, npc):
         L.append(f"- {r['name']}: {r['note'] or 'no strong view'}." + (f" You owe them {rules.money(r['debt'])}." if r["debt"] else ""))
     if npc["is_local"]:
         for x in world.get("lives", []):
-            L.append(f"- {x['name']}: " + ("nine years a neighbour over the woodshop, and now dead or gone." if x["origin"] == "hollin" else "a stranger who came by the road, and is dead or gone.") + " You remember what you saw of them.")
+            L.append(f"- {x['name']}: " + ("nine years a neighbour over the woodshop, and now dead or gone." if x["origin"] == "hollin" else "a neighbour of yours for years, and now dead or gone." if npc["id"] in x.get("neighbours", []) else
+                                           "somebody from elsewhere, and dead or gone." if x["origin"] == "settled" else "a stranger who came by the road, and is dead or gone.") + " You remember what you saw of them.")
     else:
         area = world.all("SELECT text FROM area_lore WHERE place_id=? ORDER BY id", npc["home"])
         if area:
             L += ["", "[WHAT EVERYBODY WHERE YOU LIVE KNOWS]"] + [f"- {a['text']}" for a in area]
-    if npc["is_local"] and world.get("origin", "hollin") != "hollin":
+        for x in world.get("lives", []):
+            if npc["id"] in x.get("neighbours", []):
+                L.append(f"- {x['name']}: a neighbour of yours for years, and now dead or gone. You remember what you saw of them.")
+    if world.get("origin", "hollin") != "hollin" and names.neighbour(world, npc):
+        trade = world.get("trade", "")
+        L.append(f"- {me['name']} ({me['pronouns']}), {'an' if trade[:1] in tuple('aeiou') else 'a'} {trade}, who has lived here for years, a neighbour. You know them by sight, by their work and by ordinary dealings, no more. "
+                 "What sort of person they are is for them to show you. Do not invent shared history, habits or opinions for them.")
+    elif npc["is_local"] and world.get("origin") == "settled":
+        L.append(f"- {me['name'] if npc['knows_player'] else 'The stranger'} ({me['pronouns']}): somebody who does not live here. You know nothing of them but what you have seen and heard.")
+    elif npc["is_local"] and world.get("origin", "hollin") != "hollin":
         L.append(f"- {me['name'] if npc['knows_player'] else 'The stranger'} ({me['pronouns']}): somebody who came in off the road not long ago. You know nothing of them but what you have seen and heard since.")
     elif npc["is_local"]:
         L.append(f"- {me['name']} ({me['pronouns']}), who lives in the loft over the woodshop: nine years a neighbour. You know them by sight, by their work and by ordinary dealings, no more. "

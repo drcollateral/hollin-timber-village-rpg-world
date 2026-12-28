@@ -37,6 +37,7 @@ PLAIN = (dict(labour=2, notice=2, footing=1, woodcraft=1), [])
 COMMON_PLANT, COMMON_BEAST = 12, 14  # how hard to find a thing may be and still be known to all who live by it
 
 NO_TRADE = re.compile(r"\b(wife|widow(er)?|husband|daughter|son|mother|father|sister|brother|aunt|uncle|cousin|orphan|child|boy|girl|lad|lass|baby|pupil|prisoner|fugitive|stranger|guest|visitor|traveller|nobody|none)\b")
+ROAMS = re.compile(r"pedlar|peddl|hawker|tinker|drover|carter|caravan|wagon|teamster|muleteer|sailor|bargee|raft|merchant|scout|messenger|courier|player|minstrel|pilgrim|soldier")
 # the letters of the list, for the words the game has for its own country. There is no sea, desert or lasting ice in it yet.
 LAND = dict(water="w", forest="t", open="fh", high="h", low="c", bog="m", rock="rk")
 
@@ -119,6 +120,27 @@ def own(w, where):
     known = names(w)
     found = {plain(r["trade"], known) for r in rows} | {j["name"] for j in of_book("local", w.place("yard" if where == "hollin" else where)) or []}
     return sorted(found - set(TRADES) - {""})
+
+
+def belongs(w, trade, where):
+    """Whether somebody of this trade would have lived there for years: it is found only there, or somebody there follows it and it does not keep them on the road."""
+    if trade in {j["name"] for j in of_book("local", w.place("yard" if where == "hollin" else where)) or []}:
+        return True
+    return trade in own(w, where) and not ROAMS.search(trade)
+
+
+def known_at_home(w):
+    """Once, for a life begun before this was a rule: if everybody in the player's town already knows them, and their trade belongs there, they live there."""
+    from . import almanac, names
+    near = []
+    if w.get("origin") == "road" and w.get("trade") and w.get("life_from") is not None:
+        home = almanac.began(w)["id"].replace("yard", "hollin")
+        near = names.folk(w, home)
+        if len(near) < 5 or not all(w.npc(n)["knows_player"] and w.npc(n)["known_name"] for n in near) or not belongs(w, w.get("trade"), home):
+            near = []
+    w.set("neighbours", near)
+    if near:
+        w.set("origin", "settled")
 
 
 def here(w, where):

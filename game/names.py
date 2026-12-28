@@ -17,9 +17,19 @@ def said(world, text):
     return any(_pattern(world, True).search(q) for q in SPOKEN.findall(text))
 
 
+def neighbour(world, npc):
+    """Whether this person has lived beside the player for years: Hollin for the first character, or wherever somebody of a local trade began."""
+    return bool(npc["is_local"]) if world.get("origin", "hollin") == "hollin" else npc["id"] in world.get("neighbours", [])
+
+
+def folk(world, where):
+    """Everybody whose home is that place."""
+    return [n["id"] for n in (world.all("SELECT id FROM npcs WHERE is_local=1 ORDER BY id") if where in ("hollin", "yard") else world.all("SELECT id FROM npcs WHERE home=? ORDER BY id", where))]
+
+
 def hidden(world, npc, text):
     """The text as this person may read it: 'the stranger' for the name, except inside words they heard said."""
-    if npc["knows_player"] or npc["is_local"] and world.get("origin", "hollin") == "hollin":
+    if npc["knows_player"] or neighbour(world, npc):
         return text
     who, lines = _pattern(world, False), []
     for line in text.split("\n"):  # line by line, so that one stray quotation mark cannot spoil the rest

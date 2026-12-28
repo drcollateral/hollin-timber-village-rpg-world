@@ -4,7 +4,7 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import callings, carry, config, craft, gear, harm, looks, parts, rules, sim, social, vectors
+from . import callings, carry, config, craft, gear, harm, looks, names, parts, rules, sim, social, vectors
 from .callings import TRADES
 from .db import in_hollin
 from .llm import Declined, TurnError, block
@@ -79,7 +79,7 @@ async def end(w, llm, emit=None):
             await emit("replace", text=text)
     if emit:
         await emit("end")
-    w.set("lives", past(w) + [dict(n=n, name=me["name"], pronouns=me["pronouns"], died=rules.stamp(w, w.minute), how=w.get("dead"), place=w.here, turn=w.turn, account=text.strip(), stats=facts, origin=w.get("origin", "hollin"))])
+    w.set("lives", past(w) + [dict(n=n, name=me["name"], pronouns=me["pronouns"], died=rules.stamp(w, w.minute), how=w.get("dead"), place=w.here, turn=w.turn, account=text.strip(), stats=facts, origin=w.get("origin", "hollin"), neighbours=w.get("neighbours", []))])
     _bury(w, n)
 
 
@@ -149,6 +149,8 @@ def begin(w, name, pronouns, trade, where):
     from .actions import make_item
     spot = "yard" if where == "hollin" else where
     skills, kit = callings.bring(trade)
+    settled = callings.belongs(w, trade, where)  # who follows a trade of the place has lived there for years; anybody else comes along the road
+    folk = names.folk(w, where) if settled else []
     # the world goes on for three days before anybody new comes along the road
     w.set("dead", None)
     w.set("place", spot)
@@ -156,11 +158,13 @@ def begin(w, name, pronouns, trade, where):
     sim.jump(w, 3 * 1440 + (1440 + 9 * 60 - rules.tod(w.minute)) % 1440)
     w.set("asleep", False)
     w.set("player", dict(name=name, pronouns=pronouns, coin=300, hunger=30, fatigue=15, cold=0, exposure=0, stage=-1, fog_mod=0, skills={**{k: 0 for k in SKILLS}, **skills}))
-    w.set("trade", trade); w.set("origin", "road"); w.set("life_day", rules.day(w.minute)); w.set("life_start", w.minute)
+    w.set("trade", trade); w.set("origin", "settled" if settled else "road"); w.set("neighbours", folk); w.set("life_day", rules.day(w.minute)); w.set("life_start", w.minute)
     w.set("life_from", w.val("SELECT COALESCE(MAX(id),0) FROM lines"))
     for k, v in dict(details_seen=[], looked=[], learning={}, lessons={}, made={}, tried={}, pieces={}, fitted={}, edge=40, for_sale=None, wages_due=0, quarry=None, trail=None, shop_hand=False, orders=[], missing=[]).items():
         w.set(k, v)
     w.x("UPDATE npcs SET known_name=0, knows_player=0")
+    for nid in folk:
+        w.x("UPDATE npcs SET known_name=1, knows_player=1 WHERE id=?", nid)
     w.x("UPDATE places SET known=0"); w.x("UPDATE links SET known=0"); w.x("UPDATE prices SET known=0"); w.x("UPDATE lore SET discovered_by_player=0"); w.x("UPDATE encyclopedia SET known=0"); w.x("UPDATE recipes SET known=0")
     w.x("UPDATE beasts SET known=(area='')"); w.x("UPDATE plants SET known=(area='')")
     callings.know_country(w, trade, spot)
@@ -181,8 +185,9 @@ def begin(w, name, pronouns, trade, where):
     w.set("opened", [])
     looks.begin_again(w)
     carry.arrange(w)
+    came = f"{name}, {'an' if trade[:1] in tuple('aeiou') else 'a'} {trade}, has lived here for years and knows everybody by name." if settled else f"{name} has come in off the road."
     w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible) VALUES(?,?,?,'','narration',?,1)", w.turn, w.minute, spot,
-        f"{name} has come in off the road. It is {rules.stamp(w, w.minute)}. This is {w.place(spot)['name']}: {w.place(spot)['description']}")
+        f"{came} It is {rules.stamp(w, w.minute)}. This is {w.place(spot)['name']}: {w.place(spot)['description']}")
 
 
 def new_place(w):

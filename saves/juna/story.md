@@ -479,3 +479,11 @@ It very nearly answers. Most of the slices are thin enough to droop over your fi
 **Also I eat the cake**
 
 You sit down on the boards beside the dead stove and bite into the cold quinoa cake. It is dense and a little salty, and it takes a good deal of chewing before each mouthful will go down. This is the first food you have had since early morning, and you eat it to the end, picking the last crumbs out of your palm.
+
+## Turn 46, 9:53 pm
+
+**I go to sleep, trying to wake up at 5:30 am**
+
+You wake on the mat with your coat wrapped round you and the cold on your face. The room is grey. A thin, dull light stands in the gap around the loose door, and the wind pushes at it so that it knocks softly and settles. Over by the wall the salt still humps pale above the meat. The stove has given nothing all night, because nothing was lit in it. Your fingers are stiff and slow to close, but the sleep has done you good.
+
+Beyond the planks the raft town is beginning to stir under a covered sky. The logs groan against one another as somebody walks along the row, and each step comes up faintly through the boards beneath you. Farther off an iron stove door clanks open and shuts again. Then another door bangs, and a cough carries across on the wind from one of the two hundred houses. It is 5:30 am on the 12th of Nutting.

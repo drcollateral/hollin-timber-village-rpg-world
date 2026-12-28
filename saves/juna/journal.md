@@ -7,7 +7,7 @@
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; pair of flamingo feet; flamingo bill.
 - **The load**: easily carried. Purse: 3 silver 12 copper.
-- **Left at your house**: basket of dung cakes, last seen 11th of Nutting, 9:53 pm; mirror board, last seen 11th of Nutting, 9:53 pm; bundle of pink feathers (x2), last seen 11th of Nutting, 9:53 pm; salted raw flamingo (x2), last seen 11th of Nutting, 9:53 pm; set of flamingo bones, last seen 11th of Nutting, 9:53 pm; flamingo bill, last seen 11th of Nutting, 9:53 pm; lump of flamingo fat, last seen 11th of Nutting, 9:53 pm; pair of flamingo feet, last seen 11th of Nutting, 9:53 pm.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:30 am; mirror board, last seen 12th of Nutting, 5:30 am; bundle of pink feathers (x2), last seen 12th of Nutting, 5:30 am; salted raw flamingo (x2), last seen 12th of Nutting, 5:30 am; set of flamingo bones, last seen 12th of Nutting, 5:30 am; flamingo bill, last seen 12th of Nutting, 5:30 am; lump of flamingo fat, last seen 12th of Nutting, 5:30 am; pair of flamingo feet, last seen 12th of Nutting, 5:30 am.
 
 ## People
 

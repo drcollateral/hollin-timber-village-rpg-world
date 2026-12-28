@@ -3,7 +3,7 @@
 
 ## Belongings
 
-- **In hand**: mirror board: poor quality, sound; small bunch of black flamingo feathers.
+- **In hand**: mirror board: plain quality, sound; small bunch of black flamingo feathers.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
@@ -12,7 +12,6 @@
 
 ## People
 
-- **Peg Arrow**: 71, herbwoman and midwife. Small, bent, sharp-chinned, brown as a nut, with very clean hands. A stick she uses more for pointing than walking.
 - **Benat Urrutz**: 19, raft freer. A long-armed young man, white to the knees, carries a pick over one shoulder and a flat cake in his other hand.
 - **Casilda Umbert**: 37, rope splicer. A quick, thin woman sits astride the rope between two rafts, working strands apart with a wooden spike.
 - **Domitila Huanca**: 34, ox driver, who drives the log carts and looks after the oxen's feet and rawhide boots. A broad freckled woman in a leather apron, with rawhide laces looped round her neck and an awl stuck in her hat band.

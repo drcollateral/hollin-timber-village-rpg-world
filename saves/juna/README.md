@@ -15,7 +15,7 @@ Juna is one of two flamingo catchers in **Quillamar**, a town of two hundred log
 | State | could eat, tired |
 | Carrying | mirror board in left hand; small bunch of black flamingo feathers in right hand; belt knife; tinderbox; lump of flamingo fat; lump of flamingo fat; canvas bag; wool coat; leather boots |
 | Here | length of lace wood; lying board |
-| Skills | woodwork 0 (12%); timber 0 (0%); fieldcraft 4 (91%); labour 0 (40%); notice 1 (0%); footing 2 (96%); fighting 0 (0%); shooting 1 (0%); healing 0 (0%) |
+| Skills | woodwork 0 (44%); timber 0 (0%); fieldcraft 4 (91%); labour 0 (40%); notice 1 (0%); footing 2 (96%); fighting 0 (0%); shooting 1 (0%); healing 0 (0%) |
 
 ## What is in this folder
 

@@ -58,6 +58,9 @@
 - **Dung cakes**: Juna paid twelve copper, the full price, for one basket of Sabela Ormaechea's dung cakes, leaving the coins on the boards in the fuel house.
 - **Sharpening a knife**: Wenceslao Ticona said he would take the knife's edge back properly for 4 copper.; Juna paid Wenceslao Ticona 4 copper, and the belt knife came back with a proper edge.
 - **Flamingo fat**: Veronka Salas offered five copper for the two lumps and no more.
+- **Mirror board**: Quiteria Dorn said putting the front edge right is an evening's work, fifteen copper if it is no worse than it looks.
+- **Learning the knife**: Quiteria Dorn said that for ten copper I can sit by her with my own knife and she will show me how to go with the wood.
+- **Black feathers**: Nuria Castell offered three copper for the small bunch of black feathers and said I could keep them if that was not worth parting with them.
 
 ## Timber
 
@@ -66,10 +69,12 @@
 - **Your footing**: Your back foot lands late when you are tired, you bend at the waist more than the knees, your head goes out past your toes, and when you outrun the board it shoots out behind you.
 - **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.
 - **Flamingo bones**: In the bird cut up on the 12th of Nutting, the right upper wing bone, a thigh bone and one leg splint were very fine, straight and even, both long lower leg bones were good, the left upper wing bone and one thick forewing bone were poor, thin and pitted, and none was flawless.
+- **Salt-softened wood**: Quiteria Dorn said the soft fur wants scraping back till the knife bites hard wood, and where it has gone too deep she would let a piece in flush, the same shape as before.
 
 ## Hearsay
 
 - **Flamingos**: Fermin said flamingos are taken lying down once the flat is wet.
+- **Black feathers**: Nuria Castell said it is the pink that sells and she does not get much asking for black.
 
 ## Encyclopedia
 

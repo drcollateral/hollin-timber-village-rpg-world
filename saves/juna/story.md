@@ -583,3 +583,13 @@ Veronka Salas: "Is it getting late? Bird fat, that is, off your own birds, I sho
 You push the two lumps of fat down into the canvas bag and step out of the lamp house into Quillamar, where the rain comes across on a strong wind and the light is half gone. Picks knock under the logs. It is a minute along the row to your own house.
 
 There you take up the small bunch of black feathers in one hand and the long mirror board in the other, and go straight back out. The boards are slick, the llamas stand about between the rows, and your face is cold by the time you are among the houses again.
+
+## Turn 56, 6:27 pm
+
+**I go in to the Dorn house, ask Nuria what she'd give for the black feathers, and ask Quiteria about putting my board right and teaching me some woodwork**
+
+You shove the loose door and step in out of the wet into the Dorn house, where the low stove has warmed the air and quinoa cakes smell of themselves and the hot salt under them. By the entrance lie sorted wood and pale goggle blanks. Quiteria Dorn is at the slab, feeding whoever has stopped by; Casilda Umbert has her tea, and Nuria Castell sits working grease into her fingertips. You hold the black feathers out where Nuria can see them, then bring the long board round for Quiteria, its furred front edge toward the light of the half-gone day.
+
+Quiteria Dorn: "Bring it nearer, Juna, and stop wrinkling. That soft fur wants scraping back till the knife bites hard wood, and where it's gone too deep I'd let a piece in flush, same shape as it was. An evening's work, fifteen copper if it's no worse than it looks, or ten and you sit by me with your own knife and I show you how to go with the wood."
+
+Nuria Castell: "Three copper, Juna. It's the pink that sells, and I don't get much asking for black, so keep them if that's not worth the parting."

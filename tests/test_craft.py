@@ -186,11 +186,14 @@ def test_somebody_spoken_of_can_teach_what_nobody_in_hollin_can(shop, monkeypatc
     assert "shows you as you go" in " ".join(c.facts) and "guessing" not in " ".join(c.facts)
 
 
+WENT_WELL = dict(margin=2, ok=True)
+
+
 def test_practice_makes_a_master_slowly(shop):
     c = actions.Ctx(shop)
     days = 0
     while shop.me["skills"]["woodwork"] < craft.MASTER:
-        craft.bench_hours(shop, 7, 10, c)
+        craft.bench_hours(shop, 7, 10, c, WENT_WELL)
         days += 1
     assert 50 < days < 120, days
     assert any("Woodwork is now 8: you are a master" in r for r in c.rolls)
@@ -199,9 +202,9 @@ def test_practice_makes_a_master_slowly(shop):
 def test_other_skills_come_a_few_tries_a_day(shop):
     c = actions.Ctx(shop)
     for _ in range(50):
-        craft.tried(shop, "footing", 14, c)
-    assert shop.me["skills"]["footing"] == 1 and shop.get("tried")["footing"] == craft.DAILY
-    craft.tried(shop, "labour", 6, c)
+        craft.tried(shop, "footing", 14, c, WENT_WELL)
+    assert shop.me["skills"]["footing"] == 1 and len(shop.get("tried")["footing"]) == craft.DAILY
+    craft.tried(shop, "labour", 6, c, WENT_WELL)
     assert "labour" not in shop.get("tried")
 
 

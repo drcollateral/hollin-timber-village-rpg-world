@@ -127,7 +127,7 @@ def alter(w, it, a, c):
     old = 2 if old is None else old
     t = craft.tier(w.me["skills"]["woodwork"], natural, r["margin"], len(good) == 5)
     c.rolls[-1] += f": {craft.TIERS[t]}" + (f" (in your favour: {', '.join(craft.RIGHT[k] for k in good)})" if good else "")
-    craft.bench_hours(w, spent / 60, p["dc"], c)
+    craft.bench_hours(w, spent / 60, p["dc"], c, r)
     if r["margin"] <= -8 or natural == 2:
         new, name, cond = max(0, min(old - 1, 1)), plain(it["name"]), max(1, it["cond"] - 25)
     else:

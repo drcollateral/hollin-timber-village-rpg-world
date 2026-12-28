@@ -109,27 +109,33 @@ def habits(w, b):
     return 1 if re.search(r"hunt|trapp|poach|fowl|gamekeep", trade) else 0
 
 
-def way(w, a, c, spent):
-    """A way of hunting the player has worked out for themselves is a skill of its own, and grows with use as any other does."""
-    name = re.sub(r"[^a-z' -]", "", (a.way or "").lower()).strip()[:40]
+def way(w, a):
+    """A way of hunting the player has worked out for themselves is a skill of its own. What it is worth here."""
+    name = _way(a)
+    return min(5, w.me.get("ways", {}).get(name, {}).get("level", 0)) + max(-2, min(2, a.way_helps)) if name else 0
+
+
+def _way(a):
+    return re.sub(r"[^a-z' -]", "", (a.way or "").lower()).strip()[:40]
+
+
+def way_tried(w, a, r, spent, c):
+    """It grows with use as any other skill does, and by how it went."""
+    name = _way(a)
     if not name:
-        return 0
+        return
     me, today = w.me, rules.day(w.minute)
-    ways = me.setdefault("ways", {})
-    x = ways.setdefault(name, dict(level=0, hours=0, day=today, tries=0))
+    x = me.setdefault("ways", {}).setdefault(name, dict(level=0, hours=0, day=today, tries=[]))
     if x["day"] != today:
-        x.update(day=today, tries=0)
-    good = min(5, x["level"]) + max(-2, min(2, a.way_helps))
+        x.update(day=today, tries=[])
     if x["level"] < craft.TOP:
-        hours, once = craft.worth(spent, craft.DAILY - x["tries"])
-        x["tries"] += once
+        hours, x["tries"] = craft.learned(x["tries"], spent, r, r["dc"] >= me["skills"]["fieldcraft"] + 9)
         x["hours"] = round(x["hours"] + hours, 2)
         while x["level"] < craft.TOP and x["hours"] >= craft.NEED[x["level"]]:
             x["hours"] = round(x["hours"] - craft.NEED[x["level"]], 2)
             x["level"] += 1
             c.rolls.append(f"{name.capitalize()} is now {x['level']}: you are {craft.word(x['level'])}")
     w.set("player", me)
-    return good
 
 
 def _seek(w, a, p, c):
@@ -156,7 +162,8 @@ def _seek(w, a, p, c):
         w.set("sign", None)
         b = r.choices(about or pool, [(6 - x["size"]) * (1 + land.numbers(w, p, x)) for x in about or pool])[0]
     knack, n = habits(w, b), land.numbers(w, p, b)
-    got = c.roll("hunt", "fieldcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a, c, c.minutes - before) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
+    got = c.roll("hunt", "fieldcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
+    way_tried(w, a, got, c.minutes - before, c)
     read = 3 if got["ok"] and got["margin"] >= 5 else 2 if got["ok"] else 1
     what = f"a {b['name']}" if b["known"] else f"an animal you do not know, about the size of {LIKE[b['size']]}"
     if not about:
@@ -202,7 +209,8 @@ def _creep(w, a, k, c):
     before = c.minutes
     c.pass_time(10)
     wind = w.get("weather")["wind"]
-    r = c.roll("creep", "fieldcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before), spent=c.minutes - before)
+    r = c.roll("creep", "fieldcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a), spent=c.minutes - before)
+    way_tried(w, a, r, c.minutes - before, c)
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
         c.fact(f"You are about {k['paces']} paces from the {k['name']} now.")
@@ -245,7 +253,8 @@ def catch(w, a, c):
         t = craft.quality(w, it)  # a poor net has holes in it
         help_ += 0 if t is None else max(-1, min(2, t - 2))
     dc = 9 + k["wary"] // 2 + (k["paces"] - 3) + 3 * k["alert"] - (2 if k["depth"] else 0)
-    r = c.roll("catch", "fieldcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before) + help_, spent=c.minutes - before)
+    r = c.roll("catch", "fieldcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a) + help_, spent=c.minutes - before)
+    way_tried(w, a, r, c.minutes - before, c)
     if not r["ok"]:
         c.fact(f"The {k['name']} is out of your reach before you have hold of it.")
         if k["fierce"] >= 2:

@@ -463,3 +463,13 @@ Inside your own house the stove is cold, with grey ash lying in it. Beside it st
 Just outside your door you knock the clean dry crust off the tops of the logs with the back of your knife, where the salt stands above the wet, and bring it in by the double handful until there is enough. It finds the small cuts on your fingers from the plucking. By the little lamplight from the row, coming through the open door, you slice the meat thin with the dull blade, which drags and catches. On the bare boards against the wall, away from the bed, you lay salt, then meat, then salt again, until all of it is buried under a low white heap.
 
 It is not all right. Some of the pieces have been left too thick, and some of the salt has gone in damp. The quinoa cake waits on top of the cold stove, uneaten. Outside, the town is quiet, and it is late.
+
+## Turn 44, 9:03 pm
+
+**I redo the meat: I dig it out, slice it all up thin first, then pack it again in dry salt**
+
+*(To slice every piece of the salted flamingo thin and pack it again in dry salt so that it keeps: fieldcraft, 6+1+0 = 7 against 8: not done)*
+
+You dig into the heap with your fingers and find the meat by feel, piece after cold, tacky piece, brushing each one off. The used salt, grey and clotted, goes out of the door. On a clean board of the floor you spread everything flat and take the knife back through the fat pieces, slowly, the dull edge sawing more than cutting. Outside, you break new crust from the tops of the logs and rub it between your palms until it is fine and grits dryly, then build it all up again: a bed of salt, a row of meat, salt over that.
+
+It very nearly answers. Most of the slices are thin enough to droop over your finger. But three or four from the thickest part are still plump in the middle, where the blade slid off, and near the end two of them lie lapped one on the other with no salt between. By 9:43 pm fewer doorways along the row show any light. On the stove the quinoa cake has lost the last of its warmth.

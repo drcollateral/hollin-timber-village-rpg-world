@@ -183,12 +183,12 @@ def _seek(w, a, p, c):
         return
     w.set("sign", None)
     paces = max(12, min(70, 55 - 4 * got["margin"] - r.randint(0, 8)))
-    s = bodies.grown(w, b["id"], w.here, w.minute)
-    w.set("quarry", dict(id=b["id"], name=b["name"], s=s, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, first=paces, alert=0, depth=0, place=w.here, minute=w.minute))
+    its = bodies.born(w, b["id"], w.here, w.minute)
+    w.set("quarry", dict(id=b["id"], name=b["name"], **its, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, first=paces, alert=0, depth=0, place=w.here, minute=w.minute))
     feats.saw(w, c, "found", got, size=b["size"], wary=b["wary"], fierce=b["fierce"], paces=paces, new=not b["known"], numbers=n)
     if not b["known"]:
         w.x("UPDATE beasts SET known=1 WHERE id=?", b["id"])
-    c.fact(f"You have come on a {b['name']}, about {paces} paces off{', ' + bodies.word(s) if bodies.word(s) else ''}. It has not noticed you.")
+    c.fact(f"You have come on a {b['name']}, about {paces} paces off{', ' + seen if (seen := bodies.look(w, b, {**its, 'paces': paces})) else ''}. It has not noticed you.")
 
 
 def _nothing_about(w, p, b, read, what, c):
@@ -207,6 +207,12 @@ def _nothing_about(w, p, b, read, what, c):
     c.fact(" ".join(L))
 
 
+def seen(w, k):
+    """What the player can see of the animal before them, from as far off as they are."""
+    b = w.one("SELECT * FROM beasts WHERE id=?", k["id"])
+    return bodies.look(w, b, k) if b else ""
+
+
 def _creep(w, a, k, c):
     before = c.minutes
     c.pass_time(10)
@@ -215,7 +221,9 @@ def _creep(w, a, k, c):
     way_tried(w, a, r, c.minutes - before, c)
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
-        c.fact(f"You are about {k['paces']} paces from the {k['name']} now.")
+        new = seen(w, k) if k["paces"] <= bodies.NEAR and not k.get("looked") else ""
+        k["looked"] = k["paces"] <= bodies.NEAR
+        c.fact(f"You are about {k['paces']} paces from the {k['name']} now." + (f" It is {new}." if new else ""))
         feats.saw(w, c, "neared", r, size=k["size"], wary=k["wary"], fierce=k["fierce"], paces=k["paces"], first=k.get("first", k["paces"]), alert=k["alert"])
     else:
         startle(w, k, c, 2 if r["margin"] <= -5 else 1, f"The {k['name']} has its head up, and is listening.")
@@ -268,13 +276,13 @@ def catch(w, a, c):
     w.set("quarry", None)
     w.set("taken", {**w.get("taken", {}), w.here: w.get("taken", {}).get(w.here, 0) + k["size"]})
     iid = make_item(w, f"live {k['name']}", "animal", ["alive"], "place", w.here, "", notes="hurt" if k["depth"] else "")
-    w.set("alive", {**w.get("alive", {}), str(iid): dict(id=k["id"], name=k["name"], depth=k["depth"], tip=k.get("tip", 0), **({"s": k["s"]} if "s" in k else {}))})
+    w.set("alive", {**w.get("alive", {}), str(iid): dict(id=k["id"], name=k["name"], depth=k["depth"], tip=k.get("tip", 0), **bodies.same(k))})
     got = into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid))
     if not got:
         c.fact(f"You have hold of the {k['name']}, but you cannot carry it on top of all you have.")
         return
     c.became["q"] = f"i{got}"
-    c.fact(f"You have the {k['name']}, alive, in your {w.val('SELECT slot FROM items WHERE id=?', got)}.")
+    c.fact(f"You have the {k['name']}, alive, in your {w.val('SELECT slot FROM items WHERE id=?', got)}." + (f" It is {new}." if (new := seen(w, {**k, "paces": 0})) else ""))
     feats.saw(w, c, "caught", r, size=k["size"], wary=k["wary"], fierce=k["fierce"], paces=k["paces"], alert=k["alert"], tool=bool(help_), animal=k["name"])
     if k["fierce"] >= 2 and not help_ and r["margin"] < 5:
         x = harm.add_wound(w, "player", 1, "edge")
@@ -286,7 +294,7 @@ def dispatch(w, it, c):
     k = w.get("alive", {}).get(str(it["id"])) or dict(id="", name=it["name"].removeprefix("live "), depth=0, tip=0)
     c.pass_time(1)
     w.x("UPDATE items SET name=?,kind='carcass',tags=?,notes='clean killed' WHERE id=?", f"dead {k['name']}", json.dumps(["carcass", "small"]), it["id"])
-    w.set("carcass", {**w.get("carcass", {}), str(it["id"]): dict(id=k["id"], torn=False, tip=k["tip"], **({"s": k["s"]} if "s" in k else {}))})
+    w.set("carcass", {**w.get("carcass", {}), str(it["id"]): dict(id=k["id"], torn=False, tip=k["tip"], **bodies.same(k))})
     w.set("alive", {i: x for i, x in w.get("alive", {}).items() if i != str(it["id"])})
     c.fact(f"You kill the {k['name']}. It is quickly done.")
 
@@ -401,7 +409,7 @@ def kill(w, k, depth, c, line):
     taken[w.here] = taken.get(w.here, 0) + k["size"]
     w.set("taken", taken)
     iid = make_item(w, f"dead {k['name']}", "carcass", ["carcass"] + ["small"] * (k["size"] <= 2), "place", w.here, "", notes=f"{'badly torn' if depth >= 4 and k['size'] < 3 else 'clean killed' if depth <= 2 else 'killed'}")
-    w.set("carcass", {**w.get("carcass", {}), str(iid): dict(id=k["id"], torn=depth >= 4 and k["size"] < 3, tip=k.get("tip", 0), s=k["s"] if "s" in k else bodies.grown(w, k["id"], w.here, w.minute))})
+    w.set("carcass", {**w.get("carcass", {}), str(iid): dict(id=k["id"], torn=depth >= 4 and k["size"] < 3, tip=k.get("tip", 0), **(bodies.same(k) if "s" in k else bodies.born(w, k["id"], w.here, w.minute)))})
     c.fact(line)
 
 
@@ -431,14 +439,14 @@ def pluck(w, it, k, b, c):
     fair, s, off = not k["torn"] and r["margin"] > -5, bodies.own(w, it, k), k.get("off", [])
     w.x("UPDATE items SET name=?,kind='food',tags=?,notes=? WHERE id=?", f"plucked {b['name']}", json.dumps(["food", "raw"] + (["tainted"] if k["tip"] else [])),
         "whole, gutted, " + ("the skin clean and unbroken" if fair and r["margin"] >= 5 else "the skin on" if fair else "the skin torn") + f"; about {bodies.pounds(max(1, b['meat']), s)} pounds" + (f"; {' and '.join(off)} taken off" if off else ""), it["id"])
-    w.set("body", {**w.get("body", {}), str(it["id"]): dict(s=s, off=off)})
+    w.set("body", {**w.get("body", {}), str(it["id"]): {**bodies.same(k), "s": s, "off": off, "torn": k["torn"]}})
     w.set("carcass", {i: x for i, x in w.get("carcass", {}).items() if i != str(it["id"])})
     n = bundles(b["size"], r, k["torn"])
     if n and b["size"] > 1:
         n = max(1, n + (s >= .6) - (s <= -.6))
     if n:
         f = make_item(w, f"bundle of {b['name']} feathers", "material", ["feathers"], "place", w.here, "", notes=bodies.feather_note(b, s))
-        bodies.grade(w, f, rules.rng(w, "feathers", it["id"]).choices(range(5), bodies.GRADES)[0])
+        bodies.grade(w, f, bodies.plumage(w, k, "feathers", k.get("born", it["id"])))
         w.x("UPDATE items SET qty=? WHERE id=?", n, f)
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", f), n)
     c.fact(f"The {b['name']} is plucked and gutted, and is one whole bird still{'' if fair else ', though the skin is torn'}. " +
@@ -455,7 +463,8 @@ def joint(w, it, b, c):
     m = make_item(w, f"raw {b['name']}", "food", json.loads(it["tags"]), "place", w.here, "", notes=f"raw meat, about {bodies.pounds(max(1, b['meat']), s)} pounds in all")
     w.x("UPDATE items SET qty=? WHERE id=?", n, m)
     key = f"{it['id']}:{it['qty']:g}"
-    rest = bodies.skeleton(w, b, s, key, rec.get("bones")) + bodies.fat(w, b, s) + bodies.ends(w, b, s, off, key)
+    key = rec.get("born", key)
+    rest = bodies.skeleton(w, b, s, key, rec.get("bones"), its=rec) + bodies.fat(w, b, s) + bodies.ends(w, b, s, off, key, rec=rec)
     w.x("UPDATE items SET qty=qty-1 WHERE id=?", it["id"])
     c.fact(f"The {b['name']} is cut up: about {n} meal{'s' if n > 1 else ''} of meat." + (f" Put by with it: {', '.join(rest)}." if rest else ""))
 
@@ -469,7 +478,7 @@ def trim(w, it, b, want, c):
     key = "body" if it["kind"] == "food" else "carcass"
     rec = w.get(key, {}).get(str(it["id"])) or {}
     s, off = bodies.own(w, it, rec), list(rec.get("off", []))
-    got = bodies.ends(w, b, s, off, f"{it['id']}:{it['qty']:g}", want)
+    got = bodies.ends(w, b, s, off, rec.get("born", f"{it['id']}:{it['qty']:g}"), want, rec)
     if not got:
         c.fact(f"The {it['name']} has none left on it.")
         return
@@ -516,11 +525,11 @@ def butcher(w, it, c, how=""):
     m = make_item(w, f"raw {b['name']}", "food", ["food", "raw"] + (["tainted"] if k["tip"] else []), "place", w.here, "", notes=f"raw meat, about {bodies.pounds(meals, 0)} pounds in all")
     w.x("UPDATE items SET qty=?,holder_id=? WHERE id=?", meals, w.here, m)
     bird, off = land.bird(b["name"], b["hide"]), list(k.get("off", []))
-    rest = bodies.skeleton(w, b, s, it["id"]) + bodies.fat(w, b, s) + (bodies.ends(w, b, s, off, it["id"]) if bird else [])
+    rest = bodies.skeleton(w, b, s, k.get("born", it["id"]), its=k) + bodies.fat(w, b, s) + (bodies.ends(w, b, s, off, k.get("born", it["id"]), rec=k) if bird else [])
     if b["hide"]:
         good = "spoiled" if k["torn"] or r["margin"] <= -5 else "clean" if r["margin"] >= 5 else ""
         skin = make_item(w, f"{good} {b['hide']}".strip(), "material", ["skin"], "place", w.here, "", notes=bodies.hide_note(b, s))
-        t = rules.rng(w, "hide", it["id"]).choices(range(5), bodies.GRADES)[0]
+        t = bodies.plumage(w, k, "hide", k.get("born", it["id"]))
         bodies.grade(w, skin, 0 if good == "spoiled" else t + (good == "clean" and t < 4))
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", skin))
     w.x("UPDATE items SET qty=0 WHERE id=?", it["id"])
@@ -557,7 +566,7 @@ def cook(w, it, c):
         into_hands(w, w.one("SELECT * FROM items WHERE id=?", m), n)
         rest, key = [], f"{it['id']}:{it['qty']:g}"
         if bird and bird["id"]:
-            rest = bodies.skeleton(w, bird, size, key, rec.get("bones"), cooked=True) + bodies.ends(w, bird, size, list(rec.get("off", [])), key)
+            rest = bodies.skeleton(w, bird, size, rec.get("born", key), rec.get("bones"), cooked=True, its=rec) + bodies.ends(w, bird, size, list(rec.get("off", [])), rec.get("born", key), rec=rec)
         c.fact(f"You cook {n:g} meal{'s' if n > 1 else ''} of it. It is {craft.TIERS[t]} cooking." + (" Some of it is burnt past eating." if lost else "") + (f" Put by from it: {', '.join(rest)}." if rest else ""))
 
 

@@ -17,7 +17,7 @@ def scene(s):
     print("Here:", "; ".join(s["here"]) or "nothing")
     print("Ways:", "; ".join(f"{w['name']} {w['minutes']}m" for w in s["ways"]))
     print("Working on:", "; ".join(f"{w['name']} {w['done']}%" for w in s["work"]) or "nothing")
-    print("Skills:", "; ".join(f"{k['name']} {k['level']} ({k['done']}%)" for k in s["skills"]), "| calls", s["calls"])
+    print("Skills:", "; ".join(f"{k['name']} {k['level']} ({k['done']}%)" for k in s["skills"] if k["used"]), "| calls", s["calls"])
 
 
 def main():

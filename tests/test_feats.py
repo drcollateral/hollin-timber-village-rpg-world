@@ -71,6 +71,14 @@ def test_every_condition_has_to_hold(world, made_up, monkeypatch):
     assert not saw(world, minutes=59) and not saw(world, "hired", minutes=90) and not saw(world)
 
 
+def test_one_thing_done_is_one_feat_of_a_skill(world, made_up, monkeypatch):
+    harder = {**MADE_UP[1], "id": "x3", "rank": 3, "name": "walked half a day with a heavy pack", "when": [["minutes", ">=", 300], ["burden", ">=", 2]]}
+    monkeypatch.setattr(feats, "_list", lambda: [*MADE_UP, harder])
+    laden(monkeypatch)
+    assert "half a day" in " ".join(saw(world, minutes=360)) and [x["id"] for x in world.get("feats")] == ["x3"]
+    assert "walked an hour" in " ".join(saw(world, minutes=360)) and len(world.get("feats")) == 2
+
+
 def test_it_is_outside_the_days_three(world, made_up, monkeypatch):
     laden(monkeypatch)
     full = {"day": rules.day(world.minute), "footing": [4, 4, 4]}

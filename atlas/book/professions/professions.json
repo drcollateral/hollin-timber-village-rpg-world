@@ -120,7 +120,7 @@
     "healing": 1,
     "notice": 2,
     "labour": 2,
-    "woodwork": 1
+    "needlework": 1
    },
    "kit": [
     {
@@ -320,9 +320,8 @@
   {
    "name": "card cheat",
    "skills": {
-    "notice": 3,
-    "woodwork": 2,
-    "footing": 1
+    "notice": 4,
+    "footing": 2
    },
    "kit": [
     {
@@ -431,7 +430,7 @@
    "skills": {
     "notice": 4,
     "footing": 1,
-    "woodwork": 1
+    "healing": 1
    },
    "kit": [
     {
@@ -447,9 +446,8 @@
   {
    "name": "musician",
    "skills": {
-    "notice": 3,
-    "woodwork": 2,
-    "footing": 1
+    "notice": 4,
+    "footing": 2
    },
    "kit": [
     {
@@ -465,7 +463,8 @@
   {
    "name": "puppet player",
    "skills": {
-    "woodwork": 2,
+    "woodwork": 1,
+    "needlework": 1,
     "notice": 3,
     "footing": 1
    },
@@ -503,7 +502,7 @@
   {
    "name": "letter writer",
    "skills": {
-    "woodwork": 1,
+    "footing": 1,
     "notice": 4,
     "healing": 1
    },
@@ -541,7 +540,7 @@
    "skills": {
     "notice": 4,
     "fighting": 1,
-    "woodwork": 1
+    "metalwork": 1
    },
    "kit": [
     {
@@ -574,9 +573,8 @@
   {
    "name": "schoolteacher",
    "skills": {
-    "notice": 3,
-    "woodwork": 2,
-    "healing": 1
+    "notice": 4,
+    "healing": 2
    },
    "kit": [
     {
@@ -593,7 +591,7 @@
    "name": "law speaker's clerk",
    "skills": {
     "notice": 4,
-    "woodwork": 2
+    "footing": 2
    },
    "kit": [
     {
@@ -664,7 +662,7 @@
    "name": "fortune teller",
    "skills": {
     "notice": 4,
-    "woodwork": 1,
+    "bonework": 1,
     "healing": 1
    },
    "kit": [
@@ -681,8 +679,8 @@
   {
    "name": "map copier",
    "skills": {
-    "notice": 3,
-    "woodwork": 2,
+    "notice": 4,
+    "fieldcraft": 1,
     "footing": 1
    },
    "kit": [
@@ -701,7 +699,7 @@
    "skills": {
     "notice": 3,
     "footing": 2,
-    "woodwork": 1
+    "fieldcraft": 1
    },
    "kit": [
     {
@@ -717,9 +715,9 @@
   {
    "name": "cook",
    "skills": {
-    "labour": 2,
-    "notice": 2,
-    "woodwork": 1,
+    "cooking": 3,
+    "labour": 1,
+    "notice": 1,
     "healing": 1
    },
    "kit": [
@@ -736,9 +734,9 @@
   {
    "name": "street baker",
    "skills": {
-    "labour": 3,
-    "notice": 2,
-    "woodwork": 1
+    "cooking": 3,
+    "labour": 2,
+    "notice": 1
    },
    "kit": [
     {
@@ -754,9 +752,9 @@
   {
    "name": "brewer",
    "skills": {
-    "labour": 2,
-    "notice": 2,
-    "woodwork": 1,
+    "cooking": 3,
+    "labour": 1,
+    "notice": 1,
     "healing": 1
    },
    "kit": [
@@ -792,8 +790,8 @@
   {
    "name": "butcher",
    "skills": {
-    "labour": 3,
-    "woodwork": 1,
+    "labour": 2,
+    "cooking": 2,
     "notice": 1,
     "fighting": 1
    },
@@ -849,7 +847,7 @@
   {
    "name": "tailor",
    "skills": {
-    "woodwork": 3,
+    "needlework": 3,
     "notice": 2,
     "labour": 1
    },
@@ -869,7 +867,7 @@
   {
    "name": "patcher of clothes",
    "skills": {
-    "woodwork": 2,
+    "needlework": 2,
     "notice": 3,
     "labour": 1
    },
@@ -889,7 +887,7 @@
   {
    "name": "cobbler",
    "skills": {
-    "woodwork": 3,
+    "leatherwork": 3,
     "notice": 1,
     "labour": 2
    },
@@ -909,7 +907,7 @@
   {
    "name": "weaver",
    "skills": {
-    "woodwork": 3,
+    "needlework": 3,
     "notice": 2,
     "labour": 1
    },
@@ -927,7 +925,7 @@
   {
    "name": "dyer",
    "skills": {
-    "woodwork": 2,
+    "needlework": 2,
     "notice": 2,
     "labour": 1,
     "healing": 1
@@ -946,7 +944,7 @@
   {
    "name": "basket maker",
    "skills": {
-    "woodwork": 3,
+    "needlework": 3,
     "notice": 1,
     "labour": 1,
     "fieldcraft": 1
@@ -967,7 +965,7 @@
   {
    "name": "rope maker",
    "skills": {
-    "woodwork": 2,
+    "needlework": 2,
     "labour": 3,
     "notice": 1
    },
@@ -985,8 +983,8 @@
   {
    "name": "blacksmith's striker",
    "skills": {
-    "labour": 4,
-    "woodwork": 1,
+    "labour": 3,
+    "metalwork": 2,
     "fighting": 1
    },
    "kit": [
@@ -1003,8 +1001,8 @@
   {
    "name": "smith",
    "skills": {
-    "woodwork": 2,
-    "labour": 3,
+    "metalwork": 3,
+    "labour": 2,
     "notice": 1
    },
    "kit": [
@@ -1021,7 +1019,7 @@
   {
    "name": "tinker",
    "skills": {
-    "woodwork": 3,
+    "metalwork": 3,
     "notice": 2,
     "footing": 1
    },
@@ -1039,7 +1037,7 @@
   {
    "name": "knife grinder",
    "skills": {
-    "woodwork": 2,
+    "metalwork": 2,
     "notice": 3,
     "labour": 1
    },
@@ -1095,7 +1093,7 @@
   {
    "name": "comb and button maker",
    "skills": {
-    "woodwork": 3,
+    "bonework": 3,
     "notice": 3
    },
    "kit": [
@@ -1114,7 +1112,7 @@
   {
    "name": "candle maker",
    "skills": {
-    "woodwork": 2,
+    "cooking": 2,
     "notice": 2,
     "labour": 2
    },
@@ -1133,8 +1131,8 @@
    "name": "soap boiler",
    "skills": {
     "labour": 2,
-    "woodwork": 1,
-    "notice": 2,
+    "cooking": 2,
+    "notice": 1,
     "healing": 1
    },
    "kit": [
@@ -1205,8 +1203,9 @@
   {
    "name": "cook's helper",
    "skills": {
-    "labour": 3,
-    "notice": 2,
+    "labour": 2,
+    "cooking": 2,
+    "notice": 1,
     "footing": 1
    },
    "kit": [
@@ -1300,7 +1299,7 @@
    "name": "shearer",
    "skills": {
     "labour": 2,
-    "woodwork": 2,
+    "fieldcraft": 2,
     "notice": 1,
     "footing": 1
    },
@@ -1321,8 +1320,8 @@
    "name": "milker and cheese maker",
    "skills": {
     "labour": 2,
-    "notice": 2,
-    "woodwork": 1,
+    "notice": 1,
+    "cooking": 2,
     "healing": 1
    },
    "kit": [
@@ -1358,7 +1357,7 @@
   {
    "name": "saddler",
    "skills": {
-    "woodwork": 3,
+    "leatherwork": 3,
     "notice": 1,
     "labour": 2
    },
@@ -1380,7 +1379,7 @@
    "skills": {
     "labour": 2,
     "notice": 2,
-    "woodwork": 2
+    "needlework": 2
    },
    "kit": [
     {
@@ -1396,9 +1395,9 @@
   {
    "name": "tanner",
    "skills": {
-    "labour": 3,
-    "notice": 2,
-    "woodwork": 1
+    "labour": 2,
+    "notice": 1,
+    "leatherwork": 3
    },
    "kit": [
     {
@@ -1527,8 +1526,8 @@
   {
    "name": "miller",
    "skills": {
-    "labour": 3,
-    "woodwork": 1,
+    "labour": 2,
+    "cooking": 2,
     "notice": 2
    },
    "kit": [
@@ -1841,7 +1840,7 @@
   {
    "name": "net mender's helper",
    "skills": {
-    "woodwork": 2,
+    "needlework": 2,
     "notice": 3,
     "labour": 1
    },
@@ -1936,8 +1935,8 @@
   {
    "name": "ship's cook",
    "skills": {
-    "labour": 2,
-    "notice": 2,
+    "cooking": 3,
+    "notice": 1,
     "footing": 1,
     "fighting": 1
    },
@@ -2010,8 +2009,8 @@
    "name": "salt boiler",
    "skills": {
     "labour": 3,
-    "notice": 2,
-    "woodwork": 1
+    "notice": 1,
+    "cooking": 2
    },
    "kit": [
     {
@@ -2068,7 +2067,7 @@
    "name": "thatcher",
    "skills": {
     "labour": 2,
-    "woodwork": 2,
+    "needlework": 2,
     "footing": 2
    },
    "kit": [
@@ -2161,7 +2160,7 @@
    "name": "stone mason",
    "skills": {
     "labour": 2,
-    "woodwork": 3,
+    "clay and stone": 3,
     "notice": 1
    },
    "kit": [
@@ -2213,7 +2212,7 @@
   {
    "name": "stone polisher",
    "skills": {
-    "woodwork": 2,
+    "clay and stone": 2,
     "notice": 3,
     "labour": 1
    },
@@ -2290,7 +2289,7 @@
   {
    "name": "potter",
    "skills": {
-    "woodwork": 3,
+    "clay and stone": 3,
     "notice": 1,
     "labour": 2
    },
@@ -2326,8 +2325,8 @@
   {
    "name": "brick maker",
    "skills": {
-    "labour": 4,
-    "woodwork": 1,
+    "labour": 3,
+    "clay and stone": 2,
     "notice": 1
    },
    "kit": [
@@ -2416,8 +2415,8 @@
   {
    "name": "hide scraper",
    "skills": {
-    "labour": 3,
-    "woodwork": 1,
+    "labour": 2,
+    "leatherwork": 2,
     "notice": 2
    },
    "kit": [
@@ -2580,7 +2579,7 @@
    "name": "keepsake seller",
    "skills": {
     "notice": 4,
-    "woodwork": 2
+    "bonework": 2
    },
    "kit": [
     {
@@ -2596,7 +2595,8 @@
   {
    "name": "relic forger",
    "skills": {
-    "woodwork": 3,
+    "bonework": 2,
+    "woodwork": 1,
     "notice": 3
    },
    "kit": [
@@ -2780,9 +2780,9 @@
    {
     "name": "raft roper",
     "skills": {
-     "woodwork": 1,
+     "needlework": 2,
      "labour": 2,
-     "footing": 2,
+     "footing": 1,
      "notice": 1
     },
     "kit": [
@@ -2824,9 +2824,9 @@
     "name": "brine meat keeper",
     "skills": {
      "notice": 2,
-     "healing": 2,
-     "labour": 1,
-     "woodwork": 1
+     "healing": 1,
+     "cooking": 2,
+     "labour": 1
     },
     "kit": [
      {
@@ -2868,8 +2868,7 @@
     "skills": {
      "fieldcraft": 2,
      "notice": 1,
-     "labour": 1,
-     "woodwork": 1,
+     "needlework": 2,
      "footing": 1
     },
     "kit": [
@@ -2896,7 +2895,7 @@
      "footing": 3,
      "notice": 1,
      "labour": 1,
-     "woodwork": 1
+     "needlework": 1
     },
     "kit": [
      {
@@ -2953,8 +2952,7 @@
    {
     "name": "rope harp stroker",
     "skills": {
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 4,
      "footing": 1,
      "labour": 1
     },
@@ -2973,9 +2971,8 @@
    {
     "name": "debt chore watcher",
     "skills": {
-     "notice": 3,
-     "labour": 2,
-     "woodwork": 1
+     "notice": 4,
+     "labour": 2
     },
     "kit": [
      {
@@ -3133,8 +3130,8 @@
    {
     "name": "dry waller",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 2,
+     "clay and stone": 2,
      "notice": 1,
      "footing": 1
     },
@@ -3188,9 +3185,9 @@
    {
     "name": "gourd oil presser",
     "skills": {
-     "fieldcraft": 2,
+     "cooking": 2,
+     "fieldcraft": 1,
      "healing": 1,
-     "notice": 1,
      "labour": 2
     },
     "kit": [
@@ -3246,10 +3243,9 @@
    {
     "name": "lime pit cook",
     "skills": {
-     "fieldcraft": 1,
+     "cooking": 2,
      "labour": 2,
-     "notice": 2,
-     "healing": 1
+     "notice": 2
     },
     "kit": [
      {
@@ -3272,8 +3268,9 @@
    {
     "name": "agate breaker",
     "skills": {
-     "labour": 3,
-     "notice": 2,
+     "clay and stone": 2,
+     "labour": 2,
+     "notice": 1,
      "footing": 1
     },
     "kit": [
@@ -3290,7 +3287,7 @@
     "name": "stone gong tuner",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 1
     },
     "kit": [
@@ -3455,9 +3452,9 @@
    {
     "name": "acid potter",
     "skills": {
-     "woodwork": 1,
+     "clay and stone": 2,
      "notice": 2,
-     "labour": 2,
+     "labour": 1,
      "healing": 1
     },
     "kit": [
@@ -3520,7 +3517,7 @@
     "name": "camel shoe stitcher",
     "skills": {
      "fieldcraft": 2,
-     "woodwork": 2,
+     "leatherwork": 2,
      "labour": 1,
      "notice": 1
     },
@@ -3587,9 +3584,9 @@
     "name": "sulphur butter beater",
     "skills": {
      "healing": 2,
-     "woodwork": 1,
+     "cooking": 2,
      "labour": 1,
-     "notice": 2
+     "notice": 1
     },
     "kit": [
      {
@@ -3610,7 +3607,7 @@
    {
     "name": "palm mat plaiter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 1,
      "notice": 1,
      "labour": 1
@@ -3646,8 +3643,7 @@
    {
     "name": "struck salt player",
     "skills": {
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 4,
      "labour": 1,
      "footing": 1
     },
@@ -3664,7 +3660,7 @@
    {
     "name": "water token forger",
     "skills": {
-     "woodwork": 3,
+     "metalwork": 3,
      "notice": 3
     },
     "kit": [
@@ -3715,7 +3711,7 @@
     "name": "tunnel digger",
     "skills": {
      "labour": 3,
-     "woodwork": 1,
+     "footing": 1,
      "notice": 1,
      "fighting": 1
     },
@@ -3751,7 +3747,7 @@
     "name": "millstone dresser",
     "skills": {
      "labour": 2,
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 2
     },
     "kit": [
@@ -3768,7 +3764,7 @@
     "name": "room carver",
     "skills": {
      "labour": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 1
     },
     "kit": [
@@ -3855,7 +3851,7 @@
     "skills": {
      "labour": 2,
      "notice": 2,
-     "healing": 2
+     "cooking": 2
     },
     "kit": [
      {
@@ -3896,7 +3892,7 @@
      "notice": 3,
      "footing": 1,
      "labour": 1,
-     "woodwork": 1
+     "clay and stone": 1
     },
     "kit": [
      {
@@ -3918,9 +3914,8 @@
     "name": "weevil dust miner",
     "skills": {
      "labour": 3,
-     "notice": 1,
-     "footing": 1,
-     "woodwork": 1
+     "notice": 2,
+     "footing": 1
     },
     "kit": [
      {
@@ -3962,7 +3957,7 @@
      "footing": 2,
      "notice": 2,
      "fighting": 1,
-     "woodwork": 1
+     "labour": 1
     },
     "kit": [
      {
@@ -4113,7 +4108,8 @@
    {
     "name": "birth pot cook",
     "skills": {
-     "healing": 3,
+     "cooking": 2,
+     "healing": 1,
      "fieldcraft": 1,
      "notice": 1,
      "labour": 1
@@ -4150,7 +4146,7 @@
     "skills": {
      "labour": 3,
      "footing": 2,
-     "woodwork": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -4165,7 +4161,7 @@
    {
     "name": "beetle poison painter",
     "skills": {
-     "woodwork": 2,
+     "cooking": 2,
      "fieldcraft": 2,
      "notice": 2
     },
@@ -4188,9 +4184,8 @@
    {
     "name": "cave tomb tender",
     "skills": {
-     "healing": 1,
+     "healing": 2,
      "notice": 2,
-     "woodwork": 1,
      "footing": 1,
      "labour": 1
     },
@@ -4300,9 +4295,9 @@
    {
     "name": "bridge mender",
     "skills": {
-     "woodwork": 2,
+     "woodwork": 1,
+     "needlework": 2,
      "footing": 2,
-     "labour": 1,
      "notice": 1
     },
     "kit": [
@@ -4355,10 +4350,9 @@
    {
     "name": "tank water measurer",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "labour": 1,
-     "healing": 1,
-     "woodwork": 1
+     "healing": 1
     },
     "kit": [
      {
@@ -4440,7 +4434,7 @@
      "notice": 3,
      "footing": 1,
      "labour": 1,
-     "woodwork": 1
+     "metalwork": 1
     },
     "kit": [
      {
@@ -4481,7 +4475,7 @@
      "shooting": 3,
      "notice": 1,
      "footing": 1,
-     "woodwork": 1
+     "needlework": 1
     },
     "kit": [
      {
@@ -4675,10 +4669,10 @@
    {
     "name": "terrace wall layer",
     "skills": {
-     "labour": 3,
+     "labour": 2,
+     "clay and stone": 2,
      "notice": 1,
-     "fieldcraft": 1,
-     "woodwork": 1
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -4739,7 +4733,7 @@
    {
     "name": "cane hood weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 2,
      "fieldcraft": 1
     },
@@ -4821,8 +4815,8 @@
    {
     "name": "rain drum player",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "labour": 1,
      "footing": 1
     },
     "kit": [
@@ -4884,7 +4878,7 @@
    {
     "name": "bark shoemaker",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 2,
      "fieldcraft": 1,
      "footing": 1
@@ -4986,10 +4980,9 @@
    {
     "name": "jar cord lowerer",
     "skills": {
-     "labour": 2,
+     "labour": 3,
      "notice": 1,
-     "footing": 2,
-     "woodwork": 1
+     "footing": 2
     },
     "kit": [
      {
@@ -5029,9 +5022,9 @@
    {
     "name": "plank path layer",
     "skills": {
-     "timber": 2,
+     "timber": 1,
      "footing": 2,
-     "woodwork": 1,
+     "woodwork": 2,
      "labour": 1
     },
     "kit": [
@@ -5053,7 +5046,7 @@
    {
     "name": "red bark beater",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 2,
      "fieldcraft": 2
     },
@@ -5121,7 +5114,7 @@
     "name": "leaper pelt dresser",
     "skills": {
      "fieldcraft": 1,
-     "woodwork": 2,
+     "leatherwork": 2,
      "labour": 1,
      "notice": 2
     },
@@ -5183,7 +5176,7 @@
     "name": "stone dresser",
     "skills": {
      "labour": 2,
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 2
     },
     "kit": [
@@ -5235,7 +5228,7 @@
    {
     "name": "gutter layer",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 2,
      "labour": 1
     },
@@ -5277,7 +5270,7 @@
     "skills": {
      "labour": 2,
      "notice": 2,
-     "healing": 2
+     "cooking": 2
     },
     "kit": [
      {
@@ -5293,7 +5286,7 @@
     "name": "stone crust curer",
     "skills": {
      "notice": 2,
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 1,
      "footing": 1
     },
@@ -5311,10 +5304,9 @@
     "name": "duck clay baker",
     "skills": {
      "labour": 2,
-     "healing": 1,
+     "cooking": 2,
      "notice": 1,
-     "fieldcraft": 1,
-     "woodwork": 1
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -5388,10 +5380,9 @@
    {
     "name": "jug song striker",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "footing": 1,
-     "labour": 1,
-     "woodwork": 1
+     "labour": 1
     },
     "kit": [
      {
@@ -5491,8 +5482,8 @@
    {
     "name": "boat sewer",
     "skills": {
-     "woodwork": 3,
-     "labour": 1,
+     "woodwork": 2,
+     "needlework": 2,
      "notice": 1,
      "footing": 1
     },
@@ -5577,7 +5568,7 @@
    {
     "name": "donkey boot stitcher",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "fieldcraft": 1,
      "notice": 2,
      "labour": 1
@@ -5627,10 +5618,10 @@
    {
     "name": "glasswort ash burner",
     "skills": {
-     "fieldcraft": 3,
+     "fieldcraft": 2,
+     "cooking": 2,
      "labour": 1,
-     "notice": 1,
-     "healing": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -5645,10 +5636,9 @@
    {
     "name": "tally singer",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "footing": 1,
-     "labour": 1,
-     "woodwork": 1
+     "labour": 1
     },
     "kit": [
      {
@@ -5666,7 +5656,7 @@
      "labour": 1,
      "notice": 2,
      "healing": 1,
-     "woodwork": 2
+     "cooking": 2
     },
     "kit": [
      {
@@ -5682,7 +5672,7 @@
     "name": "wage knot keeper",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 1
     },
     "kit": [
@@ -5806,9 +5796,9 @@
     "name": "black salt burner",
     "skills": {
      "fieldcraft": 2,
-     "labour": 2,
-     "notice": 1,
-     "healing": 1
+     "labour": 1,
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -5869,7 +5859,7 @@
     "name": "reed house raiser",
     "skills": {
      "timber": 1,
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 2,
      "fieldcraft": 1
     },
@@ -5952,8 +5942,7 @@
    {
     "name": "water drum player",
     "skills": {
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 4,
      "footing": 1,
      "labour": 1
     },
@@ -6043,8 +6032,8 @@
     "name": "rim baker",
     "skills": {
      "labour": 2,
-     "woodwork": 1,
-     "notice": 2,
+     "cooking": 2,
+     "notice": 1,
      "footing": 1
     },
     "kit": [
@@ -6134,7 +6123,7 @@
    {
     "name": "moth net mender",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "fieldcraft": 1,
      "notice": 2,
      "footing": 1
@@ -6213,9 +6202,9 @@
     "name": "sheep milk curdler",
     "skills": {
      "fieldcraft": 2,
-     "healing": 1,
+     "cooking": 2,
      "labour": 1,
-     "notice": 2
+     "notice": 1
     },
     "kit": [
      {
@@ -6248,8 +6237,8 @@
    {
     "name": "pit lute player",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "footing": 1,
      "healing": 1
     },
     "kit": [
@@ -6389,7 +6378,7 @@
    {
     "name": "snow coat quilter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1,
      "healing": 2
     },
@@ -6425,9 +6414,9 @@
    {
     "name": "ladder lasher",
     "skills": {
-     "footing": 3,
+     "footing": 2,
+     "needlework": 2,
      "woodwork": 1,
-     "timber": 1,
      "labour": 1
     },
     "kit": [
@@ -6460,7 +6449,7 @@
    {
     "name": "sandal plaiter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 2,
      "labour": 1
     },
@@ -6477,7 +6466,7 @@
    {
     "name": "pane splitter",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 2,
      "labour": 1
     },
@@ -6501,7 +6490,7 @@
     "name": "crystal chime grinder",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 1
     },
     "kit": [
@@ -6590,7 +6579,7 @@
    {
     "name": "lamp carver",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 3,
      "labour": 1
     },
@@ -6644,9 +6633,9 @@
    {
     "name": "nest soup cleaner",
     "skills": {
-     "woodwork": 1,
+     "cooking": 2,
      "notice": 3,
-     "healing": 2
+     "healing": 1
     },
     "kit": [
      {
@@ -6718,8 +6707,8 @@
    {
     "name": "pole ladder lasher",
     "skills": {
-     "timber": 1,
-     "footing": 3,
+     "footing": 2,
+     "needlework": 2,
      "woodwork": 1,
      "labour": 1
     },
@@ -6736,9 +6725,9 @@
    {
     "name": "noon light watcher",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "healing": 1,
-     "woodwork": 2
+     "footing": 1
     },
     "kit": [
      {
@@ -6753,9 +6742,8 @@
    {
     "name": "cave pearl sorter",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
-     "footing": 1
+     "notice": 4,
+     "footing": 2
     },
     "kit": [
      {
@@ -6957,7 +6945,7 @@
    {
     "name": "stone tooth sawyer",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 2,
      "footing": 1,
      "notice": 1
@@ -6977,7 +6965,7 @@
    {
     "name": "seal carver",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 3
     },
     "kit": [
@@ -6993,7 +6981,7 @@
    {
     "name": "shell clip shaper",
     "skills": {
-     "woodwork": 3,
+     "bonework": 3,
      "fieldcraft": 1,
      "notice": 1,
      "healing": 1
@@ -7011,7 +6999,8 @@
    {
     "name": "shark tooth fitter",
     "skills": {
-     "woodwork": 3,
+     "bonework": 2,
+     "woodwork": 1,
      "fighting": 1,
      "notice": 1,
      "labour": 1
@@ -7071,7 +7060,7 @@
     "name": "sea grape boiler",
     "skills": {
      "fieldcraft": 2,
-     "healing": 2,
+     "cooking": 2,
      "labour": 1,
      "notice": 1
     },
@@ -7088,7 +7077,7 @@
    {
     "name": "seal forger",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 2,
      "footing": 1
     },
@@ -7139,7 +7128,7 @@
     "name": "copper beater",
     "skills": {
      "labour": 2,
-     "woodwork": 2,
+     "metalwork": 2,
      "notice": 2
     },
     "kit": [
@@ -7191,7 +7180,7 @@
     "skills": {
      "footing": 3,
      "labour": 1,
-     "woodwork": 1,
+     "metalwork": 1,
      "notice": 1
     },
     "kit": [
@@ -7208,7 +7197,7 @@
     "name": "flash net mender",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 1
     },
     "kit": [
@@ -7243,9 +7232,9 @@
    {
     "name": "mangrove bark tanner",
     "skills": {
-     "fieldcraft": 3,
-     "labour": 2,
-     "woodwork": 1
+     "fieldcraft": 2,
+     "leatherwork": 2,
+     "labour": 2
     },
     "kit": [
      {
@@ -7285,7 +7274,7 @@
     "skills": {
      "labour": 2,
      "notice": 2,
-     "healing": 2
+     "cooking": 2
     },
     "kit": [
      {
@@ -7318,7 +7307,7 @@
    {
     "name": "black cloth seamer",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1,
      "healing": 1,
      "labour": 1
@@ -7431,7 +7420,7 @@
     "name": "false ledge hunter",
     "skills": {
      "fieldcraft": 2,
-     "woodwork": 1,
+     "needlework": 1,
      "footing": 1,
      "shooting": 1,
      "notice": 1
@@ -7466,7 +7455,7 @@
    {
     "name": "whip braider",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 3,
      "notice": 1,
      "fieldcraft": 1,
      "labour": 1
@@ -7491,7 +7480,7 @@
     "name": "clay pipe layer",
     "skills": {
      "labour": 2,
-     "woodwork": 2,
+     "clay and stone": 2,
      "footing": 1,
      "notice": 1
     },
@@ -7606,8 +7595,7 @@
     "skills": {
      "labour": 2,
      "notice": 2,
-     "healing": 1,
-     "fieldcraft": 1
+     "cooking": 2
     },
     "kit": [
      {
@@ -7623,7 +7611,7 @@
     "name": "century spike twister",
     "skills": {
      "fieldcraft": 3,
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 1
     },
     "kit": [
@@ -7686,7 +7674,7 @@
    {
     "name": "basket hull weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1,
      "labour": 1,
      "footing": 1
@@ -7742,8 +7730,8 @@
     "name": "rattan splitter",
     "skills": {
      "fieldcraft": 2,
-     "footing": 2,
-     "woodwork": 1,
+     "footing": 1,
+     "needlework": 2,
      "labour": 1
     },
     "kit": [
@@ -7787,8 +7775,8 @@
     "skills": {
      "fieldcraft": 1,
      "labour": 2,
-     "notice": 2,
-     "woodwork": 1
+     "notice": 1,
+     "cooking": 2
     },
     "kit": [
      {
@@ -7843,7 +7831,7 @@
    {
     "name": "float gourd dryer",
     "skills": {
-     "woodwork": 2,
+     "cooking": 2,
      "fieldcraft": 1,
      "healing": 1,
      "notice": 2
@@ -7905,7 +7893,7 @@
      "labour": 1,
      "fieldcraft": 1,
      "notice": 2,
-     "healing": 2
+     "cooking": 2
     },
     "kit": [
      {
@@ -7977,7 +7965,7 @@
    {
     "name": "reed boat plaiter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "labour": 1,
      "notice": 1,
      "fieldcraft": 1
@@ -8034,8 +8022,9 @@
    {
     "name": "island layer",
     "skills": {
-     "labour": 3,
-     "fieldcraft": 2,
+     "labour": 2,
+     "needlework": 2,
+     "fieldcraft": 1,
      "footing": 1
     },
     "kit": [
@@ -8076,8 +8065,9 @@
    {
     "name": "bola maker",
     "skills": {
-     "woodwork": 2,
-     "notice": 2,
+     "clay and stone": 2,
+     "needlework": 1,
+     "notice": 1,
      "shooting": 2
     },
     "kit": [
@@ -8140,9 +8130,8 @@
    {
     "name": "reed pipe player",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "fieldcraft": 1,
-     "woodwork": 1,
      "footing": 1
     },
     "kit": [
@@ -8265,7 +8254,7 @@
    {
     "name": "creel weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 2,
      "footing": 1
     },
@@ -8322,8 +8311,8 @@
     "skills": {
      "fieldcraft": 2,
      "labour": 1,
-     "notice": 2,
-     "healing": 1
+     "notice": 1,
+     "cooking": 2
     },
     "kit": [
      {
@@ -8387,8 +8376,8 @@
     "skills": {
      "fieldcraft": 2,
      "labour": 1,
-     "healing": 1,
-     "notice": 2
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -8541,7 +8530,7 @@
    {
     "name": "rock carver",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 2,
      "notice": 1,
      "footing": 1
@@ -8577,9 +8566,8 @@
     "name": "channel keeper",
     "skills": {
      "notice": 2,
-     "labour": 2,
-     "footing": 1,
-     "woodwork": 1
+     "labour": 3,
+     "footing": 1
     },
     "kit": [
      {
@@ -8617,10 +8605,10 @@
    {
     "name": "pink lime burner",
     "skills": {
-     "labour": 3,
+     "labour": 2,
      "fieldcraft": 1,
      "notice": 1,
-     "woodwork": 1
+     "clay and stone": 2
     },
     "kit": [
      {
@@ -8677,7 +8665,7 @@
     "skills": {
      "footing": 3,
      "labour": 1,
-     "woodwork": 1,
+     "needlework": 1,
      "notice": 1
     },
     "kit": [
@@ -8720,8 +8708,8 @@
     "name": "caper bud pickler",
     "skills": {
      "fieldcraft": 3,
-     "healing": 1,
-     "notice": 2
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -8736,9 +8724,8 @@
    {
     "name": "long flute player",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
-     "labour": 1
+     "notice": 4,
+     "labour": 2
     },
     "kit": [
      {
@@ -8755,7 +8742,7 @@
     "skills": {
      "notice": 3,
      "healing": 1,
-     "woodwork": 1,
+     "cooking": 1,
      "footing": 1
     },
     "kit": [
@@ -8779,7 +8766,7 @@
     "skills": {
      "footing": 3,
      "notice": 1,
-     "woodwork": 1,
+     "clay and stone": 1,
      "fighting": 1
     },
     "kit": [
@@ -8828,7 +8815,7 @@
    {
     "name": "cord twister",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 2,
      "footing": 1,
      "labour": 1
@@ -8959,7 +8946,7 @@
    {
     "name": "reed thatch binder",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "footing": 1,
      "labour": 2,
      "fieldcraft": 1
@@ -9100,7 +9087,7 @@
    {
     "name": "net maker",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 2,
      "labour": 1
     },
@@ -9138,7 +9125,7 @@
     "name": "reed house builder",
     "skills": {
      "labour": 2,
-     "woodwork": 2,
+     "needlework": 2,
      "timber": 1,
      "footing": 1
     },
@@ -9263,9 +9250,8 @@
    {
     "name": "caravan fish haggler",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "labour": 1,
-     "woodwork": 1,
      "footing": 1
     },
     "kit": [
@@ -9432,7 +9418,7 @@
    {
     "name": "hide sewer",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 3,
      "notice": 2,
      "healing": 1
     },
@@ -9480,8 +9466,8 @@
    {
     "name": "liver feeder",
     "skills": {
-     "healing": 3,
-     "fieldcraft": 1,
+     "healing": 2,
+     "cooking": 2,
      "notice": 1,
      "labour": 1
     },
@@ -9517,7 +9503,8 @@
    {
     "name": "house rib setter",
     "skills": {
-     "woodwork": 3,
+     "bonework": 2,
+     "leatherwork": 1,
      "labour": 2,
      "timber": 1
     },
@@ -9542,7 +9529,7 @@
    {
     "name": "lamp wick maker",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 3,
      "fieldcraft": 1
     },
@@ -9601,8 +9588,7 @@
     "name": "dark month drummer",
     "skills": {
      "notice": 3,
-     "labour": 1,
-     "woodwork": 1,
+     "labour": 2,
      "healing": 1
     },
     "kit": [
@@ -9784,9 +9770,9 @@
     "name": "ash oven tender",
     "skills": {
      "labour": 2,
-     "notice": 2,
-     "healing": 1,
-     "woodwork": 1
+     "notice": 1,
+     "cooking": 2,
+     "healing": 1
     },
     "kit": [
      {
@@ -9824,8 +9810,8 @@
    {
     "name": "path step builder",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 2,
+     "clay and stone": 2,
      "footing": 2
     },
     "kit": [
@@ -9842,7 +9828,7 @@
     "name": "ringing stone player",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "footing": 2,
      "labour": 1
     },
     "kit": [
@@ -9858,9 +9844,8 @@
    {
     "name": "load weigh clerk",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
-     "labour": 1
+     "notice": 4,
+     "labour": 2
     },
     "kit": [
      {
@@ -9875,7 +9860,7 @@
    {
     "name": "torch head dipper",
     "skills": {
-     "woodwork": 2,
+     "cooking": 2,
      "notice": 2,
      "labour": 1,
      "fighting": 1
@@ -9917,7 +9902,7 @@
     "name": "short weight fixer",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "metalwork": 2,
      "footing": 1
     },
     "kit": [
@@ -9967,8 +9952,8 @@
     "name": "ground baker",
     "skills": {
      "labour": 2,
-     "woodwork": 1,
-     "notice": 3
+     "cooking": 2,
+     "notice": 2
     },
     "kit": [
      {
@@ -10034,7 +10019,7 @@
    {
     "name": "hose seam tester",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 3,
      "notice": 3
     },
     "kit": [
@@ -10144,8 +10129,9 @@
     "name": "thyme steeper",
     "skills": {
      "healing": 2,
-     "fieldcraft": 2,
-     "notice": 2
+     "fieldcraft": 1,
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -10255,7 +10241,7 @@
    {
     "name": "bark cloth maker",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1,
      "labour": 2
     },
@@ -10351,8 +10337,8 @@
     "name": "comb wax renderer",
     "skills": {
      "fieldcraft": 2,
-     "notice": 2,
-     "woodwork": 1,
+     "notice": 1,
+     "cooking": 2,
      "labour": 1
     },
     "kit": [
@@ -10408,9 +10394,9 @@
    {
     "name": "fever bark boiler",
     "skills": {
-     "healing": 3,
+     "healing": 2,
+     "cooking": 2,
      "fieldcraft": 1,
-     "notice": 1,
      "timber": 1
     },
     "kit": [
@@ -10434,8 +10420,7 @@
     "skills": {
      "notice": 3,
      "labour": 1,
-     "woodwork": 1,
-     "footing": 1
+     "footing": 2
     },
     "kit": [
      {
@@ -10541,7 +10526,7 @@
    {
     "name": "termite clay potter",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 2,
      "notice": 2
     },
@@ -10576,7 +10561,7 @@
     "name": "bead stringer",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "needlework": 2,
      "fieldcraft": 1
     },
     "kit": [
@@ -10612,8 +10597,7 @@
    {
     "name": "rim well digger",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 4,
      "notice": 1,
      "footing": 1
     },
@@ -10659,8 +10643,7 @@
    {
     "name": "hut pacer",
     "skills": {
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 4,
      "labour": 1,
      "footing": 1
     },
@@ -10772,9 +10755,8 @@
    {
     "name": "double offer barterer",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
-     "footing": 1
+     "notice": 4,
+     "footing": 2
     },
     "kit": [
      {
@@ -10849,7 +10831,7 @@
    {
     "name": "stone grinder",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 3,
      "labour": 1
     },
@@ -10869,7 +10851,7 @@
      "healing": 1,
      "notice": 2,
      "labour": 2,
-     "woodwork": 1
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -10960,7 +10942,7 @@
    {
     "name": "gum wall sealer",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 1,
      "labour": 1,
      "footing": 1
@@ -11002,8 +10984,8 @@
    {
     "name": "dark hand broker",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "footing": 1,
      "healing": 1
     },
     "kit": [
@@ -11054,7 +11036,7 @@
    {
     "name": "cupboard stone hider",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 3,
      "footing": 1
     },
@@ -11105,7 +11087,8 @@
    {
     "name": "book binder",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 2,
+     "needlework": 1,
      "notice": 3
     },
     "kit": [
@@ -11158,7 +11141,7 @@
    {
     "name": "windlass rope splicer",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 2,
      "footing": 1
     },
@@ -11257,9 +11240,8 @@
    {
     "name": "plank beater",
     "skills": {
-     "notice": 2,
+     "notice": 3,
      "labour": 2,
-     "woodwork": 1,
      "footing": 1
     },
     "kit": [
@@ -11293,7 +11275,7 @@
     "skills": {
      "healing": 3,
      "notice": 2,
-     "woodwork": 1
+     "bonework": 1
     },
     "kit": [
      {
@@ -11384,7 +11366,7 @@
    {
     "name": "palm rope plaiter",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 1,
      "labour": 2,
      "footing": 1
@@ -11438,7 +11420,7 @@
     "name": "steam oven builder",
     "skills": {
      "labour": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "notice": 1
     },
     "kit": [
@@ -11529,7 +11511,7 @@
     "name": "feather sorter",
     "skills": {
      "notice": 3,
-     "woodwork": 1,
+     "fieldcraft": 1,
      "healing": 1,
      "labour": 1
     },
@@ -11553,7 +11535,7 @@
     "name": "whistle setter",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "footing": 1
     },
     "kit": [
@@ -11570,7 +11552,7 @@
     "name": "leaf hat weaver",
     "skills": {
      "fieldcraft": 2,
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1
     },
     "kit": [
@@ -11663,7 +11645,7 @@
    {
     "name": "jar potter",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 2,
      "notice": 2
     },
@@ -11748,7 +11730,7 @@
    {
     "name": "salve jar sealer",
     "skills": {
-     "woodwork": 2,
+     "cooking": 2,
      "notice": 2,
      "healing": 1,
      "labour": 1
@@ -11816,8 +11798,8 @@
     "name": "soap ash burner",
     "skills": {
      "fieldcraft": 2,
-     "labour": 2,
-     "woodwork": 1,
+     "labour": 1,
+     "cooking": 2,
      "notice": 1
     },
     "kit": [
@@ -11881,9 +11863,8 @@
    {
     "name": "sod wall layer",
     "skills": {
-     "woodwork": 1,
+     "clay and stone": 2,
      "labour": 3,
-     "timber": 1,
      "notice": 1
     },
     "kit": [
@@ -11900,7 +11881,7 @@
     "name": "false mud peddler",
     "skills": {
      "notice": 3,
-     "woodwork": 1,
+     "clay and stone": 1,
      "healing": 1,
      "footing": 1
     },
@@ -11945,8 +11926,8 @@
    {
     "name": "clay treader",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 2,
+     "clay and stone": 2,
      "footing": 1,
      "notice": 1
     },
@@ -11987,7 +11968,7 @@
    {
     "name": "stripe potter",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 2,
      "labour": 1
     },
@@ -12062,7 +12043,7 @@
    {
     "name": "pot straw packer",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 2,
      "labour": 2
     },
@@ -12134,9 +12115,9 @@
    {
     "name": "stomach clay washer",
     "skills": {
-     "healing": 3,
+     "healing": 2,
+     "clay and stone": 2,
      "notice": 1,
-     "woodwork": 1,
      "fieldcraft": 1
     },
     "kit": [
@@ -12152,7 +12133,7 @@
    {
     "name": "rim chip tuner",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 3
     },
     "kit": [
@@ -12194,8 +12175,7 @@
     "skills": {
      "notice": 3,
      "footing": 1,
-     "woodwork": 1,
-     "labour": 1
+     "labour": 2
     },
     "kit": [
      {
@@ -12312,8 +12292,7 @@
     "skills": {
      "labour": 2,
      "notice": 2,
-     "healing": 1,
-     "woodwork": 1
+     "cooking": 2
     },
     "kit": [
      {
@@ -12371,8 +12350,7 @@
     "name": "leaf letter scribe",
     "skills": {
      "fieldcraft": 1,
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 4,
      "healing": 1
     },
     "kit": [
@@ -12519,7 +12497,7 @@
    {
     "name": "net knotter",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 3,
      "labour": 1
     },
@@ -12595,8 +12573,8 @@
     "name": "shell lime burner",
     "skills": {
      "labour": 3,
-     "notice": 2,
-     "timber": 1
+     "clay and stone": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -12645,8 +12623,7 @@
    {
     "name": "rain cistern keeper",
     "skills": {
-     "woodwork": 1,
-     "notice": 2,
+     "notice": 3,
      "labour": 2,
      "healing": 1
     },
@@ -12688,7 +12665,7 @@
     "name": "goose bone piper",
     "skills": {
      "notice": 2,
-     "woodwork": 3,
+     "bonework": 3,
      "footing": 1
     },
     "kit": [
@@ -12839,8 +12816,9 @@
    {
     "name": "stake fence driver",
     "skills": {
-     "labour": 3,
-     "timber": 2,
+     "labour": 2,
+     "woodwork": 2,
+     "timber": 1,
      "footing": 1
     },
     "kit": [
@@ -12981,7 +12959,7 @@
    {
     "name": "hanging boat rigger",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "footing": 2,
      "labour": 2
     },
@@ -13111,7 +13089,7 @@
     "name": "lamp grinder",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 1
     },
     "kit": [
@@ -13127,7 +13105,7 @@
    {
     "name": "fog net mender",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 2,
      "footing": 2
     },
@@ -13172,9 +13150,9 @@
     "name": "whale oil renderer",
     "skills": {
      "fieldcraft": 2,
-     "labour": 2,
-     "notice": 1,
-     "woodwork": 1
+     "labour": 1,
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -13239,7 +13217,7 @@
     "name": "tower wick trimmer",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "footing": 2,
      "labour": 1
     },
     "kit": [
@@ -13282,7 +13260,7 @@
     "skills": {
      "notice": 3,
      "healing": 2,
-     "woodwork": 1
+     "labour": 1
     },
     "kit": [
      {
@@ -13500,8 +13478,9 @@
    {
     "name": "creosote wash brewer",
     "skills": {
-     "healing": 3,
-     "fieldcraft": 2,
+     "cooking": 2,
+     "healing": 2,
+     "fieldcraft": 1,
      "notice": 1
     },
     "kit": [
@@ -13517,8 +13496,8 @@
    {
     "name": "bet tally keeper",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "needlework": 1,
      "labour": 1
     },
     "kit": [
@@ -13535,9 +13514,8 @@
     "name": "bullroarer swinger",
     "skills": {
      "notice": 2,
-     "footing": 1,
-     "labour": 2,
-     "woodwork": 1
+     "footing": 2,
+     "labour": 2
     },
     "kit": [
      {
@@ -13575,7 +13553,7 @@
    {
     "name": "shield stone polisher",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "labour": 2,
      "notice": 1
     },
@@ -13672,7 +13650,7 @@
    {
     "name": "bone carver",
     "skills": {
-     "woodwork": 3,
+     "bonework": 3,
      "notice": 3
     },
     "kit": [
@@ -13712,7 +13690,7 @@
     "name": "tusk moss tender",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "bonework": 2,
      "labour": 1
     },
     "kit": [
@@ -13735,8 +13713,8 @@
     "name": "raw fish shaver",
     "skills": {
      "fieldcraft": 2,
-     "notice": 2,
-     "woodwork": 1,
+     "notice": 1,
+     "cooking": 2,
      "footing": 1
     },
     "kit": [
@@ -13860,9 +13838,9 @@
    {
     "name": "bone fence setter",
     "skills": {
-     "fieldcraft": 2,
+     "fieldcraft": 1,
      "labour": 2,
-     "timber": 1,
+     "bonework": 2,
      "notice": 1
     },
     "kit": [
@@ -13924,7 +13902,7 @@
    {
     "name": "blade smith",
     "skills": {
-     "woodwork": 3,
+     "metalwork": 3,
      "labour": 2,
      "notice": 1
     },
@@ -14005,9 +13983,8 @@
     "name": "ice block cutter",
     "skills": {
      "labour": 3,
-     "footing": 1,
-     "notice": 1,
-     "woodwork": 1
+     "footing": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -14065,9 +14042,9 @@
     "name": "glass fish presser",
     "skills": {
      "fieldcraft": 2,
-     "labour": 2,
-     "notice": 1,
-     "woodwork": 1
+     "labour": 1,
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -14090,7 +14067,7 @@
     "skills": {
      "notice": 3,
      "healing": 1,
-     "woodwork": 2
+     "footing": 2
     },
     "kit": [
      {
@@ -14122,8 +14099,8 @@
    {
     "name": "pine nut presser",
     "skills": {
-     "fieldcraft": 2,
-     "woodwork": 1,
+     "cooking": 2,
+     "fieldcraft": 1,
      "labour": 2,
      "notice": 1
     },
@@ -14171,9 +14148,8 @@
    {
     "name": "oil waterer",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "footing": 1,
-     "woodwork": 1,
      "labour": 1
     },
     "kit": [
@@ -14218,7 +14194,8 @@
     "name": "stick chart maker",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "woodwork": 1,
+     "needlework": 1,
      "footing": 1
     },
     "kit": [
@@ -14271,8 +14248,7 @@
     "skills": {
      "labour": 3,
      "notice": 1,
-     "woodwork": 1,
-     "fieldcraft": 1
+     "fieldcraft": 2
     },
     "kit": [
      {
@@ -14287,10 +14263,10 @@
    {
     "name": "breadfruit pit keeper",
     "skills": {
-     "fieldcraft": 2,
+     "cooking": 2,
+     "fieldcraft": 1,
      "notice": 2,
-     "labour": 1,
-     "healing": 1
+     "labour": 1
     },
     "kit": [
      {
@@ -14335,7 +14311,7 @@
    {
     "name": "sail plaiter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1,
      "fieldcraft": 1,
      "footing": 1
@@ -14372,7 +14348,7 @@
     "name": "platform coral setter",
     "skills": {
      "labour": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "footing": 1
     },
     "kit": [
@@ -14430,7 +14406,8 @@
    {
     "name": "shark glove maker",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 2,
+     "bonework": 1,
      "labour": 1,
      "notice": 1,
      "fighting": 1
@@ -14457,8 +14434,7 @@
     "name": "pearl pocketer",
     "skills": {
      "footing": 2,
-     "notice": 2,
-     "woodwork": 1,
+     "notice": 3,
      "labour": 1
     },
     "kit": [
@@ -14681,9 +14657,9 @@
    {
     "name": "bark net tanner",
     "skills": {
-     "fieldcraft": 2,
+     "fieldcraft": 1,
      "labour": 2,
-     "woodwork": 1,
+     "needlework": 2,
      "notice": 1
     },
     "kit": [
@@ -14842,8 +14818,8 @@
    {
     "name": "pool post reader",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "fieldcraft": 1,
      "healing": 1
     },
     "kit": [
@@ -14951,9 +14927,8 @@
     "name": "singing dune fluter",
     "skills": {
      "notice": 3,
-     "woodwork": 1,
-     "healing": 1,
-     "footing": 1
+     "footing": 2,
+     "healing": 1
     },
     "kit": [
      {
@@ -14971,7 +14946,7 @@
      "notice": 2,
      "healing": 2,
      "labour": 1,
-     "woodwork": 1
+     "cooking": 1
     },
     "kit": [
      {
@@ -15009,8 +14984,8 @@
    {
     "name": "bed place seller",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "labour": 1,
      "footing": 1
     },
     "kit": [
@@ -15054,9 +15029,9 @@
    {
     "name": "wall plasterer",
     "skills": {
-     "labour": 3,
-     "footing": 2,
-     "woodwork": 1
+     "clay and stone": 2,
+     "labour": 2,
+     "footing": 2
     },
     "kit": [
      {
@@ -15108,8 +15083,8 @@
     "name": "mud brick moulder",
     "skills": {
      "labour": 3,
-     "woodwork": 1,
-     "notice": 2
+     "clay and stone": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -15125,8 +15100,8 @@
     "name": "roof rope plasterer",
     "skills": {
      "footing": 3,
-     "labour": 2,
-     "woodwork": 1
+     "labour": 1,
+     "clay and stone": 2
     },
     "kit": [
      {
@@ -15263,8 +15238,8 @@
    {
     "name": "shade measurer",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
+     "notice": 4,
+     "fieldcraft": 1,
      "footing": 1
     },
     "kit": [
@@ -15286,8 +15261,8 @@
    {
     "name": "honey thinner",
     "skills": {
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 2,
+     "cooking": 2,
      "fieldcraft": 1,
      "labour": 1
     },
@@ -15332,8 +15307,9 @@
    {
     "name": "terrace waller",
     "skills": {
-     "labour": 3,
-     "footing": 2,
+     "clay and stone": 2,
+     "labour": 2,
+     "footing": 1,
      "notice": 1
     },
     "kit": [
@@ -15426,8 +15402,8 @@
     "name": "smoke loft tender",
     "skills": {
      "labour": 2,
-     "notice": 3,
-     "woodwork": 1
+     "notice": 2,
+     "cooking": 2
     },
     "kit": [
      {
@@ -15614,7 +15590,7 @@
    {
     "name": "felt maker",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 2,
      "notice": 2
     },
@@ -15648,7 +15624,7 @@
    {
     "name": "scarf dyer",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 3,
      "healing": 1
     },
@@ -15689,7 +15665,7 @@
    {
     "name": "felt glove fuller",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "labour": 2,
      "notice": 1
     },
@@ -15714,8 +15690,8 @@
     "skills": {
      "timber": 1,
      "labour": 2,
-     "fieldcraft": 1,
-     "notice": 2
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -15730,8 +15706,7 @@
    {
     "name": "chimney ditch digger",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 4,
      "notice": 1,
      "timber": 1
     },
@@ -15765,10 +15740,10 @@
    {
     "name": "fir syrup boiler",
     "skills": {
-     "healing": 3,
+     "healing": 2,
+     "cooking": 2,
      "fieldcraft": 1,
-     "notice": 1,
-     "labour": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -15784,8 +15759,8 @@
     "name": "black sheep comber",
     "skills": {
      "fieldcraft": 2,
-     "notice": 2,
-     "healing": 1,
+     "needlework": 2,
+     "notice": 1,
      "labour": 1
     },
     "kit": [
@@ -15887,7 +15862,7 @@
    {
     "name": "net mender",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 3,
      "footing": 1
     },
@@ -15940,7 +15915,7 @@
    {
     "name": "bead weight firer",
     "skills": {
-     "woodwork": 2,
+     "clay and stone": 2,
      "labour": 1,
      "notice": 2,
      "timber": 1
@@ -16065,10 +16040,10 @@
    {
     "name": "bird pit baker",
     "skills": {
+     "cooking": 2,
      "fieldcraft": 1,
      "labour": 2,
-     "healing": 1,
-     "notice": 2
+     "notice": 1
     },
     "kit": [
      {
@@ -16083,8 +16058,8 @@
    {
     "name": "reed pipe teacher",
     "skills": {
-     "woodwork": 2,
-     "notice": 3,
+     "notice": 4,
+     "footing": 1,
      "healing": 1
     },
     "kit": [
@@ -16101,7 +16076,7 @@
     "name": "air plant stuffer",
     "skills": {
      "fieldcraft": 2,
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 1,
      "labour": 1
     },
@@ -16162,10 +16137,10 @@
    {
     "name": "rubber smoker",
     "skills": {
-     "labour": 2,
+     "cooking": 2,
+     "labour": 1,
      "timber": 2,
-     "notice": 1,
-     "woodwork": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -16225,7 +16200,7 @@
    {
     "name": "rubber bag maker",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 3,
      "notice": 2,
      "labour": 1
     },
@@ -16344,8 +16319,7 @@
    {
     "name": "bark trumpet caller",
     "skills": {
-     "notice": 3,
-     "woodwork": 1,
+     "notice": 4,
      "footing": 1,
      "labour": 1
     },
@@ -16487,10 +16461,10 @@
    {
     "name": "camel wool comber",
     "skills": {
-     "labour": 2,
+     "needlework": 2,
+     "labour": 1,
      "notice": 2,
-     "fieldcraft": 1,
-     "footing": 1
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -16524,9 +16498,9 @@
     "name": "camel milk curdler",
     "skills": {
      "fieldcraft": 2,
+     "cooking": 2,
      "labour": 1,
-     "notice": 2,
-     "healing": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -16542,8 +16516,7 @@
     "name": "felt tent pitcher",
     "skills": {
      "labour": 3,
-     "woodwork": 1,
-     "footing": 1,
+     "footing": 2,
      "notice": 1
     },
     "kit": [
@@ -16612,7 +16585,8 @@
    {
     "name": "whistle arrow piercer",
     "skills": {
-     "woodwork": 3,
+     "bonework": 2,
+     "woodwork": 1,
      "shooting": 1,
      "notice": 2
     },
@@ -16740,7 +16714,7 @@
    {
     "name": "agave ropewright",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 2,
      "notice": 1,
      "footing": 1
@@ -16811,7 +16785,7 @@
    {
     "name": "cool jar firer",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "timber": 1,
      "notice": 1,
      "labour": 1
@@ -16830,8 +16804,8 @@
     "name": "lime path whitener",
     "skills": {
      "labour": 3,
-     "woodwork": 1,
-     "notice": 2
+     "clay and stone": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -16928,8 +16902,9 @@
    {
     "name": "obsidian edge setter",
     "skills": {
-     "woodwork": 2,
-     "notice": 2,
+     "clay and stone": 2,
+     "woodwork": 1,
+     "notice": 1,
      "fighting": 1,
      "labour": 1
     },
@@ -17015,7 +16990,7 @@
    {
     "name": "glass flaker",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 3
     },
     "kit": [
@@ -17082,7 +17057,8 @@
    {
     "name": "cane house weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 2,
+     "woodwork": 1,
      "fieldcraft": 1,
      "timber": 1,
      "notice": 1
@@ -17146,7 +17122,7 @@
    {
     "name": "root sandal plaiter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 2,
      "notice": 1
     },
@@ -17165,7 +17141,7 @@
    {
     "name": "blade bark wrapper",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 3,
      "labour": 1
     },
@@ -17184,8 +17160,7 @@
     "skills": {
      "labour": 1,
      "notice": 3,
-     "fieldcraft": 1,
-     "healing": 1
+     "cooking": 2
     },
     "kit": [
      {
@@ -17281,7 +17256,7 @@
    {
     "name": "boot sewer",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 3,
      "notice": 3
     },
     "kit": [
@@ -17365,7 +17340,7 @@
     "name": "cotton wick twister",
     "skills": {
      "fieldcraft": 2,
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 2
     },
     "kit": [
@@ -17381,7 +17356,8 @@
    {
     "name": "hide tent stitcher",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 2,
+     "needlework": 1,
      "labour": 1,
      "notice": 1,
      "healing": 1
@@ -17409,8 +17385,7 @@
     "skills": {
      "labour": 2,
      "notice": 2,
-     "healing": 1,
-     "fieldcraft": 1
+     "cooking": 2
     },
     "kit": [
      {
@@ -17426,9 +17401,9 @@
     "name": "stone figure builder",
     "skills": {
      "labour": 2,
-     "woodwork": 1,
+     "clay and stone": 2,
      "footing": 1,
-     "notice": 2
+     "notice": 1
     },
     "kit": [
      {
@@ -17641,10 +17616,10 @@
    {
     "name": "water root grater",
     "skills": {
-     "fieldcraft": 3,
+     "fieldcraft": 2,
+     "cooking": 2,
      "labour": 1,
-     "notice": 1,
-     "healing": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -17665,7 +17640,7 @@
    {
     "name": "grass cloak weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 1,
      "notice": 2
     },
@@ -17684,7 +17659,7 @@
    {
     "name": "green glass knapper",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 3
     },
     "kit": [
@@ -17701,8 +17676,9 @@
     "name": "seed bread baker",
     "skills": {
      "labour": 2,
-     "fieldcraft": 2,
-     "notice": 2
+     "cooking": 2,
+     "fieldcraft": 1,
+     "notice": 1
     },
     "kit": [
      {
@@ -17717,8 +17693,8 @@
    {
     "name": "shelter bender",
     "skills": {
-     "timber": 2,
-     "woodwork": 1,
+     "timber": 1,
+     "woodwork": 2,
      "fieldcraft": 1,
      "labour": 2
     },
@@ -17915,7 +17891,7 @@
     "name": "moss floor layer",
     "skills": {
      "labour": 2,
-     "woodwork": 1,
+     "fieldcraft": 1,
      "notice": 2,
      "healing": 1
     },
@@ -17934,7 +17910,7 @@
     "skills": {
      "footing": 3,
      "notice": 2,
-     "woodwork": 1
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -17972,9 +17948,9 @@
    {
     "name": "water cup tuner",
     "skills": {
-     "notice": 3,
-     "woodwork": 2,
-     "healing": 1
+     "notice": 4,
+     "healing": 1,
+     "footing": 1
     },
     "kit": [
      {
@@ -18202,8 +18178,9 @@
     "name": "sago leaf cooker",
     "skills": {
      "labour": 2,
-     "fieldcraft": 2,
-     "notice": 2
+     "fieldcraft": 1,
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -18218,7 +18195,7 @@
    {
     "name": "husk sole stitcher",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 1,
      "labour": 1,
      "healing": 1
@@ -18244,9 +18221,9 @@
    {
     "name": "egg ash packer",
     "skills": {
-     "notice": 3,
+     "notice": 2,
+     "cooking": 2,
      "labour": 1,
-     "woodwork": 1,
      "healing": 1
     },
     "kit": [
@@ -18262,8 +18239,8 @@
    {
     "name": "pig wall mender",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 2,
+     "clay and stone": 2,
      "notice": 1,
      "footing": 1
     },
@@ -18460,7 +18437,7 @@
     "name": "sea silk spinner",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
+     "needlework": 2,
      "footing": 1
     },
     "kit": [
@@ -18495,7 +18472,7 @@
     "skills": {
      "notice": 3,
      "fieldcraft": 2,
-     "woodwork": 1
+     "bonework": 1
     },
     "kit": [
      {
@@ -18511,9 +18488,9 @@
     "name": "sail bark dyer",
     "skills": {
      "fieldcraft": 2,
-     "woodwork": 1,
+     "needlework": 2,
      "notice": 1,
-     "labour": 2
+     "labour": 1
     },
     "kit": [
      {
@@ -18583,9 +18560,9 @@
     "name": "sea cucumber smoker",
     "skills": {
      "fieldcraft": 2,
-     "labour": 2,
-     "notice": 1,
-     "woodwork": 1
+     "cooking": 2,
+     "labour": 1,
+     "notice": 1
     },
     "kit": [
      {
@@ -18679,9 +18656,10 @@
    {
     "name": "pit waller",
     "skills": {
-     "labour": 3,
+     "clay and stone": 2,
+     "labour": 2,
      "footing": 1,
-     "notice": 2
+     "notice": 1
     },
     "kit": [
      {
@@ -18783,7 +18761,7 @@
     "skills": {
      "fieldcraft": 2,
      "notice": 2,
-     "woodwork": 1,
+     "needlework": 1,
      "labour": 1
     },
     "kit": [
@@ -18874,9 +18852,9 @@
    {
     "name": "harvest drum player",
     "skills": {
-     "notice": 3,
+     "notice": 4,
      "healing": 1,
-     "woodwork": 2
+     "footing": 1
     },
     "kit": [
      {
@@ -18916,8 +18894,8 @@
     "name": "barefoot grape treader",
     "skills": {
      "labour": 3,
-     "footing": 2,
-     "healing": 1
+     "footing": 1,
+     "cooking": 2
     },
     "kit": [
      {
@@ -18960,8 +18938,8 @@
    {
     "name": "stair mason",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "clay and stone": 2,
+     "labour": 2,
      "notice": 1,
      "footing": 1
     },
@@ -19012,10 +18990,9 @@
    {
     "name": "gutter sand strainer",
     "skills": {
-     "labour": 2,
+     "labour": 3,
      "notice": 2,
-     "healing": 1,
-     "woodwork": 1
+     "healing": 1
     },
     "kit": [
      {
@@ -19030,7 +19007,7 @@
    {
     "name": "cane door weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 1,
      "notice": 1,
      "labour": 1
@@ -19225,7 +19202,7 @@
    {
     "name": "feather sewer",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "notice": 3,
      "fieldcraft": 1
     },
@@ -19308,8 +19285,8 @@
    {
     "name": "thatch stilt builder",
     "skills": {
-     "timber": 3,
-     "woodwork": 1,
+     "timber": 2,
+     "woodwork": 2,
      "footing": 1,
      "labour": 1
     },
@@ -19334,10 +19311,10 @@
    {
     "name": "arrow paste boiler",
     "skills": {
-     "fieldcraft": 3,
+     "fieldcraft": 2,
+     "cooking": 2,
      "notice": 1,
-     "healing": 1,
-     "woodwork": 1
+     "healing": 1
     },
     "kit": [
      {
@@ -19387,10 +19364,10 @@
    {
     "name": "cassava bread griddler",
     "skills": {
-     "labour": 2,
-     "fieldcraft": 2,
-     "notice": 1,
-     "healing": 1
+     "cooking": 3,
+     "labour": 1,
+     "fieldcraft": 1,
+     "notice": 1
     },
     "kit": [
      {
@@ -19406,8 +19383,8 @@
     "name": "frog flute player",
     "skills": {
      "notice": 3,
-     "woodwork": 2,
-     "healing": 1
+     "healing": 2,
+     "footing": 1
     },
     "kit": [
      {
@@ -19511,7 +19488,7 @@
    {
     "name": "hide line cutter",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 3,
      "notice": 3
     },
     "kit": [
@@ -19583,7 +19560,7 @@
     "name": "snow block builder",
     "skills": {
      "labour": 3,
-     "woodwork": 2,
+     "clay and stone": 2,
      "footing": 1
     },
     "kit": [
@@ -19601,7 +19578,8 @@
    {
     "name": "gut window stitcher",
     "skills": {
-     "woodwork": 3,
+     "leatherwork": 2,
+     "needlework": 1,
      "notice": 2,
      "healing": 1
     },
@@ -19684,9 +19662,9 @@
    {
     "name": "lamp oil renderer",
     "skills": {
+     "cooking": 2,
      "labour": 2,
-     "notice": 2,
-     "healing": 1,
+     "notice": 1,
      "fieldcraft": 1
     },
     "kit": [
@@ -19796,7 +19774,7 @@
     "name": "eelgrass thatcher",
     "skills": {
      "labour": 2,
-     "woodwork": 2,
+     "needlework": 2,
      "footing": 2
     },
     "kit": [
@@ -19866,9 +19844,9 @@
    {
     "name": "brine salt boiler",
     "skills": {
+     "cooking": 2,
      "labour": 3,
-     "notice": 2,
-     "timber": 1
+     "notice": 1
     },
     "kit": [
      {
@@ -19889,7 +19867,7 @@
    {
     "name": "amber bead driller",
     "skills": {
-     "woodwork": 3,
+     "bonework": 3,
      "notice": 3
     },
     "kit": [
@@ -19926,8 +19904,8 @@
     "name": "wrack poultice healer",
     "skills": {
      "healing": 3,
-     "fieldcraft": 2,
-     "notice": 1
+     "cooking": 2,
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -19949,8 +19927,8 @@
     "name": "herring barrel packer",
     "skills": {
      "labour": 3,
-     "woodwork": 1,
-     "notice": 2
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -20071,7 +20049,7 @@
     "name": "cable twister",
     "skills": {
      "labour": 3,
-     "woodwork": 2,
+     "needlework": 2,
      "footing": 1
     },
     "kit": [
@@ -20107,7 +20085,7 @@
    {
     "name": "shawl weaver",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "notice": 3
     },
     "kit": [
@@ -20142,7 +20120,7 @@
    {
     "name": "grass roof layer",
     "skills": {
-     "woodwork": 2,
+     "needlework": 2,
      "labour": 1,
      "footing": 2,
      "timber": 1
@@ -20160,7 +20138,7 @@
    {
     "name": "sling braider",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 1,
      "notice": 2
     },
@@ -20200,9 +20178,10 @@
    {
     "name": "potato freeze dryer",
     "skills": {
-     "labour": 3,
+     "labour": 2,
+     "cooking": 2,
      "fieldcraft": 1,
-     "notice": 2
+     "notice": 1
     },
     "kit": [
      {
@@ -20218,8 +20197,8 @@
     "name": "hot herb brewer",
     "skills": {
      "healing": 3,
-     "fieldcraft": 2,
-     "notice": 1
+     "cooking": 2,
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -20243,7 +20222,7 @@
      "footing": 3,
      "labour": 1,
      "healing": 1,
-     "woodwork": 1
+     "needlework": 1
     },
     "kit": [
      {
@@ -20384,7 +20363,7 @@
    {
     "name": "salt carver",
     "skills": {
-     "woodwork": 3,
+     "clay and stone": 3,
      "notice": 3
     },
     "kit": [
@@ -20418,8 +20397,8 @@
    {
     "name": "timber prop setter",
     "skills": {
-     "timber": 3,
-     "woodwork": 1,
+     "timber": 2,
+     "woodwork": 2,
      "notice": 1,
      "labour": 1
     },
@@ -20460,8 +20439,8 @@
     "name": "brine leak plugger",
     "skills": {
      "labour": 2,
-     "notice": 3,
-     "woodwork": 1
+     "notice": 2,
+     "clay and stone": 2
     },
     "kit": [
      {
@@ -20476,8 +20455,9 @@
    {
     "name": "sea aster boiler",
     "skills": {
-     "healing": 3,
-     "fieldcraft": 2,
+     "cooking": 2,
+     "healing": 2,
+     "fieldcraft": 1,
      "labour": 1
     },
     "kit": [
@@ -20493,7 +20473,7 @@
    {
     "name": "lantern tin smith",
     "skills": {
-     "woodwork": 3,
+     "metalwork": 3,
      "notice": 2,
      "fighting": 1
     },
@@ -20511,9 +20491,8 @@
     "name": "salt bar player",
     "skills": {
      "notice": 3,
-     "woodwork": 1,
      "healing": 1,
-     "footing": 1
+     "footing": 2
     },
     "kit": [
      {
@@ -20691,7 +20670,7 @@
    {
     "name": "rattan net knotter",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "fieldcraft": 1,
      "notice": 2
     },
@@ -20710,10 +20689,10 @@
    {
     "name": "fish paste fermenter",
     "skills": {
-     "labour": 2,
-     "notice": 2,
-     "fieldcraft": 1,
-     "healing": 1
+     "cooking": 3,
+     "labour": 1,
+     "notice": 1,
+     "fieldcraft": 1
     },
     "kit": [
      {
@@ -20728,10 +20707,10 @@
    {
     "name": "swim bladder boiler",
     "skills": {
+     "cooking": 2,
      "fieldcraft": 2,
-     "labour": 1,
-     "notice": 2,
-     "woodwork": 1
+     "notice": 1,
+     "labour": 1
     },
     "kit": [
      {
@@ -20746,8 +20725,8 @@
    {
     "name": "hyacinth stem weaver",
     "skills": {
-     "woodwork": 2,
-     "notice": 2,
+     "needlework": 3,
+     "notice": 1,
      "fieldcraft": 2
     },
     "kit": [
@@ -20815,9 +20794,8 @@
     "name": "charred rice nurse",
     "skills": {
      "healing": 3,
-     "notice": 1,
-     "fieldcraft": 1,
-     "labour": 1
+     "cooking": 2,
+     "notice": 1
     },
     "kit": [
      {
@@ -20877,7 +20855,7 @@
    {
     "name": "hull coiler",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "labour": 2,
      "notice": 1
     },
@@ -20946,7 +20924,7 @@
    {
     "name": "palm rope twister",
     "skills": {
-     "woodwork": 3,
+     "needlework": 3,
      "labour": 2,
      "notice": 1
     },
@@ -20963,8 +20941,9 @@
    {
     "name": "seam tar boiler",
     "skills": {
-     "labour": 3,
-     "notice": 2,
+     "cooking": 2,
+     "labour": 2,
+     "notice": 1,
      "timber": 1
     },
     "kit": [
@@ -21005,8 +20984,8 @@
    {
     "name": "stair step cutter",
     "skills": {
-     "labour": 3,
-     "woodwork": 1,
+     "labour": 2,
+     "clay and stone": 2,
      "footing": 2
     },
     "kit": [

@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, crafts, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -28,7 +28,7 @@ class Ctx:
 
     def roll(self, stream, skill, dc, what, extra=0, verdict=True, spent=0):
         me = self.w.me
-        bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
+        bonus = me["skills"].get(skill, 0) + crafts.helps(self.w, skill) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
         r = rules.roll(self.w, stream, bonus, dc)
         self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
         craft.tried(self.w, skill, dc, self, r, spent)
@@ -761,7 +761,7 @@ def do_work(w, a, c):
         done = c.minutes - before
         r = c.roll("shopwork", "woodwork", 10, "The shop's work")
         craft.dull(w, done / 60)
-        craft.bench_hours(w, done / 60, 10, c, r)
+        craft.bench_hours(w, done / 60, 10, c, r, "woodwork")
         feats.saw(w, c, "shopwork", r, hours=done / 60)
         w.set("wages_due", round(w.get("wages_due", 0) + 40 * done / 480, 2))
         c.fact(f"You do {done / 60:.1f} hours of ordinary shop work at the bench. It goes {'very well' if r['margin'] >= 5 else 'well enough' if r['ok'] else 'badly, with a piece spoiled and done again'}.")
@@ -789,17 +789,18 @@ def do_work(w, a, c):
         w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + minutes, guide["id"])
         c.addressed.append(guide["id"])
     j["dc"] = rec["dc"] if rec["known"] or guide else rec["dc_unknown"]
+    skill, others = crafts.of_rec(w, rec, j["material"])
     was, start, pace = craft.before(w), c.minutes, 1.25 if a.careful else 1
-    r = c.roll("craft", "woodwork", j["dc"], j["name"].capitalize())
+    r = c.roll("craft", skill, j["dc"], j["name"].capitalize())
     speed, q = (1.25, 1) if r["margin"] >= 5 else (1, 0) if r["ok"] else (.5, -1)
     c.pass_time(int(max(10, min(minutes, (j["hours"] - j["done"]) * 60 * pace / speed + 1))), "work")
     spent = (c.minutes - start) / 60
     gain = spent * speed
     if r["margin"] <= -8:
         gain, q = -j["done"] * .5, -2
-        c.fact(f"Something goes wrong with the {j['name']}: a split, and half of what was done has to be done again.")
-    craft.worked(w, j["id"], spent, was, a.careful)
-    craft.bench_hours(w, spent, j["dc"], c, r)
+        c.fact(f"Something goes wrong with the {j['name']}: {'a split' if skill in ('woodwork', 'bonework') else 'it is spoiled'}, and half of what was done has to be done again.")
+    craft.worked(w, j["id"], spent, was, a.careful, skill in crafts.CUTS)
+    craft.bench_hours(w, spent, j["dc"], c, r, skill, others)
     craft.study(w, rec, spent * (1 if guide else .35 if r["ok"] else .2), c)
     done = max(0, min(j["hours"], j["done"] + gain / pace))
     j["quality"] += q
@@ -811,7 +812,8 @@ def do_work(w, a, c):
         form = gear.form_of(j["output"])
         if form in gear.BATCH:
             name = craft.named(t, form)
-        iid = make_item(w, name, "part" if parts.split(j["output"]) else "made", ["cut", "carve"] if form == "knife" else ["cut", "split"] if form == "axe" else [form] if form else [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
+        eaten = skill == "cooking" and not set(gear.words(j["output"])) & crafts.NOT_EATEN
+        iid = make_item(w, name, "food" if eaten else "part" if parts.split(j["output"]) else "made", ["food"] if eaten else ["cut", "carve"] if form == "knife" else ["cut", "split"] if form == "axe" else [form] if form else [j["material"]] if j["material"] else [], "place", w.here, "", j["material"], j["owner"], f"{craft.TIERS[t]} work, by {w.me['name']}")
         w.set("worth", {**w.get("worth", {}), str(iid): dict(tier=t, kind=j["output"], plain=craft.plain_price(w, j), parts=j["parts"], maker=w.me["name"])})
         gear.forge(w, iid, j["output"], t, j["material"], w.get("heads", {}).get(str(j["id"])), shaft=w.get("shafts", {}).get(str(j["id"])), parts=j["parts"])
         n = gear.BATCH.get(form, 1)
@@ -830,11 +832,21 @@ def do_work(w, a, c):
         c.facts[-1] += f" {'nowhere near' if craft.grasp(w, rec) < .25 else 'some way towards' if craft.grasp(w, rec) < .6 else 'close to'} knowing how this is properly made."
 
 
+def _tagged(w, i, tag):
+    return i["kind"] in ("material", "made", "part") and tag in J(i["tags"])
+
+
+def _named(w, i, tag):
+    """Raw stuff that is only called by the name of the material: few of the world's things have it written on them."""
+    raw = i["kind"] == "material" or i["kind"] in ("food", "remedy") and crafts.word(tag) == "cooking"
+    return raw and not bodies.set_of(w, i) and bool(set(gear.words(tag)) & set(gear.words(f"{i['name']} {i['material'] or ''}")))
+
+
 def gather(w, needs, name, c, but=0, take=True):
     """Find the stock for a piece of work: ([(item, how much)], whose it is), or (None, ...) with the reason told. but: a thing that is not to be used."""
     picked, owner = [], "player"
     for tag, n in needs.items():
-        have = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if i["kind"] in ("material", "made", "part") and tag in J(i["tags"]) and i["name"] != "larch baulk" and i["id"] != but]
+        have = next((L for L in ([i for i in manifest.carried(w) + manifest.items_at(w, w.here) if fits(w, i, tag) and i["name"] != "larch baulk" and i["id"] != but] for fits in (_tagged, _named)) if L), [])
         if not w.get("shop_hand", True):
             have = [i for i in have if i["owner"] != "odrun"]
         have.sort(key=lambda i: (i["kind"] == "made", i["owner"] != "player"))  # your own wood first, and never a finished thing while there is wood
@@ -861,8 +873,12 @@ def _start(w, a, c):
     if rec["id"].startswith("fit-"):
         parts.fit(w, rec["id"][4:], a.parts, a.detail, a.careful, c)
         return None
-    if parts.metal(rec["name"]) and (parts.split(rec["name"]) or parts.METALS.search(rec["materials"])) and "head" not in rec["materials"] and not any(x in rec["materials"] for x in gear.WOODS):
-        c.fact(f"Making a {rec['name']} is smith's work: it wants a forge, and hands that know iron. You would have to buy one, have one made or come by one.")
+    if not crafts.forge(w) and parts.metal(rec["name"]) and (parts.split(rec["name"]) or parts.METALS.search(rec["materials"])) and "head" not in rec["materials"] and not any(x in rec["materials"] for x in gear.WOODS):
+        c.fact(f"Making a {rec['name']} is smith's work: it wants a forge, and there is none here. You would have to go to one, buy one, have one made or come by one.")
+        return None
+    skill, _ = crafts.of_rec(w, rec) if J(rec["materials"]) else crafts.of(rec["output"], [], a.skill)
+    if skill == "metalwork" and not crafts.forge(w):
+        c.fact("Metal is worked at a forge, and there is none here.")
         return None
     name, tools = rec["name"], J(rec["tools"])
     lack = [t for t in tools if t not in reach_tags(w)]
@@ -892,6 +908,8 @@ def _start(w, a, c):
     if stock:
         picked.insert(0, (stock, 1))
     craft.keep(w, rec)
+    if a.skill in crafts.ALL and rec["id"] not in w.get("crafts", {}):
+        w.set("crafts", {**w.get("crafts", {}), rec["id"]: a.skill})  # looked at only if what it is made of does not tell
     for i, use in picked:
         w.x("UPDATE items SET qty=qty-? WHERE id=?", use, i["id"])
         if i["owner"] == "odrun":
@@ -909,11 +927,13 @@ def _start(w, a, c):
     c.fact(f"You start on a {name}, using {using}." + ("" if rec["known"] or craft.teacher(w, rec) else " You have never been shown how, and are guessing."))
     if picked:
         used, known = [i for i, _ in picked], w.get("graded", {})
+        skill, _ = crafts.of_rec(w, rec, w.val("SELECT material FROM projects WHERE id=?", jid))
+        stuff = crafts.WORD[skill]
         levels = [known[str(i["id"])] for i in used if i["kind"] == "material" and str(i["id"]) in known]
         if levels:  # how good it is was settled long before anybody chose it
-            craft.known_stuff(w, jid, craft.stuff_of(used), min(levels), c)
+            craft.known_stuff(w, jid, stuff, min(levels), c)
         else:
-            craft.choose_wood(w, jid, a.careful, c, craft.stuff_of(used))
+            craft.choose_wood(w, jid, a.careful, c, stuff, skill)
     return w.one("SELECT * FROM projects WHERE id=?", jid)
 
 

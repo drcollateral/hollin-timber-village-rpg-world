@@ -1,7 +1,7 @@
 """How well a thing is made, and how the player gets better. All of it is decided here, by dice and by facts about the work.
 
 Finishing a piece always gives you the piece. One roll, when it is finished, says how good it is:
-    2d10 + woodwork + how the work went (-2 to +2) + one for each thing that was right about the work, against the difficulty of the piece.
+    2d10 + the craft it belongs to (crafts.py) + how the work went (-2 to +2) + one for each thing that was right about the work, against the difficulty of the piece.
 Your skill sets how high you can go: excellent work needs a skilled hand, superb an expert, masterwork a master. A natural 20 with everything right is the only way to perfect.
 A thing made of several parts has a roll for each, and then one for fitting them together. It is perfect only if every one of those is."""
 import json
@@ -25,16 +25,25 @@ def word(level):
 
 # ------------------------------------------------------------ getting better
 def practise(w, skill, hours, c):
+    """Every craft feeds handiness as well, even one that has nothing left to teach."""
+    from . import crafts
+    if hours > 0:
+        _add(w, skill, hours, c)
+        if skill in crafts.ALL:
+            _add(w, crafts.OVER, hours / crafts.SHARE, c)
+
+
+def _add(w, skill, hours, c):
     me = w.me
     level = me["skills"].get(skill)
-    if level is None or level >= TOP or hours <= 0:
+    if level is None or level >= TOP:
         return
     done = me.setdefault("practice", {}).get(skill, 0) + hours
     while level < TOP and done >= NEED[level]:
         done -= NEED[level]
         level += 1
         c.rolls.append(f"{skill.capitalize()} is now {level}: you are {word(level)}")
-    me["skills"][skill], me["practice"][skill] = level, round(done, 2)
+    me["skills"][skill], me["practice"][skill] = level, round(done, 3 if hours < 1 else 2)
     w.set("player", me)
 
 
@@ -59,7 +68,8 @@ def learned(got, spent, r, hard, easy=False):
 def tried(w, skill, dc, c, r, spent=0):
     """A real try at something teaches a little, a few times a day. Things too easy for you teach nothing.
     Where the time is what teaches, as in hunting, spent is the minutes it took."""
-    if skill == "woodwork":  # learned at the bench, by the hour
+    from . import crafts
+    if skill in crafts.ALL:  # learned at the work, by the hour
         return
     today, log, level = rules.day(w.minute), w.get("tried", {}), w.me["skills"].get(skill, 0)
     if log.get("day") != today:
@@ -73,16 +83,30 @@ def tried(w, skill, dc, c, r, spent=0):
         practise(w, skill, hours, c)
 
 
-def bench_hours(w, hours, dc, c, r):
-    """Hours at the wood. You learn faster beside the master of the shop, from work that stretches you, and from work that goes as it should."""
-    beside = any(n["id"] == "odrun" for n in w.present())
-    practise(w, "woodwork", hours * min(1, lesson(r, False)) * (1.25 if beside else 1) * (1.25 if dc >= w.me["skills"]["woodwork"] + 9 else 1), c)
+def bench_hours(w, hours, dc, c, r, skill, others=()):
+    """Hours at the work. You learn faster beside a master of the craft, from work that stretches you, and from work that goes as it should.
+    Where other crafts have a part in a thing, a quarter of the time goes to each of them."""
+    for s, share in [(skill, 1 - .25 * len(others)), *((x, .25) for x in others)] if len(others) < 4 else [(skill, 1)]:
+        practise(w, s, hours * share * min(1, lesson(r, False)) * (1.25 if beside(w, s) else 1) * (1.25 if dc >= w.me["skills"][s] + 9 else 1), c)
+
+
+def beside(w, skill):
+    from . import crafts
+    return crafts.beside(w, skill)
 
 
 def skills(w):
+    """Those that have been used first, with the crafts together under handiness, and those never tried at the end."""
+    from . import crafts
     me = w.me
-    return [dict(name=k, level=v, word=word(v), done=100 if v >= TOP else round(100 * me.get("practice", {}).get(k, 0) / NEED[v])) for k, v in me["skills"].items()] + [
-        dict(name=k, level=x["level"], word=word(x["level"]), done=100 if x["level"] >= TOP else round(100 * x["hours"] / NEED[x["level"]])) for k, x in me.get("ways", {}).items()]
+    out = [dict(name=k, level=v, word=word(v), done=100 if v >= TOP else round(100 * me.get("practice", {}).get(k, 0) / NEED[v]), under=k in crafts.ALL, used=bool(v or me.get("practice", {}).get(k)) or k == crafts.OVER) for k, v in me["skills"].items()]
+    for x in out:
+        if x["used"] and not x["level"]:
+            x["word"] = "just begun"
+    order = {k: n for n, k in enumerate((crafts.OVER, *crafts.ALL))}
+    out = sorted((x for x in out if x["name"] in order), key=lambda x: (not x["used"], order[x["name"]])) + [x for x in out if x["name"] not in order]
+    ways = [dict(name=k, level=x["level"], word=word(x["level"]), done=100 if x["level"] >= TOP else round(100 * x["hours"] / NEED[x["level"]]), under=False, used=True) for k, x in me.get("ways", {}).items()]
+    return [x for x in out if x["used"]] + ways + [x for x in out if not x["used"]]
 
 
 # ------------------------------------------------------------ what was right about the work
@@ -96,10 +120,11 @@ def stuff_of(items):
     return "wood" if ws & set(gear.WOODS) else "bone" if ws & {"bone", "horn", "antler"} else "leather" if ws & {"leather", "hide", "boot", "shoe"} else "cloth" if ws & {"wool", "linen", "canvas", "cloth", "hemp", "blanket", "shirt", "coat"} else "wood"
 
 
-def choose_wood(w, jid, careful, c, stuff="wood"):
-    r = c.roll("wood", "timber", 12, f"Choosing the {stuff}", 2 if careful else 0)
+def choose_wood(w, jid, careful, c, stuff="wood", skill="woodwork"):
+    """Picking over the stuff before anything is done to it. Wood is for somebody who knows timber, and the rest for those who work in it."""
+    r = c.roll("wood", "timber" if skill == "woodwork" else skill, 12, f"Choosing the {stuff}", 2 if careful else 0)
     luck = 1 if r["margin"] >= 3 else -1 if r["margin"] <= -5 else 0
-    if stuff == "wood" and luck > 0:
+    if skill == "woodwork" and luck > 0:
         from . import feats
         feats.saw(w, c, "chose", r, careful=bool(careful))
     p = _pieces(w)
@@ -123,14 +148,14 @@ def before(w):
                 clear=me["fatigue"] < 50 and me["hunger"] < 40 and me.get("cold", 0) < 20 and me.get("stage", -1) < 0)
 
 
-def worked(w, jid, hours, was, careful):
+def worked(w, jid, hours, was, careful, cuts=True):
     p = _pieces(w)
     d = p.setdefault(str(jid), dict(wood=0, hours=0, edges=0, light=0, clear=0, care=0))
     d["hours"] += hours
     for k, v in dict(**was, care=careful).items():
         d[k] += hours if v else 0
     w.set("pieces", p)
-    dull(w, hours)
+    dull(w, hours if cuts else 0)
 
 
 def dull(w, hours):
@@ -151,7 +176,7 @@ def right(w, j):
 
 # ------------------------------------------------------------ the finish
 def tier(level, natural, margin, all_right):
-    """level: woodwork. natural: the two dice alone, 2 to 20."""
+    """level: in the craft that makes it. natural: the two dice alone, 2 to 20."""
     best = best_of(level)
     if natural == 20:
         return PERFECT if level >= MASTER and all_right else best
@@ -170,12 +195,15 @@ def finish(w, j, rec, went, c):
     tools = gear.helps(w, made_tools)
     for i in made_tools:
         gear.used(w, i)
-    level = w.me["skills"]["woodwork"]
+    from . import crafts
+    skill, others = crafts.of_rec(w, rec, j["material"])
+    level = w.me["skills"][skill]
     names, done = parts_for(w, rec["id"], j["output"]), w.get("fitted", {}).get(str(j["id"]), {})
     first = next((p for p in names if p not in done), "")
-    r = c.roll("finish", "woodwork", j["dc"], f"The finish of the {j['output']}" if not names else "Fitting it all together" if first == "fitting" else f"The {first} of the {j['output']}", len(good) + fault + max(-2, min(2, went)) + tools, False)
+    by = crafts.by_part(names, skill, others)
+    r = c.roll("finish", by.get(first, skill), j["dc"], f"The finish of the {j['output']}" if not names else "Fitting it all together" if first == "fitting" else f"The {first} of the {j['output']}", len(good) + fault + max(-2, min(2, went)) + tools, False)
     natural = sum(r["dice"])
-    t = tier(level, natural, r["margin"], len(good) == len(RIGHT))
+    t = tier(w.me["skills"][by.get(first, skill)], natural, r["margin"], len(good) == len(RIGHT))
     if not rec["known"]:  # you cannot do better than you understand
         t = min(t, 3 if teacher(w, rec) or natural == 20 else 2)
     t = min(t, most)
@@ -183,10 +211,17 @@ def finish(w, j, rec, went, c):
     j["parts"] = {first: t, **done} if parts else {}
     c.rolls[-1] += f": {TIERS[t]}" + (f" (in your favour: {', '.join(RIGHT[k] for k in good)})" if good else "") + (" (a natural 20)" if natural == 20 else "")
     for part in (p for p in parts if p not in j["parts"]):
-        r = c.roll(f"finish {part}", "woodwork", j["dc"], "Fitting it all together" if part == "fitting" else f"The {part}", len(good) + fault + max(-2, min(2, went)) + tools, False)
-        q = tier(level, sum(r["dice"]), r["margin"], len(good) == len(RIGHT))
+        r = c.roll(f"finish {part}", by[part], j["dc"], "Fitting it all together" if part == "fitting" else f"The {part}", len(good) + fault + max(-2, min(2, went)) + tools, False)
+        q = tier(w.me["skills"][by[part]], sum(r["dice"]), r["margin"], len(good) == len(RIGHT))
         j["parts"][part] = q if rec["known"] else min(q, 3 if teacher(w, rec) or sum(r["dice"]) == 20 else 2)
         c.rolls[-1] += f": {TIERS[j['parts'][part]]}"
+    rest = [x for x in others if x not in by.values()] if c else []
+    for x in rest:  # stuff of another craft that is no part with a name of its own
+        r = c.roll(f"finish {x}", x, j["dc"], f"The {crafts.WORD[x]} of the {j['output']}", len(good) + fault + max(-2, min(2, went)) + tools, False)
+        q = tier(w.me["skills"][x], sum(r["dice"]), r["margin"], len(good) == len(RIGHT))
+        j["parts"] = {**(j["parts"] or {crafts.WORD[skill]: t}), crafts.WORD[x]: q if rec["known"] else min(q, 3 if teacher(w, rec) or sum(r["dice"]) == 20 else 2)}
+        c.rolls[-1] += f": {TIERS[j['parts'][crafts.WORD[x]]]}"
+    parts = (*parts, *(p for p in j["parts"] if p not in parts))
     if len(parts) > 1:
         j["parts"] = {p: j["parts"][p] for p in parts}
         t = whole(list(j["parts"].values()))
@@ -200,7 +235,7 @@ def finish(w, j, rec, went, c):
     w.set("pieces", p)
     study(w, rec, need(rec) * (1 if natural == 20 else .1), c)
     from . import feats
-    feats.saw(w, c, "finished", r, tier=t, hours=j["hours"], parts=max(1, len(parts)), known=bool(rec["known"]), right=len(good), choice="wood" in good)
+    feats.saw(w, c, "finished", r, tier=t, hours=j["hours"], parts=max(1, len(parts)), known=bool(rec["known"]), right=len(good), choice="wood" in good, stuff=crafts.main_stuff(rec, j["material"], skill), crafts=1 + len(others), made_by=skill)
     return t
 
 
@@ -389,7 +424,7 @@ def quality(w, it):
     if m:
         return m["tier"]
     seen = w.get("graded", {})
-    if it["kind"] not in HAS_QUALITY and not (it["kind"] == "material" and (_part(it) or str(it["id"]) in seen)):
+    if it["kind"] not in HAS_QUALITY and not (it["kind"] == "material" and _part(it) or it["kind"] in ("material", "food") and str(it["id"]) in seen):
         return None
     if str(it["id"]) in seen:
         return seen[str(it["id"])]
@@ -491,7 +526,8 @@ def need(rec):
 
 
 def ready(w, rec):
-    return w.me["skills"]["woodwork"] >= rec["dc"] - 9
+    from . import crafts
+    return w.me["skills"][crafts.of_rec(w, rec)[0]] >= rec["dc"] - 9
 
 
 def can_teach(w, npc, rec):

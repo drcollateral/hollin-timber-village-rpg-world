@@ -383,6 +383,13 @@ def do_take(w, a, c):
     who = person(w, a.to) if a.to and not it else None
     if who and owners.from_person(w, a, who, c):
         return
+    ware = _on_sale(w, a.target.removeprefix("p:")) if not it else None
+    if ware:
+        if a.copper > 0 and any(n["id"] in (ware["seller"], DEPUTY.get(ware["seller"])) for n in w.present()):
+            do_buy(w, a, c)  # there is somebody to take the money
+        else:
+            wares.help_oneself(w, ware, a, c)
+        return
     if not it or it["holder_type"] != "place":
         c.fact("There is no such thing here to take.")
         return
@@ -535,6 +542,8 @@ def do_show(w, a, c):
 
 def do_pay(w, a, c):
     who, me = person(w, a.to), w.me
+    if not who and wares.leave_coin(w, a.copper, c):
+        return
     if not who or a.copper <= 0:
         c.fact("There is nobody here to pay.")
         return
@@ -597,6 +606,9 @@ def _plain(w, ref):
     return it["name"] if it else "" if re.fullmatch(r"[a-z]?\d+|\w:\S*", ref or "") else (ref or "").strip()
 
 
+DEPUTY = {"berta": "joss", "edda": "rafe", "hetty": "colm", "isa": "pip", "hew": "nan", "nan": "hew"}  # who sells for whom
+
+
 def do_buy(w, a, c):
     me, n = w.me, max(1, int(a.quantity))
     if a.target.startswith("o") and a.target[1:].isdigit():
@@ -632,7 +644,7 @@ def do_buy(w, a, c):
             c.fact(f"You buy nothing: {said or 'what you wanted'} is not sold here, or it is not clear which is meant." + _wares(w))
             return
         if seller["place"] != w.here or asleep(seller):
-            deputy = {"berta": "joss", "edda": "rafe", "hetty": "colm", "isa": "pip", "hew": "nan", "nan": "hew"}.get(p["seller"])
+            deputy = DEPUTY.get(p["seller"])
             d = w.npc(deputy) if deputy else None
             if not d or d["place"] != w.here or asleep(d):
                 c.fact(f"{sim.label(seller)} is asleep." if seller["place"] == w.here else f"{sim.label(seller)} is not here to sell it to you.{wares.usually(w, seller)}")

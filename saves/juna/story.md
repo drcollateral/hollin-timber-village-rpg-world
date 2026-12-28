@@ -385,3 +385,37 @@ From 3:30 pm you creep for forty minutes, face down on the board. The breeze has
 The water has gone so smooth that it holds the whole sky, and the bird upside down in it. The flamingo feeds on and never looks up.
 
 At 4:12 pm you lunge for the leg and get it plainly wrong. Your hand comes down short, on nothing but water. The flamingo goes up in a clatter of wings and spray, flies off low, and keeps going until it is gone. Behind you the two dead birds lie where you left them on the wet salt, dry side up. You are tired, and a little hungry.
+
+## Turn 37, 4:13 pm
+
+**I head home with the birds unplucked/ungutted, I practice my surfing on the way**
+
+*(Riding the mirror board standing with two birds on the back, finding the balance again: footing, 3+7+2 = 12 against 14: not done)*
+
+*(Riding the mirror board standing, one glide after another toward home: footing, 6+6+2 = 14 against 14: done)*
+
+*(Riding the mirror board standing, a last long run up to the rafts: footing, 3+5+2 = 10 against 14: not done)*
+
+You set off for home standing on the board, the canvas bag on your back and two long necks and two pairs of legs sticking out of its top. The load is slow to follow you. Your feet are placed well enough, but the bag swings over a moment late and hauls. Once you only just stay up. Other times it drags you off sideways into the shallows, onto your feet or down on one knee.
+
+Then you have it. One glide follows another, and you ride each until the board comes to rest on its own. Without a breath of wind the water lies like window glass, with scraps of blue sky set in it. The thin legs tap at your back the whole way.
+
+The town rises ahead, two hundred houses on their rafts, stove smoke standing straight up, dozens of people out on the walkways. On the last long run your feet lose everything and you hit flat and hard. The board skims away alone and knocks against the logs of the edge raft. A few heads turn. You are drenched and unhurt, and the birds are drenched too, their feathers draggled, their skins whole.
+
+You walk the creaking rafts to the last one in your row. At 5:05 pm you stand in your one plank room, daylight still at the door, ash lying in the cold stove, the bag and both birds still on your back.
+
+## Turn 38, 5:05 pm
+
+**I just use the wood outside my house to pluck and gut and I cup water from the ground to clean it off**
+
+*(Dressing the flamingo: woodcraft, 4+9+2 = 15 against 11)*
+
+*(Dressing the flamingo: woodcraft, 8+5+1 = 14 against 11)*
+
+You step out onto the bare logs just past your door, sit down, and take the first flamingo across your knees. It is 5:05 pm, with patches of daylight still moving over the salt. The wet feathers cling to your fingers. You pull them in small pinches so the skin will not tear, pink to one heap and black to the other, and the air is so dead still that both heaps stay exactly where you put them.
+
+The belt knife is dull, and you have to work it patiently to open the bird without spoiling the skin. Your bare hands do the rest. You cup water up from between the rafts to rinse the inside clean. It is salt, and it finds every small cut.
+
+While you start on the second, the sky goes grey toward dusk and the air turns cool. Lamps come on along the rows. The town of two hundred houses is coming home, and many people pass you, their weight creaking the rafts. Saturnina Poma walks down a row in freshly soled boots too long for her, stamping to try the seams. Jacinto Belaunde is trying to sell something off the carts, and picks knock under the logs.
+
+At 7:06 pm, in the half light, two clean pale birds lie side by side on the logs, plucked and gutted, their skins whole. Your hands are tired.

@@ -4,6 +4,8 @@ A text roleplay you play in your browser, on your own computer. The world, its c
 
 **Don't open anything in `save/`, `game/seed.bin` or `game/packets.bin` if you want to stay unspoiled.** Everything hidden is in those files.
 
+To see what a game looks like, read [the story so far](saves/juna/story.md) of [Juna](saves/juna/README.md), a flamingo catcher in a raft town a long way from Hollin.
+
 ## Start
 
 You need a paid Claude plan (Pro or Max), [Python 3.11+](https://www.python.org/downloads/) and [git](https://git-scm.com/downloads) (git is only for the per-turn saves).

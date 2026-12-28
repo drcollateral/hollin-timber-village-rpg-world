@@ -22,7 +22,7 @@ def state(w):
         begun=w.get("begun"), dead=dict(how=w.get("dead"), life=lives.past(w)[-1] if lives.past(w) else None, starts=[{**s, "trades": callings.here(w, s["id"])} for s in lives.starts(w)]) if w.get("dead") else None, turn=w.turn, calls=llm.calls(w),
         when=rules.stamp(w, now), rest_day=rules.is_rest(now), light=rules.light(w, now), weather=cap(rules.weather_words(w, now, we)),
         place=dict(name=cap(p["name"]), indoor=bool(p["indoor"])),
-        me=dict(name=me["name"], look=dict(age=me["age"], text=me["look"], today=looks.today(w)) if me.get("look") else None, coin=rules.money(me["coin"]), body=manifest.body_words(me) + carry.words(w) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
+        me=dict(name=me["name"], today=looks.today(w), coin=rules.money(me["coin"]), body=manifest.body_words(me) + carry.words(w) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
         hands=[dict(where=i["slot"], name=manifest.qty(i)) for i in manifest.carried(w) if "hand" in i["slot"]],
         belt=[manifest.qty(i) for i in manifest.carried(w, "belt")], back=[manifest.qty(i) for i in manifest.carried(w, "back")], worn=[manifest.qty(i) for i in manifest.carried(w, "worn")], bag=[manifest.qty(i) for i in manifest.carried(w, "pack")],
         present=[dict(name=sim.label(n), doing=n["doing"]) for n in npcs],

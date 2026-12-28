@@ -387,7 +387,6 @@ def _step(world, minutes, seen, activity, resting):
     if rules.day(new) != rules.day(old):
         plan_day(world, rules.day(new))
         people.depart(world)
-        looks.couples(world)
         people.finish_orders(world)
         world.set("taken", {k: v - 1 for k, v in world.get("taken", {}).items() if v > 1})
         if rules.day(new) % 7 == 0 or not world.get("base"):

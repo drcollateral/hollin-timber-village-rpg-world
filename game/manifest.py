@@ -99,7 +99,7 @@ def referee_view(world):
     J = json.loads
     L = ["[SCENE MANIFEST]", scene(world), "", "[PEOPLE HERE]"]
     for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
-        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if looks.grown(n) else ' (under 18)'}{' (has just asked the player to bed; saying yes to that is advance ask, to them)' if looks.offered(world, n) else ''}")
+        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if (n['age'] or 0) >= 18 else ' (under 18)'}")
     L.append("\n[THINGS WITHIN REACH]")
     half = world.get("altering", {})
     begun = lambda i: f" (half altered into: {half[str(i['id'])]['to']}; alter goes on with it)" if str(i["id"]) in half else ""

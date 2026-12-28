@@ -505,3 +505,13 @@ You step out of the wind into the Achard bakehouse, and the warmth meets your fa
 You eat it on your feet beside the stove. It is almost too hot to hold, so you shift it from one hand to the other and blow across it between bites. The outside has a dry crackle of salt from the slab, and the middle steams. By the last mouthful your fingers bend easily again and your cheeks have begun to sting with the heat.
 
 Fermin Achard: "Morning, Juna, you're about early. The leg strings? By all means, I've no use for them myself, I'd only be pushing them to the side of the board. Come by this evening when I've eaten and they'll be put by with your bones."
+
+## Turn 49, 5:51 am
+
+**Next on the list, the smithy: I warm up by Fermin's stove until people are up, fetch my board from home, then ask Wenceslao what he'd charge to sharpen my knife, whether I could borrow a salt pick, and to look at the underside of my board**
+
+You give it a quarter of an hour beside Fermin Achard's slab, turning your hands over in the heat, then take the warmth out with you into the wind. It is a short walk home over the logs, your face stiffening on the way. There is no board there to take. You pull your coat close and go back out along the row.
+
+The Ticona smithy stands open on one side, and the cold comes straight in. The hearth on its salt blocks is not yet lit. Pick heads and saw blades lie along the bench, dull in the grey daylight, beside the long tongs and the charcoal sack. Wenceslao Ticona is up and about, his hands empty.
+
+Wenceslao Ticona: "What you need is that edge taken back properly, Juna, not scraped at, and I'll do it for 4 copper. I've no old pick to lend you: what's on that bench is other people's, waiting on me. And what board? You've nothing in your hands, so bring it in and I'll turn it over and look."

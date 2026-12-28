@@ -94,13 +94,21 @@ def helps(w, skill):
 def beside(w, skill):
     """Whether somebody who has mastered this very craft is by."""
     from . import craft
-    for n in w.present():
-        if skill == "woodwork" and n["id"] == "odrun":
-            return True
-        m = craft.maker(w, n) if craft.craft_of(n) else None
-        if m and TRADE.get(m[0]) == skill and m[1] >= craft.MASTER:
-            return True
-    return False
+    return any((level_of(w, n, skill) or 0) >= craft.MASTER for n in w.present())
+
+
+def level_of(w, n, skill):
+    """How good somebody is at one skill, if it is what they live by or the thing they are known for; otherwise None."""
+    from . import callings, craft
+    if skill == "woodwork" and n["id"] == "odrun":
+        return craft.TOP
+    m = craft.maker(w, n)
+    if m and TRADE.get(m[0]) == skill:
+        return m[1]
+    thing, knows = w.get("skilled", {}).get(n["id"], ""), callings.bring((n["trade"] or "").lower())[0]
+    if skill in ALL and thing and of(thing, [])[0] == skill or n["age"] >= 16 and knows is not callings.PLAIN[0] and knows.get(skill, 0) >= 2:
+        return m[1] if m else craft._level(w, n, "their own")
+    return None
 
 
 def forge(w):

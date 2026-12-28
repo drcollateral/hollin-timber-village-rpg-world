@@ -495,3 +495,13 @@ Beyond the planks the raft town is beginning to stir under a covered sky. The lo
 You gather the flamingo bones, both bills and both pairs of feet and lay them in the basket on top of the dung cakes. They settle with a dry little clatter. Then you pull the loose door open and step out into the half light, where the wind finds your face and hands at once. Under the logs the picks are knocking. Wenceslao Ticona and Heriberto Quilca are just leaving, off along the row.
 
 You look down the lines of raft houses for smoke. The low Achard bakehouse is lit, its chimney trailing sideways in the wind above the big stove. Most of the other pipes stand bare against the cloud. No smoke shows yet at the Ticona smithy, none at the Salas lamp house. At the fuel house the stacks sit under their covers. Beyond the rafts, grey puddles lie in the hollows of the salt. Close by, the underside of the lying board shows a long raised splinter, one that would hiss and catch on water.
+
+## Turn 48, 5:35 am
+
+**Alright go down that list one at a time. First Fermin's bakehouse: I buy a hot cake, eat it by the stove, and ask him to keep me the leg tendons along with the bones**
+
+You step out of the wind into the Achard bakehouse, and the warmth meets your face at the door, thick with the smell of quinoa. Fermin Achard has been asleep, and he wakes. Six copper buys you a cake, which leaves you 3 silver 6 copper.
+
+You eat it on your feet beside the stove. It is almost too hot to hold, so you shift it from one hand to the other and blow across it between bites. The outside has a dry crackle of salt from the slab, and the middle steams. By the last mouthful your fingers bend easily again and your cheeks have begun to sting with the heat.
+
+Fermin Achard: "Morning, Juna, you're about early. The leg strings? By all means, I've no use for them myself, I'd only be pushing them to the side of the board. Come by this evening when I've eaten and they'll be put by with your bones."

@@ -453,3 +453,13 @@ Fermin Achard: "That's a lovely clean bird, Juna, and there's your thirty, not a
 You count six copper into Fermin Achard's keeping and take a flat quinoa cake hot off the salt slab. You carry it home across the dark rafts with the fuel trouble on your mind. There are two hundred houses here, and many have already let their stoves go out for the night to save what they burn. Only some still show a thread of smoke or a line of light under the door. Stacks of dung cakes sit under covers against the wet, guarded like food. Nothing that burns grows out here. All of it comes in by llama, or off the backs of llamas.
 
 Inside your own house the stove is cold, with grey ash lying in it. Beside it stands the basket of dung cakes, three gone. The bones, the meat, the lump of fat and the pink feathers are where you put them down. You are tired, and your hands are cold except where the cake rests. It is 8:23 pm, and you have not yet eaten it.
+
+## Turn 43, 8:23 pm
+
+**I pack the meat in salt tonight**
+
+*(To slice the raw flamingo thin and pack it in clean salt so that it keeps: fieldcraft, 2+2+1 = 5 against 8: not done)*
+
+Just outside your door you knock the clean dry crust off the tops of the logs with the back of your knife, where the salt stands above the wet, and bring it in by the double handful until there is enough. It finds the small cuts on your fingers from the plucking. By the little lamplight from the row, coming through the open door, you slice the meat thin with the dull blade, which drags and catches. On the bare boards against the wall, away from the bed, you lay salt, then meat, then salt again, until all of it is buried under a low white heap.
+
+It is not all right. Some of the pieces have been left too thick, and some of the salt has gone in damp. The quinoa cake waits on top of the cold stove, uneaten. Outside, the town is quiet, and it is late.

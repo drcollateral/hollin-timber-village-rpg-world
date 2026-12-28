@@ -78,7 +78,7 @@ def scene(world, viewer="player"):
         L.append(f"  put away: {'; '.join(carry.stowed(world)) or 'nothing'}; purse {rules.money(me['coin'])}; body: {', '.join(body_words(me) + carry.words(world) + harm.words(world)) or 'well enough'}.")
         k = wild.quarry(world)
         if k:
-            L.append(f"In sight: a {k['name']}, about {k['paces']} paces off{', hurt' if k['depth'] else ''}.")
+            L.append(f"In sight: a {k['name']}, about {k['paces']} paces off{', hurt' if k['depth'] else ''}{', ' + how if (how := wild.seen(world, k)) else ''}.")
         s = wild.sign(world)
         if s and s["told"]:
             L.append(f"Sign found here: {' '.join(s['told'])}")

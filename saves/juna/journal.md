@@ -3,12 +3,12 @@
 
 ## Belongings
 
-- **In hand**: mirror board: poor quality, sound.
+- **In hand**: bundle of flamingo feathers.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: part full. tinderbox: plain quality, sound; dead flamingo.
+- **In the canvas bag**: nearly empty. tinderbox: plain quality, sound.
 - **The load**: easily carried. Purse: 3 silver 2 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:30 am; bundle of pink feathers (x2), last seen 12th of Nutting, 5:30 am; salted raw flamingo (x2), last seen 12th of Nutting, 5:30 am; set of flamingo bones, last seen 12th of Nutting, 5:30 am; flamingo bill, last seen 12th of Nutting, 5:30 am; lump of flamingo fat, last seen 12th of Nutting, 5:30 am; pair of flamingo feet, last seen 12th of Nutting, 5:30 am.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:16 pm; bundle of pink feathers (x2), last seen 12th of Nutting, 5:16 pm; salted raw flamingo (x2), last seen 12th of Nutting, 5:16 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; lump of flamingo fat, last seen 12th of Nutting, 5:16 pm; pair of flamingo feet, but it was gone when you last looked; mirror board, last seen 12th of Nutting, 5:16 pm; raw flamingo (x2), last seen 12th of Nutting, 5:16 pm.
 
 ## People
 
@@ -64,6 +64,7 @@
 - **Riding the board**: Your feet found their places, one just ahead of the middle and one well back but short of the tail, and the plank carried you upright, in time until it stopped of its own accord.
 - **Your footing**: Your back foot lands late when you are tired, you bend at the waist more than the knees, your head goes out past your toes, and when you outrun the board it shoots out behind you.
 - **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.
+- **Flamingo bones**: In the bird cut up on the 12th of Nutting, the right upper wing bone, a thigh bone and one leg splint were very fine, straight and even, both long lower leg bones were good, the left upper wing bone and one thick forewing bone were poor, thin and pitted, and none was flawless.
 
 ## Hearsay
 

@@ -547,3 +547,17 @@ At 1:01 pm you sit down on the open salt in the gale with the board across your 
 Then you walk for an hour into the blow, reading the salt as it dries. At 2:21 pm there is a flamingo about 35 paces off, unaware of you. You stretch out on your front along the board and work nearer: 14 paces, then 8, 4, and at last 3. It takes forty minutes, and the last two creeps are close things.
 
 At 3:03 pm your hand goes out, and this time it closes round the leg. The bird is alive in your bare grip, its wings thrashing in the gale. You pay your respects as you always do, and break its neck quickly and cleanly. It goes into the canvas bag. You are somewhat tired and a little hungry, not cold, and you take up the board.
+
+## Turn 53, 3:04 pm
+
+**Head home, pluck gut and take apart the bird, inspect the bones (always on the hunt for perfect parts) then think about my todo list**
+
+*(Plucking the flamingo: fieldcraft, 5+3+4 = 12 against 11)*
+
+You walk in off the flat, reach your house in the lee of the row, and lay the mirror board down. By the open door, where the light is, you kneel on the planks with rain blowing past outside. The pink feathers come away into a bundle. The keen knife opens the bird and then divides it, two meals of meat, from a bigger flamingo than either of the two before.
+
+Then the slower work, joint by joint. You free the bill and the feet, draw the long tendons out of the legs, and set a yellow lump of fat aside. Each bone is scraped, wiped and laid in its row. Your knees ache a little on the boards and your face is cold on the door side.
+
+Tipped to the light, the right upper wing bone runs straight and even, very fine, and so do a thigh bone and one leg splint. Both long lower leg bones are good. The left upper wing bone is poor, thin and pitted, and one thick forewing bone is no better. None is flawless.
+
+While you work, Rosenda Mayta, Saturnina Poma, Ulises Paredes, Heriberto Quilca, Benat Urrutz, Ilario Penhale, Oyelle Sabban, Casilda Umbert and Nuria Castell come along.

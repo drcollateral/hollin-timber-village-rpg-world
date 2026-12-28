@@ -593,3 +593,17 @@ You shove the loose door and step in out of the wet into the Dorn house, where t
 Quiteria Dorn: "Bring it nearer, Juna, and stop wrinkling. That soft fur wants scraping back till the knife bites hard wood, and where it's gone too deep I'd let a piece in flush, same shape as it was. An evening's work, fifteen copper if it's no worse than it looks, or ten and you sit by me with your own knife and I show you how to go with the wood."
 
 Nuria Castell: "Three copper, Juna. It's the pink that sells, and I don't get much asking for black, so keep them if that's not worth the parting."
+
+## Turn 57, 6:35 pm
+
+**Alright I pay 10 copper to fix up my board and watch also**
+
+*(To scrape the soft front edge of the mirror board back to hard wood and let in a flush piece, with quiteria dorn beside you showing you how to go with the wood: woodwork, 8+7-1 = 14 against 8: done)*
+
+You settle on the floor by the slab with the board across your knees, Quiteria Dorn beside you, and set your knife to the front edge. The wind worries the loose door. Grey fur rolls up under the blade and drops on your coat, stroke after stroke, until the steel catches on something pale and firm. Where the edge tries to dig, you turn the board about and come at it the other way, and the shavings start to lift long and whole.
+
+In one spot the grey goes down too deep. You cut it out square, shape a thin piece of wood to the gap, warm it with hide glue, ease it home and peg it, then pare it down level.
+
+By the end it is full dark outside. The stove is warm on one side of you, your eyes are tired and your back is stiff. You draw your fingers along the front of the board and find a clean, square, hard edge. With your eyes shut you can hardly tell where the new piece begins.
+
+Quiteria Dorn: "There, that's come out well. You stopped pushing at it and let the wood tell you which way, and I can't find the join with my thumb. Leave it be now, Juna, before one of us takes it into our head to pare it some more."

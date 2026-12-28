@@ -69,10 +69,10 @@ class World:
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
         if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
-            from . import bodies, carry, coins, looks, parts, shop, skills
+            from . import bodies, carry, coins, crafts, looks, parts, shop, skills
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or bodies.old(self) or looks.old(self) or skills.old(self):
+            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or bodies.old(self) or crafts.old(self) or looks.old(self) or skills.old(self):
                 self.begin()
                 try:
                     if skills.old(self):  # first, before anything looks for a skill by name
@@ -88,6 +88,8 @@ class World:
                         shop.upgrade(self)
                     if parts.old(self):
                         parts.upgrade(self)
+                    if crafts.old(self):
+                        crafts.upgrade(self)
                     if bodies.old(self):
                         bodies.upgrade(self)
                     if looks.old(self):
@@ -108,13 +110,13 @@ class World:
 
     def upgrade(self):
         """Bring a world up to the present rules without changing anything that has happened in it."""
-        from . import build, lives, wild
+        from . import build, crafts, lives, wild
         for q in ADDED.split(";"):
             if q.strip():
                 self.x(q)
         wild.base(self)
         me = self.me
-        me["skills"] = {**{k: 0 for k in lives.SKILLS}, **me["skills"]}
+        me["skills"] = {**{k: 0 for k in lives.SKILLS if k not in crafts.ALL + (crafts.OVER,)}, **me["skills"]}
         if not self.get("begun") and self.turn == 0:
             me["pronouns"] = "she/her"
         self.set("player", me)

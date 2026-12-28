@@ -3,7 +3,7 @@ with its history. Nothing here ever makes a second one. Making something new use
 import json
 import re
 
-from . import craft, feats, gear, manifest, parts, rules
+from . import craft, crafts, feats, gear, manifest, parts, rules
 
 CLOTH = {"wool", "linen", "canvas", "hemp", "cloth"}
 NEVER = {"food", "drink", "remedy", "carcass", "animal", "coin"}
@@ -113,7 +113,7 @@ def alter(w, it, a, c):
     left = max(5, round((p["hours"] - p["done"]) * 60 * pace))
     c.pass_time(min(left, 600, max(5, a.minutes) if a.minutes else 600), "work")
     spent = c.minutes - start
-    craft.dull(w, spent / 60 if p["tools"] else 0)
+    craft.dull(w, spent / 60 if p["tools"] and crafts.of_item(it) in crafts.CUTS else 0)
     if spent < left:
         p["done"] = round(p["done"] + spent / 60 / pace, 2)
         _set(w, it["id"], p)
@@ -121,13 +121,14 @@ def alter(w, it, a, c):
         return
     _set(w, it["id"], None)
 
+    skill = p.get("skill") or crafts.of_item(it)
     what = f"Mending the {it['name']}" if p["mend"] else f"Altering the {it['name']}"
-    r = c.roll("alter", "woodwork", p["dc"], what, len(good), False)
+    r = c.roll("alter", skill, p["dc"], what, len(good), False)
     natural, old = sum(r["dice"]), craft.quality(w, it)
     old = 2 if old is None else old
-    t = craft.tier(w.me["skills"]["woodwork"], natural, r["margin"], len(good) == 5)
+    t = craft.tier(w.me["skills"][skill], natural, r["margin"], len(good) == 5)
     c.rolls[-1] += f": {craft.TIERS[t]}" + (f" (in your favour: {', '.join(craft.RIGHT[k] for k in good)})" if good else "")
-    craft.bench_hours(w, spent / 60, p["dc"], c, r)
+    craft.bench_hours(w, spent / 60, p["dc"], c, r, skill)
     if r["margin"] <= -8 or natural == 2:
         new, name, cond = max(0, min(old - 1, 1)), plain(it["name"]), max(1, it["cond"] - 25)
     else:
@@ -136,7 +137,7 @@ def alter(w, it, a, c):
         w.set("made", {**w.get("made", {}), p["to"]: w.get("made", {}).get(p["to"], 0) + 1})
     label = _become(w, it, name, old, new, cond)
     if name == p["to"]:
-        feats.saw(w, c, "altered", r, tier=t, mend=bool(p["mend"]), worn=it["cond"], hours=p["hours"])
+        feats.saw(w, c, "altered", r, tier=t, mend=bool(p["mend"]), worn=it["cond"], hours=p["hours"], made_by=skill)
     if name != p["to"]:
         c.fact(f"It goes wrong. The {it['name']} is spoiled by it: it is {craft.TIERS[new]} work now, and nothing like what you meant.")
         c.line(f"{w.me['name']} spoils the {it['name']}, trying to alter it.")

@@ -4,12 +4,12 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import callings, carry, config, craft, gear, harm, names, parts, rules, sim, social, vectors, wild
+from . import callings, carry, config, craft, crafts, gear, harm, names, parts, rules, sim, social, vectors, wild
 from .callings import TRADES
 from .db import in_hollin
 from .llm import Declined, TurnError, block
 
-SKILLS = ("woodwork", "timber", "fieldcraft", "labour", "notice", "footing", "fighting", "shooting", "healing")
+SKILLS = (*crafts.ALL, "timber", "fieldcraft", "labour", "notice", "footing", "fighting", "shooting", "healing", crafts.OVER)
 SIMPLE = ("spoon", "whistle", "stick", "mallet", "handle")
 # what somebody who does not know Hollin would call the people in it, from their looks alone
 STRANGERS = dict(
@@ -40,7 +40,7 @@ def since(w):
 def stats(w):
     me, made = w.me, w.get("made", {})
     best = max((v["tier"] for i, v in w.get("worth", {}).items() if (w.val("SELECT notes FROM items WHERE id=?", int(i)) or "").endswith(f"by {me['name']}")), default=None)
-    top = max(me["skills"].items(), key=lambda kv: kv[1])
+    top = max(((k, v) for k, v in me["skills"].items() if k != crafts.OVER), key=lambda kv: kv[1])
     days = rules.day(w.minute) - w.get("life_day", 0) + 1
     out = [f"{days} day{'s' if days != 1 else ''}"]
     if made:
@@ -157,7 +157,8 @@ def begin(w, name, pronouns, trade, where):
     w.set("asleep", True)
     sim.jump(w, 3 * 1440 + (1440 + 9 * 60 - rules.tod(w.minute)) % 1440)
     w.set("asleep", False)
-    w.set("player", dict(name=name, pronouns=pronouns, coin=300, hunger=30, fatigue=15, cold=0, exposure=0, stage=-1, fog_mod=0, skills={**{k: 0 for k in SKILLS}, **skills}))
+    w.set("player", dict(name=name, pronouns=pronouns, coin=300, hunger=30, fatigue=15, cold=0, exposure=0, stage=-1, fog_mod=0, skills={**{k: 0 for k in SKILLS if k != crafts.OVER}, **skills}))
+    crafts.upgrade(w)
     w.set("trade", trade); w.set("origin", "settled" if settled else "road"); w.set("neighbours", folk); w.set("life_day", rules.day(w.minute)); w.set("life_start", w.minute)
     w.set("life_from", w.val("SELECT COALESCE(MAX(id),0) FROM lines"))
     for k, v in dict(details_seen=[], looked=[], learning={}, lessons={}, made={}, tried={}, pieces={}, fitted={}, edge=40, for_sale=None, wages_due=0, quarry=None, trail=None, sign=None, shop_hand=False, orders=[], jobs=[], paid=None, missing=[], coin_left=[], feats=[]).items():

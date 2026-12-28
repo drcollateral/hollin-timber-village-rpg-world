@@ -106,7 +106,7 @@ class Beast(BaseModel):
     wary: int = Field(description="8 easy to come near to 17 hardly ever seen")
     fierce: int = Field(description="0 always runs, 3 attacks when hurt")
     meals: int = Field(description="how many meals of meat; 0 if nobody would eat it")
-    skin: str = Field(description="what the skin is called, or empty")
+    skin: str = Field(description="what the skin is called, or empty. Empty for a bird, which gives feathers")
     from_hour: int
     to_hour: int
 

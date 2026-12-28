@@ -7,6 +7,13 @@ from . import rules
 FALL = (0, .5, 2, 5)         # what an hour of drizzle, rain and hard rain leaves
 DAMP, SHALLOW, FLOOD = 8, 25, 70
 WATERY = re.compile(r"\b(duck|goose|geese|swan|heron|crane|stork|egret|ibis|spoonbill|flamingo|stilt|avocet|wader|snipe|curlew|plover|sandpiper|redshank|godwit|teal|widgeon|coot|rail|moorhen|bittern|gull|tern|otter|frog)s?\b")
+BIRD = re.compile(r"\b(\w*(?:bird|fowl|hawk|hen|gull|duck|goose|geese|finch|pigeon|grouse|lark|pecker|cock)|oystercatcher|flycatcher|swan|heron|crane|stork|egret|ibis|spoonbill|flamingo|stilt|avocet|wader|snipe|curlew|whimbrel|plover|"
+                  r"sandpiper|redshank|greenshank|godwit|dunlin|sanderling|turnstone|ruff|lapwing|jacana|teal|wi(?:d)?geon|mallard|pintail|shoveler|pochard|eider|smew|merganser|coot|rail|crake|bittern|tern|skua|kittiwake|guillemot|razorbill|auk|puffin|"
+                  r"gannet|booby|cormorant|shag|pelican|grebe|loon|petrel|fulmar|shearwater|albatross|penguin|turkey|pheasant|partridge|francolin|quail|ptarmigan|capercaillie|dove|rook|crow|raven|magpie|jay|jackdaw|chough|starling|thrush|fieldfare|"
+                  r"wren|robin|sparrow|bunting|swallow|swift|cuckoo|nightjar|owl|falcon|eagle|buzzard|kite|harrier|osprey|vulture|kestrel|merlin|kingfisher|hoopoe|parrot|parakeet|macaw|cockatoo|hornbill|toucan|bustard|chicken|"
+                  r"anhinga|condor|flicker|hoatzin|soarer|tinamou|wheatear|ostrich|rhea|emu|cassowary)s?$")
+NOT_BIRDS = {"reed mongoose"}  # whatever it sounds like
+TALL = re.compile(r"\b(ostrich|rhea|emu|cassowary)")  # more than one hand can hold
 CHANCE = (.1, .45, .85, 1)   # that any are about on a given day: very sparse, sparse, some, common
 
 
@@ -32,6 +39,13 @@ def water_words(w, p):
     if not n:
         return "none; the ground is wet from the rain" if sky["rain"] and rules.temperature(w, w.minute, sky) >= 1 else "none; the ground is damp" if sky["dry_hours"] < 24 else "none; the ground is dry"
     return ("puddles in the hollows", "wide and shallow, over all the lower ground", "deep in the hollows and over most of the ground")[n - 1] + (", skinned with ice" if rules.temperature(w, w.minute, sky) < -1 else "")
+
+
+def bird(name, hide=""):
+    """Nothing in the world says which animals are birds, but their names do."""
+    if (name or "").lower() in NOT_BIRDS:
+        return False
+    return bool(BIRD.search(re.split(r" of |,|\(", (name or "").lower())[0].strip()) or re.search(r"feather|plum(?:e|age)", (hide or "").lower()))
 
 
 def wants(b):

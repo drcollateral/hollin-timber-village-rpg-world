@@ -13,6 +13,7 @@ J = json.loads
 class Ctx:
     """Collects what one turn did."""
 
+    missing = False  # true once something was to be taken up and was not: whatever was to be done with it cannot be
     stuck = False  # true once they have set out for somewhere and could not go
 
     def __init__(self, world):
@@ -144,6 +145,13 @@ def _brought(w, ref, c):
         return ref
     got = [i for i in manifest.carried(w) if i["id"] not in c.had and _words(said) and _words(said) <= _words(i["name"])]
     return f"i{got[-1]['id']}" if got else ref
+
+
+def _lying(w, ref, own):
+    """Something lying here by its plain name, for when it was asked for from another place. own: the player's; if not, what is nobody's."""
+    said = _words(_plain(w, ref)) if ref and not item(w, ref) else set()
+    fits = [i for i in manifest.items_at(w, w.here) if said and said <= _words(i["name"]) and i["kind"] != "fixture" and (i["owner"] == "player" if own else not i["owner"])]
+    return min(fits, key=lambda i: len(_words(i["name"])), default=None)
 
 
 def perform(w, act, c):
@@ -387,6 +395,8 @@ def do_search(w, a, c):
 def do_take(w, a, c):
     it = item(w, a.target)
     who = person(w, a.to) if a.to and not it else None
+    if not it and not who:
+        it = _lying(w, a.target, True)
     if who and owners.from_person(w, a, who, c):
         return
     ware = _on_sale(w, a.target.removeprefix("p:")) if not it else None
@@ -396,7 +406,14 @@ def do_take(w, a, c):
         else:
             wares.help_oneself(w, ware, a, c)
         return
-    if not it or it["holder_type"] != "place":
+    it = it or _lying(w, a.target, False)
+    if not it and (said := _words(_plain(w, a.target))):
+        it = next((i for i in manifest.carried(w) if said <= _words(i["name"])), None)
+    if it and it["holder_type"] == "player":
+        c.fact(f"You have the {it['name']} already.")
+        return
+    c.missing = True
+    if not it:
         c.fact("There is no such thing here to take.")
         return
     if it["kind"] == "fixture" or it["name"] == "larch baulk":
@@ -407,6 +424,7 @@ def do_take(w, a, c):
         c.fact(f"You cannot lift the {it['name']} on top of all you are carrying." if carry.too_much(w, it, a.quantity if a.quantity >= 1 else 1) else
                f"The {it['name']} takes both hands, and yours are not free." if carry.size(it) == carry.HUGE else f"Your hands are full and there is nowhere to put it; the {it['name']} stays where it is.")
         return
+    c.missing = False
     c.became[a.target] = f"i{got}"
     o = owner_name(w, it)
     c.fact(f"You have the {it['name']}." + (f" It belongs to {o}." if o else ""))

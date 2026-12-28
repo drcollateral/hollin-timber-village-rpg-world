@@ -10,7 +10,7 @@ import zlib
 from functools import lru_cache
 from pathlib import Path
 
-from . import carry, craft, harm, rules
+from . import carry, craft, crafts, harm, rules
 
 HOURS = (10, 20, 40, 75, 120)  # practice, from what a beginner might manage to what few ever do
 LIGHT = {"dark": 0, "half light": 1, "daylight": 2}
@@ -37,9 +37,10 @@ KINDS = dict(
     noticed=(("notice", "timber", "labour", "footing", "fieldcraft", "woodwork"), ("dc", "skill")),
     way_found=(("notice", "fieldcraft", "footing"), ("dc",)),
     chose=(("timber",), ROLLED + ("careful",)),
-    finished=(("woodwork", "timber"), ROLLED + ("tier", "hours", "parts", "known", "right", "choice")),
-    altered=(("woodwork",), ROLLED + ("tier", "mend", "worn", "hours")),
-    fitted=(("woodwork", "timber"), ROLLED + ("tier", "whole", "parts", "known")),
+    finished=((*crafts.ALL, "timber"), ROLLED + ("tier", "hours", "parts", "known", "right", "choice", "stuff", "crafts")),
+    altered=(crafts.ALL, ROLLED + ("tier", "mend", "worn", "hours")),
+    fitted=((*crafts.ALL, "timber"), ROLLED + ("tier", "whole", "parts", "known")),
+    cooked=(("cooking",), ROLLED + ("tier", "meals", "whole")),
     tended=(("healing",), ROLLED + ("depth", "gone_bad", "own", "dressing")),
 )
 TESTS = {"<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b, "==": lambda a, b: a == b}
@@ -61,15 +62,21 @@ def meets(feat, kind, facts):
     return feat["kind"] == kind and all(facts.get(k) is not None and TESTS[t](facts[k], v) for k, t, v in feat["when"])
 
 
-def saw(w, c, kind, r=None, **facts):
+def saw(w, c, kind, r=None, made_by="", **facts):
     """Something has just happened. If it is on the list and has not been done in this life, it is a feat."""
     if not c:
         return
     done, rolled = w.get("feats") or [], dict(margin=r["margin"], dice=sum(r["dice"]), dc=r["dc"]) if r else {}
     facts, had = {**stands(w), **rolled, **{k: int(v) if isinstance(v, bool) else v for k, v in facts.items()}}, {x["id"] for x in done}
+    best = {}
     for f in _list():
+        if made_by and f["skill"] != made_by and not (f["skill"] == "timber" and made_by == "woodwork"):  # it belongs to the craft that did it
+            continue
         if f["id"] in had or not meets(f, kind, {**facts, "level": w.me["skills"].get(f["skill"], 0)}):
             continue
+        if f["rank"] > best.get(f["skill"], f)["rank"] or f["skill"] not in best:
+            best[f["skill"]] = f
+    for f in best.values():  # one thing done is one feat of a skill, the hardest it was. The others are there for another day
         hours = HOURS[f["rank"] - 1]
         done = done + [dict(id=f["id"], name=f["name"], skill=f["skill"], hours=hours, minute=w.minute)]
         w.set("feats", done)

@@ -5,7 +5,7 @@ import json
 import random
 import re
 
-from . import callings, carry, craft, feats, gear, manifest, rules
+from . import callings, carry, craft, crafts, feats, gear, manifest, rules
 
 METAL = {"blade", "blades", "head", "guard", "pommel", "iron"}   # smith's work, unless the thing itself is a wooden one
 WOODEN = {"mallet", "broom", "ladder", "stool", "box", "yoke", "bow"}
@@ -180,8 +180,10 @@ def fit(w, thing, ids, label, careful, c):
     if c.seen.cut and c.minutes - start < want:
         c.fact("You do not get the fitting done.")
         return
-    level = w.me["skills"]["woodwork"]
-    r = c.roll("fitting", "woodwork", rec["dc"] if rec["known"] or guide else rec["dc_unknown"], f"Fitting the {thing} together", len(good), False)
+    held = next((i for p, i in chosen.items() if p not in METAL), None)  # a blade is fitted by working what it is fitted to
+    skill = crafts.of_item(held) if held else "metalwork"
+    level = w.me["skills"][skill]
+    r = c.roll("fitting", skill, rec["dc"] if rec["known"] or guide else rec["dc_unknown"], f"Fitting the {thing} together", len(good), False)
     natural = sum(r["dice"])
     t = craft.tier(level, natural, r["margin"], len(good) == 5)
     if not rec["known"]:
@@ -196,8 +198,8 @@ def fit(w, thing, ids, label, careful, c):
     c.rolls.append(f"The {it['name']} as a whole: {craft.TIERS[whole]}")
     c.fact(f"You fit the {thing} together. The fitting is {craft.TIERS[t]} work, and the whole of it {craft.TIERS[whole]}. If it does not suit you, it can be taken apart and fitted again.")
     c.line(f"{w.me['name']} fits a {thing} together. Anyone can see it is {craft.TIERS[whole]} work.")
-    craft.bench_hours(w, spent, rec["dc"], c, r)
-    feats.saw(w, c, "fitted", r, tier=t, whole=whole, parts=len(chosen), known=bool(rec["known"]))
+    craft.bench_hours(w, spent, rec["dc"], c, r, skill)
+    feats.saw(w, c, "fitted", r, tier=t, whole=whole, parts=len(chosen), known=bool(rec["known"]), made_by=skill)
     craft.study(w, rec, spent * (1.5 if guide else .5), c)
     craft.renown(w, it["name"], whole)
 

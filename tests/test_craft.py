@@ -193,7 +193,7 @@ def test_practice_makes_a_master_slowly(shop):
     c = actions.Ctx(shop)
     days = 0
     while shop.me["skills"]["woodwork"] < craft.MASTER:
-        craft.bench_hours(shop, 7, 10, c, WENT_WELL)
+        craft.bench_hours(shop, 7, 10, c, WENT_WELL, "woodwork")
         days += 1
     assert 50 < days < 120, days
     assert any("Woodwork is now 8: you are a master" in r for r in c.rolls)

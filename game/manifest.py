@@ -133,6 +133,9 @@ def referee_view(world):
     L.append("\n[FOR SALE HERE]")
     for p in (r for r in wares.at(world, here) if r["stock"] > 0):
         L.append(f"p:{p['id']} = {p['name']}, {rules.money(p['copper'])}")
+    for n in world.present():
+        if gear.grinder(n) and not asleep(n):
+            L.append(f"n{world.val('SELECT rowid FROM npcs WHERE id=?', n['id'])} puts an edge on whatever they are handed, all of it for {rules.money(gear.grinding(n))}: sharpen with to that id")
     for o in world.all("SELECT o.* FROM offers o JOIN npcs n ON n.id=o.npc_id WHERE o.open=1 AND n.place=?", here):
         L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['copper'])}")
     L.append("\n[WORK]" + ("\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop" if world.get("shop_hand", True) else ""))

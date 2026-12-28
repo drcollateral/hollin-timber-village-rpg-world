@@ -943,21 +943,73 @@ def do_alter(w, a, c):
     alter.alter(w, it, a, c)
 
 
+STONE = re.compile(r"\b(whet|grind|oil|sharpening |honing )stone\b")
+
+
+def _dull(w, things):
+    """Those among them with an edge that could be keener."""
+    out = []
+    for i in things:
+        g = w.get("gear", {}).get(str(i["id"])) or {}
+        if gear.takes_edge(i["name"]) or craft.EDGED & set(J(i["tags"])):
+            if g.get("keen", w.get("edge", 40)) < 95:
+                out.append(i)
+    return out
+
+
+def _keen(w, things):
+    w.set("edge", 100)
+    for i in things:
+        gear.dull(w, i, 0)
+        g = w.get("gear", {}).get(str(i["id"]))
+        if g and gear.form_of(i["name"]):
+            g["keen"] = 100
+            gear.put(w, i["id"], g)
+
+
 def do_sharpen(w, a, c):
-    if w.here not in ("shop", "smithy"):
-        c.fact("There is no stone here to sharpen on. There is one in the woodshop and one at the smithy.")
-    elif not reach_tags(w) & craft.EDGED:
+    who = person(w, a.to) if a.to else None
+    if who:
+        _have_sharpened(w, who, a, c)
+        return
+    here = manifest.carried(w) + manifest.items_at(w, w.here)
+    if w.here not in ("shop", "smithy") and not any(STONE.search(i["name"].lower()) for i in here):
+        by = next((n for n in w.present() if gear.grinder(n) and not asleep(n)), None)
+        c.fact("There is no stone here to sharpen on." + (f" {sim.label(by).capitalize()} does such work, for pay." if by else ""))
+    elif not reach_tags(w) & craft.EDGED and not any(gear.takes_edge(i["name"]) for i in here):
         c.fact("There is nothing here with an edge to sharpen.")
-    elif w.get("edge", 40) < 95:  # one go at the stone does every tool within reach
+    elif w.get("edge", 40) >= 95 and not _dull(w, here):
+        c.fact("They are as keen as they will go already.")
+    else:  # one go at the stone does every tool within reach
         c.pass_time(max(20, min(a.minutes, 60)), "work")
-        w.set("edge", 100)
-        for i in manifest.carried(w) + [i for i in manifest.items_at(w, w.here) if str(i["id"]) in w.get("gear", {})]:
-            gear.dull(w, i, 0)
-            g = w.get("gear", {}).get(str(i["id"]))
-            if g and gear.form_of(i["name"]):
-                g["keen"] = 100
-                gear.put(w, i["id"], g)
+        _keen(w, manifest.carried(w) + [i for i in manifest.items_at(w, w.here) if str(i["id"]) in w.get("gear", {})])
         c.fact("You put a keen edge on the tools. It will last about five hours of work.")
+
+
+def _have_sharpened(w, who, a, c):
+    """Paying somebody whose work it is. They do everything handed to them in one go, for one price."""
+    name, me, own, price = sim.label(who), w.me, manifest.carried(w), gear.grinding(who)
+    c.addressed.append(who["id"])
+    if not gear.grinder(who):
+        c.fact(f"{name} does not do that kind of work.")
+    elif asleep(who):
+        c.fact(f"{name} is asleep.")
+    elif not any(gear.takes_edge(i["name"]) or craft.EDGED & set(J(i["tags"])) for i in own):
+        c.fact("You have nothing with you that has an edge to sharpen.")
+    elif not _dull(w, own):
+        c.fact("What you have is as keen as it will go already.")
+    elif 0 < a.copper < price or me["coin"] < price:
+        c.fact(f"{name} asks {rules.money(price)} for it. You have {rules.money(me['coin'])}.")
+    else:
+        me["coin"] -= price
+        w.set("player", me)
+        w.x("UPDATE npcs SET coin=coin+? WHERE id=?", price, who["id"])
+        c.line(f"{me['name']} hands over what is dull to {who['name']} and pays {rules.money(price)} to have it sharpened.")
+        c.pass_time(20, "idle")
+        if c.seen.cut:
+            return
+        _keen(w, own)
+        c.fact(f"{name} puts a keen edge on what you handed over, for {rules.money(price)}. You have {rules.money(w.me['coin'])} left. It will last about five hours of work.")
 
 
 def do_wait(w, a, c):

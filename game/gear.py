@@ -2,6 +2,7 @@
 
 A quality runs from -3 to +3, and 0 is a plain sound one. The grade sets the level and dice spread it, so two fine spears differ,
 and only a perfect one has no weak point. The player is told in words, and only what using or looking has shown them."""
+import random
 import re
 
 from . import rules
@@ -124,6 +125,25 @@ def used(w, it, n=1):
     if it and str(it["id"]) in w.get("gear", {}):
         g["uses"] = g.get("uses", 0) + n
         put(w, it["id"], g)
+
+
+def takes_edge(name):
+    f = form_of(name)
+    return bool(f) and "keeps" in FORMS[f]["names"]
+
+
+GRINDS = re.compile(r"smith|grinder|cutler|tinker|farrier")
+NOT_YET = re.compile(r"apprentice|striker|\bboy|\bgirl|goldsmith|silversmith|son\b|daughter|wife|widow")
+
+
+def grinder(n):
+    """Whether putting an edge on things is this person's own work."""
+    return bool(GRINDS.search(n["trade"].lower())) and not NOT_YET.search(n["trade"].lower()) and (n["age"] or 0) >= 16 and n["doing"] != "dead"
+
+
+def grinding(n):
+    """What they ask for it: everybody has a price of their own, and keeps to it."""
+    return random.Random("edge " + n["id"]).choice((3, 4, 4, 5))
 
 
 def dull(w, it, by):

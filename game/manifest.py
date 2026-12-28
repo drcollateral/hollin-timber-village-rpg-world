@@ -112,6 +112,11 @@ def referee_view(world):
         L.append(f"i{i['id']} = {qty(i)}, player's {i['slot'] if not i['inside'] else 'bag, inside i' + str(i['inside'])} {J(i['tags'])}{begun(i)}")
     for i in items_at(world, here):
         L.append(f"i{i['id']} = {qty(i)}, here{', inside i' + str(i['inside']) if i['inside'] else ''} ({i['kind']}) {J(i['tags'])}{begun(i)}")
+    away = [i for p in world.all("SELECT DISTINCT p.id,p.name FROM items i JOIN places p ON p.id=i.holder_id WHERE i.holder_type='place' AND i.owner='player' AND i.qty>0 AND p.known=1 AND p.id<>?", here)
+            for i in ({**dict(x), "where": p["name"]} for x in items_at(world, p["id"])) if i["owner"] == "player" and i["kind"] != "fixture"]
+    if away:  # only the player ever puts these anywhere
+        L.append("\n[THE PLAYER'S OWN THINGS LEFT IN OTHER PLACES]")
+        L += [f"i{i['id']} = {qty(i)}, at {i['where']}" for i in away] + [""]
     if wild.quarry(world):
         L.append(f"q = the {wild.quarry(world)['name']} in sight")
     elif (world.get("trail") or {}).get("place") == here:

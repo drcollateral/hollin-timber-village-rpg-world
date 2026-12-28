@@ -1,0 +1,562 @@
+[
+[
+"Cask Haven",
+"port",
+"port",
+"Belisque",
+-4.3,
+-75.8
+],
+[
+"Reef Landing",
+"port",
+"fishing port",
+"Motulani",
+-8.2,
+-83.2
+],
+[
+"Gull Strand",
+"port",
+"fishing port",
+"Lensora",
+29.1,
+-74.4
+],
+[
+"Rimgate",
+"town",
+"market town",
+"Havasol",
+23.9,
+-71.5
+],
+[
+"Millet Cross",
+"town",
+"market town",
+"Baorani",
+-10.8,
+-66.1
+],
+[
+"Lowford",
+"village",
+"river village",
+"Colpamayo",
+1.0,
+-60.2
+],
+[
+"Dray Cross",
+"town",
+"market town",
+"Roramay",
+-13.1,
+-61.2
+],
+[
+"Heron Stairs",
+"port",
+"river port",
+"Catarumbo",
+5.2,
+-50.9
+],
+[
+"Terrace End",
+"village",
+"farming village",
+"Camanchay",
+23.9,
+-47.8
+],
+[
+"Shea Market",
+"town",
+"market town",
+"Retamba",
+14.7,
+-46.3
+],
+[
+"Sledge End",
+"village",
+"trading village",
+"Nunaqul",
+46.1,
+-41.9
+],
+[
+"Orle Green",
+"village",
+"farming village",
+"Totoray",
+13.6,
+-40.3
+],
+[
+"Cartwright's Ford",
+"village",
+"farming village",
+"Naiquel",
+19.0,
+-38.1
+],
+[
+"Barley Cross",
+"town",
+"market town",
+"Okalune",
+40.9,
+-38.9
+],
+[
+"Tanner's Staithe",
+"village",
+"lakeshore village",
+"Olkhara",
+44.5,
+-35.9
+],
+[
+"Muleford",
+"town",
+"market town",
+"Keshwara",
+17.8,
+-33.0
+],
+[
+"Mossop Landing",
+"port",
+"river port",
+"Igapura",
+-0.3,
+-32.6
+],
+[
+"Chalkfield",
+"village",
+"farming village",
+"Tzonotal",
+11.0,
+-33.4
+],
+[
+"Dunnock",
+"village",
+"farming village",
+"Afdallo",
+26.2,
+-26.1
+],
+[
+"Elver Quay",
+"port",
+"fishing port",
+"Minaskeg",
+38.6,
+-19.0
+],
+[
+"Lowder",
+"town",
+"market town",
+"Luzquera",
+19.0,
+-15.3
+],
+[
+"Paddyford",
+"village",
+"farming village",
+"Baghkhal",
+-1.6,
+-14.0
+],
+[
+"Skerry Haven",
+"port",
+"fishing port",
+"Blodisen",
+71.9,
+23.7
+],
+[
+"Marden",
+"town",
+"market town",
+"Nongrai",
+1.8,
+32.8
+],
+[
+"Sorghum Hill",
+"town",
+"market town",
+"Tunyasa",
+-16.9,
+34.6
+],
+[
+"Tarbet",
+"port",
+"fishing port",
+"Arvilik",
+68.7,
+20.9
+],
+[
+"Sorrel Bank",
+"village",
+"farming village",
+"Maunkavo",
+-25.0,
+47.0
+],
+[
+"Kolo Landing",
+"port",
+"fishing port",
+"Renalavo",
+-24.9,
+64.1
+],
+[
+"Iron Ford",
+"town",
+"market town",
+"Payawan",
+-4.1,
+57.0
+],
+[
+"Ricefold",
+"village",
+"hamlet",
+"Tsingavo",
+-10.9,
+61.0
+],
+[
+"Wether Cross",
+"town",
+"market town",
+"Grevelin",
+46.3,
+62.1
+],
+[
+"Barley End",
+"village",
+"farming village",
+"Walbeen",
+28.8,
+69.3
+],
+[
+"Dunwell",
+"village",
+"farming village",
+"Reqmah",
+29.6,
+71.3
+],
+[
+"Larch Ferry",
+"port",
+"river port",
+"Tyllakh",
+51.2,
+70.2
+],
+[
+"Oxley",
+"village",
+"farming village",
+"Hadruma",
+37.0,
+72.0
+],
+[
+"Sandby",
+"port",
+"fishing port",
+"Hverness",
+56.7,
+76.1
+],
+[
+"Mallin",
+"port",
+"port",
+"Damakwa",
+-3.6,
+91.8
+],
+[
+"Colby",
+"village",
+"farming village",
+"Stylonas",
+32.7,
+81.5
+],
+[
+"Westcombe",
+"village",
+"woodcutting village",
+"Angueva",
+34.7,
+82.5
+],
+[
+"Oatley",
+"village",
+"farming village",
+"Halstok",
+40.0,
+86.3
+],
+[
+"Greyford",
+"town",
+"market town",
+"Derinkal",
+24.3,
+98.3
+],
+[
+"Lissom",
+"village",
+"rice village",
+"Tonlevai",
+8.8,
+104.3
+],
+[
+"Chapel Barley",
+"town",
+"market town",
+"Akbasar",
+31.9,
+111.0
+],
+[
+"Stenna",
+"port",
+"timber port",
+"Tangsund",
+50.5,
+111.8
+],
+[
+"Lowick",
+"town",
+"market town",
+"Pengsha",
+15.4,
+133.0
+],
+[
+"Cotford",
+"port",
+"river port",
+"Chensha",
+38.3,
+137.1
+],
+[
+"Millbeck",
+"village",
+"milling village",
+"Keshgul",
+42.2,
+136.6
+],
+[
+"Stonewell",
+"village",
+"village",
+"Tirassa",
+-23.9,
+144.3
+],
+[
+"Long Paddy",
+"village",
+"farming village",
+"Khevang",
+9.5,
+143.9
+],
+[
+"Salt Gate",
+"town",
+"market town",
+"Quillamar",
+27.9,
+151.7
+],
+[
+"Reed Quay",
+"port",
+"river port",
+"Lanhoi",
+11.0,
+149.1
+],
+[
+"Willow Ford",
+"village",
+"farming village",
+"Hualcay",
+26.7,
+152.3
+],
+[
+"Sheep Hill",
+"village",
+"farming village",
+"Anatiti",
+-17.9,
+156.0
+],
+[
+"Colt Fair",
+"town",
+"market town",
+"Duulang",
+29.8,
+162.5
+],
+[
+"Bell Town",
+"town",
+"market town",
+"Darghaz",
+33.6,
+166.0
+],
+[
+"Kiln Barley",
+"town",
+"market town",
+"Tezerat",
+24.0,
+165.4
+],
+[
+"Camel Ford",
+"village",
+"farming village",
+"Coorabel",
+29.1,
+174.1
+],
+[
+"Sago Landing",
+"port",
+"fishing port",
+"Matupai",
+-4.0,
+-176.6
+],
+[
+"Timber Cove",
+"port",
+"port",
+"Kalapahoe",
+38.3,
+-141.6
+],
+[
+"Rice Stair",
+"village",
+"farming village",
+"Lautama",
+-5.4,
+-144.6
+],
+[
+"Sarrac",
+"city",
+"capital city",
+"Duulang",
+24.0,
+157.0
+],
+[
+"Orrance",
+"city",
+"capital city",
+"Hadruma",
+41.2,
+66.4
+],
+[
+"Portmain",
+"city",
+"port city",
+"Camanchay",
+29.8,
+-48.6
+],
+[
+"Pell Anhu",
+"city",
+"half empty capital",
+"Payawan",
+-8.4,
+52.3
+],
+[
+"The Averne Wheat Plain",
+"country",
+"wheat country",
+"Hadruma",
+44.0,
+66.0
+],
+[
+"The Cattle Levels",
+"country",
+"cattle and tied tenants",
+"Totoray",
+30.0,
+-30.0
+],
+[
+"The Barley Steppe",
+"country",
+"barley and horses",
+"Tezerat",
+38.0,
+155.0
+],
+[
+"The Orchard Shore",
+"country",
+"fruit country",
+"Tonlevai",
+9.0,
+110.0
+],
+[
+"The Yam Hills",
+"country",
+"yams and small villages",
+"Payawan",
+-6.0,
+52.0
+],
+[
+"The Maize Bottoms",
+"country",
+"river maize",
+"Colpamayo",
+8.0,
+-66.0
+]
+]

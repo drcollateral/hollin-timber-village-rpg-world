@@ -1,0 +1,5409 @@
+{
+ "skyfloor": {
+  "title": "Where the Floor Holds",
+  "maker": "Raft masters sounded and paced the flat through forty dry seasons, then stitched it.",
+  "stuff": "linen",
+  "ink": "#4a2b1d",
+  "wash": "#b9d3d8",
+  "hand": "stitched",
+  "reach": 600,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Our White Floor",
+    "d": "S",
+    "r": 0.17,
+    "k": "road"
+   },
+   {
+    "t": "Eyes, do not drive",
+    "d": "SW",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "The Green Edge",
+    "d": "NW",
+    "r": 0.32,
+    "k": "food"
+   },
+   {
+    "t": "Where Our River Was",
+    "d": "N",
+    "r": 0.47,
+    "k": "water"
+   },
+   {
+    "t": "Rope Harp Cousins' Grass",
+    "d": "E",
+    "r": 0.44,
+    "k": "people"
+   },
+   {
+    "t": "Keepers' Pond Way",
+    "d": "SE",
+    "r": 0.48,
+    "k": "people"
+   },
+   {
+    "t": "Grandmother's Mooring",
+    "d": "SE",
+    "r": 0.2,
+    "k": "holy"
+   },
+   {
+    "t": "Hard White Road",
+    "d": "NE",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Flamingo Shallows",
+    "d": "S",
+    "r": 0.55,
+    "k": "beast"
+   },
+   {
+    "t": "Long Grass Camp",
+    "d": "SW",
+    "r": 0.75,
+    "k": "food"
+   },
+   {
+    "t": "Timber Memory Woods",
+    "d": "NE",
+    "r": 0.85,
+    "k": "note"
+   }
+  ],
+  "edge": "Beyond here nobody has tied up.",
+  "wrong": "It marks no shade anywhere, because the Level have stopped expecting any.",
+  "style": "woven",
+  "marvel": "Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark."
+ },
+ "ringstead": {
+  "title": "Us, and the Rings Outward",
+  "maker": "Ring masons carved it over six generations, pacing every spoke road twice.",
+  "stuff": "slate",
+  "ink": "#e6e2d3",
+  "wash": "#7f93a0",
+  "hand": "carved",
+  "reach": 750,
+  "up": "SW",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Seventh Ring, Poor Accents",
+    "d": "E",
+    "r": 0.15,
+    "k": "people"
+   },
+   {
+    "t": "Sweet Wells",
+    "d": "N",
+    "r": 0.17,
+    "k": "water"
+   },
+   {
+    "t": "Vipers Under Third Stones",
+    "d": "S",
+    "r": 0.22,
+    "k": "danger"
+   },
+   {
+    "t": "White Nothing",
+    "d": "N",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Sand, Lived in Loosely",
+    "d": "W",
+    "r": 0.34,
+    "k": "people"
+   },
+   {
+    "t": "Wet Rumour of Trees",
+    "d": "S",
+    "r": 0.48,
+    "k": "note"
+   },
+   {
+    "t": "Old Caravan Loop",
+    "d": "NE",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Salt Pans",
+    "d": "N",
+    "r": 0.5,
+    "k": "note"
+   },
+   {
+    "t": "Stone Table Country",
+    "d": "NW",
+    "r": 0.65,
+    "k": "peak"
+   },
+   {
+    "t": "Scrub Grazing",
+    "d": "E",
+    "r": 0.8,
+    "k": "food"
+   },
+   {
+    "t": "Sweet Root Flats",
+    "d": "SW",
+    "r": 0.75,
+    "k": "food"
+   }
+  ],
+  "edge": "No ring has been drawn further.",
+  "wrong": "Each neighbourhood's own ring is cut a little deeper than its neighbours'.",
+  "style": "relief",
+  "marvel": "Pour water into the centre and it runs down exactly the troughs that flash floods take."
+ },
+ "brimwell": {
+  "title": "Night Shift Walking Sheet",
+  "maker": "Three generations of night diggers engraved it, correcting distances by star height.",
+  "stuff": "copper",
+  "ink": "#2b1c12",
+  "wash": "#c9b23c",
+  "hand": "rough",
+  "reach": 400,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Pools, Ours",
+    "d": "N",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Cousins With Salt",
+    "d": "S",
+    "r": 0.36,
+    "k": "people"
+   },
+   {
+    "t": "Low Ground, Lamp First",
+    "d": "W",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Robbers With Buckets",
+    "d": "NW",
+    "r": 0.29,
+    "k": "people"
+   },
+   {
+    "t": "Grass, Smells of Nothing",
+    "d": "NE",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Rumour of Trees",
+    "d": "E",
+    "r": 0.55,
+    "k": "note"
+   },
+   {
+    "t": "Yellow Crust Road",
+    "d": "S",
+    "r": 0.35,
+    "k": "road"
+   },
+   {
+    "t": "Raisers of Prices",
+    "d": "SW",
+    "r": 0.55,
+    "k": "people"
+   },
+   {
+    "t": "White Salt Steps",
+    "d": "N",
+    "r": 0.7,
+    "k": "note"
+   },
+   {
+    "t": "Far Grazing",
+    "d": "NE",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Dry Stone Reach",
+    "d": "W",
+    "r": 0.8,
+    "k": "danger"
+   }
+  ],
+  "edge": "Past here the debt collectors live.",
+  "wrong": "Daytime landmarks are thin, since few diggers have looked at them properly.",
+  "style": "engraved",
+  "marvel": "Every hollow that ever held bad air is hatched, with the month it did."
+ },
+ "underchimney": {
+  "title": "The Lodgers' Stair Plan Outward",
+  "maker": "Lodger carvers shaped it from soft tuff, checking heights from every roof.",
+  "stuff": "wood",
+  "ink": "#3b2a22",
+  "wash": "#8fb0bf",
+  "hand": "brush",
+  "reach": 300,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Big Blue, No Stairs",
+    "d": "N",
+    "r": 0.42,
+    "k": "water"
+   },
+   {
+    "t": "Pigeon Cones",
+    "d": "E",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Goat Grass",
+    "d": "S",
+    "r": 0.34,
+    "k": "food"
+   },
+   {
+    "t": "Horse Captains Smoke People",
+    "d": "S",
+    "r": 0.46,
+    "k": "danger"
+   },
+   {
+    "t": "Cold Deep",
+    "d": "W",
+    "r": 0.54,
+    "k": "water"
+   },
+   {
+    "t": "Where Salt Guests Climb",
+    "d": "SW",
+    "r": 0.23,
+    "k": "road"
+   },
+   {
+    "t": "Apricot Hollows",
+    "d": "S",
+    "r": 0.25,
+    "k": "food"
+   },
+   {
+    "t": "Swift Cliffs",
+    "d": "S",
+    "r": 0.45,
+    "k": "beast"
+   },
+   {
+    "t": "North Landing",
+    "d": "N",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Old Shepherds' Fold",
+    "d": "SW",
+    "r": 0.55,
+    "k": "holy"
+   },
+   {
+    "t": "Salt Carriers' Sail",
+    "d": "NW",
+    "r": 0.75,
+    "k": "road"
+   }
+  ],
+  "edge": "Further than any pigeon we know.",
+  "wrong": "Sea and sky are left as bare rock, being nobody's house.",
+  "style": "relief",
+  "marvel": "It lifts apart into twelve layers, and the streets on each one line up with the stairs below."
+ },
+ "umbrel": {
+  "title": "The Shade and Its Water",
+  "maker": "Incense sailors' heirs lashed it from ribs and shells, proved by ninety monsoons.",
+  "stuff": "bark",
+  "ink": "#6e1210",
+  "wash": "#356a78",
+  "hand": "brush",
+  "reach": 1400,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Mother Trees",
+    "d": "W",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Hold On Ridges",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Monsoon Water",
+    "d": "SW",
+    "r": 0.32,
+    "k": "water"
+   },
+   {
+    "t": "Our Shell Friends' Sea",
+    "d": "NE",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Empty Blue, Much Fish",
+    "d": "S",
+    "r": 0.48,
+    "k": "food"
+   },
+   {
+    "t": "The Brick Dust Shore",
+    "d": "NW",
+    "r": 0.58,
+    "k": "people"
+   },
+   {
+    "t": "Tern Turning Point",
+    "d": "N",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "The Long Swell",
+    "d": "E",
+    "r": 0.55,
+    "k": "water"
+   },
+   {
+    "t": "Flying Fish Grounds",
+    "d": "SE",
+    "r": 0.35,
+    "k": "food"
+   },
+   {
+    "t": "Still Water Trap",
+    "d": "NW",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Old Wreck Road",
+    "d": "SW",
+    "r": 0.8,
+    "k": "road"
+   }
+  ],
+  "edge": "Water, then water, then opinions about water.",
+  "wrong": "It shows the home island's trees one by one and other shores as bare shells.",
+  "style": "swell",
+  "marvel": "Lay a finger on any bent stick and a pilot can name the island causing it, unseen."
+ },
+ "highposts": {
+  "title": "Who Is Across From Whom",
+  "maker": "Bridge menders whittled each pillar to height, sighting from neighbouring tops for sixty years.",
+  "stuff": "wood",
+  "ink": "#2f1d10",
+  "wash": "#cfd8d6",
+  "hand": "stitched",
+  "reach": 500,
+  "up": "W",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "The Far Down",
+    "d": "S",
+    "r": 0.16,
+    "k": "note"
+   },
+   {
+    "t": "Porters' Tea Path",
+    "d": "E",
+    "r": 0.16,
+    "k": "road"
+   },
+   {
+    "t": "Fog That Shoves",
+    "d": "N",
+    "r": 0.16,
+    "k": "danger"
+   },
+   {
+    "t": "Tall Greenery",
+    "d": "NE",
+    "r": 0.22,
+    "k": "note"
+   },
+   {
+    "t": "The Bigger Stones",
+    "d": "SW",
+    "r": 0.27,
+    "k": "peak"
+   },
+   {
+    "t": "Goat Complaint Post",
+    "d": "W",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Kite Sellers' Road",
+    "d": "N",
+    "r": 0.5,
+    "k": "danger"
+   },
+   {
+    "t": "Basket Foot Market",
+    "d": "S",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Morning Fog Sea",
+    "d": "SE",
+    "r": 0.6,
+    "k": "note"
+   },
+   {
+    "t": "Snow Teeth",
+    "d": "W",
+    "r": 0.6,
+    "k": "peak"
+   },
+   {
+    "t": "Swallow Cliffs",
+    "d": "NW",
+    "r": 0.4,
+    "k": "beast"
+   }
+  ],
+  "edge": "Below the clouds, somebody else's business.",
+  "wrong": "The ground below is smooth, since the Perched rarely stand on it.",
+  "style": "relief",
+  "marvel": "Stretch a thread between any two pillars and its sag matches the real bridge."
+ },
+ "rootspan": {
+  "title": "The Roots and Where They Reach",
+  "maker": "Planter elders painted it, walking every gorge in flood and dry for two generations.",
+  "stuff": "bark",
+  "ink": "#33220f",
+  "wash": "#5d8a72",
+  "hand": "brush",
+  "reach": 350,
+  "up": "NE",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Sudden Water Gorge",
+    "d": "SW",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Grandmother Bridges",
+    "d": "E",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Honey Buyers, Barefoot",
+    "d": "SE",
+    "r": 0.27,
+    "k": "people"
+   },
+   {
+    "t": "Men Who Count Planks",
+    "d": "W",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Hills That Pour",
+    "d": "S",
+    "r": 0.36,
+    "k": "peak"
+   },
+   {
+    "t": "Far Fat Water",
+    "d": "NW",
+    "r": 0.48,
+    "k": "water"
+   },
+   {
+    "t": "Hornet Ford",
+    "d": "SW",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Cane Flats",
+    "d": "W",
+    "r": 0.55,
+    "k": "food"
+   },
+   {
+    "t": "Cloud Ridge",
+    "d": "SE",
+    "r": 0.75,
+    "k": "peak"
+   },
+   {
+    "t": "Otter Pools",
+    "d": "E",
+    "r": 0.5,
+    "k": "beast"
+   },
+   {
+    "t": "Timber Men's Yards",
+    "d": "W",
+    "r": 0.85,
+    "k": "people"
+   }
+  ],
+  "edge": "No root of ours goes there.",
+  "wrong": "Places without figs are painted paler, as if less real.",
+  "style": "brushwork",
+  "marvel": "Each river is drawn with a second faint line showing exactly how high it has ever risen."
+ },
+ "the-knives": {
+  "title": "What the Mallet Has Passed",
+  "maker": "Path testers carved every fin from memory and mallet, over three lifetimes.",
+  "stuff": "wood",
+  "ink": "#24150b",
+  "wash": "#6f8f5a",
+  "hand": "carved",
+  "reach": 160,
+  "up": "N",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Dull Note Fins",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Good Ringing Path",
+    "d": "N",
+    "r": 0.22,
+    "k": "road"
+   },
+   {
+    "t": "Honey Friends Come Up",
+    "d": "SE",
+    "r": 0.39,
+    "k": "people"
+   },
+   {
+    "t": "Road Men Sulking",
+    "d": "S",
+    "r": 0.53,
+    "k": "people"
+   },
+   {
+    "t": "The Soft Green",
+    "d": "W",
+    "r": 0.48,
+    "k": "note"
+   },
+   {
+    "t": "Far Hills, Unstruck",
+    "d": "NE",
+    "r": 0.74,
+    "k": "peak"
+   },
+   {
+    "t": "Rain Cistern Cleft",
+    "d": "S",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Fig Root Stair",
+    "d": "E",
+    "r": 0.45,
+    "k": "food"
+   },
+   {
+    "t": "Bat Roof",
+    "d": "NW",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "Collectors Stopped Here",
+    "d": "SW",
+    "r": 0.5,
+    "k": "holy"
+   },
+   {
+    "t": "Barefoot Grandmother Gap",
+    "d": "N",
+    "r": 0.65,
+    "k": "road"
+   }
+  ],
+  "edge": "Untapped, therefore not there.",
+  "wrong": "Beyond the last stone the wood is left smooth and unplaned.",
+  "style": "relief",
+  "marvel": "Tap a carved fin and it rings dull exactly where the real one is rotten."
+ },
+ "whitestairs": {
+  "title": "The Pools and Lesser Places",
+  "maker": "Bath masters painted it over thirty years, timing every walk with water clocks.",
+  "stuff": "silk",
+  "ink": "#1f3a5a",
+  "wash": "#9fcfd0",
+  "hand": "neat",
+  "reach": 500,
+  "up": "NE",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "Top Pool, Earned",
+    "d": "E",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Cold Water, Pointless",
+    "d": "W",
+    "r": 0.29,
+    "k": "water"
+   },
+   {
+    "t": "Salt Patients' Sea Road",
+    "d": "NW",
+    "r": 0.58,
+    "k": "road"
+   },
+   {
+    "t": "Hollow Lip, Tap First",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Pine Walk, Too Far",
+    "d": "E",
+    "r": 0.54,
+    "k": "road"
+   },
+   {
+    "t": "Drain Meddlers' Way",
+    "d": "S",
+    "r": 0.38,
+    "k": "note"
+   },
+   {
+    "t": "Herb Meadows",
+    "d": "NE",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Drain Talkers",
+    "d": "E",
+    "r": 0.75,
+    "k": "people"
+   },
+   {
+    "t": "Black Pine Pass",
+    "d": "E",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Gull Cape",
+    "d": "NW",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Pilgrims' First Sight",
+    "d": "S",
+    "r": 0.3,
+    "k": "holy"
+   }
+  ],
+  "edge": "Anyone further is past helping.",
+  "wrong": "Roads that bathers cannot manage on a stick are drawn very faint.",
+  "style": "illuminated",
+  "marvel": "Gold leaf marks every warm spring within reach, and each one has been found exactly there."
+ },
+ "rosewater": {
+  "title": "Cutters' Reckoning of the Pink",
+  "maker": "Salt cutters carved it from one block, sounding the lake with poles for decades.",
+  "stuff": "salt",
+  "ink": "#6b1f35",
+  "wash": "#e59bb0",
+  "hand": "rough",
+  "reach": 400,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Our Standing Pink",
+    "d": "N",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Bream Friends",
+    "d": "W",
+    "r": 0.28,
+    "k": "food"
+   },
+   {
+    "t": "Thumb Company Road",
+    "d": "S",
+    "r": 0.32,
+    "k": "danger"
+   },
+   {
+    "t": "Trees That Never Pay",
+    "d": "N",
+    "r": 0.46,
+    "k": "note"
+   },
+   {
+    "t": "Grass, Donkeys Like It",
+    "d": "E",
+    "r": 0.42,
+    "k": "road"
+   },
+   {
+    "t": "Loud Wet Woods",
+    "d": "S",
+    "r": 0.59,
+    "k": "note"
+   },
+   {
+    "t": "Deep Cutting Beds",
+    "d": "SE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Flamingo Nurseries",
+    "d": "NE",
+    "r": 0.25,
+    "k": "beast"
+   },
+   {
+    "t": "Nut Butter Groves",
+    "d": "NE",
+    "r": 0.55,
+    "k": "food"
+   },
+   {
+    "t": "Rain Forest Wall",
+    "d": "N",
+    "r": 0.8,
+    "k": "note"
+   },
+   {
+    "t": "Sea Wind Road",
+    "d": "W",
+    "r": 0.75,
+    "k": "road"
+   }
+  ],
+  "edge": "No bailiff, no map, no interest.",
+  "wrong": "Dry land beyond the shore rises only gently, hills being none of a cutter's business.",
+  "style": "relief",
+  "marvel": "The lake bed is carved to true depth, and a drop of brine settles where the deepest hole is."
+ },
+ "lostwater": {
+  "title": "All the Ways the Water Goes",
+  "maker": "Paddler families rewove channels every flood, keeping three generations of old strands underneath.",
+  "stuff": "reed",
+  "ink": "#2e2a14",
+  "wash": "#5b9aa0",
+  "hand": "brush",
+  "reach": 700,
+  "up": "N",
+  "bend": 0.2,
+  "places": [
+   {
+    "t": "Great Water Arriving",
+    "d": "NE",
+    "r": 0.27,
+    "k": "water"
+   },
+   {
+    "t": "Where It Gives Up",
+    "d": "S",
+    "r": 0.17,
+    "k": "note"
+   },
+   {
+    "t": "Dry Cattle Country",
+    "d": "W",
+    "r": 0.34,
+    "k": "people"
+   },
+   {
+    "t": "Iron Sellers Hate Sky",
+    "d": "NE",
+    "r": 0.58,
+    "k": "people"
+   },
+   {
+    "t": "Hippo Evenings",
+    "d": "N",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Sea, Surely Somewhere",
+    "d": "SE",
+    "r": 0.62,
+    "k": "note"
+   },
+   {
+    "t": "Lily Root Islands",
+    "d": "NW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Canoe Makers' Trees",
+    "d": "SW",
+    "r": 0.75,
+    "k": "note"
+   },
+   {
+    "t": "Stone Waste",
+    "d": "NE",
+    "r": 0.55,
+    "k": "danger"
+   },
+   {
+    "t": "Salt Lick",
+    "d": "E",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "First Paddlers' Landing",
+    "d": "N",
+    "r": 0.5,
+    "k": "holy"
+   }
+  ],
+  "edge": "The sea is presumably just past this.",
+  "wrong": "The dry country is woven plain, one colour to the horizon.",
+  "style": "woven",
+  "marvel": "Lift any strand and the older course beneath shows where the river will likely return."
+ },
+ "the-lamp": {
+  "title": "The Glow and Who Walks There",
+  "maker": "Potters modelled it in clay, pacing with herders, and refired corrections for eighty years.",
+  "stuff": "clay",
+  "ink": "#4a1f10",
+  "wash": "#d98a3d",
+  "hand": "brush",
+  "reach": 550,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Warm Mouth",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Edge Moves, Watch Stones",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Biscuit Friends",
+    "d": "E",
+    "r": 0.22,
+    "k": "people"
+   },
+   {
+    "t": "Trees Wasting Good Wood",
+    "d": "N",
+    "r": 0.4,
+    "k": "note"
+   },
+   {
+    "t": "Gloomy Temple Folk",
+    "d": "S",
+    "r": 0.58,
+    "k": "people"
+   },
+   {
+    "t": "Hum Herders' Grass",
+    "d": "SW",
+    "r": 0.63,
+    "k": "people"
+   },
+   {
+    "t": "Well Diggers' Road",
+    "d": "E",
+    "r": 0.55,
+    "k": "road"
+   },
+   {
+    "t": "Sweet Grass",
+    "d": "SW",
+    "r": 0.25,
+    "k": "food"
+   },
+   {
+    "t": "Stony Teeth",
+    "d": "SE",
+    "r": 0.7,
+    "k": "danger"
+   },
+   {
+    "t": "Wolf Wood",
+    "d": "NE",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "Old Caravan Halt",
+    "d": "W",
+    "r": 0.75,
+    "k": "note"
+   }
+  ],
+  "edge": "Where you can no longer see glow.",
+  "wrong": "The pit is modelled far deeper than it is, out of loyalty.",
+  "style": "relief",
+  "marvel": "Set it by the pit and tiny hollows catch the light exactly where wells stand."
+ },
+ "glasshall": {
+  "title": "The Coldcoats' Valley and Under",
+  "maker": "Mine surveyors levelled it with water tubes, forty years underground and twenty above.",
+  "stuff": "slate",
+  "ink": "#dfeef0",
+  "wash": "#6f9ab0",
+  "hand": "neat",
+  "reach": 500,
+  "up": "W",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Red Mother Hill",
+    "d": "N",
+    "r": 0.15,
+    "k": "peak"
+   },
+   {
+    "t": "Sit Down Never Rise",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Kind Weavers",
+    "d": "SW",
+    "r": 0.57,
+    "k": "people"
+   },
+   {
+    "t": "Grass Plaiters' Gorge",
+    "d": "E",
+    "r": 0.68,
+    "k": "road"
+   },
+   {
+    "t": "Dry Far Side",
+    "d": "NE",
+    "r": 0.56,
+    "k": "note"
+   },
+   {
+    "t": "Wet Thick Green",
+    "d": "S",
+    "r": 0.56,
+    "k": "note"
+   },
+   {
+    "t": "Silver Old Workings",
+    "d": "NE",
+    "r": 0.25,
+    "k": "danger"
+   },
+   {
+    "t": "Pane Road",
+    "d": "W",
+    "r": 0.2,
+    "k": "road"
+   },
+   {
+    "t": "Cheating Glaziers' River",
+    "d": "S",
+    "r": 0.5,
+    "k": "people"
+   },
+   {
+    "t": "Red Grazing",
+    "d": "N",
+    "r": 0.55,
+    "k": "food"
+   },
+   {
+    "t": "Deep Cool Spring",
+    "d": "SE",
+    "r": 0.2,
+    "k": "water"
+   }
+  ],
+  "edge": "Ice would not last that far.",
+  "wrong": "Far jungle country is one flat green step.",
+  "style": "contour",
+  "marvel": "The galleries and hills share one set of levels, so a shaft can be aimed from the surface."
+ },
+ "undersky": {
+  "title": "The Floor and the Lid",
+  "maker": "Painters of the Two Hours mapped by drum timing, one gallery per generation.",
+  "stuff": "felt",
+  "ink": "#1f2b22",
+  "wash": "#4f7f8c",
+  "hand": "rough",
+  "reach": 250,
+  "up": "W",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "Our Two Hours",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Rubbish Falls Here",
+    "d": "W",
+    "r": 0.17,
+    "k": "danger"
+   },
+   {
+    "t": "Gourd Water Rising",
+    "d": "E",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Upstairs Glare",
+    "d": "SW",
+    "r": 0.34,
+    "k": "note"
+   },
+   {
+    "t": "Big Water, Unroofed",
+    "d": "SE",
+    "r": 0.37,
+    "k": "water"
+   },
+   {
+    "t": "Greenery With No Walls",
+    "d": "E",
+    "r": 0.54,
+    "k": "note"
+   },
+   {
+    "t": "Swift Roost",
+    "d": "NW",
+    "r": 0.2,
+    "k": "beast"
+   },
+   {
+    "t": "Bean Terraces",
+    "d": "S",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Echo Passage",
+    "d": "N",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Hill Farmers' Rim",
+    "d": "W",
+    "r": 0.45,
+    "k": "people"
+   },
+   {
+    "t": "Well Folk's Way",
+    "d": "E",
+    "r": 0.7,
+    "k": "road"
+   }
+  ],
+  "edge": "Out there it is all lid-less.",
+  "wrong": "Anything that happens outside after noon is poorly reported.",
+  "style": "brushwork",
+  "marvel": "Cave and jungle outside are painted so the two skies meet at the hole without a gap."
+ },
+ "the-sea-s-well": {
+  "title": "The Hole and Around It",
+  "maker": "Line tenders took bearings and soundings from every cay for four generations.",
+  "stuff": "sealskin",
+  "ink": "#14130f",
+  "wash": "#3f8f7a",
+  "hand": "neat",
+  "reach": 900,
+  "up": "SE",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "The Hole, Count Slowly",
+    "d": "N",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Charcoal Men, Punctual",
+    "d": "W",
+    "r": 0.59,
+    "k": "people"
+   },
+   {
+    "t": "Green Shallows",
+    "d": "S",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Saw Men's Coast",
+    "d": "E",
+    "r": 0.52,
+    "k": "danger"
+   },
+   {
+    "t": "Rope Eating Blue",
+    "d": "NW",
+    "r": 0.45,
+    "k": "water"
+   },
+   {
+    "t": "Ring Island Folk",
+    "d": "SE",
+    "r": 0.18,
+    "k": "people"
+   },
+   {
+    "t": "Grandmother Wreck",
+    "d": "SW",
+    "r": 0.2,
+    "k": "holy"
+   },
+   {
+    "t": "Turtle Bank",
+    "d": "NE",
+    "r": 0.55,
+    "k": "food"
+   },
+   {
+    "t": "Coral Teeth",
+    "d": "SE",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Flying Fish Water",
+    "d": "N",
+    "r": 0.55,
+    "k": "water"
+   },
+   {
+    "t": "Long Blue Passage",
+    "d": "SW",
+    "r": 0.8,
+    "k": "road"
+   }
+  ],
+  "edge": "No more bottom, no more cays.",
+  "wrong": "Dry land is a coastline and nothing behind it.",
+  "style": "portolan",
+  "marvel": "Its wind lines let a charcoal boat leave at night and arrive within sight of the right tree."
+ },
+ "stormlight": {
+  "title": "Seen By Its Own Flashes",
+  "maker": "Wakeful pilots took bearings by flash, night after night, for a hundred years.",
+  "stuff": "parchment",
+  "ink": "#1d2250",
+  "wash": "#7b86b8",
+  "hand": "brush",
+  "reach": 1300,
+  "up": "SE",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Good Bang",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Lying Lanterns Cape",
+    "d": "W",
+    "r": 0.23,
+    "k": "danger"
+   },
+   {
+    "t": "Dark Water, Poor Sleeping",
+    "d": "N",
+    "r": 0.33,
+    "k": "water"
+   },
+   {
+    "t": "Rope Comes From Here",
+    "d": "NE",
+    "r": 0.46,
+    "k": "people"
+   },
+   {
+    "t": "Thick Trees, No Gossip",
+    "d": "S",
+    "r": 0.33,
+    "k": "note"
+   },
+   {
+    "t": "Where Sailors Lose Sight",
+    "d": "E",
+    "r": 0.16,
+    "k": "road"
+   },
+   {
+    "t": "Spout Alley",
+    "d": "N",
+    "r": 0.25,
+    "k": "danger"
+   },
+   {
+    "t": "Net Fishers' Shallows",
+    "d": "SE",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Far Grass Coast",
+    "d": "NE",
+    "r": 0.45,
+    "k": "note"
+   },
+   {
+    "t": "Long Haul Swell",
+    "d": "N",
+    "r": 0.55,
+    "k": "water"
+   },
+   {
+    "t": "Howler Forest Shore",
+    "d": "SW",
+    "r": 0.45,
+    "k": "beast"
+   }
+  ],
+  "edge": "Too far to read by us.",
+  "wrong": "Daytime landmarks are missing, being hardly ever studied.",
+  "style": "portolan",
+  "marvel": "Each harbour is marked with the seconds between flash and thunder that find it."
+ },
+ "thousand-stairs": {
+  "title": "Down Is Home",
+  "maker": "Mule post carriers counted steps and levelled ledges for six generations.",
+  "stuff": "linen",
+  "ink": "#5a2614",
+  "wash": "#8b9d6a",
+  "hand": "neat",
+  "reach": 600,
+  "up": "NW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The River, Good Address",
+    "d": "N",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Rim Cousins, Unfortunately",
+    "d": "E",
+    "r": 0.2,
+    "k": "people"
+   },
+   {
+    "t": "Pond Fillers' Dam",
+    "d": "N",
+    "r": 0.35,
+    "k": "danger"
+   },
+   {
+    "t": "Horn Keepers' Watch",
+    "d": "S",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Endless Flat Upstairs",
+    "d": "SE",
+    "r": 0.41,
+    "k": "note"
+   },
+   {
+    "t": "Pool Sleepers",
+    "d": "NW",
+    "r": 0.48,
+    "k": "people"
+   },
+   {
+    "t": "Mule Halfway House",
+    "d": "SW",
+    "r": 0.2,
+    "k": "road"
+   },
+   {
+    "t": "Melon Ledges",
+    "d": "NE",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Brown Water Gorge",
+    "d": "W",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Far Acacia Country",
+    "d": "E",
+    "r": 0.55,
+    "k": "note"
+   },
+   {
+    "t": "Seven Dry Years' Trail",
+    "d": "S",
+    "r": 0.7,
+    "k": "holy"
+   }
+  ],
+  "edge": "The mule declines to continue.",
+  "wrong": "The rim plain is one level, though shepherds insist it has hills.",
+  "style": "contour",
+  "marvel": "It gives the walking time between any two doors in the canyon, right to the quarter hour."
+ },
+ "loom-bay": {
+  "title": "Ask A Grandmother First",
+  "maker": "Three grandmothers lashed it from cane and shell, adding every tide they outlived.",
+  "stuff": "linen",
+  "ink": "#213a52",
+  "wash": "#4fa08f",
+  "hand": "stitched",
+  "reach": 900,
+  "up": "W",
+  "bend": 0.35,
+  "places": [
+   {
+    "t": "Where Market Was Tuesday",
+    "d": "N",
+    "r": 0.15,
+    "k": "road"
+   },
+   {
+    "t": "Monkeys Know Squalls",
+    "d": "W",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Flat Blue, No Customers",
+    "d": "SE",
+    "r": 0.39,
+    "k": "water"
+   },
+   {
+    "t": "Officials Come From Here",
+    "d": "N",
+    "r": 0.43,
+    "k": "danger"
+   },
+   {
+    "t": "Leaky Cave Cousins",
+    "d": "W",
+    "r": 0.52,
+    "k": "people"
+   },
+   {
+    "t": "Big Hills, Shy",
+    "d": "NW",
+    "r": 0.47,
+    "k": "peak"
+   },
+   {
+    "t": "Fish Drying Stacks",
+    "d": "NE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Salt Fish Cousins",
+    "d": "NW",
+    "r": 0.85,
+    "k": "people"
+   },
+   {
+    "t": "Whale Water",
+    "d": "E",
+    "r": 0.75,
+    "k": "beast"
+   },
+   {
+    "t": "Lee Side Coves",
+    "d": "W",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Old Tax Man's Fog",
+    "d": "S",
+    "r": 0.35,
+    "k": "danger"
+   }
+  ],
+  "edge": "Ask the birds from here.",
+  "wrong": "Islands are placed by how they feel to row to, not how far they are.",
+  "style": "swell",
+  "marvel": "It gives no fixed channels, yet its tide sticks find the market on any day of the month."
+ },
+ "reedhome": {
+  "title": "Where We Could Row Off",
+  "maker": "Plaiters wove it strand by strand, checked by every boat for seventy years.",
+  "stuff": "reed",
+  "ink": "#3a2410",
+  "wash": "#4c86a0",
+  "hand": "stitched",
+  "reach": 500,
+  "up": "SE",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "Our Water, Lovely",
+    "d": "W",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Fire Jar Rule",
+    "d": "N",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Stilters, Poor Things",
+    "d": "E",
+    "r": 0.2,
+    "k": "people"
+   },
+   {
+    "t": "Potato People",
+    "d": "S",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Cold Coat Diggers",
+    "d": "NE",
+    "r": 0.57,
+    "k": "people"
+   },
+   {
+    "t": "Tall Wet Forest",
+    "d": "S",
+    "r": 0.51,
+    "k": "note"
+   },
+   {
+    "t": "Night Fishing Reeds",
+    "d": "SW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Stork Marsh",
+    "d": "NE",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Lord's Old Shore",
+    "d": "NW",
+    "r": 0.55,
+    "k": "danger"
+   },
+   {
+    "t": "Open Grass Uplands",
+    "d": "E",
+    "r": 0.8,
+    "k": "note"
+   },
+   {
+    "t": "Slow River Fords",
+    "d": "SE",
+    "r": 0.7,
+    "k": "road"
+   }
+  ],
+  "edge": "Too far to saw off to.",
+  "wrong": "Shore farms are all woven the same size, as potato places.",
+  "style": "woven",
+  "marvel": "Where the lake shoals, the weave is raised, so it reads by touch on moonless water."
+ },
+ "summerpools": {
+  "title": "The Blue Months, Where Found",
+  "maker": "Lenders traced each dune hollow with level bowls across thirty wet seasons.",
+  "stuff": "parchment",
+  "ink": "#17456b",
+  "wash": "#e8dfc4",
+  "hand": "brush",
+  "reach": 450,
+  "up": "W",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Deep Old Water",
+    "d": "W",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Young Pool Swallows Legs",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Friends Who Mock Spades",
+    "d": "NW",
+    "r": 0.33,
+    "k": "people"
+   },
+   {
+    "t": "Cow Men Country",
+    "d": "SE",
+    "r": 0.36,
+    "k": "danger"
+   },
+   {
+    "t": "Sleeping Fish, Probably",
+    "d": "E",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Hills That Look Alike",
+    "d": "NE",
+    "r": 0.18,
+    "k": "note"
+   },
+   {
+    "t": "Jar Cache",
+    "d": "NE",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Coast Fishers' Camp",
+    "d": "W",
+    "r": 0.3,
+    "k": "people"
+   },
+   {
+    "t": "Fox Ridges",
+    "d": "E",
+    "r": 0.45,
+    "k": "beast"
+   },
+   {
+    "t": "Far Green Trees",
+    "d": "NE",
+    "r": 0.8,
+    "k": "note"
+   },
+   {
+    "t": "Black Stone Waste",
+    "d": "S",
+    "r": 0.6,
+    "k": "danger"
+   }
+  ],
+  "edge": "Further than a jar lasts.",
+  "wrong": "The sea is left flat and empty, since it does not come and go.",
+  "style": "contour",
+  "marvel": "It predicts which hollows will fill first, from their height alone, and is usually right."
+ },
+ "rosecut": {
+  "title": "The Water and Who Drinks",
+  "maker": "Water wardens hammered it in copper, levelling every channel for two centuries.",
+  "stuff": "copper",
+  "ink": "#33190c",
+  "wash": "#3f8c84",
+  "hand": "carved",
+  "reach": 900,
+  "up": "E",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "The Cleft, Our Door",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Camel Friends' Roads",
+    "d": "SW",
+    "r": 0.28,
+    "k": "road"
+   },
+   {
+    "t": "Water Braggarts",
+    "d": "N",
+    "r": 0.47,
+    "k": "people"
+   },
+   {
+    "t": "Cold Heights",
+    "d": "SE",
+    "r": 0.31,
+    "k": "peak"
+   },
+   {
+    "t": "Bitter Big Water",
+    "d": "W",
+    "r": 0.53,
+    "k": "water"
+   },
+   {
+    "t": "Wreck Wood People",
+    "d": "W",
+    "r": 0.45,
+    "k": "people"
+   },
+   {
+    "t": "Incense Road",
+    "d": "S",
+    "r": 0.25,
+    "k": "road"
+   },
+   {
+    "t": "Date Wells",
+    "d": "NW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Flood Catch Hills",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Old Hiding Cleft",
+    "d": "NE",
+    "r": 0.3,
+    "k": "holy"
+   },
+   {
+    "t": "Dune Sea",
+    "d": "NW",
+    "r": 0.4,
+    "k": "danger"
+   }
+  ],
+  "edge": "Not worth the water to get there.",
+  "wrong": "Other people's rivers are shown as dry grooves.",
+  "style": "relief",
+  "marvel": "Water poured at the spring end runs the whole model and arrives in proportion at every quarter."
+ },
+ "tabletop": {
+  "title": "Everything We Can See",
+  "maker": "Painters worked one view from each edge, at every hour, for twenty years.",
+  "stuff": "bark",
+  "ink": "#2a1d12",
+  "wash": "#c5cdd6",
+  "hand": "brush",
+  "reach": 300,
+  "up": "N",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Edge, Sing If Foggy",
+    "d": "N",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Basket Men Down There",
+    "d": "E",
+    "r": 0.16,
+    "k": "people"
+   },
+   {
+    "t": "Thief Birds",
+    "d": "SW",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Other Flat Tops",
+    "d": "NW",
+    "r": 0.22,
+    "k": "peak"
+   },
+   {
+    "t": "Green Far Below",
+    "d": "S",
+    "r": 0.28,
+    "k": "note"
+   },
+   {
+    "t": "Soggy Low Country",
+    "d": "W",
+    "r": 0.38,
+    "k": "water"
+   },
+   {
+    "t": "Frog Garden",
+    "d": "SE",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Cleft That Shut",
+    "d": "NE",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Cloud River Valley",
+    "d": "E",
+    "r": 0.6,
+    "k": "water"
+   },
+   {
+    "t": "Smoke Of Strangers",
+    "d": "NW",
+    "r": 0.75,
+    "k": "people"
+   },
+   {
+    "t": "Lightning Summit",
+    "d": "N",
+    "r": 0.7,
+    "k": "danger"
+   }
+  ],
+  "edge": "Too hazy to have an opinion.",
+  "wrong": "Land hidden behind nearer mountains is honestly left as mist.",
+  "style": "brushwork",
+  "marvel": "Every distant ridge is so exact that a basket trader found his own roof on it."
+ },
+ "the-smoke": {
+  "title": "Downriver, Upriver, and Don't",
+  "maker": "Fishers cut it in seasoned wood, pacing every portage and correcting after floods.",
+  "stuff": "wood",
+  "ink": "#4a160c",
+  "wash": "#6ca3b5",
+  "hand": "carved",
+  "reach": 550,
+  "up": "W",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Big Smoke",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "No Second Step",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cousins Out Dry",
+    "d": "SE",
+    "r": 0.37,
+    "k": "people"
+   },
+   {
+    "t": "Fat River Above",
+    "d": "NW",
+    "r": 0.28,
+    "k": "water"
+   },
+   {
+    "t": "Stone Dam Talkers",
+    "d": "N",
+    "r": 0.4,
+    "k": "people"
+   },
+   {
+    "t": "The Trees Go On",
+    "d": "NE",
+    "r": 0.43,
+    "k": "note"
+   },
+   {
+    "t": "Island Camps",
+    "d": "N",
+    "r": 0.2,
+    "k": "people"
+   },
+   {
+    "t": "Bream Below",
+    "d": "SW",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Hippo Reach",
+    "d": "NE",
+    "r": 0.4,
+    "k": "beast"
+   },
+   {
+    "t": "Long Portage",
+    "d": "W",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Salt Pan Trail",
+    "d": "SE",
+    "r": 0.8,
+    "k": "road"
+   }
+  ],
+  "edge": "The child would not go further.",
+  "wrong": "Dry country has fine roads and very little else.",
+  "style": "engraved",
+  "marvel": "Every rock in the lip is cut singly, with the water height at which each goes under."
+ },
+ "red-falls": {
+  "title": "The One Fire and Outward",
+  "maker": "Sealers' descendants carved it on bone, sledging the coast by star for ninety years.",
+  "stuff": "bone",
+  "ink": "#38251a",
+  "wash": "#a9c4d4",
+  "hand": "carved",
+  "reach": 700,
+  "up": "NW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Red Water, Only Iron",
+    "d": "N",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Rope Up Here",
+    "d": "E",
+    "r": 0.16,
+    "k": "danger"
+   },
+   {
+    "t": "White, More White",
+    "d": "SE",
+    "r": 0.33,
+    "k": "note"
+   },
+   {
+    "t": "Seal Breathing Ice",
+    "d": "W",
+    "r": 0.28,
+    "k": "food"
+   },
+   {
+    "t": "Bone Friends",
+    "d": "S",
+    "r": 0.4,
+    "k": "people"
+   },
+   {
+    "t": "Old Ship Squeeze",
+    "d": "SW",
+    "r": 0.24,
+    "k": "holy"
+   },
+   {
+    "t": "Seal Haul Out",
+    "d": "SW",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Crevasse Fields",
+    "d": "NE",
+    "r": 0.4,
+    "k": "danger"
+   },
+   {
+    "t": "Long Night Cairn",
+    "d": "N",
+    "r": 0.45,
+    "k": "note"
+   },
+   {
+    "t": "Berg Nursery",
+    "d": "NW",
+    "r": 0.7,
+    "k": "water"
+   },
+   {
+    "t": "Blue Ridge",
+    "d": "S",
+    "r": 0.5,
+    "k": "peak"
+   }
+  ],
+  "edge": "Nobody has come back with news.",
+  "wrong": "Inland ice is smooth bone, though it has moods.",
+  "style": "relief",
+  "marvel": "Its carved coast edge can be read with a mitten on, in total darkness."
+ },
+ "bluefire": {
+  "title": "Uphill, Downhill and Wind",
+  "maker": "Carriers paced the mountain by night, marking equal heights with knotted plumb cords.",
+  "stuff": "felt",
+  "ink": "#10243f",
+  "wash": "#4a6fd0",
+  "hand": "brush",
+  "reach": 300,
+  "up": "W",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Blue Pour, Midnight",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Hollows, Never Sleep",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Anchovy Villages",
+    "d": "NE",
+    "r": 0.4,
+    "k": "food"
+   },
+   {
+    "t": "Noon Man's Road",
+    "d": "S",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Thick Green Everywhere",
+    "d": "W",
+    "r": 0.4,
+    "k": "note"
+   },
+   {
+    "t": "Flat Wet Country",
+    "d": "E",
+    "r": 0.57,
+    "k": "note"
+   },
+   {
+    "t": "Yellow Stone Cut",
+    "d": "NW",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Burping Lake",
+    "d": "SW",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Old Lava Tongue",
+    "d": "N",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Coffee Shoulders",
+    "d": "SE",
+    "r": 0.35,
+    "k": "food"
+   },
+   {
+    "t": "Grass Plains",
+    "d": "E",
+    "r": 0.45,
+    "k": "note"
+   }
+  ],
+  "edge": "Downhill far enough to be flat.",
+  "wrong": "The sugar agent's side of the slope has noticeably less detail.",
+  "style": "contour",
+  "marvel": "Its height lines show which hollows fill with bad air first after any wind shift."
+ },
+ "kettle": {
+  "title": "Where the Ground Is Kind",
+  "maker": "Lodgers stitched it in pony hair, feeling ground warmth mile by mile for generations.",
+  "stuff": "felt",
+  "ink": "#5a1e14",
+  "wash": "#d5e3ea",
+  "hand": "stitched",
+  "reach": 600,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Spout, Ring First",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Pony Stops, You Stop",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Hard White Cold",
+    "d": "N",
+    "r": 0.28,
+    "k": "note"
+   },
+   {
+    "t": "Old Bath Friends",
+    "d": "E",
+    "r": 0.42,
+    "k": "people"
+   },
+   {
+    "t": "Pass of Log Counters",
+    "d": "S",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Ivory Pit People",
+    "d": "SW",
+    "r": 0.27,
+    "k": "people"
+   },
+   {
+    "t": "Bread Ground",
+    "d": "SW",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Scald Field",
+    "d": "W",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Coast Bath Guests",
+    "d": "W",
+    "r": 0.45,
+    "k": "people"
+   },
+   {
+    "t": "Caribou Winter Yards",
+    "d": "SE",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "Far Dark Pines",
+    "d": "SW",
+    "r": 0.7,
+    "k": "note"
+   }
+  ],
+  "edge": "The floor is cold out there.",
+  "wrong": "Cold country between warm patches is stitched in one plain white.",
+  "style": "woven",
+  "marvel": "Red thread follows the warm ground, giving a winter route on which no traveller need freeze."
+ },
+ "fatwood": {
+  "title": "The Knocking Walls of Home",
+  "maker": "Honey hunters burned fine lines for fifty years, fixing distances by evening stars.",
+  "stuff": "wood",
+  "ink": "#2a170a",
+  "wash": "#8fae8a",
+  "hand": "carved",
+  "reach": 500,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Court Tree",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Soft Sound, Move Out",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Honey Country",
+    "d": "NE",
+    "r": 0.38,
+    "k": "food"
+   },
+   {
+    "t": "Liars With Flour",
+    "d": "E",
+    "r": 0.65,
+    "k": "people"
+   },
+   {
+    "t": "Burning Question Hills",
+    "d": "S",
+    "r": 0.46,
+    "k": "people"
+   },
+   {
+    "t": "Cattle Grass",
+    "d": "W",
+    "r": 0.42,
+    "k": "road"
+   },
+   {
+    "t": "Elder Grove",
+    "d": "S",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Bee Cliffs",
+    "d": "N",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Lion Grass",
+    "d": "SW",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "Stone Flats",
+    "d": "S",
+    "r": 0.75,
+    "k": "danger"
+   },
+   {
+    "t": "Sailors' Meeting Place",
+    "d": "E",
+    "r": 0.6,
+    "k": "road"
+   }
+  ],
+  "edge": "Past the last tree worth knocking.",
+  "wrong": "Country with no large trees looks emptier than it is.",
+  "style": "engraved",
+  "marvel": "Every hollow tree is marked with how many jars of water it holds."
+ },
+ "the-rings": {
+  "title": "Forty Villages, Properly Spaced",
+  "maker": "Spacer grandmothers pricked and lined it, pacing forty villages with counted cord.",
+  "stuff": "hide",
+  "ink": "#452a15",
+  "wash": "#a8b87a",
+  "hand": "neat",
+  "reach": 700,
+  "up": "SE",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "The First Circles",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Adders At Dusk",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Square Fence Fools",
+    "d": "W",
+    "r": 0.21,
+    "k": "people"
+   },
+   {
+    "t": "Iron Friends' Stones",
+    "d": "E",
+    "r": 0.42,
+    "k": "people"
+   },
+   {
+    "t": "Far Big Water",
+    "d": "N",
+    "r": 0.51,
+    "k": "water"
+   },
+   {
+    "t": "Hunting Grass, Carry Water",
+    "d": "NE",
+    "r": 0.27,
+    "k": "food"
+   },
+   {
+    "t": "Zebra Water",
+    "d": "NE",
+    "r": 0.2,
+    "k": "beast"
+   },
+   {
+    "t": "Termite Cities",
+    "d": "SW",
+    "r": 0.3,
+    "k": "note"
+   },
+   {
+    "t": "Eastern Iron Road",
+    "d": "E",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Cold Camp",
+    "d": "SE",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Reed Swamp",
+    "d": "S",
+    "r": 0.55,
+    "k": "water"
+   }
+  ],
+  "edge": "No circles, so why go.",
+  "wrong": "Unringed country is drawn politely, but with less attention.",
+  "style": "engraved",
+  "marvel": "Every circle within a day is there, thousands of them, each in its true place."
+ },
+ "downbright": {
+  "title": "Holes We Can Recommend",
+  "maker": "Miners modelled it in clay, surveying with shaft lamps and levels for four generations.",
+  "stuff": "clay",
+  "ink": "#57240f",
+  "wash": "#c9a27a",
+  "hand": "carved",
+  "reach": 900,
+  "up": "N",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Cool Halls",
+    "d": "S",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Open Shafts, Mind",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Ringed Customers",
+    "d": "SW",
+    "r": 0.66,
+    "k": "people"
+   },
+   {
+    "t": "Pit Fire Bakers",
+    "d": "NW",
+    "r": 0.73,
+    "k": "food"
+   },
+   {
+    "t": "Hum Tent Folk",
+    "d": "W",
+    "r": 0.76,
+    "k": "people"
+   },
+   {
+    "t": "Far Green Damp",
+    "d": "NE",
+    "r": 0.51,
+    "k": "note"
+   },
+   {
+    "t": "White Salt Sink",
+    "d": "E",
+    "r": 0.25,
+    "k": "danger"
+   },
+   {
+    "t": "Water Camel Road",
+    "d": "SW",
+    "r": 0.4,
+    "k": "road"
+   },
+   {
+    "t": "Opal Field",
+    "d": "S",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Scrub Range",
+    "d": "SE",
+    "r": 0.45,
+    "k": "peak"
+   },
+   {
+    "t": "Gum Woods",
+    "d": "N",
+    "r": 0.45,
+    "k": "food"
+   },
+   {
+    "t": "Falling Basket Folk",
+    "d": "SE",
+    "r": 0.36,
+    "k": "people"
+   }
+  ],
+  "edge": "Too hot to dig toward.",
+  "wrong": "Surface trees are dabs, since nobody digs under them.",
+  "style": "relief",
+  "marvel": "Turn the tile over and every hall is modelled underneath, lined up with its chimney."
+ },
+ "the-perches": {
+  "title": "The World Below, Regrettably",
+  "maker": "Nuns surveyed from six towers with sighting rods and illuminated it over decades.",
+  "stuff": "parchment",
+  "ink": "#3b1d5a",
+  "wash": "#7fa6c4",
+  "hand": "neat",
+  "reach": 700,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Six Houses, Quiet",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Cheese Comes Up",
+    "d": "W",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "The Bishop's Ladder",
+    "d": "W",
+    "r": 0.26,
+    "k": "danger"
+   },
+   {
+    "t": "Orange Weeks Wood",
+    "d": "NE",
+    "r": 0.23,
+    "k": "note"
+   },
+   {
+    "t": "Great Water, No Visitors",
+    "d": "SE",
+    "r": 0.36,
+    "k": "water"
+   },
+   {
+    "t": "Gusts, Use Loops",
+    "d": "NE",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Valley Cheese Farms",
+    "d": "W",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Pine Road",
+    "d": "N",
+    "r": 0.35,
+    "k": "road"
+   },
+   {
+    "t": "Eagle Ledge",
+    "d": "N",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Plain Of Bishops",
+    "d": "NW",
+    "r": 0.5,
+    "k": "danger"
+   },
+   {
+    "t": "Mountain Wall",
+    "d": "W",
+    "r": 0.75,
+    "k": "peak"
+   }
+  ],
+  "edge": "Here the chronicle politely stops.",
+  "wrong": "Places sending no cheese receive no gold.",
+  "style": "illuminated",
+  "marvel": "Sight lines from the six towers cross so truly that a mule road measures to the stride."
+ },
+ "cupwater": {
+  "title": "Inside the Mountain and Out",
+  "maker": "Guests tied it from reed ribs and shell, checked against every landing for centuries.",
+  "stuff": "palm",
+  "ink": "#1c2a1c",
+  "wash": "#2f7f95",
+  "hand": "brush",
+  "reach": 700,
+  "up": "NW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Host Mountain, Be Polite",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "The One Good Swell",
+    "d": "SE",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cousin Island",
+    "d": "SE",
+    "r": 0.23,
+    "k": "people"
+   },
+   {
+    "t": "Endless Water",
+    "d": "NE",
+    "r": 0.39,
+    "k": "water"
+   },
+   {
+    "t": "Drowned Home, Somewhere",
+    "d": "W",
+    "r": 0.55,
+    "k": "note"
+   },
+   {
+    "t": "Fishing Shelf",
+    "d": "SW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Tuna Run",
+    "d": "N",
+    "r": 0.4,
+    "k": "food"
+   },
+   {
+    "t": "Whale Road",
+    "d": "S",
+    "r": 0.55,
+    "k": "beast"
+   },
+   {
+    "t": "Black Rock Teeth",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Pine Shore",
+    "d": "S",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Long Cold Swell",
+    "d": "SW",
+    "r": 0.75,
+    "k": "water"
+   }
+  ],
+  "edge": "Our grandmothers rowed from further on.",
+  "wrong": "Lands their grandmothers left are shown by one shell, tied with great care.",
+  "style": "swell",
+  "marvel": "The knots give the one good swell at each landing, month by month."
+ },
+ "the-palette": {
+  "title": "Whose Pool Is Which",
+  "maker": "Healer daughters painted it over six generations, pacing each causeway anew every summer.",
+  "stuff": "linen",
+  "ink": "#1f4a2a",
+  "wash": "#c8c25a",
+  "hand": "brush",
+  "reach": 250,
+  "up": "S",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Mother's Green Pool",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Black Under Crust",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Wool Hill Friends",
+    "d": "W",
+    "r": 0.26,
+    "k": "people"
+   },
+   {
+    "t": "Salt Road We Came",
+    "d": "SE",
+    "r": 0.36,
+    "k": "road"
+   },
+   {
+    "t": "Plenty Trees",
+    "d": "NE",
+    "r": 0.34,
+    "k": "note"
+   },
+   {
+    "t": "Flour Seller's Direction",
+    "d": "SW",
+    "r": 0.47,
+    "k": "danger"
+   },
+   {
+    "t": "Coiled Rope Causeway",
+    "d": "SW",
+    "r": 0.15,
+    "k": "road"
+   },
+   {
+    "t": "Mule's First Roll",
+    "d": "SE",
+    "r": 0.2,
+    "k": "holy"
+   },
+   {
+    "t": "Bitter White Pools",
+    "d": "NW",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Mushroom Woods",
+    "d": "N",
+    "r": 0.4,
+    "k": "food"
+   },
+   {
+    "t": "Bear Country",
+    "d": "E",
+    "r": 0.7,
+    "k": "beast"
+   }
+  ],
+  "edge": "Past here, no pool has an owner.",
+  "wrong": "Forest outside the basin gets one green and no names.",
+  "style": "illuminated",
+  "marvel": "Each pool's colour is mixed from its own mud, so the map can treat a sore."
+ },
+ "the-paintbox": {
+  "title": "Which Stripe Is Best",
+  "maker": "Potters of three families levelled every stripe with water troughs for eighty years.",
+  "stuff": "clay",
+  "ink": "#6a2a18",
+  "wash": "#7fa79a",
+  "hand": "brush",
+  "reach": 650,
+  "up": "SE",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Cream Stripe, Best",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Slumping Banks",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Boulder Gamblers",
+    "d": "N",
+    "r": 0.32,
+    "k": "people"
+   },
+   {
+    "t": "Dyer Braggers Downstream",
+    "d": "S",
+    "r": 0.31,
+    "k": "people"
+   },
+   {
+    "t": "Loud Camel Grass",
+    "d": "E",
+    "r": 0.37,
+    "k": "road"
+   },
+   {
+    "t": "Snowy Teeth",
+    "d": "W",
+    "r": 0.52,
+    "k": "peak"
+   },
+   {
+    "t": "Rust Gully",
+    "d": "NE",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Kiln Wood Road",
+    "d": "NE",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Caravan Grain Camp",
+    "d": "SE",
+    "r": 0.35,
+    "k": "food"
+   },
+   {
+    "t": "Sand Margin",
+    "d": "SE",
+    "r": 0.75,
+    "k": "danger"
+   },
+   {
+    "t": "Cold Desert",
+    "d": "SW",
+    "r": 0.55,
+    "k": "note"
+   }
+  ],
+  "edge": "No clay reported.",
+  "wrong": "Dyers' country downriver is given the dullest tint available.",
+  "style": "contour",
+  "marvel": "Its tinted steps predict where each clay comes out on hills nobody has dug."
+ },
+ "sparkwater": {
+  "title": "Where the Water Answers",
+  "maker": "Ferry pilots took compass bearings and soundings every dry season for ninety years.",
+  "stuff": "bark",
+  "ink": "#f0e9c8",
+  "wash": "#3fc4b0",
+  "hand": "brush",
+  "reach": 1000,
+  "up": "E",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "The Bright Bay",
+    "d": "N",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Black Week Snags",
+    "d": "NE",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cold Lamp Buyers",
+    "d": "W",
+    "r": 0.2,
+    "k": "people"
+   },
+   {
+    "t": "Dark Outer Water",
+    "d": "SE",
+    "r": 0.39,
+    "k": "water"
+   },
+   {
+    "t": "Dredgers' Cays",
+    "d": "N",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Thick Leaves, No Lamps",
+    "d": "SW",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Smugglers' Gap",
+    "d": "NW",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Reef Comb",
+    "d": "E",
+    "r": 0.25,
+    "k": "danger"
+   },
+   {
+    "t": "Kingfish Bank",
+    "d": "NE",
+    "r": 0.35,
+    "k": "food"
+   },
+   {
+    "t": "Hurricane Door",
+    "d": "SE",
+    "r": 0.85,
+    "k": "danger"
+   },
+   {
+    "t": "Howler Coast",
+    "d": "S",
+    "r": 0.4,
+    "k": "beast"
+   }
+  ],
+  "edge": "It does not light out there.",
+  "wrong": "Inland is a green edge with a few townsfolk on it.",
+  "style": "portolan",
+  "marvel": "Its wind lines glow in the dark, and a ferry can be steered by them without a lamp."
+ },
+ "twice-an-island": {
+  "title": "The Sand Road, When Allowed",
+  "maker": "Bell keepers timed every tide and took every bearing for two hundred years.",
+  "stuff": "linen",
+  "ink": "#232f45",
+  "wash": "#8aa9b5",
+  "hand": "stitched",
+  "reach": 550,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Rock, Wait Here",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Grabbing Sand, Lie Flat",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Good Shepherds",
+    "d": "SE",
+    "r": 0.24,
+    "k": "people"
+   },
+   {
+    "t": "Toll Men's Shore",
+    "d": "NE",
+    "r": 0.18,
+    "k": "danger"
+   },
+   {
+    "t": "Boat Eating Water",
+    "d": "W",
+    "r": 0.32,
+    "k": "water"
+   },
+   {
+    "t": "Dark Pine Country",
+    "d": "NE",
+    "r": 0.42,
+    "k": "note"
+   },
+   {
+    "t": "Cockle Sands",
+    "d": "SW",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Seal Rocks",
+    "d": "NW",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Shepherds' Fells",
+    "d": "E",
+    "r": 0.55,
+    "k": "people"
+   },
+   {
+    "t": "Outer Banks",
+    "d": "S",
+    "r": 0.45,
+    "k": "water"
+   },
+   {
+    "t": "Pine Timber Run",
+    "d": "NE",
+    "r": 0.65,
+    "k": "road"
+   }
+  ],
+  "edge": "The tide won't wait that long.",
+  "wrong": "The mainland beyond one day's walk gets less care than one sandbank.",
+  "style": "portolan",
+  "marvel": "Its knotted margin gives the safe crossing time for any day of any year."
+ },
+ "highhang": {
+  "title": "The Sea Bed Shopping Chart",
+  "maker": "Longshanks women sounded the bed at every tide for four generations and carved it.",
+  "stuff": "wood",
+  "ink": "#1e140c",
+  "wash": "#5f93a8",
+  "hand": "carved",
+  "reach": 900,
+  "up": "SW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Home Legs",
+    "d": "W",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Gripping Mud",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cockle Flats, Low Water",
+    "d": "S",
+    "r": 0.16,
+    "k": "food"
+   },
+   {
+    "t": "Outer Water",
+    "d": "NE",
+    "r": 0.38,
+    "k": "water"
+   },
+   {
+    "t": "Weir Builders Upstream",
+    "d": "W",
+    "r": 0.35,
+    "k": "people"
+   },
+   {
+    "t": "Deep Woods, No Tide",
+    "d": "NW",
+    "r": 0.4,
+    "k": "note"
+   },
+   {
+    "t": "Shad Run",
+    "d": "SW",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Whirl Race",
+    "d": "N",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Lanhoi Meeting",
+    "d": "E",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Old Wreck Rock",
+    "d": "SE",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Seal Banks",
+    "d": "NE",
+    "r": 0.35,
+    "k": "beast"
+   }
+  ],
+  "edge": "Where the water stops coming back.",
+  "wrong": "Forest behind the town is one unbroken step.",
+  "style": "contour",
+  "marvel": "Its levels say which sandbank surfaces at what hour, on a tide of any height."
+ },
+ "ribtown": {
+  "title": "What the Fog Lets Us Know",
+  "maker": "Lighthouse keepers compiled it from shipwrecked pilots of many nations over a century.",
+  "stuff": "sealskin",
+  "ink": "#1a1a1a",
+  "wash": "#6f8d99",
+  "hand": "neat",
+  "reach": 1300,
+  "up": "W",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Our Good Lamp",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "False Fire Coast",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cold Giving Water",
+    "d": "W",
+    "r": 0.37,
+    "k": "water"
+   },
+   {
+    "t": "Dunes That Circle You",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Honoured Camel Friends",
+    "d": "E",
+    "r": 0.31,
+    "k": "people"
+   },
+   {
+    "t": "Tower Mud Folk",
+    "d": "NE",
+    "r": 0.54,
+    "k": "people"
+   },
+   {
+    "t": "Whalebone Cape",
+    "d": "N",
+    "r": 0.35,
+    "k": "water"
+   },
+   {
+    "t": "Seal Colony Point",
+    "d": "S",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Hyena Dunes",
+    "d": "NE",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Stony Table Land",
+    "d": "E",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Deep Fishing Bank",
+    "d": "SW",
+    "r": 0.5,
+    "k": "food"
+   }
+  ],
+  "edge": "No wreck has floated from there.",
+  "wrong": "Inland has wells, hyenas and not much benefit of the doubt.",
+  "style": "portolan",
+  "marvel": "Its coast is so true that three wreck survivors recognised their own home harbours at its edges."
+ },
+ "the-walking-stones": {
+  "title": "The Stones and Their Odds",
+  "maker": "Bookkeepers surveyed every track with cords each spring for seventy years.",
+  "stuff": "slate",
+  "ink": "#eae6da",
+  "wash": "#a99d86",
+  "hand": "rough",
+  "reach": 600,
+  "up": "N",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Old Favourite, Moved Again",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Ankle Flat",
+    "d": "S",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Wash Floods",
+    "d": "E",
+    "r": 0.16,
+    "k": "danger"
+   },
+   {
+    "t": "Millers With Money",
+    "d": "W",
+    "r": 0.21,
+    "k": "people"
+   },
+   {
+    "t": "Stripe Potters",
+    "d": "S",
+    "r": 0.34,
+    "k": "people"
+   },
+   {
+    "t": "Big Wet Far Off",
+    "d": "NW",
+    "r": 0.45,
+    "k": "water"
+   },
+   {
+    "t": "Sheep Summer Grass",
+    "d": "N",
+    "r": 0.4,
+    "k": "food"
+   },
+   {
+    "t": "Pine Pass",
+    "d": "NE",
+    "r": 0.55,
+    "k": "road"
+   },
+   {
+    "t": "Salt Sink",
+    "d": "S",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Cold Desert Way",
+    "d": "SE",
+    "r": 0.65,
+    "k": "road"
+   },
+   {
+    "t": "Elk Forest",
+    "d": "SW",
+    "r": 0.7,
+    "k": "beast"
+   }
+  ],
+  "edge": "No stakes accepted beyond this.",
+  "wrong": "Country without moving rocks is shaded rather quickly.",
+  "style": "engraved",
+  "marvel": "Each stone's whole path is engraved, dated by season, to within a hand's width."
+ },
+ "the-slump": {
+  "title": "This Week's Edge of Pit",
+  "maker": "Diggers chained and sighted it every summer for five generations of moving walls.",
+  "stuff": "bone",
+  "ink": "#2b2016",
+  "wash": "#8f7f68",
+  "hand": "rough",
+  "reach": 550,
+  "up": "SW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Pit, Still Growing",
+    "d": "N",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Dogs Say No",
+    "d": "E",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Herder In-Laws",
+    "d": "NW",
+    "r": 0.34,
+    "k": "people"
+   },
+   {
+    "t": "Tally Man's Road",
+    "d": "S",
+    "r": 0.31,
+    "k": "road"
+   },
+   {
+    "t": "Warm Floor Town",
+    "d": "NE",
+    "r": 0.29,
+    "k": "people"
+   },
+   {
+    "t": "Endless Black Pines",
+    "d": "SE",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Mammoth Bay",
+    "d": "NE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Mosquito Bogs",
+    "d": "N",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Caribou Fords",
+    "d": "NW",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Sable Woods",
+    "d": "S",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Trader River",
+    "d": "SW",
+    "r": 0.75,
+    "k": "road"
+   }
+  ],
+  "edge": "No tusks worth taxing out there.",
+  "wrong": "Anywhere with no frozen ground is drawn in a hurry.",
+  "style": "engraved",
+  "marvel": "Old pit edges are engraved inside one another, so next year's wall can be foretold."
+ },
+ "the-ringing-ice": {
+  "title": "Ten Weeks on the Window",
+  "maker": "Sledders measured with counted runners every winter for sixty years.",
+  "stuff": "hide",
+  "ink": "#1f2d48",
+  "wash": "#bcd8e6",
+  "hand": "rough",
+  "reach": 700,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Singing Ice Market",
+    "d": "N",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Steam Holes, Go Round",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Landlords Get Bad Fish",
+    "d": "W",
+    "r": 0.2,
+    "k": "people"
+   },
+   {
+    "t": "Fiddle Tent Country",
+    "d": "SE",
+    "r": 0.44,
+    "k": "people"
+   },
+   {
+    "t": "Spotted Pool Healers",
+    "d": "S",
+    "r": 0.45,
+    "k": "people"
+   },
+   {
+    "t": "Old Washed Road",
+    "d": "SW",
+    "r": 0.31,
+    "k": "road"
+   },
+   {
+    "t": "Great Pike Holes",
+    "d": "NW",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Lakeshore Homes",
+    "d": "SW",
+    "r": 0.15,
+    "k": "people"
+   },
+   {
+    "t": "Elk Woods",
+    "d": "E",
+    "r": 0.4,
+    "k": "beast"
+   },
+   {
+    "t": "Sweet Birch Country",
+    "d": "S",
+    "r": 0.5,
+    "k": "food"
+   },
+   {
+    "t": "Far Grey Water",
+    "d": "NE",
+    "r": 0.85,
+    "k": "water"
+   }
+  ],
+  "edge": "Closed for the season beyond here.",
+  "wrong": "The lake in summer is drawn as if it hardly counts.",
+  "style": "engraved",
+  "marvel": "Fine lines show the ice's thickness across the whole lake, gathered from ten thousand holes."
+ },
+ "hoop": {
+  "title": "The Waves and What Bends Them",
+  "maker": "Navigators tied swell and star lore into it through thirty generations.",
+  "stuff": "palm",
+  "ink": "#3a2a12",
+  "wash": "#2a6f8f",
+  "hand": "stitched",
+  "reach": 1900,
+  "up": "E",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Our Ring",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Easy Fishing Swell",
+    "d": "NW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Morning Swell",
+    "d": "E",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Palm Cutting Louts",
+    "d": "S",
+    "r": 0.27,
+    "k": "danger"
+   },
+   {
+    "t": "Far Green Shore",
+    "d": "E",
+    "r": 0.58,
+    "k": "note"
+   },
+   {
+    "t": "Stair Well Coast",
+    "d": "E",
+    "r": 0.61,
+    "k": "people"
+   },
+   {
+    "t": "Tern Rocks",
+    "d": "NE",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Great Wave Quarter",
+    "d": "W",
+    "r": 0.55,
+    "k": "danger"
+   },
+   {
+    "t": "Tuna Deeps",
+    "d": "N",
+    "r": 0.45,
+    "k": "food"
+   },
+   {
+    "t": "Old Canoe Road",
+    "d": "W",
+    "r": 0.85,
+    "k": "road"
+   },
+   {
+    "t": "Long South Swell",
+    "d": "S",
+    "r": 0.75,
+    "k": "water"
+   }
+  ],
+  "edge": "The swells stop telling us things.",
+  "wrong": "Land is a shell, whatever its size.",
+  "style": "swell",
+  "marvel": "A pilot who cannot see land can feel this map's swells through the hull and find home."
+ },
+ "backmask": {
+  "title": "Creeks With Eyes Behind",
+  "maker": "Lookback fishers painted it from their boats, resurveying creeks after every surge.",
+  "stuff": "bark",
+  "ink": "#1f120a",
+  "wash": "#7a5a34",
+  "hand": "rough",
+  "reach": 450,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Auntie Walks Here",
+    "d": "W",
+    "r": 0.18,
+    "k": "beast"
+   },
+   {
+    "t": "Sweet Pond, Guard It",
+    "d": "N",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Rice Friends Who Sink",
+    "d": "NW",
+    "r": 0.27,
+    "k": "people"
+   },
+   {
+    "t": "Bare Head Woodcutters",
+    "d": "W",
+    "r": 0.39,
+    "k": "danger"
+   },
+   {
+    "t": "Salt Surge Comes",
+    "d": "E",
+    "r": 0.36,
+    "k": "danger"
+   },
+   {
+    "t": "Far Rough Hills",
+    "d": "S",
+    "r": 0.48,
+    "k": "peak"
+   },
+   {
+    "t": "Crocodile Steps",
+    "d": "SW",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Honey Creeks",
+    "d": "NE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Outer Bars",
+    "d": "SE",
+    "r": 0.55,
+    "k": "water"
+   },
+   {
+    "t": "Timber Camps",
+    "d": "W",
+    "r": 0.4,
+    "k": "people"
+   },
+   {
+    "t": "Big Trees Upland",
+    "d": "SW",
+    "r": 0.7,
+    "k": "note"
+   }
+  ],
+  "edge": "Auntie's relatives handle it from there.",
+  "wrong": "Dry ground gets vague, being mostly Auntie's.",
+  "style": "brushwork",
+  "marvel": "Every creek is painted with its tide, so a boat can cross the whole forest without rowing."
+ },
+ "thumbprint": {
+  "title": "Nineteen Doors and The Ways",
+  "maker": "Keepers compiled it from a century of caravan guests, cross-checked by star heights.",
+  "stuff": "silk",
+  "ink": "#1c4a3a",
+  "wash": "#d9b56c",
+  "hand": "stitched",
+  "reach": 1200,
+  "up": "NE",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "The Pool",
+    "d": "S",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Slip Face, Run Sideways",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Well Diggers, Grr",
+    "d": "SE",
+    "r": 0.33,
+    "k": "people"
+   },
+   {
+    "t": "Salt Raft People",
+    "d": "NW",
+    "r": 0.24,
+    "k": "people"
+   },
+   {
+    "t": "Hum Dune Guests",
+    "d": "NE",
+    "r": 0.57,
+    "k": "people"
+   },
+   {
+    "t": "Bookings From Ring Town",
+    "d": "E",
+    "r": 0.6,
+    "k": "road"
+   },
+   {
+    "t": "Water Carrier's Stone",
+    "d": "S",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Camel Road",
+    "d": "W",
+    "r": 0.35,
+    "k": "road"
+   },
+   {
+    "t": "High Snow Source",
+    "d": "S",
+    "r": 0.45,
+    "k": "peak"
+   },
+   {
+    "t": "Gazelle Flats",
+    "d": "SW",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Date Halt",
+    "d": "NE",
+    "r": 0.3,
+    "k": "food"
+   }
+  ],
+  "edge": "Our guests get vague past here.",
+  "wrong": "Places no guest has complained about are barely there.",
+  "style": "illuminated",
+  "marvel": "Every well on five hundred miles of caravan road is marked with its taste."
+ },
+ "mudspire": {
+  "title": "The Neighbourly Plaster Round Sheet",
+  "maker": "Master plasterers modelled it in clay, pacing the valleys for five generations.",
+  "stuff": "clay",
+  "ink": "#3f2012",
+  "wash": "#8fa9a0",
+  "hand": "neat",
+  "reach": 1000,
+  "up": "W",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Hump, Dry",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Water Takers Upstream",
+    "d": "NE",
+    "r": 0.28,
+    "k": "danger"
+   },
+   {
+    "t": "Camel Guests",
+    "d": "SW",
+    "r": 0.42,
+    "k": "people"
+   },
+   {
+    "t": "Good Timber",
+    "d": "E",
+    "r": 0.21,
+    "k": "food"
+   },
+   {
+    "t": "Pink Door City",
+    "d": "S",
+    "r": 0.55,
+    "k": "note"
+   },
+   {
+    "t": "Pillar Monks",
+    "d": "E",
+    "r": 0.62,
+    "k": "holy"
+   },
+   {
+    "t": "Millet Flats",
+    "d": "SW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Cedar Hills",
+    "d": "N",
+    "r": 0.4,
+    "k": "food"
+   },
+   {
+    "t": "Stork Marsh",
+    "d": "E",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Cold Passes",
+    "d": "S",
+    "r": 0.45,
+    "k": "peak"
+   },
+   {
+    "t": "Great Water Trade",
+    "d": "W",
+    "r": 0.7,
+    "k": "road"
+   }
+  ],
+  "edge": "Too far to carry a wet brick.",
+  "wrong": "Upstream villages are modelled a little lower than they are.",
+  "style": "relief",
+  "marvel": "The model floods correctly, and elders pour a jug on it to plan for spring."
+ },
+ "skysteps": {
+  "title": "Every Wall That Counts",
+  "maker": "Wall walkers levelled every terrace with water gourds over ten generations.",
+  "stuff": "paper",
+  "ink": "#20321f",
+  "wash": "#8ab0c4",
+  "hand": "brush",
+  "reach": 400,
+  "up": "W",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "Our Steps",
+    "d": "N",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Bulging Wall",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Higher Than Rice",
+    "d": "NE",
+    "r": 0.16,
+    "k": "peak"
+   },
+   {
+    "t": "Horses Stop Here",
+    "d": "W",
+    "r": 0.17,
+    "k": "road"
+   },
+   {
+    "t": "Damp Lower Green",
+    "d": "SE",
+    "r": 0.28,
+    "k": "note"
+   },
+   {
+    "t": "Far Ridges, Unwalled",
+    "d": "NW",
+    "r": 0.4,
+    "k": "peak"
+   },
+   {
+    "t": "Spring Head",
+    "d": "N",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Duck Fields",
+    "d": "SW",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Monkey Forest",
+    "d": "SE",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Lowland Counters' Road",
+    "d": "W",
+    "r": 0.65,
+    "k": "danger"
+   },
+   {
+    "t": "Fat Tree Friends' Way",
+    "d": "S",
+    "r": 0.75,
+    "k": "road"
+   }
+  ],
+  "edge": "No wall there to mend.",
+  "wrong": "Unterraced land looks unfinished, which is how Menders see it.",
+  "style": "contour",
+  "marvel": "Its lines are the walls themselves, every one, and water can be routed across the whole mountain on it."
+ },
+ "the-orange-weeks": {
+  "title": "A Quiet Map Of Quiet",
+  "maker": "Hushfolk painted it in soft washes, pacing every roost through sixty quiet winters.",
+  "stuff": "paper",
+  "ink": "#8a3b06",
+  "wash": "#9bb8c9",
+  "hand": "neat",
+  "reach": 650,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Roost Firs, Hush",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Falling Branch Slopes",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Great Water",
+    "d": "SE",
+    "r": 0.32,
+    "k": "water"
+   },
+   {
+    "t": "Muffled Mule Road",
+    "d": "NW",
+    "r": 0.29,
+    "k": "road"
+   },
+   {
+    "t": "Pillar Sitters",
+    "d": "SW",
+    "r": 0.25,
+    "k": "people"
+   },
+   {
+    "t": "Salt Dancers, Loud",
+    "d": "NE",
+    "r": 0.58,
+    "k": "people"
+   },
+   {
+    "t": "Spring Flower Road",
+    "d": "N",
+    "r": 0.35,
+    "k": "road"
+   },
+   {
+    "t": "Puma Rocks",
+    "d": "SW",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Mushroom Hollows",
+    "d": "W",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Mule Market Town",
+    "d": "NW",
+    "r": 0.8,
+    "k": "people"
+   },
+   {
+    "t": "Tern Shore",
+    "d": "NE",
+    "r": 0.65,
+    "k": "water"
+   }
+  ],
+  "edge": "Beyond here they might be shouting.",
+  "wrong": "Forests where axes are used are painted very thinly.",
+  "style": "brushwork",
+  "marvel": "Each grove is dated with the day the butterflies arrive, never wrong by more than two."
+ },
+ "netting": {
+  "title": "Catch of the Ridge",
+  "maker": "Net menders knotted it from a century of fish traders' courses and ridge sightings.",
+  "stuff": "linen",
+  "ink": "#263a3a",
+  "wash": "#aebfc2",
+  "hand": "stitched",
+  "reach": 1000,
+  "up": "SW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Good Nets Ridge",
+    "d": "N",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Edge in Cloud",
+    "d": "SW",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "The Fish Giver",
+    "d": "W",
+    "r": 0.35,
+    "k": "water"
+   },
+   {
+    "t": "Miners With Questions",
+    "d": "E",
+    "r": 0.16,
+    "k": "people"
+   },
+   {
+    "t": "Bone Dry Stones",
+    "d": "N",
+    "r": 0.32,
+    "k": "note"
+   },
+   {
+    "t": "Pink Lake Cutters",
+    "d": "S",
+    "r": 0.57,
+    "k": "people"
+   },
+   {
+    "t": "Quake Wave Shore",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Seal Rock Point",
+    "d": "NW",
+    "r": 0.2,
+    "k": "beast"
+   },
+   {
+    "t": "Trader Boat Road",
+    "d": "W",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Far Green Hills",
+    "d": "NE",
+    "r": 0.55,
+    "k": "note"
+   },
+   {
+    "t": "Long Coast South",
+    "d": "SE",
+    "r": 0.65,
+    "k": "road"
+   }
+  ],
+  "edge": "No fog worth combing there.",
+  "wrong": "Inland grows coarser the further it gets from moisture.",
+  "style": "woven",
+  "marvel": "The knots give fog strength along the whole coast, so a new net can be placed unseen."
+ },
+ "tidewood": {
+  "title": "Where the Address Is Hiding",
+  "maker": "River families painted both seasons, sounding every channel from canoes for generations.",
+  "stuff": "bark",
+  "ink": "#22160c",
+  "wash": "#5c8a6a",
+  "hand": "brush",
+  "reach": 800,
+  "up": "SE",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "Our Floating Trees",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Shuffle Here",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Seed Friends Upland",
+    "d": "W",
+    "r": 0.55,
+    "k": "people"
+   },
+   {
+    "t": "Egg Grabbers Downriver",
+    "d": "SE",
+    "r": 0.16,
+    "k": "danger"
+   },
+   {
+    "t": "The Salt Water",
+    "d": "S",
+    "r": 0.39,
+    "k": "water"
+   },
+   {
+    "t": "Forest, Forest, Fish",
+    "d": "N",
+    "r": 0.39,
+    "k": "food"
+   },
+   {
+    "t": "Dolphin Passage",
+    "d": "E",
+    "r": 0.2,
+    "k": "beast"
+   },
+   {
+    "t": "Brazil Nut Rise",
+    "d": "N",
+    "r": 0.25,
+    "k": "food"
+   },
+   {
+    "t": "Stingray Sands",
+    "d": "SW",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Hill Trees",
+    "d": "W",
+    "r": 0.6,
+    "k": "note"
+   },
+   {
+    "t": "Great River Mouth",
+    "d": "SE",
+    "r": 0.7,
+    "k": "water"
+   }
+  ],
+  "edge": "The river has not taken us there.",
+  "wrong": "Ground that never floods is rather skimpily painted.",
+  "style": "brushwork",
+  "marvel": "Hold it to the light and dry season paths show through from the back, matching exactly."
+ },
+ "the-choir": {
+  "title": "Towards Where The Hum Is",
+  "maker": "Herders felted it over generations, fixing each camp by stars and days ridden.",
+  "stuff": "felt",
+  "ink": "#4a2513",
+  "wash": "#c9a460",
+  "hand": "stitched",
+  "reach": 1200,
+  "up": "SW",
+  "bend": 0.15,
+  "places": [
+   {
+    "t": "The Deep Note",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Brown Wall Country",
+    "d": "SE",
+    "r": 0.21,
+    "k": "danger"
+   },
+   {
+    "t": "Flat View Friends",
+    "d": "W",
+    "r": 0.63,
+    "k": "people"
+   },
+   {
+    "t": "Well Taxers",
+    "d": "S",
+    "r": 0.39,
+    "k": "danger"
+   },
+   {
+    "t": "Pit Biscuit Fire",
+    "d": "NE",
+    "r": 0.29,
+    "k": "food"
+   },
+   {
+    "t": "Ringed Town",
+    "d": "SE",
+    "r": 0.51,
+    "k": "road"
+   },
+   {
+    "t": "Pine Edge",
+    "d": "N",
+    "r": 0.35,
+    "k": "note"
+   },
+   {
+    "t": "Horse Meadows",
+    "d": "NE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Stone Desert",
+    "d": "S",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Wolf Grass",
+    "d": "W",
+    "r": 0.4,
+    "k": "beast"
+   },
+   {
+    "t": "Sand Sea",
+    "d": "SW",
+    "r": 0.65,
+    "k": "danger"
+   }
+  ],
+  "edge": "The hum gets faint here.",
+  "wrong": "Country with no sound is felted plain.",
+  "style": "woven",
+  "marvel": "Each dune's note is stitched in coloured knots, and a blindfolded rider can place herself by ear."
+ },
+ "hundred-wells": {
+  "title": "What Lies Over the Holes",
+  "maker": "Well elders carved it in limewood, tracing hidden water with dyes for generations.",
+  "stuff": "wood",
+  "ink": "#1a3350",
+  "wash": "#2f8fb0",
+  "hand": "brush",
+  "reach": 500,
+  "up": "N",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Mother Well",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Drum Note Ground",
+    "d": "W",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Bean Clearings",
+    "d": "E",
+    "r": 0.16,
+    "k": "food"
+   },
+   {
+    "t": "High Far Stone",
+    "d": "N",
+    "r": 0.41,
+    "k": "peak"
+   },
+   {
+    "t": "Endless Leaves",
+    "d": "SE",
+    "r": 0.29,
+    "k": "note"
+   },
+   {
+    "t": "Frog Bog",
+    "d": "SW",
+    "r": 0.36,
+    "k": "water"
+   },
+   {
+    "t": "Honey Trees",
+    "d": "W",
+    "r": 0.45,
+    "k": "food"
+   },
+   {
+    "t": "Jaguar Well",
+    "d": "NE",
+    "r": 0.25,
+    "k": "beast"
+   },
+   {
+    "t": "Salt Lords' Road",
+    "d": "SW",
+    "r": 0.6,
+    "k": "road"
+   },
+   {
+    "t": "Dry Grass Edge",
+    "d": "NE",
+    "r": 0.55,
+    "k": "note"
+   },
+   {
+    "t": "Swamp Margin",
+    "d": "S",
+    "r": 0.6,
+    "k": "danger"
+   }
+  ],
+  "edge": "No frog heard past this.",
+  "wrong": "Land with no holes in it is given very little thought.",
+  "style": "relief",
+  "marvel": "Holes drilled beneath carry water between the carved wells just as the real ones connect."
+ },
+ "blackglass": {
+  "title": "The Coast As Of Spring",
+  "maker": "Racing pilots take fresh bearings after every eruption and have for two centuries.",
+  "stuff": "wood",
+  "ink": "#111111",
+  "wash": "#3d7c96",
+  "hand": "rough",
+  "reach": 1200,
+  "up": "N",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Newest Ground",
+    "d": "E",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Overhang, Stand Back",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Burnt First Home",
+    "d": "NW",
+    "r": 0.16,
+    "k": "note"
+   },
+   {
+    "t": "Reef Jokers",
+    "d": "NE",
+    "r": 0.33,
+    "k": "people"
+   },
+   {
+    "t": "Deep Water",
+    "d": "W",
+    "r": 0.36,
+    "k": "water"
+   },
+   {
+    "t": "Surveyor King's Way",
+    "d": "SE",
+    "r": 0.46,
+    "k": "danger"
+   },
+   {
+    "t": "First Tree Cove",
+    "d": "SW",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Turtle Beaches",
+    "d": "NE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Steam Cape",
+    "d": "SE",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Reef Passage",
+    "d": "N",
+    "r": 0.45,
+    "k": "road"
+   },
+   {
+    "t": "Long Empty Reach",
+    "d": "S",
+    "r": 0.7,
+    "k": "water"
+   }
+  ],
+  "edge": "Not yet made, probably.",
+  "wrong": "Inland is left black, being still warm.",
+  "style": "portolan",
+  "marvel": "Every old coastline is kept in faint ink, showing the island growing year by year."
+ },
+ "starwell": {
+  "title": "The Round Water and the Caribou",
+  "maker": "Brimfolk illuminated it on antler panels, walking with caribou for ten generations.",
+  "stuff": "bone",
+  "ink": "#1d1a16",
+  "wash": "#7db3c9",
+  "hand": "carved",
+  "reach": 1100,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Star's Bowl",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Clear Thin Ice",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Sealer In-Laws",
+    "d": "N",
+    "r": 0.35,
+    "k": "people"
+   },
+   {
+    "t": "Caribou Walk",
+    "d": "W",
+    "r": 0.25,
+    "k": "food"
+   },
+   {
+    "t": "Market On Ice",
+    "d": "SE",
+    "r": 0.31,
+    "k": "road"
+   },
+   {
+    "t": "Mud Stirrers",
+    "d": "SE",
+    "r": 0.49,
+    "k": "people"
+   },
+   {
+    "t": "Rim Camps",
+    "d": "S",
+    "r": 0.15,
+    "k": "people"
+   },
+   {
+    "t": "Lynx Woods",
+    "d": "SE",
+    "r": 0.25,
+    "k": "beast"
+   },
+   {
+    "t": "Cranberry Bogs",
+    "d": "NW",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Ptarmigan Ridges",
+    "d": "SW",
+    "r": 0.4,
+    "k": "food"
+   },
+   {
+    "t": "Far Salt Shore",
+    "d": "NE",
+    "r": 0.8,
+    "k": "water"
+   }
+  ],
+  "edge": "The caribou did not mention more.",
+  "wrong": "Forest where caribou never go is nearly blank.",
+  "style": "illuminated",
+  "marvel": "Its gold dots are the night sky's mirror, giving a bearing home from anywhere on it."
+ },
+ "longsong": {
+  "title": "All the Verses, In Order",
+  "maker": "Singers stitched each verse after walking it, for as long as there have been verses.",
+  "stuff": "linen",
+  "ink": "#5a2a10",
+  "wash": "#9caf7a",
+  "hand": "stitched",
+  "reach": 900,
+  "up": "E",
+  "bend": 0.4,
+  "places": [
+   {
+    "t": "Start of the Song",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Dry Pan Verses",
+    "d": "W",
+    "r": 0.32,
+    "k": "danger"
+   },
+   {
+    "t": "Fence Herders, Walk Through",
+    "d": "SE",
+    "r": 0.63,
+    "k": "people"
+   },
+   {
+    "t": "Endless Trees Refrain",
+    "d": "SW",
+    "r": 0.74,
+    "k": "note"
+   },
+   {
+    "t": "Salt Water Chorus",
+    "d": "NE",
+    "r": 0.79,
+    "k": "water"
+   },
+   {
+    "t": "Sweet Water, Verse Forty",
+    "d": "S",
+    "r": 0.26,
+    "k": "water"
+   },
+   {
+    "t": "Emu Verse",
+    "d": "NW",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Yam Chorus",
+    "d": "SE",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Second Song Wells",
+    "d": "NE",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Old Clerks' Camp",
+    "d": "S",
+    "r": 0.5,
+    "k": "holy"
+   },
+   {
+    "t": "Northern Bridge Verse",
+    "d": "N",
+    "r": 0.7,
+    "k": "road"
+   }
+  ],
+  "edge": "The king's paper ran out.",
+  "wrong": "The line keeps true distances and lets directions wander as the tune likes.",
+  "style": "woven",
+  "marvel": "Sing the stitches at walking pace and you arrive at the right water, every time."
+ },
+ "glowroof": {
+  "title": "Speak Softly, Read This",
+  "maker": "Undertones levelled the passages by echo and still water through twelve generations.",
+  "stuff": "slate",
+  "ink": "#9fe6f0",
+  "wash": "#2c5f78",
+  "hand": "brush",
+  "reach": 450,
+  "up": "NE",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Blue Ceiling",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "River Fills Roof",
+    "d": "S",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Stone Kickers Overhead",
+    "d": "W",
+    "r": 0.16,
+    "k": "people"
+   },
+   {
+    "t": "Loud Bright Outside",
+    "d": "NW",
+    "r": 0.27,
+    "k": "note"
+   },
+   {
+    "t": "Big Water, Noisy",
+    "d": "E",
+    "r": 0.29,
+    "k": "water"
+   },
+   {
+    "t": "Soggy Ground",
+    "d": "NE",
+    "r": 0.37,
+    "k": "danger"
+   },
+   {
+    "t": "Quiet Pool",
+    "d": "SW",
+    "r": 0.15,
+    "k": "water"
+   },
+   {
+    "t": "Mushroom Shelves",
+    "d": "SE",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Sinkhole Line",
+    "d": "N",
+    "r": 0.35,
+    "k": "road"
+   },
+   {
+    "t": "Snake Thickets",
+    "d": "NW",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Far Grass Land",
+    "d": "SW",
+    "r": 0.8,
+    "k": "note"
+   }
+  ],
+  "edge": "Too far to hear a knock.",
+  "wrong": "Daylight hills are estimated from how long stones take to fall.",
+  "style": "contour",
+  "marvel": "Lines of equal height show how far each river rise will reach, to the finger."
+ },
+ "hotsand": {
+  "title": "The One Egg in Three Chart",
+  "maker": "Egg counters compiled it from canoe traders and beach pacing over a century.",
+  "stuff": "parchment",
+  "ink": "#6b3210",
+  "wash": "#3f9fa8",
+  "hand": "neat",
+  "reach": 900,
+  "up": "SW",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Warm Beach",
+    "d": "N",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Smoking Uncle",
+    "d": "E",
+    "r": 0.15,
+    "k": "peak"
+   },
+   {
+    "t": "Bad Hollows",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Outer Traders' Sea",
+    "d": "W",
+    "r": 0.34,
+    "k": "water"
+   },
+   {
+    "t": "Dog Hill Hunters",
+    "d": "SE",
+    "r": 0.25,
+    "k": "danger"
+   },
+   {
+    "t": "Thick Inland",
+    "d": "NE",
+    "r": 0.37,
+    "k": "note"
+   },
+   {
+    "t": "Old Boats Point",
+    "d": "NW",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Hornbill Forest",
+    "d": "E",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "Sweet Stream",
+    "d": "N",
+    "r": 0.2,
+    "k": "water"
+   },
+   {
+    "t": "Trade Canoe Lane",
+    "d": "SW",
+    "r": 0.6,
+    "k": "road"
+   },
+   {
+    "t": "Far Island Gardens",
+    "d": "W",
+    "r": 0.85,
+    "k": "food"
+   }
+  ],
+  "edge": "No warm sand, no eggs.",
+  "wrong": "Forest without birds' eggs is one even green.",
+  "style": "illuminated",
+  "marvel": "Each laying pit is gilded with its yearly count, going back ninety years."
+ },
+ "breathhold": {
+  "title": "Bottoms Worth Visiting",
+  "maker": "Divers tied swell, star and sounding cords, added to by every fleet for centuries.",
+  "stuff": "sealskin",
+  "ink": "#101820",
+  "wash": "#2f7a99",
+  "hand": "stitched",
+  "reach": 2000,
+  "up": "S",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Where We Are Today",
+    "d": "N",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Shell Beds",
+    "d": "W",
+    "r": 0.26,
+    "k": "food"
+   },
+   {
+    "t": "Stonefish Flats",
+    "d": "NE",
+    "r": 0.21,
+    "k": "danger"
+   },
+   {
+    "t": "Rice Shore, Pole's Length",
+    "d": "N",
+    "r": 0.38,
+    "k": "people"
+   },
+   {
+    "t": "Fire Mountain Folk",
+    "d": "W",
+    "r": 0.76,
+    "k": "people"
+   },
+   {
+    "t": "Black Pit Vineyards",
+    "d": "SW",
+    "r": 0.7,
+    "k": "food"
+   },
+   {
+    "t": "The Blue Home",
+    "d": "SE",
+    "r": 0.51,
+    "k": "water"
+   },
+   {
+    "t": "Sea Cucumber Banks",
+    "d": "E",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Slaver Straits",
+    "d": "NE",
+    "r": 0.55,
+    "k": "danger"
+   },
+   {
+    "t": "Whale Crossing",
+    "d": "S",
+    "r": 0.35,
+    "k": "beast"
+   },
+   {
+    "t": "Born Here Reef",
+    "d": "SW",
+    "r": 0.2,
+    "k": "holy"
+   },
+   {
+    "t": "Far Blue Passage",
+    "d": "SW",
+    "r": 0.8,
+    "k": "road"
+   }
+  ],
+  "edge": "Past here the fish are strangers.",
+  "wrong": "Land is only what stops the water.",
+  "style": "swell",
+  "marvel": "Its knots give the depth under the boat on three thousand miles of coast."
+ },
+ "ashgarden": {
+  "title": "Pit by Pit, and Beyond",
+  "maker": "Vintners chained every field and engraved it across seven generations.",
+  "stuff": "parchment",
+  "ink": "#4a1430",
+  "wash": "#6f8fa0",
+  "hand": "neat",
+  "reach": 600,
+  "up": "E",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Old Soil Below",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Three Day Dust Wind",
+    "d": "E",
+    "r": 0.2,
+    "k": "danger"
+   },
+   {
+    "t": "Fish For Wine",
+    "d": "SW",
+    "r": 0.28,
+    "k": "food"
+   },
+   {
+    "t": "Green Damp Country",
+    "d": "N",
+    "r": 0.44,
+    "k": "note"
+   },
+   {
+    "t": "Open Water",
+    "d": "SW",
+    "r": 0.54,
+    "k": "water"
+   },
+   {
+    "t": "Black Ash, Ours",
+    "d": "W",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Dew Terraces",
+    "d": "S",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Sleeping Mountain",
+    "d": "NE",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Tuna Coast",
+    "d": "S",
+    "r": 0.6,
+    "k": "food"
+   },
+   {
+    "t": "Merchants' Sea Road",
+    "d": "NE",
+    "r": 0.75,
+    "k": "road"
+   },
+   {
+    "t": "Goat Hills",
+    "d": "SE",
+    "r": 0.4,
+    "k": "beast"
+   }
+  ],
+  "edge": "The ash runs out, and interest.",
+  "wrong": "The sea is ruled in plain lines, having no soil.",
+  "style": "engraved",
+  "marvel": "Under the ash lines, finer lines show the old farms, placed exactly where grandfathers dug."
+ },
+ "skywell": {
+  "title": "Thirteen Floors and Outwards",
+  "maker": "Well masons carved it, levelling from their own steps for eleven generations.",
+  "stuff": "slate",
+  "ink": "#e2e6dc",
+  "wash": "#5a8a8a",
+  "hand": "carved",
+  "reach": 900,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Square Water",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Dam Farmers Upstream",
+    "d": "N",
+    "r": 0.24,
+    "k": "danger"
+   },
+   {
+    "t": "Flat Top Hermits",
+    "d": "E",
+    "r": 0.43,
+    "k": "people"
+   },
+   {
+    "t": "Warm Coast Water",
+    "d": "SW",
+    "r": 0.34,
+    "k": "water"
+   },
+   {
+    "t": "Thick Green",
+    "d": "E",
+    "r": 0.41,
+    "k": "note"
+   },
+   {
+    "t": "Slippery Lower Country",
+    "d": "NW",
+    "r": 0.48,
+    "k": "danger"
+   },
+   {
+    "t": "Turtle Step",
+    "d": "NE",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Rice Flats",
+    "d": "N",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Choir Herders' Track",
+    "d": "N",
+    "r": 0.3,
+    "k": "road"
+   },
+   {
+    "t": "Tiger Forest",
+    "d": "E",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Far Reef Water",
+    "d": "S",
+    "r": 0.6,
+    "k": "water"
+   }
+  ],
+  "edge": "Beyond our deepest ladder's length.",
+  "wrong": "Countries downhill of the last ladder are carved shallow.",
+  "style": "relief",
+  "marvel": "Fill it to any step and it shows which fields upstream will flood that week."
+ },
+ "parrot-wall": {
+  "title": "Where the Birds Say Safe",
+  "maker": "Claymouths painted it over generations, pacing trails and following parrots at dawn.",
+  "stuff": "bark",
+  "ink": "#7a1f14",
+  "wash": "#4f8a62",
+  "hand": "brush",
+  "reach": 400,
+  "up": "E",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Eating Wall",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Falling Slabs",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Dog Swapping Friends",
+    "d": "NW",
+    "r": 0.27,
+    "k": "people"
+   },
+   {
+    "t": "Berry Grounds",
+    "d": "E",
+    "r": 0.18,
+    "k": "food"
+   },
+   {
+    "t": "Net Men's Landing",
+    "d": "SW",
+    "r": 0.33,
+    "k": "danger"
+   },
+   {
+    "t": "Dry Far Grass",
+    "d": "W",
+    "r": 0.51,
+    "k": "note"
+   },
+   {
+    "t": "Turtle Sandbars",
+    "d": "SE",
+    "r": 0.3,
+    "k": "food"
+   },
+   {
+    "t": "Caiman Bend",
+    "d": "NE",
+    "r": 0.25,
+    "k": "beast"
+   },
+   {
+    "t": "Forest Cousins Upriver",
+    "d": "N",
+    "r": 0.55,
+    "k": "people"
+   },
+   {
+    "t": "Old Flight River",
+    "d": "SW",
+    "r": 0.3,
+    "k": "water"
+   },
+   {
+    "t": "Brazil Nut Hills",
+    "d": "E",
+    "r": 0.7,
+    "k": "food"
+   }
+  ],
+  "edge": "The parrots fly on. We don't.",
+  "wrong": "Country the parrots ignore is washed in pale and hurried.",
+  "style": "brushwork",
+  "marvel": "Every safe berry bush is painted where it grows, with the month it can be eaten."
+ },
+ "whale-door": {
+  "title": "The Door and the White",
+  "maker": "Hunters carved it in whalebone, fixing capes by star through eight generations.",
+  "stuff": "bone",
+  "ink": "#2a1c14",
+  "wash": "#3e6e8a",
+  "hand": "carved",
+  "reach": 700,
+  "up": "SE",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Door, Breathing",
+    "d": "N",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Thin Young Ice",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cousins' Caribou",
+    "d": "N",
+    "r": 0.35,
+    "k": "people"
+   },
+   {
+    "t": "Takers' Ship Water",
+    "d": "SE",
+    "r": 0.45,
+    "k": "danger"
+   },
+   {
+    "t": "Red Stain Friends",
+    "d": "N",
+    "r": 0.4,
+    "k": "people"
+   },
+   {
+    "t": "Bear Walking",
+    "d": "W",
+    "r": 0.26,
+    "k": "beast"
+   },
+   {
+    "t": "Walrus Shelf",
+    "d": "SW",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "Pressure Ridges",
+    "d": "NW",
+    "r": 0.3,
+    "k": "danger"
+   },
+   {
+    "t": "Old Whale's Path",
+    "d": "NE",
+    "r": 0.45,
+    "k": "holy"
+   },
+   {
+    "t": "Sun Return Point",
+    "d": "S",
+    "r": 0.5,
+    "k": "note"
+   },
+   {
+    "t": "Outer Open Water",
+    "d": "SE",
+    "r": 0.45,
+    "k": "water"
+   }
+  ],
+  "edge": "Only ice has been there.",
+  "wrong": "Southern lands are one rim, where ships come from.",
+  "style": "relief",
+  "marvel": "It shows where the ice will open in spring, and it has not yet missed."
+ },
+ "kelproof": {
+  "title": "The Bare Island and Neighbours",
+  "maker": "Thatch mistresses compiled it from a century of timber skippers' logs and own soundings.",
+  "stuff": "paper",
+  "ink": "#2a3420",
+  "wash": "#5c8fa0",
+  "hand": "neat",
+  "reach": 1400,
+  "up": "NW",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Flowering Roofs",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Pig Headed Salt Company",
+    "d": "E",
+    "r": 0.18,
+    "k": "danger"
+   },
+   {
+    "t": "Flats Under Spring Tides",
+    "d": "S",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Cold Fish Water",
+    "d": "NW",
+    "r": 0.36,
+    "k": "water"
+   },
+   {
+    "t": "Timber Skippers' Home",
+    "d": "E",
+    "r": 0.46,
+    "k": "people"
+   },
+   {
+    "t": "Far Pine Coast",
+    "d": "SW",
+    "r": 0.5,
+    "k": "note"
+   },
+   {
+    "t": "Kelp Gardens",
+    "d": "SW",
+    "r": 0.15,
+    "k": "food"
+   },
+   {
+    "t": "Skerry Teeth",
+    "d": "N",
+    "r": 0.25,
+    "k": "danger"
+   },
+   {
+    "t": "Puffin Stacks",
+    "d": "W",
+    "r": 0.25,
+    "k": "beast"
+   },
+   {
+    "t": "Herring Road",
+    "d": "NE",
+    "r": 0.55,
+    "k": "road"
+   },
+   {
+    "t": "Storm Quarter",
+    "d": "W",
+    "r": 0.75,
+    "k": "water"
+   }
+  ],
+  "edge": "No trees known to be missing there.",
+  "wrong": "Behind the coast there are only a few hills, drawn for steering by.",
+  "style": "portolan",
+  "marvel": "Its tide arrows are correct for every channel on the sound, hour by hour."
+ },
+ "grassrope": {
+  "title": "Both Lips, One Map",
+  "maker": "Both villages plait it each summer, correcting by the muleteers' counted paces.",
+  "stuff": "felt",
+  "ink": "#3b3410",
+  "wash": "#6a93a8",
+  "hand": "stitched",
+  "reach": 280,
+  "up": "E",
+  "bend": 0.05,
+  "places": [
+   {
+    "t": "Upper Lip, Sensible",
+    "d": "N",
+    "r": 0.15,
+    "k": "people"
+   },
+   {
+    "t": "Lower Lip, Also Here",
+    "d": "S",
+    "r": 0.15,
+    "k": "people"
+   },
+   {
+    "t": "Midday Wind",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Muleteers' Valley Road",
+    "d": "E",
+    "r": 0.29,
+    "k": "road"
+   },
+   {
+    "t": "Stone Arch Man",
+    "d": "NE",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Best Grass",
+    "d": "NW",
+    "r": 0.22,
+    "k": "food"
+   },
+   {
+    "t": "Grass Cutting Slopes",
+    "d": "N",
+    "r": 0.45,
+    "k": "food"
+   },
+   {
+    "t": "Condor Crag",
+    "d": "NE",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "First Meeting Stone",
+    "d": "W",
+    "r": 0.35,
+    "k": "holy"
+   },
+   {
+    "t": "Forest Edge",
+    "d": "SE",
+    "r": 0.6,
+    "k": "note"
+   },
+   {
+    "t": "Salt Trail",
+    "d": "NE",
+    "r": 0.85,
+    "k": "road"
+   }
+  ],
+  "edge": "Neither Lip will vouch for this.",
+  "wrong": "The two halves quarrel slightly in colour where they join.",
+  "style": "woven",
+  "marvel": "Its cords hang at the true slopes, so a load can be planned by the sag."
+ },
+ "saltcellar": {
+  "title": "The Downstairs and Upstairs Country",
+  "maker": "Mine surveyors levelled it with lamps and plumb lines over twenty generations.",
+  "stuff": "salt",
+  "ink": "#1f2a36",
+  "wash": "#8aa6b8",
+  "hand": "carved",
+  "reach": 900,
+  "up": "NE",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "The Old Hall",
+    "d": "N",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Water Finds Cracks",
+    "d": "W",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Damp Porridge Boilers",
+    "d": "E",
+    "r": 0.35,
+    "k": "people"
+   },
+   {
+    "t": "Bright Painful Upstairs",
+    "d": "W",
+    "r": 0.39,
+    "k": "note"
+   },
+   {
+    "t": "Bathing Friends",
+    "d": "SE",
+    "r": 0.19,
+    "k": "road"
+   },
+   {
+    "t": "Orange Wood Whisperers",
+    "d": "SW",
+    "r": 0.42,
+    "k": "people"
+   },
+   {
+    "t": "Finch Galleries",
+    "d": "E",
+    "r": 0.15,
+    "k": "beast"
+   },
+   {
+    "t": "Lung Patients' Road",
+    "d": "SW",
+    "r": 0.4,
+    "k": "road"
+   },
+   {
+    "t": "Ice Passes",
+    "d": "N",
+    "r": 0.35,
+    "k": "danger"
+   },
+   {
+    "t": "Berry Woods",
+    "d": "SE",
+    "r": 0.2,
+    "k": "food"
+   },
+   {
+    "t": "High Frost Peaks",
+    "d": "NW",
+    "r": 0.55,
+    "k": "peak"
+   }
+  ],
+  "edge": "No salt, no sense going.",
+  "wrong": "The sea floor is left blank, being a damp sort of place.",
+  "style": "contour",
+  "marvel": "Its lines run unbroken from the deepest gallery to the mountain tops, on one scale."
+ },
+ "driftfold": {
+  "title": "Where The Water Goes Next",
+  "maker": "Tow captains painted and gilded it, sounding the lake at every level for generations.",
+  "stuff": "silk",
+  "ink": "#14365c",
+  "wash": "#4f9fb0",
+  "hand": "brush",
+  "reach": 900,
+  "up": "S",
+  "bend": 0.1,
+  "places": [
+   {
+    "t": "Home, For Now",
+    "d": "N",
+    "r": 0.15,
+    "k": "note"
+   },
+   {
+    "t": "Dry Season Raiders",
+    "d": "N",
+    "r": 0.22,
+    "k": "danger"
+   },
+   {
+    "t": "Deep Lake Season",
+    "d": "SE",
+    "r": 0.19,
+    "k": "water"
+   },
+   {
+    "t": "Grumbling Rim Farmers",
+    "d": "W",
+    "r": 0.16,
+    "k": "people"
+   },
+   {
+    "t": "Great Grass",
+    "d": "W",
+    "r": 0.44,
+    "k": "food"
+   },
+   {
+    "t": "Tall Hills, No Moorings",
+    "d": "NW",
+    "r": 0.4,
+    "k": "peak"
+   },
+   {
+    "t": "Croc Narrows",
+    "d": "E",
+    "r": 0.15,
+    "k": "danger"
+   },
+   {
+    "t": "Fish Spawning Trees",
+    "d": "N",
+    "r": 0.25,
+    "k": "food"
+   },
+   {
+    "t": "Heron Flats",
+    "d": "SW",
+    "r": 0.3,
+    "k": "beast"
+   },
+   {
+    "t": "Old Drowned Farms",
+    "d": "S",
+    "r": 0.15,
+    "k": "holy"
+   },
+   {
+    "t": "Lowland River Mouth",
+    "d": "NE",
+    "r": 0.65,
+    "k": "road"
+   }
+  ],
+  "edge": "Nothing out there floats us.",
+  "wrong": "Dry country that never floods is left in plain gold.",
+  "style": "illuminated",
+  "marvel": "Painted rings show the shore for each month, and the town is never caught aground."
+ },
+ "the-settling": {
+  "title": "Correct as of Step Day",
+  "maker": "Listeners paint it on tarred linen each year, straight over last year's, from paced distances.",
+  "stuff": "linen",
+  "ink": "#2b1a12",
+  "wash": "#4d8f9c",
+  "hand": "neat",
+  "reach": 28,
+  "up": "S",
+  "bend": 0.02,
+  "style": "illuminated",
+  "places": [
+   {
+    "t": "Oram, don't point",
+    "d": "N",
+    "r": 0.19,
+    "k": "danger"
+   },
+   {
+    "t": "The Stair, three new steps",
+    "d": "W",
+    "r": 0.76,
+    "k": "road"
+   },
+   {
+    "t": "The Edgers, no relation",
+    "d": "NW",
+    "r": 0.88,
+    "k": "people"
+   },
+   {
+    "t": "Tar rising",
+    "d": "E",
+    "r": 0.42,
+    "k": "food"
+   },
+   {
+    "t": "Two songs claim this",
+    "d": "SE",
+    "r": 0.36,
+    "k": "note"
+   },
+   {
+    "t": "Gone quiet",
+    "d": "NE",
+    "r": 0.36,
+    "k": "danger"
+   },
+   {
+    "t": "Good for nine years",
+    "d": "SW",
+    "r": 0.42,
+    "k": "food"
+   },
+   {
+    "t": "Where the dead go down",
+    "d": "S",
+    "r": 0.56,
+    "k": "holy"
+   },
+   {
+    "t": "Fell twice in 1119",
+    "d": "W",
+    "r": 0.42,
+    "k": "danger"
+   },
+   {
+    "t": "Opal diggers, twelve days",
+    "d": "N",
+    "r": 0.88,
+    "k": "road"
+   },
+   {
+    "t": "Herons, all of them",
+    "d": "E",
+    "r": 0.6,
+    "k": "beast"
+   }
+  ],
+  "edge": "Ground that stays put. Dull.",
+  "wrong": "It was right on the day it is dated, and has not been since.",
+  "marvel": "Hold it to a lamp and forty older maps show through, every village walking slowly about the bowl."
+ }
+}

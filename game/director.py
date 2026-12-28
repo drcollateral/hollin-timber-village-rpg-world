@@ -9,6 +9,30 @@ from .llm import Declined, TurnError
 from .schemas import Chronicle, Reaction, Ruling
 
 
+# first names that are words as well: at the start of a sentence they may be either
+WORDS = frozenset("""amber angel april archer art ash aster august autumn bay bill bishop blaze bob brand bridge brook bud buck carol cat chance chase chip cliff clay cole colt constance coral crispin daisy dale dawn dean
+    dell den drew earl ebb eve faith fern finch flint flora ford forest forester fox frank gale gem gene glen grace grant guy hale harmony harp harper hart hawk hazel heath heather hero holly honey hope hunter iris ivy jack
+    jade jasper jay jet josh joy june kit lace lark laurel lily linden mace marigold mark mason may mercy merit merry miles mill minnow moss nat ned nettle nick noble norm oak olive opal otter pat patience pearl peg penny perch
+    pierce pike pip piper poppy prudence ray raven red reed reeve rich robin rob rocky rod roe roger rook rose rowan ruby rue rush rusty sable sage sally sandy saffron scarlet shaw silver skip skye sky sparrow stew sterling stone
+    storm sue summer sunny tab tally tansy tawny teal temperance thorn tern thrift tiller tod tom tor trip tuck verity vale vesper violet ward warden wade wick will willow win winter wood wren""".split())
+
+
+def named(first, said):
+    """Whether a first name is used as a name in what was said: written with its capital, and where that may be only the capital that every sentence
+    begins with, no ordinary word, or standing by itself as when somebody is called."""
+    for m in re.finditer(rf"\b{re.escape(first)}\b", said):
+        before, after = said[:m.start()].rstrip(" \"'\u201c\u2018*_("), said[m.end():]
+        begins = not before or bool(re.search(r"[.!?:;\n\u2026\u2014][\"'\u201d\u2019)*_]*$", before))
+        if not begins or re.match(r"[,.!?]|['\u2019]s\b|$", after) or not (first.lower() in WORDS or re.search(rf"\b{re.escape(first.lower())}\b", said)):
+            return True
+    return False
+
+
+def acquainted(w, a, b):
+    """Whether one of them would speak of the other by name: they live in the same parts, or have something to do with one another."""
+    return bool(a["is_local"] and b["is_local"] or a["home"] == b["home"] or b["home"] in w.near(pid=a["home"]) or w.val("SELECT 1 FROM relations WHERE a=? AND b=? OR a=? AND b=?", a["id"], b["id"], b["id"], a["id"]))
+
+
 class Director:
     def __init__(self, world, llm, box=None):
         self.w, self.llm, self.box = world, llm, box
@@ -265,16 +289,24 @@ class Director:
 
     # ------------------------------------------------------------ bookkeeping
     def _names_and_places(self, visible):
-        """Names and subjects open up in the journal when they are actually spoken or read."""
-        w, text = self.w, "\n".join(visible[1:]).lower()
-        near = w.near()
-        for n in w.all("SELECT id,name,home,is_local,place FROM npcs WHERE known_name=0"):  # a first name is enough only for people of these parts
-            name = n["name"].lower() if not (n["is_local"] or n["home"] in near or n["place"] == w.here) else n["name"].split()[0].lower()
-            if name in text and re.search(rf"\b{re.escape(name)}\b", text):
+        """Names and subjects open up in the journal when they are actually spoken or read. A first name is enough only for somebody who is
+        here, or when somebody who knows them says it; a full name is enough from anybody."""
+        w, heard = self.w, visible[1:]
+        text, near, here = "\n".join(heard).lower(), w.near(), {n["id"] for n in w.present(awake=False)}
+        every = w.all("SELECT * FROM npcs")
+        by_label = {sim.label(n): n for n in every if n["known_name"] or n["place"] == w.here}
+        said = [(by_label.get(v.split(": ", 1)[0]), v) for v in heard]
+        for n in every:
+            if n["known_name"]:
+                continue
+            first = n["name"].split()[0]
+            if any(re.search(rf"\b{re.escape(n['name'])}\b", v) and " " in n["name"] for _, v in said) or any(
+                    (n["id"] in here or by and acquainted(w, by, n)) and named(first, v.split(": ", 1)[1] if by else v) for by, v in said):
                 w.x("UPDATE npcs SET known_name=1 WHERE id=?", n["id"])
         import json
-        for e in w.all("SELECT entry_id,keywords FROM lore WHERE discovered_by_player=0 AND hollin_common_knowledge<>''"):
-            if re.search(rf"\b{re.escape(json.loads(e['keywords'])[0].lower())}\b", text):
+        for e in w.all("SELECT entry_id,keywords,place_id FROM lore WHERE discovered_by_player=0 AND hollin_common_knowledge<>''"):
+            word = re.compile(rf"\b{re.escape(json.loads(e['keywords'])[0].lower())}\b")
+            if any(word.search(v.lower()) and ({"yard", e["place_id"]} & near or by and by["is_local"]) for by, v in said):  # elsewhere the same word is only a word
                 w.x("UPDATE lore SET discovered_by_player=1 WHERE entry_id=?", e["entry_id"])
         for e in w.all("SELECT id,title,place_id FROM encyclopedia WHERE known=0"):
             if e["place_id"] in near and e["title"].lower().removeprefix("the ") in text and re.search(rf"\b{re.escape(e['title'].lower().removeprefix('the '))}s?\b", text):

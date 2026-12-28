@@ -65,7 +65,7 @@ def create_app(world, llm, saves=True, trouble=None, box=None, writer=None):
                     await save()
                     if was_dead and not world.get("dead"):
                         await emit("fresh", log=view.log(world))
-                    await emit("state", state=view.state(world))
+                    await emit("state", state=view.state(world), almanac=view.almanac(world))
                     await emit("open")
                 else:
                     await emit("unsaid")
@@ -88,7 +88,7 @@ def create_app(world, llm, saves=True, trouble=None, box=None, writer=None):
             world.set("begun", True)
             director.table_talk()
             await save()
-            await emit("state", state=view.state(world))
+            await emit("state", state=view.state(world), almanac=view.almanac(world))
 
     @app.websocket("/ws")
     async def ws(s: WebSocket):

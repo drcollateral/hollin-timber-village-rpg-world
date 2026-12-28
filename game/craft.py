@@ -57,7 +57,8 @@ def bench_hours(w, hours, dc, c):
 
 def skills(w):
     me = w.me
-    return [dict(name=k, level=v, word=word(v), done=100 if v >= TOP else round(100 * me.get("practice", {}).get(k, 0) / NEED[v])) for k, v in me["skills"].items()]
+    return [dict(name=k, level=v, word=word(v), done=100 if v >= TOP else round(100 * me.get("practice", {}).get(k, 0) / NEED[v])) for k, v in me["skills"].items()] + [
+        dict(name=k, level=x["level"], word=word(x["level"]), done=100 if x["level"] >= TOP else round(100 * x["hours"] / NEED[x["level"]])) for k, x in me.get("ways", {}).items()]
 
 
 # ------------------------------------------------------------ what was right about the work

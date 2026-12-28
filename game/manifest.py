@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import carry, gear, harm, looks, rules, sim, wild
+from . import carry, gear, harm, land, looks, rules, sim, wild
 from .db import asleep
 
 
@@ -64,6 +64,8 @@ def scene(world, viewer="player"):
     L = [f"Time: {rules.stamp(world, now)}{' (rest day)' if rules.is_rest(now) else ''}. Light: {rules.light(world, now)}.",
          f"Place: {p['name']} ({'indoors' if p['indoor'] else 'outdoors'}). {p['description']}",
          f"Weather: {rules.weather_words(world, now, w)}."]
+    if not p["indoor"]:
+        L.append(f"Standing water on the ground here: {land.water_words(world, p)}.")
     hz = sim.hazard_here(world, p["id"])
     if hz and not hz[3]:
         L.append(f"On the ground: {hz[1]['sight'][str(hz[2])]}")
@@ -77,6 +79,9 @@ def scene(world, viewer="player"):
         k = wild.quarry(world)
         if k:
             L.append(f"In sight: a {k['name']}, about {k['paces']} paces off{', hurt' if k['depth'] else ''}.")
+        s = wild.sign(world)
+        if s and s["told"]:
+            L.append(f"Sign found here: {' '.join(s['told'])}")
     elif harm.words(world):
         L.append(f"  {called} is hurt: {', '.join(harm.words(world))}.")
     v = world.npc(viewer) if viewer != "player" else None
@@ -111,6 +116,10 @@ def referee_view(world):
         L.append(f"q = the {wild.quarry(world)['name']} in sight")
     elif (world.get("trail") or {}).get("place") == here:
         L.append(f"There is a blood trail here from a wounded {world.get('trail')['name']}; hunt follows it.")
+    elif wild.sign(world):
+        L.append("There is animal sign here already found; hunt goes on with it.")
+    if me.get("ways"):
+        L.append(f"[WAYS OF THEIR OWN] {'; '.join(me['ways'])}")
     L.append(f"\n[WHERE THE PLAYER IS]\n{here} = {world.place(here)['name']}")
     L.append("\n[WAYS OUT]")
     L += [f"{e['id']} = {e['name']} ({e['kind']}, about {e['minutes']} min)" for e in exits(world)]

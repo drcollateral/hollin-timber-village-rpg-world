@@ -161,7 +161,7 @@ def begin(w, name, pronouns, trade, where):
     w.set("player", dict(name=name, pronouns=pronouns, coin=300, hunger=30, fatigue=15, cold=0, exposure=0, stage=-1, fog_mod=0, skills={**{k: 0 for k in SKILLS}, **skills}))
     w.set("trade", trade); w.set("origin", "road"); w.set("life_day", rules.day(w.minute)); w.set("life_start", w.minute)
     w.set("life_from", w.val("SELECT COALESCE(MAX(id),0) FROM lines"))
-    for k, v in dict(details_seen=[], looked=[], learning={}, lessons={}, made={}, tried={}, pieces={}, fitted={}, edge=40, for_sale=None, wages_due=0, quarry=None, trail=None, shop_hand=False, orders=[], missing=[]).items():
+    for k, v in dict(details_seen=[], looked=[], learning={}, lessons={}, made={}, tried={}, pieces={}, fitted={}, edge=40, for_sale=None, wages_due=0, quarry=None, trail=None, sign=None, shop_hand=False, orders=[], missing=[]).items():
         w.set(k, v)
     w.x("UPDATE npcs SET known_name=0, knows_player=0")
     w.x("UPDATE places SET known=0"); w.x("UPDATE links SET known=0"); w.x("UPDATE prices SET known=0"); w.x("UPDATE lore SET discovered_by_player=0"); w.x("UPDATE encyclopedia SET known=0"); w.x("UPDATE recipes SET known=0")

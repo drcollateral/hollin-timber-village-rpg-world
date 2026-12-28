@@ -87,8 +87,14 @@ class Director:
         record(w, text, w.me["name"], "you", 1, witnesses=[])
         if ruling.aside:
             await emit("aside", text=ruling.aside)
+        lacking = False
         for act in ruling.acts[:8]:
+            if lacking and act.verb != "take":  # it was to be done with something they have not got
+                c.fact("You go no further with what you meant to do, not having it.")
+                break
+            c.missing = False
             actions.perform(w, act, c)
+            lacking = lacking or c.missing
             if c.seen.cut or c.stuck:  # what they meant to do there cannot be done here
                 break
         if not c.seen.cut:

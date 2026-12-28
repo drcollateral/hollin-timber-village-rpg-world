@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, carry, craft, gear, harm, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
+from . import alter, carry, craft, gear, harm, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -573,9 +573,9 @@ def _any_kind(what):
     return next((k for k, r in ANY.items() if r.search(what.lower().strip())), None)
 
 
-def _on_sale(w, what):
+def _on_sale(w, what, rows=None):
     """Something sold here, by id, by plain name, or as any food or drink: the referee cannot see a shop's ids until the player is standing in it."""
-    rows = w.all("SELECT * FROM prices WHERE place=?", w.here)
+    rows = wares.at(w, w.here) if rows is None else rows
     want = _words(what)
     exact = [r for r in rows if r["id"] == what]
     close = [r for r in rows if want and want <= _words(r["name"])]
@@ -587,7 +587,7 @@ def _on_sale(w, what):
 
 
 def _wares(w):
-    names = [r["name"] for r in w.all("SELECT name FROM prices WHERE place=? AND stock>0 ORDER BY copper,id", w.here)]
+    names = [r["name"] for r in sorted(wares.at(w, w.here), key=lambda r: (r["copper"], r["id"])) if r["stock"] > 0]
     return f" For sale here: {', '.join(names[:8])}." if names else " Nothing is for sale here."
 
 
@@ -623,6 +623,11 @@ def do_buy(w, a, c):
         tries = (a.target.removeprefix("p:"), said, a.detail, a.outward if _any_kind(a.outward) else "")
         p = next((x for t in tries if t and (x := _on_sale(w, t))), None)
         seller = w.npc(p["seller"]) if p else None
+        town = next((x for t in tries if t and (x := _on_sale(w, t, wares.elsewhere(w, w.here)))), None) if not p else None
+        if town:
+            seller = w.npc(town["seller"])
+            c.fact(f"{town['name'].capitalize()} is not sold in here. {sim.label(seller)} sells it in {w.place(town['place'])['name']}.{wares.usually(w, seller)}")
+            return
         if not p:
             c.fact(f"You buy nothing: {said or 'what you wanted'} is not sold here, or it is not clear which is meant." + _wares(w))
             return
@@ -630,7 +635,7 @@ def do_buy(w, a, c):
             deputy = {"berta": "joss", "edda": "rafe", "hetty": "colm", "isa": "pip", "hew": "nan", "nan": "hew"}.get(p["seller"])
             d = w.npc(deputy) if deputy else None
             if not d or d["place"] != w.here or asleep(d):
-                c.fact(f"{sim.label(seller)} is asleep." if seller["place"] == w.here else f"{sim.label(seller)} is not here to sell it to you.")
+                c.fact(f"{sim.label(seller)} is asleep." if seller["place"] == w.here else f"{sim.label(seller)} is not here to sell it to you.{wares.usually(w, seller)}")
                 return
         if looks.wronged(w, seller["id"]):
             c.fact(f"{sim.label(seller)} will not have you sold to.")
@@ -1060,7 +1065,7 @@ def _hand_over(w, npc, ref, c=None):
     if ref.startswith("fit:"):
         return parts.fitted_by(w, npc, ref[4:], c)
     if ref.startswith("p:"):
-        p = w.one("SELECT * FROM prices WHERE id=? AND place=? AND stock>0 AND kind<>'service'", ref[2:], npc["place"])
+        p = next((r for r in wares.at(w, npc["place"]) if r["id"] == ref[2:] and r["stock"] > 0 and r["kind"] != "service"), None)
         if not p:
             return False
         w.x("UPDATE prices SET stock=stock-1 WHERE id=?", p["id"])
@@ -1083,7 +1088,7 @@ def goods_of(w, npc):
     """What this person could part with here: [(ref, label)]. Used in their own prompt only."""
     out = [(f"i{i['id']}", manifest.qty(i)) for i in w.all("SELECT * FROM items WHERE owner=? AND qty>0 AND kind<>'fixture' AND ((holder_type='npc' AND holder_id=?) OR (holder_type='place' AND holder_id=?))", npc["id"], npc["id"], npc["place"])]
     keepers = {"joss": "berta", "colm": "hetty"}
-    for p in w.all("SELECT * FROM prices WHERE seller IN (?,?) AND place=? AND stock>0 AND kind<>'service'", npc["id"], keepers.get(npc["id"], "-"), npc["place"]):
+    for p in (r for r in wares.at(w, npc["place"]) if r["seller"] in (npc["id"], keepers.get(npc["id"], "-")) and r["stock"] > 0 and r["kind"] != "service"):
         out.append((f"p:{p['id']}", f"{p['name']}, usually {rules.money(p['copper'])}"))
     for t in parts.begun(w)[1]:
         if people.can_make(w, npc, t) is not None:

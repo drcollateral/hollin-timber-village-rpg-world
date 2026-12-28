@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, carry, config, lives, looks, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
+from . import actions, callings, carry, config, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -31,6 +31,8 @@ class Director:
             raise TurnError("There is somebody living this life already.")
         if where not in [s["id"] for s in lives.starts(w)] or pronouns not in ("she/her", "he/him", "they/them"):
             raise TurnError(lives.how_to(w))
+        if trade != "any" and trade not in callings.here(w, where):  # before a place is made ready for nothing
+            raise TurnError(lives.how_to(w))
         w.begin()
         try:
             if where == "new":
@@ -52,7 +54,7 @@ class Director:
         if w.get("dead"):
             who = lives.parse(w, text)
             if not who:
-                raise TurnError(lives.how_to(w))
+                raise TurnError(lives.how_to(w, text))
             return await self.new_life(who["name"], who["pronouns"], who["trade"], who["where"], emit)
         w.begin()
         try:
@@ -63,8 +65,6 @@ class Director:
         except BaseException:
             w.rollback()
             raise
-        finally:
-            w.grown_only = False
 
     async def _turn(self, text, emit):
         w, start = self.w, self.w.minute
@@ -72,20 +72,16 @@ class Director:
         w.set("long_gap", 0)
         shop.fetch(w)
         wild.outskirts(w)
-        looks.reckon(w)
         try:
             ruling = await self.llm.ask(Ruling, config.REFEREE_MODEL, *prompts.referee_messages(w, text), effort=config.REFEREE_EFFORT)
         except Declined:
             raise TurnError("Claude declined to handle that. Try putting it another way.")
+        if ruling.barred:  # before anything is written down: it is as if it had never been typed
+            await emit("aside", text="That is not part of this game.")
+            return False
         if not ruling.acts:
             await emit("aside", text=ruling.aside or "Nothing comes of that.")
             return False
-
-        no = looks.stopped(w, ruling.acts, lambda ref: looks.anywhere(w, ref))
-        if no:
-            await emit("aside", text=no)
-            return False
-        w.grown_only = any(a.advance != "none" for a in ruling.acts)
 
         c = actions.Ctx(w)
         record(w, text, w.me["name"], "you", 1, witnesses=[])
@@ -93,28 +89,19 @@ class Director:
             await emit("aside", text=ruling.aside)
         for act in ruling.acts[:8]:
             actions.perform(w, act, c)
-            if act.advance in ("bare", "ask"):
-                who = actions.person(w, act.to) or actions.person(w, act.target)
-                if act.advance == "bare" and looks.grown(who):
-                    looks.bared(w, who)
-                    c.addressed.append(who["id"])
-                elif looks.grown(who):
-                    w.set("asked", dict(npc=who["id"], turn=w.turn))
-                    c.addressed.append(who["id"])
             if c.seen.cut or c.stuck:  # what they meant to do there cannot be done here
                 break
         for r in c.rolls:
             record(w, r, "", "roll", 1, witnesses=[])
             await emit("roll", text=r)
-        for n in c.addressed:  # people do not wander off in the middle of being spoken to
-            w.x("UPDATE npcs SET held_until=? WHERE id=?", w.minute + 15, n)
+        sim.keep_company(w, c.addressed)  # people do not wander off, or drop off, in the middle of being spoken to
 
         if not c.happened and not c.seen.cut:  # none of it could be done: say why, and let it cost nothing
             await emit("aside", text=" ".join(dict.fromkeys(c.facts)) or "Nothing comes of that.")
             return False
         owners.recognise(w)
         visible = [f"{w.me['name']} (typed): {text}"]
-        folk = [] if c.seen.dead or c.seen.cut == "rescued" else [n for n in w.present() if looks.grown(n) or not w.grown_only]
+        folk = [] if c.seen.dead or c.seen.cut == "rescued" else w.present()
         react = asyncio.create_task(self._react(folk, c.addressed)) if folk else None
         try:
             if c.facts or c.seen.lines or not folk:
@@ -194,8 +181,6 @@ class Director:
                 w.x("INSERT INTO inner_life(npc_id,turn,minute,text) VALUES(?,?,?,?)", nid, w.turn, w.minute, r.thought)
                 if round_ == 0 and r.regard and (c.spoke or c.did):
                     social.shift(w, nid, "player", .5 * max(-1, min(1, r.regard)))
-                if round_ == 0 and r.drew and (c.spoke or c.did):
-                    looks.stir(w, n, r.drew)
                 talks = r.stance in ("speak", "interrupt") and (nid in addressed or r.urge >= 5)
                 if talks:
                     queue.append((r.urge + (6 if nid in addressed else 0) + (3 if r.stance == "interrupt" else 0) + by_id[nid]["talk"] / 10, nid))
@@ -298,12 +283,10 @@ class Director:
             for n in getattr(ch, tab)[:4]:
                 if n.title.strip() and n.note.strip() and not w.val("SELECT 1 FROM journal WHERE lower(title)=lower(?) AND body=? AND tab NOT LIKE '%@%'", n.title.strip(), n.note.strip()):
                     w.x("INSERT INTO journal(tab,title,body,minute) VALUES(?,?,?,?)", tab, n.title.strip(), n.note.strip(), w.minute)
-        folk = [n["id"] for n in w.present() if n["is_local"] and (looks.grown(n) or not w.grown_only)]
+        folk = [n["id"] for n in w.present() if n["is_local"]]
         if folk:
             for t in ch.talk[:2]:
-                f = social.add_fact(w, t, 0, folk)
-                if w.grown_only:
-                    w.set("grown_facts", w.get("grown_facts", []) + [f])
+                social.add_fact(w, t, 0, folk)
 
     async def _offscreen(self, start, end):
         """Private conversations between villagers while the player slept, worked or walked. Heard by those two and no one else."""

@@ -89,6 +89,7 @@ def hunt(w, a, c):
 
 
 def _seek(w, a, p, c):
+    before = c.minutes
     c.pass_time(max(60, min(a.minutes or 90, 360)))
     if c.seen.cut:
         return
@@ -104,7 +105,7 @@ def _seek(w, a, p, c):
     r = rules.rng(w, "game", w.here, w.minute)
     b = r.choices(pool, [6 - x["size"] for x in pool])[0]
     taken = w.get("taken", {}).get(w.here, 0)
-    longer = min(3, c.minutes // 90)
+    longer = min(3, (c.minutes - before) // 90)
     got = c.roll("hunt", "woodcraft", b["wary"] + min(5, taken), "Finding game", longer - (2 if w.get("weather")["rain"] > 1 else 0))
     if not got["ok"]:
         c.fact("You find old tracks and droppings, and nothing that made them.")

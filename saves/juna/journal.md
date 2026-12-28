@@ -1,0 +1,67 @@
+# The journal
+
+
+## Belongings
+
+- **At the belt**: 1 of 3. belt knife: poor quality, sound, dull edge.
+- **Worn**: canvas bag: plain quality, sound.
+- **In the canvas bag**: nearly empty. tinderbox: plain quality, sound; heel of bread.
+- **In the pockets**: mirror board: poor quality, sound.
+- **The load**: easily carried. Purse: 2 silver 88 copper.
+- **Left at your house**: wool coat, last seen 10th of Nutting, 8:23 pm; leather boots, last seen 10th of Nutting, 8:23 pm; basket of dung cakes, last seen 10th of Nutting, 8:23 pm.
+
+## People
+
+- **Benat Urrutz**: 19, raft freer. A long-armed young man, white to the knees, carries a pick over one shoulder and a flat cake in his other hand.
+- **Casilda Umbert**: 37, rope splicer. A quick, thin woman sits astride the rope between two rafts, working strands apart with a wooden spike.
+- **Domitila Huanca**: 34, ox driver, who drives the log carts and looks after the oxen's feet and rawhide boots. A broad freckled woman in a leather apron, with rawhide laces looped round her neck and an awl stuck in her hat band.
+- **Fermin Achard**: 52, cake baker. A heavy man with floured forearms turns flat cakes on a slab of salt with his fingers. Fermin Achard, the baker, was at a meal in his bakehouse.; He asked Juna if he could spare him an hour, saying he had not half the dung cakes he wanted under cover and would dearly like to keep the slab hot right through the wet.; He said he gets his quinoa from Salt Gate and pays for it in salt, whatever the carrier tells him it comes to.; He asked Juna to stand the dung cakes lying outside along the wall on edge under the cover, up off the ground, with a finger's room between so the air gets through, and to set any that feel damp apart at the open side so they don't spoil the dry ones.; He said rain on a plank roof sends him off to sleep every rest day.; He said flamingo is a good bird, dark and rich, and that he would give it a low slab and most of a morning, skin down first so it sits in its own fat.
+- **Heriberto Quilca**: 43, far logger, who goes with the caravan, chooses the trees in the forest, fells them and cuts them to raft length. A tall stooping man with thick forearms, bark stains on his sleeves and a cloth wrapped round the head of his axe. He said he has watched men stand on a floating trunk down in the forest while the water took them off round the bend.
+- **Ilario Penhale**: 34, maker of llama foot rafts. A neat, stiff-backed man kneels by a llama, holding its foot up and tying a small square frame under it.
+- **Jacinto Belaunde**: 19, caravan hand, who loads and ropes the logs, gathers firewood and walks beside the carts. A wiry youth with peeling cheeks, a coil of bark rope over one shoulder and boots worn through at both heels.
+- **Leocadia Arrieta**: 56, caravan leader, who takes the log carts to the forest, settles the price with the forest people and decides whose raft gets each log. A small upright woman with a white plait, a tally stick pushed through her belt and salt cracks across her knuckles.
+- **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
+- **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
+- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap.
+- **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
+- **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
+- **Saturnina Poma**: 31, trader with the carts, and sewer of wool coats and hide boots. A thin woman in a coat too big for her sits on a sack with a curved needle stuck through her collar.
+- **Ulises Paredes**: 45, fuel cutter, who grubs the hard green cushion plants off the brown ridges and brings them in to burn. A thickset man with a mattock over his shoulder leads two llamas loaded with lumps of grey-green turf.
+- **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight.
+- **Wenceslao Ticona**: 57, smith who makes and mends picks, salt saws and knives. A short bald man with a white moustache turns a half made pick this way and that, frowning at its shape. He asked to see what the salt had done to the underside of the board and said its edge would not be right, whoever shaped it.
+
+## Places
+
+- **The flats**: Eighteen minutes' walk out from Quillamar, the salt flats had old, hardened three-toed tracks and dried, crumbling droppings, with whatever made them not there.; The floor of one print had grown the same small crystals as the ground around it, and from there nothing that left the tracks showed anywhere to the horizon, which was broken only by the low dark row of the rafts.; After the hard rain at nine, the flats had no standing water, not even a film, and the seams and low spots were dry to the touch under a crust that stayed firm.; About twenty feet out in the rain there was a low place with a shallow film of water, and beyond it the salt was only wet and dragged the underside of the board.; On a long glide the board fanned water off both edges, and one ride dumped you where the water lay very thin.; After four hours of rain the flat lay under perfectly still water a finger joint deep.
+- **The drying wall**: A spare cart axle and a two-wheeled log cart were by the drying wall.
+- **Achard bakehouse**: A low house of planks a minute's walk from Quillamar, warm and smelling of quinoa, with a stove in the middle of the floor, a salt baking slab on it, and meal sacks up on blocks clear of the wet.
+- **Salt Gate**: Fermin said it is a market town off to the southeast, and that quinoa and everybody's flour are carried in because nothing will grow out here.
+- **Your house**: A one-room plank house on the last raft of its row, a minute's walk away, with a loose door, a sleeping mat, a little stove, two pegs and clear floor by the door for the board, and no fuel, food or water standing ready.; The sleeping mat is straw in wool, flattened in the middle by years of one sleeper, and the clay and iron stove takes two dung cakes.; Under the floor are nine logs roped to the neighbours', sound enough; salt does not rot them, though after some eighty years they go soft from the middle.
+- **Fuel house**: A dry plank-roofed house two minutes through the rain, with one side stacked to the roof with packed dry green cushions and courses of flat dung cakes, baskets, pack ropes and a fuel mattock, and two sleeping mats on the clear side.
+
+## Prices
+
+- **Basket of dung cakes**: 12 copper.
+- **Quinoa flat cake**: 6 copper.
+- **Quinoa flat cake**: Juna paid 6 copper for one quinoa flat cake at the Achard bakehouse.
+- **Stacking dung cakes**: Fermin offered Juna six copper and another cake hot off the slab for an hour stacking his dung cakes dry under the cover.; Fermin paid Juna 6 copper and gave him a cake for stacking his dung cakes.
+- **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.
+- **Dung cakes**: Juna paid twelve copper, the full price, for one basket of Sabela Ormaechea's dung cakes, leaving the coins on the boards in the fuel house.
+
+## Timber
+
+- **Mirror board**: After rain, when a thin film lies over the flat and the birds cannot tell sky from floor, you lie face down on the board's wetted top and draw yourself slowly by your fingertips until close enough to take one bird by the leg, though standing up frights every bird for miles and on dry salt the board only drags.; Its wet top is slippery under your boots, the square nose catches on ridges, the long tail knocks, and the flat underside sticks where the film is thinnest.
+- **Riding the board**: Your feet found their places, one just ahead of the middle and one well back but short of the tail, and the plank carried you upright, in time until it stopped of its own accord.
+- **Your footing**: Your back foot lands late when you are tired, you bend at the waist more than the knees, your head goes out past your toes, and when you outrun the board it shoots out behind you.
+- **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.
+
+## Hearsay
+
+- **Flamingos**: Fermin said flamingos are taken lying down once the flat is wet.
+
+## Encyclopedia
+
+- **Quinoa**: plant. A hardy seed crop that will grow on stony high ground. The seed is beaten from the heads, toasted to take off the bitterness and ground.
+- **Brine finger**: plant. Some fat jointed green stems standing in wet salt, which snap cleanly and drip, good to eat.
+- **Cradle plum**: plant. A small round red fruit sitting among the spines near the top of a tall thick stem, good to eat.
+- **Penny loaf**: plant. A tight brown-green cushion with blunt scales that smell of meal when rubbed, good to eat.

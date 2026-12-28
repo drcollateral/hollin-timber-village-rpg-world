@@ -1,0 +1,142 @@
+# name:skills:kit:needs   (needs: letters a place must have, any of them; - = anywhere)
+labourer:LLLFGN:spade:-
+pedlar:NNFFLH:needle and thread,pedlar's pack:-
+midwife:HHHNNL:roll of bandage,clean cord:-
+bonesetter:HHHLNN:roll of bandage,wooden splints:-
+nurse of the old:HHNNLL:pot of salve:-
+layer-out of the dead:HNNLLW:roll of linen:-
+grave digger:LLLNFG:spade:-
+messenger:FFFNNC:message satchel:-
+debt collector:NNGGLF:tally stick:-
+night watch:NNNGGF:ash staff:-
+gate guard:GGGNNL:spear:-
+hired guard:GGGFNS:spear:-
+bodyguard:GGGNNF:cudgel:-
+deserter:GGFFCN:old spear head:-
+wrestler:GGGLFF:roll of bandage:-
+thief:NNNFFG:hook on a cord:-
+card cheat:NNNWWF:pack of worn cards:-
+smuggler:FFNNCG:sack with a false bottom:-
+fence for stolen goods:NNNNGL:small scales:-
+beggar:NNNFFH:begging bowl:-
+runaway servant:LLFFNN:bundle of clothes:-
+debtor's bondsman:LLLNFF:carrying pole:-
+storyteller:NNNNFW:string of beads:-
+musician:NNNWWF:reed pipe:-
+puppet player:WWNNNF:pair of puppets:-
+tumbler:FFFFNG:coil of cord:-
+letter writer:WNNNNH:pens and ink:-
+tally keeper:NNNNWL:tally sticks:-
+money changer:NNNNGW:small scales:-
+interpreter:NNNNFF:pens and ink:-
+schoolteacher:NNNWWH:slate:-
+law speaker's clerk:NNNNWW:pens and ink:-
+lay preacher:NNNFFH:string of beads:-
+shrine sweeper:LLNNNH:broom:-
+pilgrim:FFFNNH:pilgrim's staff:-
+fortune teller:NNNNWH:bag of bones:-
+map copier:NNNWWF:pens and ink:-
+road surveyor:NNNFFW:measuring cord:-
+cook:LLNNWH:cooking pot:-
+street baker:LLLNNW:dough board:-
+brewer:LLNNWH:mash paddle:-
+tea seller:NNLLFH:kettle:-
+butcher:LLLWNG:cleaver:-
+water carrier:LLLFFN:yoke and buckets:-
+laundry worker:LLLNNH:washing bat:-
+tailor:WWWNNL:needle and thread:-
+patcher of clothes:WWNNNL:needle and thread:-
+cobbler:WWWNLL:bone awl:-
+weaver:WWWNNL:drop spindle:-
+dyer:WWNNLH:dye pot:-
+basket maker:WWWNLC:bone awl:-
+rope maker:WWLLLN:twisting hook:-
+blacksmith's striker:LLLLWG:heavy hammer:-
+smith:WWLLLN:small hammer:-
+tinker:WWWNNF:solder and small hammer:-
+knife grinder:WWNNNL:whetstone:-
+house builder:LLLWWF:mallet:-
+toy maker:WWWNNN:carving knife:-
+comb and button maker:WWWNNN:small saw:-
+candle maker:WWNNLL:dipping frame:-
+soap boiler:LLWNNH:stirring paddle:-
+rat catcher:CCNNNF:wire snare:-
+night soil carrier:LLLFNN:shovel:-
+rag picker:NNNLLF:hooked stick:-
+cook's helper:LLLNNF:scouring brush:-
+lodging keeper:NNLLGH:ring of keys:-
+market stall keeper:NNNNLL:small scales:-
+horse and mule doctor:HHHCLN:pot of salve:h
+herder:CCLLFN:herding staff:h
+shearer:LLWWNF:pair of shears:h
+milker and cheese maker:LLNNWH:cheese cloth:h
+drover:LLGGFN:ash staff:hd
+saddler:WWWNLL:bone awl:h
+wool comber:LLNNWW:wool comb:h
+tanner:LLLNNW:hide scraper:h
+caravan hand:LLFFGN:fathom of rope:d
+well digger:LLLLFN:short pick:dfc
+desert guide:CCNNFF:water gourd:d
+farm hand:LLLLFC:hoe:f
+gardener:LLCCNH:hand fork:f
+fruit picker:FFLLNC:picking sack:tf
+miller:LLLWNN:millstone brush:f
+bird scarer:SSNNFC:sling:f
+bee keeper's hand:CCNNHL:smoke pot:tf
+seed trader:NNNCCL:seed pouches:f
+woodcutter:TTTLLF:hand axe:t
+charcoal burner:TTCLLN:charcoal rake:t
+carpenter:WWWTTL:hand saw:t
+wood carver:WWWTNN:carving knife:t
+cooper:WWWTLL:drawknife:t
+bow maker:WWWTSN:drawknife:t
+trapper:CCCNNF:wire snare:tfhim
+hunter:CCSSNF:hunting bow,arrows:tfhdimk
+poacher:CCCSFN:wire snare:tfhm
+forager:CCCNNH:gathering bag:tfkms
+mushroom gatherer:CCCNNH:gathering bag:tu
+fisher:CCLNNF:fishing line:sw
+net mender's helper:WWNNNL:netting needle:sw
+boat builder:WWWTLL:caulking mallet:sw
+ferry hand on the water:LLLFFN:long oar:sw
+deckhand:LLLFFG:fathom of rope:s
+ship's carpenter:WWWTFL:caulking mallet:s
+ship's cook:LLNNFG:cooking pot:s
+harbour porter:LLLLFG:carrying pole:s
+wreck picker:NNNFFL:hooked stick:s
+shell and weed gatherer:CCFFNN:gathering basket:s
+salt boiler:LLLNNW:brine ladle:s
+swimmer for hire:FFFFLN:coil of cord:sw
+reed cutter for hire:LLLFFC:reed sickle:m
+thatcher:LLWWFF:thatching needle:mf
+fowler:CCCNFS:light net:mws
+eel catcher:CCCNNF:eel trap:mw
+leech gatherer:HHCCNN:jar of leeches:mw
+quarry worker:LLLLFN:iron bar:rk
+stone mason:LLWWWN:stone chisel:rk
+rubble carrier:LLLLFF:carrying basket:rku
+mine hand:LLLLNF:short pick:ru
+stone polisher:WWNNNL:polishing cloth:r
+climber for hire:FFFFNL:fathom of rope:k
+cliff rescue hand:FFFLHN:fathom of rope:k
+mountain guide:FFFCCN:walking pole:k
+potter:WWWNLL:bone smoother:c
+clay digger for hire:LLLLNF:clay spade:c
+brick maker:LLLLWN:brick mould:c
+tile and pot seller:NNNLLF:carrying pole:c
+snow clearer:LLLLFF:snow shovel:i
+sledge driver:LLFFCN:dog lead:i
+fur trader:NNNCCG:small scales:i
+hide scraper:LLLWNN:hide scraper:ih
+ice cutter:LLLFFN:ice saw:i
+lamp filler:NNNFFL:oil can:u
+tunnel guide:NNNFFF:oil lamp:u
+prop setter:WWTTLL:mallet:u
+ash and spring keeper:LLNNFH:rake:o
+inn runner:FFNNLL:hand bell:p
+porter for travellers:LLLFFN:carrying pole:p
+guide for visitors:NNNNFF:walking pole:p
+keepsake seller:NNNNWW:tray of trinkets:p
+relic forger:WWWNNN:small chisel:p
+pickpocket:NNNNFF:hook on a cord:p
+stable hand:LLLCNH:hay fork:ph

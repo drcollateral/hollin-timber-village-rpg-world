@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hollin world globe</title>
+<meta name="claude:search" content="A spinnable, zoomable 3D globe of the made-up world of Hollin. Drag to turn it, pinch or scroll to zoom in, and tap continents, seas, mountains and landmarks to read about them. Dark page with a realistic planet: tectonic plates, mountain ranges, deserts, jungles, rivers and clouds. An interactive fantasy world map or planet viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08070c;--ink:#f6eee6;--soft:#cdbfca;--panel:#2b1f31;--line:#4c3a54;--hot:#ff7a66}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px 8px}
+h1{font:400 30px/1.05 "IM Fell English",Georgia,serif;margin:0;flex:1 1 180px}
+main{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lab{pointer-events:none}
+button,select{font:500 16px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+select{flex:1 1 150px;max-width:260px}
+button:hover,select:hover{border-color:var(--soft)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#go{background:var(--hot);border-color:var(--hot);color:#2a0d08;font-weight:700}
+.zoom{position:absolute;right:16px;top:12px;display:grid;gap:8px}
+.tog{position:absolute;left:16px;top:12px;display:flex;gap:8px}
+[aria-pressed=true]{background:#6a4d72;border-color:#a78bb0}
+#key{position:absolute;left:16px;top:64px;display:grid;gap:4px;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;pointer-events:none}
+#key[hidden]{display:none}#key span{display:flex;align-items:center;gap:8px}#key i{width:18px;height:4px;border-radius:2px}
+#wait{position:absolute;inset:auto 16px 50%;text-align:center;color:var(--soft)}#wait[hidden]{display:none}
+.zoom button{width:44px;padding:0;font-size:24px}
+#card{position:absolute;left:16px;right:16px;bottom:16px;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 52px 14px 16px;cursor:auto;touch-action:auto}
+#card[hidden]{display:none}
+#card h2{font:400 24px/1.1 "IM Fell English",Georgia,serif;margin:0 0 2px}
+#card small{font-size:15px;color:var(--soft)}
+#card p{margin:6px 0 0}
+#bk{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-underline-offset:3px}#bk[hidden]{display:none}
+#shut{position:absolute;right:4px;top:4px;width:44px;padding:0;background:none;border:0;font-size:24px}
+#sad{position:absolute;inset:auto 16px 50%;text-align:center}
+</style></head><body>
+<header><h1>The world of Hollin</h1><select id="to" aria-label="Go to a place"></select><button id="go" type="button">Take me somewhere</button></header>
+<main id="stage" tabindex="0" aria-label="Globe. Arrow keys turn it, plus and minus zoom.">
+<canvas id="gl"></canvas><canvas id="lab"></canvas>
+<div class="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">−</button></div>
+<div class="tog"><button id="cl" type="button" aria-pressed="true">Clouds</button><button id="pl" type="button" aria-pressed="false">Plates</button></div>
+<div id="key" hidden><span><i style="background:#ff5c3d"></i>Pushing together</span><span><i style="background:#ffdb4d"></i>Pulling apart</span><span><i style="background:#ccdbff"></i>Sliding past</span></div>
+<p id="wait">Drawing the planet…</p>
+<section id="card" aria-live="polite"><button id="shut" type="button" aria-label="Close">×</button><h2 id="t"></h2><small id="k"></small><p id="d"></p><a id="bk" href="https://claude.ai/artifact/Kbfe2ozcMg856BHkFzbwBB">Read about them in the encyclopedia</a></section>
+<p id="sad" hidden>This browser can't draw the globe, because WebGL 2 is turned off or missing.</p>
+</main>
+<script src="wonders.js"></script>
+<script>{
+const $=i=>document.getElementById(i),R=Math.PI/180,EARTH=3959;
+// name, kind, latitude, longitude, zoom from which it shows, what it is
+const P=[
+["Averne","continent",44,68,1,"The home continent: timber, rough roads and small trades. The sea floor dives under its eastern edge and has pushed up the snow range there."],
+["Ostrey","continent",38,152,1,"The largest land. Dry plains and sand in the middle, because the mountains on three sides take the rain first."],
+["Karrem","continent",7,93,1,"A land that drifted into Ostrey and stuck. The high knot of mountains between them is the seam."],
+["Morvane","continent",-13,43,1,"Jungle in the north, under a mountain wall. Open grass and thorn in the south."],
+["Tarrow","continent",33,-32,1,"Broad and old. Nothing has pushed it up lately, so most of it is worn nearly flat."],
+["Hesk","continent",2,-68,1,"The other half of Tarrow. The two are tearing apart, and the sea between them is young."],
+["Sellin","continent",-11,-169,1,"A narrow southern land with mountains down its whole eastern side. Clev's new start is here."],
+["Quill","continent",-34,154,1,"The loneliest land. It broke away long ago and has been drifting on its own since."],
+["The Long Water","ocean",30,22,1,"The ocean between Tarrow and Averne. No ship is known to have crossed it in one season."],
+["The Quiet Sea","ocean",0,-112,1,"The greatest stretch of open water anywhere. A ridge runs up the middle of its floor, where new sea bed is made."],
+["The Saffron Sea","ocean",-22,85,1,"Warm water between Morvane and Karrem, yellow after rain with silt off the jungle rivers."],
+["The Hem","ocean",-54,10,1.2,"The cold water that runs right round the south of the world, below every land."],
+["The Rift Sea","ocean",24,-55,1.6,"Long, narrow and deep. It gets a little wider every year."],
+["The Orchard Sea","ocean",5,107,2,"A sheltered inland sea with fruit country all round it."],
+["Hollin","home",47.4,61,1,"A small, poor timber village in Averne's wet western woods. Clev's first two stories happened here."],
+["Sarn Ledge","start",-27.5,-153.2,1,""],
+["The Oxback","mountains",50,81,1.6,"Averne's snow range. The sea floor goes under the land on its far side."],
+["The Seam","mountains",18.5,123,1.6,"Where Karrem ran into Ostrey. Four of the ten highest peaks in the world stand here."],
+["The Standing Miles","mountains",-3.3,18,1.8,"The highest ground anywhere: 25,900 feet, with ice on top and jungle at the bottom."],
+["The Ladder","mountains",-1.5,42,1.8,"Ridge behind ridge along the top of Morvane. The road over takes nine days."],
+["The Whitecap","mountains",54,157,1.6,"Ostrey's frozen north shore. Nobody lives there on purpose."],
+["The Backbone","mountains",-14,-159,1.6,"Runs the length of Sellin. It rains on one side and much less on the other."],
+["The Join","mountains",-13,-46,1.8,"The last place where Hesk and Tarrow still hold together."],
+["The Greenroof","jungle",-9,45,1.5,"The biggest jungle in the world. From above it is one unbroken roof of leaves."],
+["The Steaming Woods","jungle",7,-31,1.6,"Tarrow's hot south. It rains most afternoons, and the ground never dries."],
+["The Lantern Jungle","jungle",13,-165,1.7,"Named for its glowing beetles, which hang in the trees in their thousands."],
+["Hesk Deep","jungle",3,-66,1.8,"Jungle from coast to coast, with only the rivers for roads."],
+["The Empty Quarter","desert",28,158,1.4,"Ostrey's sand sea. The dunes run for a thousand miles and the wells are a week apart."],
+["The Redlands","desert",28,66,1.8,"Bare red stone behind Averne's southern mountains, which keep the rain off it."],
+["The Kiln","desert",27,-29,1.8,"Baked clay and gravel in the middle of Tarrow."],
+["The Lionlands","savanna",-24,42,1.6,"Tall grass, flat-topped thorn trees and very large herds."],
+["The Long Grass","steppe",44,-32,1.7,"Grass to the edge of sight in every direction."],
+["The Sour Fens","swamp",-3,-17,2.2,"Warm black water and drowned trees. Boats go in with a guide or not at all."],
+["The Needlewoods","forest",51,68,1.9,"Dark pine forest, snowed in for half the year."],
+["Lake Orrin","lake",39.3,154.2,2.4,"Fed by snow a thousand miles away. No river leaves it, so it is salt."],
+["Mirror Mere","lake",-19,38,2.4,"The only deep water in the Lionlands. Everything comes here to drink."],
+["Smoke Island","landmark",-8.5,-94,2,"The top of a fire mountain that starts on the sea floor. There is a cloud on it most days."],
+["The Stepping Stones","landmark",37.5,-139,1.9,"A string of islands, oldest at one end and youngest at the other. The sea floor slid over one hot spot and each was made in turn."],
+["The Drowned Coast","landmark",39,-15,2.4,"A wide bay barely deeper than a man. Old field walls show at the lowest tides."],
+["Halfway Isle","landmark",48,21,2.2,"The only fresh water in the middle of the Long Water."],
+["Nobody's Wood","forest",-34,154,1.9,"The wet forest in the middle of Quill. Every party that has gone in has come out on the side it started from."],
+["The Bottom","landmark",-86,0,1.6,"The south of the world. There is ice in the way, and no two accounts of what is behind it."],
+["White End","landmark",79,45,1.6,"Ice, as far as anybody has gone. Nobody has walked across it."]
+,...(window.WONDERS||[])].map(([name,kind,lat,lon,z,text,sub])=>({name,kind,lat,lon,z,text,sub}));
+const vec=(la,lo)=>[Math.cos(la*R)*Math.sin(lo*R),Math.sin(la*R),Math.cos(la*R)*Math.cos(lo*R)];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+// the game keeps only the distance between the two, so the start stands that far from Hollin
+const S=P.find(p=>p.kind==="start"),H=P.find(p=>p.kind==="home"),miles=v=>(Math.round(v/50)*50).toLocaleString("en");
+S.text=`Where Clev is now: about ${miles(Math.hypot(-3874,9379))} miles from Hollin, very nearly the other side of the world. A hamlet on a shelf of bare rock, with the road at its foot.`;
+P.forEach(p=>p.v=vec(p.lat,p.lon));
+
+const FS=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 c;uniform float r,z,sz,edge,sky,tm;uniform mat3 m;uniform samplerCube land,rim;
+float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+const mat3 T=mat3(0,.8,.6,-.8,.36,-.48,-.6,-.48,.64);
+float fb(vec3 p,int n){float s=0.,a=.5;for(int i=0;i<n;i++){s+=a*(ns(p)-.5);p=T*p*2.03+7.1;a*=.55;}return s;}
+vec3 cube(vec3 p){vec3 a=abs(p);return atan(p/max(a.x,max(a.y,a.z)))*1.2732395;} // the faces hold equal angles, not equal squares
+float cloud(vec3 p){float la=p.y,s=tm+la*la*.6;vec3 q=vec3(p.x*cos(s)+p.z*sin(s),p.y*1.7,p.z*cos(s)-p.x*sin(s));q+=.35*vec3(fb(q*2.6,4),fb(q*2.6+9.,4),fb(q*2.6+21.,4));
+float belt=.10*exp(-la*la*60.)-.13*exp(-pow((abs(la)-.42)/.13,2.))+.09*exp(-pow((abs(la)-.80)/.14,2.));return smoothstep(.02,.34,fb(q*4.2,7)*1.25+belt-.02);}
+void main(){vec2 q=(gl_FragCoord.xy-c)/r;float d2=dot(q,q);vec3 sun=normalize(vec3(-.48,.42,.77));
+if(d2>1.){float g=exp(-(sqrt(d2)-1.)*17.),l=.35+.65*smoothstep(-.7,.8,dot(normalize(q),sun.xy));vec2 s=floor(gl_FragCoord.xy/2.);float t=step(.9988,h3(vec3(s,3.)))*h3(vec3(s,9.));
+o=vec4(vec3(.030,.028,.045)+vec3(.30,.55,.90)*g*.75*l+t*.8*(1.-g),1);return;}
+vec3 v=vec3(q,sqrt(1.-d2)),p=m*v;float px=1./(r*max(v.z,.12)),lod=log2(max(px*sz/1.5708,.02));
+vec3 w=vec3(0);if(lod<.4){float k=1.5708/sz;w=(vec3(ns(p/k*.8),ns(p/k*.8+40.),ns(p/k*.8+80.))-.5)*k*1.1;} // past the picture's own detail, roughen the edges
+vec3 k=textureLod(land,cube(normalize(p+w)),max(lod,0.)).rgb;
+float wet=smoothstep(.02,.10,k.b-k.r)*(1.-smoothstep(.60,.75,k.r));
+if(lod<.5){float f=sz/1.5708,g=fb(p*f*.7,4);k*=1.+(1.-wet)*g*.42*smoothstep(.5,-1.8,lod);}
+float day=max(0.,dot(v,sun)),near=smoothstep(2.5,8.,z),li=mix(mix(.10,1.18,smoothstep(-.05,.95,dot(v,sun))),1.05,near);
+vec3 col=k*li;vec3 hv=normalize(sun+vec3(0,0,1));col+=wet*vec3(1.,.93,.78)*pow(max(0.,dot(v,hv)),90.)*.28*(1.-near);
+if(sky>.01){float c0=cloud(p),sh=cloud(normalize(p+m*sun*.012));col*=1.-.38*sh*sky*(1.-c0);col=mix(col,vec3(.97,.98,1.)*mix(.14,1.08,smoothstep(-.05,.8,dot(v,sun))),c0*.88*sky);}
+if(edge>.01){vec3 e=textureLod(rim,cube(p),max(0.,log2(px*768./1.5708))).rgb*edge;col=mix(col,vec3(1.,.36,.24),min(1.,e.r*1.3));col=mix(col,vec3(1.,.86,.30),min(1.,e.g*1.3));col=mix(col,vec3(.80,.86,1.),min(1.,e.b*1.3));}
+float rimk=pow(1.-v.z,3.2);col=mix(col,vec3(.36,.60,.95)*(.25+.95*day),rimk*.72);float ed=smoothstep(1.,1.-3./r,d2);o=vec4(mix(vec3(.22,.36,.56)*(.35+day),col,ed),1);}`;
+
+const cv=$("gl"),lb=$("lab"),st=$("stage"),x=lb.getContext("2d"),gl=cv.getContext("webgl2",{antialias:false,preserveDrawingBuffer:true});
+let U,ok=false;
+if(gl){const sh=(t,s)=>{const a=gl.createShader(t);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(a));return a},p=gl.createProgram();
+gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`));
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);ok=gl.getProgramParameter(p,gl.LINK_STATUS);
+if(ok){gl.useProgram(p);U=n=>gl.getUniformLocation(p,n);U=Object.fromEntries(["c","r","z","m","sz","edge","sky","tm","land","rim"].map(n=>[n,U(n)]));gl.uniform1i(U.land,0);gl.uniform1i(U.rim,1)}}
+$("sad").hidden=ok;
+// pictures: a light set first, then the detailed one
+let size=0,plates=0,sky=1,edges=false,kinds=null;
+const pic=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u}),script=u=>new Promise((y,n)=>{const e=document.createElement("script");e.src=u;e.onload=y;e.onerror=n;document.head.append(e)});
+async function faces(unit,list){const a=await Promise.all(list.map(pic)),t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);const old=gl.getParameter(gl.TEXTURE_BINDING_CUBE_MAP);gl.bindTexture(gl.TEXTURE_CUBE_MAP,t);
+ a.forEach((i,f)=>gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+f,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i));gl.generateMipmap(gl.TEXTURE_CUBE_MAP);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(old)gl.deleteTexture(old);return a[0].width}
+const fail=t=>{$("sad").textContent=t;$("sad").hidden=false};
+if(ok)(async()=>{try{await script("low.js");size=await faces(0,LOW);$("wait").hidden=true;ask()}catch{$("wait").hidden=true;fail("The planet's pictures didn't load. Reload the page to try again.");return}
+ script("plates.js").then(()=>faces(1,EDGE)).then(()=>{plates=1;ask()}).catch(()=>{$("pl").hidden=true});
+ script("kinds.js").then(()=>Promise.all(KIND.map(pic))).then(a=>{const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d",{willReadFrequently:true});kinds=a.map(i=>{g.drawImage(i,0,0);return g.getImageData(0,0,512,512).data})}).catch(()=>{});
+ if(gl.getParameter(gl.MAX_CUBE_MAP_TEXTURE_SIZE)>=2048)script("high.js").then(()=>faces(0,HIGH)).then(n=>{size=n;ask()}).catch(()=>{})})();else $("wait").hidden=true;
+const KINDS=["Deep sea","Shallow sea","Sea ice","Ice and snow","Tundra","Pine forest","Broadleaf woods","Grassland","Cold desert","Jungle","Savanna","Sand desert","Stone desert","Salt flats","Swamp","High mountains","Lake","Dry scrub"],
+SAY=["Open water, miles deep.","A shelf of drowned land, under 600 feet down. Good fishing.","Frozen sea. It creaks.","Frozen all year.","Low moss and pools over ground that never thaws.","Dark evergreens and long winters.","Oak, ash and the like. Good timber.","Open grass, with trees only along the rivers.","Dry, windy and bitterly cold at night.","Hot, wet and very thick.","Tall grass and scattered trees, with one rainy season.","Moving dunes. Hardly any rain at all.","Bare rock and gravel.","The bed of a lake that dried up, white with salt.","Standing water and drowned trees.","Thin air, bare rock and ice.","Fresh water, or salt where no river leaves it.","Thorn bush and dust, green for a few weeks after rain."];
+function spot(X,Y){const r=rad(),a=(X-W/2)/r,b=(mid()-Y)/r,d=a*a+b*b;if(d>1||!kinds)return null;const B=basis(),c=Math.sqrt(1-d),p=[0,1,2].map(i=>B[0][i]*a+B[1][i]*b+B[2][i]*c),[x,y,z]=p,A=p.map(Math.abs);
+ const[f,u,v]=A[0]>=A[1]&&A[0]>=A[2]?[x>0?0:1,x>0?-z:z,-y]:A[1]>=A[2]?[y>0?2:3,x,y>0?z:-z]:[z>0?4:5,z>0?x:-x,-y],M=Math.max(...A),g=t=>clamp(Math.floor((Math.atan(t/M)/Math.PI*4+1)*256),0,511),i=(g(v)*512+g(u))*4,k=Math.round(kinds[f][i]/12),h=kinds[f][i+1]/28*3281;
+ const lat=Math.asin(y)/R,lon=Math.atan2(x,z)/R,from=Math.acos(clamp(dot(p,H.v),-1,1))*EARTH;return{name:KINDS[k],kind:"spot",lat,lon,z:0,v:p,text:SAY[k]+(k>2&&h>150?` About ${(Math.round(h/100)*100).toLocaleString("en")} feet up.`:"")+` ${miles(from)} miles from Hollin.`}}
+
+const MAX=16;let lat=S.lat+16,lon=S.lon+6,zoom=1,vx=0,vy=0,pick=S,fly=null,moving=0,W=1,Hh=1,D=1,frame=0,hits=[];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let low=0;const mid=()=>Hh/2-low;
+const rad=()=>Math.min(W*.46,Hh*.44)*zoom;
+const basis=()=>{const a=lat*R,o=lon*R,s=Math.sin,c=Math.cos;return[[c(o),0,-s(o)],[-s(a)*s(o),c(a),-s(a)*c(o)],[c(a)*s(o),s(a),c(a)*c(o)]]};
+const ask=()=>{frame||=requestAnimationFrame(draw)};
+const LOOK={continent:["400 26px","#fffaf0",0],ocean:["italic 400 19px","#d5f1f0",1],home:["400 21px","#fff",2],start:["400 21px","#ffb3a6",2],mountains:["400 18px","#fff3e4",3],lake:["italic 400 17px","#dcf6f5",3],desert:["italic 400 18px","#ffe3b0",3],jungle:["italic 400 18px","#d8f7c4",3],savanna:["italic 400 17px","#fff2c0",3],steppe:["italic 400 17px","#fff2c0",3],swamp:["italic 400 17px","#cfeee0",3],forest:["italic 400 17px","#d3efdc",3],landmark:["400 17px","#fff",3],wonder:["400 17px","#ffe08a",4],spot:["400 18px","#fff",3]};
+function labels(b){
+ x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,Hh);hits=[];const r=rad(),put=[];x.textBaseline="middle";x.lineJoin="round";
+ const on=(pick&&pick.kind==="spot"?[...P,pick]:P).map(p=>({p,z:dot(b[2],p.v),X:W/2+dot(b[0],p.v)*r,Y:mid()-dot(b[1],p.v)*r})).filter(q=>q.z>.12&&q.X>-40&&q.X<W+40&&q.Y>-20&&q.Y<Hh+20&&(q.p===pick||zoom>=q.p.z)&&!(q.p.kind==="continent"&&zoom>7));
+ const rank=q=>q.p===pick?-2:/home|start/.test(q.p.kind)?-1:LOOK[q.p.kind][2];
+ for(const q of on.sort((a,b)=>rank(a)-rank(b))){const[p,X,Y]=[q.p,q.X,q.Y],[f,c]=LOOK[p.kind],pin=!/continent|ocean|jungle|desert|savanna|steppe|swamp|forest/.test(p.kind);
+  x.font=f+' "IM Fell English",Georgia,serif';const w=x.measureText(p.name).width,h=22;let L=pin?X+11:X-w/2;if(pin&&L+w>W-6)L=X-11-w;
+  const bx=[L-3,Y-h/2,L+w+3,Y+h/2],free=!put.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]);
+  if(!free&&p!==pick&&!/home|start/.test(p.kind))continue;
+  x.globalAlpha=clamp((q.z-.12)*5,0,1);
+  if(pin){x.beginPath();if(p.kind==="mountains"){x.moveTo(X-6,Y+5);x.lineTo(X,Y-6);x.lineTo(X+6,Y+5);x.closePath()}else x.arc(X,Y,/home|start/.test(p.kind)?6:4,0,7);
+   x.fillStyle=p.kind==="wonder"?"#ffc94d":p.kind==="start"?"#ff7a66":p.kind==="lake"?"#8fdcdc":"#fff";x.strokeStyle="#1b1320";x.lineWidth=2;x.fill();x.stroke()}
+  if(free||p===pick){x.lineWidth=3.5;x.strokeStyle="rgba(10,10,18,.78)";x.strokeText(p.name,L,Y);x.fillStyle=c;x.fillText(p.name,L,Y);put.push(bx)}
+  hits.push({p,X,Y,bx});x.globalAlpha=1}
+}
+let was=0;
+function draw(t){frame=0;const dt=Math.min(40,t-was||16);was=t;let more=false;
+ if(fly){fly.t=still?1:Math.min(1,fly.t+dt/fly.ms);const e=fly.t<.5?4*fly.t**3:1-(-2*fly.t+2)**3/2;lat=fly.a[0]+(fly.b[0]-fly.a[0])*e;lon=fly.a[1]+(fly.b[1]-fly.a[1])*e;
+  zoom=Math.exp(Math.log(fly.a[2])+(Math.log(fly.b[2])-Math.log(fly.a[2]))*e-Math.sin(Math.PI*e)*fly.dip);zoom=clamp(zoom,.8,MAX);more=fly.t<1;if(!more)fly=null}
+ else if(!drag.size&&(Math.abs(vx)+Math.abs(vy))*rad()*R>.05){lon+=vx*dt;lat=clamp(lat+vy*dt,-88,88);const k=Math.exp(-dt/650);vx*=k;vy*=k;more=true}
+ moving=more||drag.size>0;const b=basis();
+ if(ok&&size){const s=moving?Math.min(D,1.5)*.8:D,w=Math.round(W*s),h=Math.round(Hh*s);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  gl.viewport(0,0,w,h);gl.uniform2f(U.c,w/2,h-mid()*s);gl.uniform1f(U.r,rad()*s);gl.uniform1f(U.z,Math.max(1,zoom));const far=clamp((3.2-zoom)/1.4,0,1)*sky;gl.uniform1f(U.sz,size||768);gl.uniform1f(U.edge,edges&&plates?1:0);gl.uniform1f(U.sky,far);gl.uniform1f(U.tm,t*3e-6);gl.uniformMatrix3fv(U.m,false,b.flat());gl.drawArrays(gl.TRIANGLES,0,3)}
+ labels(b);if(more)ask();else if(moving||cv.width<W*D*.98&&!drag.size)settle()}
+let calm=0;const settle=()=>{clearTimeout(calm);calm=setTimeout(ask,90)};
+const go=(la,lo,z,ms=1500)=>{let d=((lo-lon)%360+540)%360-180;const far=Math.hypot(d*Math.cos(la*R),la-lat);vx=vy=0;fly={a:[lat,lon,zoom],b:[clamp(la,-88,88),lon+d,z],t:0,ms,dip:Math.min(1.2,far/90)*(zoom>1.3||z>1.3?1:0)};ask()};
+const NAME={continent:"Continent",ocean:"Sea",home:"Village, Averne",start:"Hamlet, Sellin",mountains:"Mountains",lake:"Lake",desert:"Desert",jungle:"Jungle",savanna:"Savanna",steppe:"Grassland",swamp:"Swamp",forest:"Forest",landmark:"Landmark",spot:"What the land is like here"};
+const WILD=new Set(["White End","The Empty Quarter","The Kiln","The Redlands","The Standing Miles","The Seam","The Whitecap","The Ladder","The Greenroof","Hesk Deep","The Sour Fens","Nobody's Wood","The Quiet Sea","The Long Water","The Hem","The Bottom","Smoke Island","Halfway Isle"]);
+const show=p=>{pick=p;$("card").hidden=!p;if(p){$("t").textContent=p.name;$("k").textContent=p.sub||NAME[p.kind];$("d").textContent=p.text;const wild=WILD.has(p.name);$("bk").hidden=p.kind!=="wonder"&&!wild;$("bk").textContent=wild?"Read what the explorers say":"Read about them in the encyclopedia";$("bk").href="https://claude.ai/artifact/Kbfe2ozcMg856BHkFzbwBB#"+slug(p.name)}$("to").value=p&&P.includes(p)?P.indexOf(p):"";low=p&&W<760?Math.min(Hh*.2,$("card").offsetHeight*.5):0;ask()};
+const visit=p=>{show(p);go(p.lat-(p.kind==="continent"?6:0),p.lon,p.kind==="wonder"?6:Math.max(p.kind==="continent"||p.kind==="ocean"?1.3:3.2,p.z*1.2))};
+
+$("to").innerHTML='<option value="">Go to…</option>'+[["Clev's story",["start","home"]],["Places people live",["wonder"]],["Continents",["continent"]],["Seas",["ocean"]],["Mountains",["mountains"]],["Deserts and dry country",["desert","savanna","steppe"]],["Jungles, forests and swamps",["jungle","forest","swamp"]],["Lakes",["lake"]],["Landmarks",["landmark"]]].map(([g,k])=>`<optgroup label="${g}">`+P.map((p,i)=>k.includes(p.kind)?`<option value="${i}">${p.name}</option>`:"").join("")+"</optgroup>").join("");
+$("to").onchange=e=>{if(e.target.value!=="")visit(P[e.target.value])};
+let left=[];$("go").onclick=()=>{if(!left.length)left=P.filter(p=>p.kind==="wonder").sort(()=>Math.random()-.5);const p=left.pop();show(p);go(p.lat,p.lon,6,3000)};
+const by=k=>{fly=null;go(lat,lon,clamp(zoom*k,.8,MAX),280)};
+$("in").onclick=()=>by(1.8);$("out").onclick=()=>by(1/1.8);$("shut").onclick=()=>show(null);
+$("card").addEventListener("pointerdown",e=>e.stopPropagation());
+
+$("cl").onclick=e=>{sky=sky?0:1;e.currentTarget.setAttribute("aria-pressed",!!sky);ask()};
+$("pl").onclick=e=>{edges=!edges;e.currentTarget.setAttribute("aria-pressed",edges);$("key").hidden=!edges;ask()};
+const drag=new Map();let gap=0,went=0,last=0;
+st.addEventListener("pointerdown",e=>{if(e.target.closest("button,#card,.tog"))return;try{st.setPointerCapture(e.pointerId)}catch{}drag.set(e.pointerId,[e.clientX,e.clientY]);fly=null;vx=vy=0;gap=0;if(drag.size===1)went=0;else went=99;last=e.timeStamp});
+st.addEventListener("pointermove",e=>{const o=drag.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],dx=(n[0]-o[0])/drag.size,dy=(n[1]-o[1])/drag.size,k=1/(rad()*R),dt=Math.max(1,e.timeStamp-last);last=e.timeStamp;
+ went+=Math.abs(dx)+Math.abs(dy);drag.set(e.pointerId,n);const a=-dx*k/Math.max(.25,Math.cos(lat*R)),b=dy*k;lon+=a;lat=clamp(lat+b,-88,88);vx=vx*.6+a/dt*.4;vy=vy*.6+b/dt*.4;
+ if(drag.size===2){const[p,q]=[...drag.values()],g=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)zoom=clamp(zoom*g/gap,.8,MAX);gap=g;vx=vy=0}ask()});
+const up=e=>{if(!drag.delete(e.pointerId))return;gap=0;if(e.timeStamp-last>80||still)vx=vy=0;
+ if(e.type==="pointerup"&&went<6){const r=st.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;let best=null,bd=26;for(const h of hits){const inb=X>h.bx[0]-4&&X<h.bx[2]+4&&Y>h.bx[1]-8&&Y<h.bx[3]+8,d=inb?0:Math.hypot(X-h.X,Y-h.Y);if(d<bd){bd=d;best=h.p}}const q=best||spot(X,Y);if(q)show(q)}ask()};
+st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+st.addEventListener("wheel",e=>{e.preventDefault();fly=null;zoom=clamp(zoom*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),.8,MAX);ask()},{passive:false});
+st.addEventListener("dblclick",e=>{if(!e.target.closest("button,#card,.tog"))by(1.8)});
+st.addEventListener("keydown",e=>{const s=12/zoom,k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(k){e.preventDefault();lon+=k[0];lat=clamp(lat+k[1],-88,88);ask()}else if("+=".includes(e.key))by(1.5);else if(e.key==="-")by(1/1.5)});
+const ro=new ResizeObserver(()=>{W=st.clientWidth||1;Hh=st.clientHeight||1;D=Math.min(devicePixelRatio||1,2);lb.width=W*D;lb.height=Hh*D;show(pick)});ro.observe(st);
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,"-"),named=()=>P.find(p=>"#"+slug(p.name)===location.hash);
+{const p=named();if(p){lat=p.lat;lon=p.lon;zoom=/continent|ocean/.test(p.kind)?1.3:p.kind==="wonder"?6:4}show(p||S)}
+addEventListener("hashchange",()=>{const p=named();if(p)visit(p)});
+document.fonts?.ready.then(ask);
+}</script></body></html>

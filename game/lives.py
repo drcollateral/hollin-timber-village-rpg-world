@@ -4,22 +4,13 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import carry, config, craft, gear, harm, looks, parts, rules, sim, social, vectors, wild
+from . import callings, carry, config, craft, gear, harm, names, parts, rules, sim, social, vectors, wild
+from .callings import TRADES
 from .db import in_hollin
 from .llm import Declined, TurnError, block
 
 SKILLS = ("woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing")
 SIMPLE = ("spoon", "whistle", "stick", "mallet", "handle")
-# what somebody was before: skills, and what they carry. Everyone has a knife, a coat, boots, bread and a tinderbox.
-TRADES = {
-    "woodworker": (dict(woodwork=2, timber=1, woodcraft=1, labour=1, notice=1), []),
-    "hunter": (dict(woodcraft=2, shooting=2, notice=1, footing=1), [("hunting bow", "tool", [], "ash"), ("arrow", "tool", [], "ash", 6)]),
-    "drover": (dict(labour=2, footing=1, fighting=2, notice=1), [("ash staff", "tool", [], "ash")]),
-    "labourer": (dict(labour=3, footing=1, fighting=1, timber=1), [("billhook", "tool", ["cut", "split"], "ash and iron")]),
-    "herb gatherer": (dict(healing=2, woodcraft=2, notice=2), [("pot of salve", "remedy", ["salve"], "")]),
-    "pedlar": (dict(notice=2, footing=2, labour=1, healing=1), [("needle and thread", "tool", ["sew"], ""), ("fathom of rope", "material", ["rope"], "hemp")]),
-}
-
 # what somebody who does not know Hollin would call the people in it, from their looks alone
 STRANGERS = dict(
     anselm="a tall thin man with a stoop", berta="a woman with heavy forearms and pinned sleeves", colm="an old man with a stiff leg and great eyebrows", corin="a wiry man in a clean shirt",
@@ -71,7 +62,7 @@ async def end(w, llm, emit=None):
         step = max(1, len(seen) // 160)
         story = story[:10000] + "\n...\n" + "\n".join(seen[::step])[:20000] + "\n...\n" + story[-30000:]
     ask = "\n".join([f"{me['name']} ({me['pronouns']}). Began {rules.stamp(w, w.get('life_start', 390))}, died {rules.stamp(w, w.minute)}. {w.get('dead')}",
-                     f"Before this: {'nine years living in the loft over the woodshop in Hollin, and working there' if w.get('origin', 'hollin') == 'hollin' else 'a ' + w.get('trade', '') + ' from somewhere else, who came to ' + w.place(w.val('SELECT place FROM lines WHERE id=(SELECT MIN(id) FROM lines WHERE id>?)', since(w)))['name'] + ' by the road'}.", "[PLAIN COUNTS]", *facts, "[THE NOTEBOOK]", *notes[-300:], "[WHAT THE PLAYER SAW, IN ORDER]", story, "", "Write the account."])
+                     f"Before this: {'nine years living in the loft over the woodshop in Hollin, and working there' if w.get('origin', 'hollin') == 'hollin' else ('an ' if w.get('trade', '')[:1] in tuple('aeiou') else 'a ') + w.get('trade', '') + ' from somewhere else, who came to ' + w.place(w.val('SELECT place FROM lines WHERE id=(SELECT MIN(id) FROM lines WHERE id>?)', since(w)))['name'] + ' by the road'}.", "[PLAIN COUNTS]", *facts, "[THE NOTEBOOK]", *notes[-300:], "[WHAT THE PLAYER SAW, IN ORDER]", story, "", "Write the account."])
     text = ""
     if emit:
         await emit("epitaph_start", name=me["name"])
@@ -88,7 +79,7 @@ async def end(w, llm, emit=None):
             await emit("replace", text=text)
     if emit:
         await emit("end")
-    w.set("lives", past(w) + [dict(n=n, name=me["name"], pronouns=me["pronouns"], died=rules.stamp(w, w.minute), how=w.get("dead"), place=w.here, turn=w.turn, account=text.strip(), stats=facts, origin=w.get("origin", "hollin"))])
+    w.set("lives", past(w) + [dict(n=n, name=me["name"], pronouns=me["pronouns"], died=rules.stamp(w, w.minute), how=w.get("dead"), place=w.here, turn=w.turn, account=text.strip(), stats=facts, origin=w.get("origin", "hollin"), neighbours=w.get("neighbours", []))])
     _bury(w, n)
 
 
@@ -130,28 +121,36 @@ def starts(w):
 def parse(w, text):
     """A new character from plain words, for playing without the form: 'Maren, she/her, hunter, somewhere new'."""
     low = text.lower()
-    trade = next((t for t in TRADES if t in low), "")
     who = next((p for p in ("she/her", "he/him", "they/them") if p in low), "")
     where = next((s["id"] for s in starts(w) if s["name"].lower() in low), "new" if re.search(r"\bnew\b|nobody has been|unknown", low) else "")
     name = re.split(r"[,.;\n]", text.strip())[0].strip()
+    rest = low[len(name):]
+    trade = max((t for t in callings.here(w, where) if re.search(rf"\b{re.escape(t)}\b", rest)), key=len, default="") if where else ""
+    trade = trade or ("any" if re.search(r"\b(pick for me|you (choose|pick)|any(thing| trade)?)\b", rest) else "")
     return dict(name=name, pronouns=who, trade=trade, where=where) if name and trade and who and where and len(name) <= 30 else None
 
 
-def how_to(w):
+def how_to(w, text=""):
+    where = next((s for s in starts(w) if s["name"].lower() in text.lower()), None)
     return ("To begin again, write a name, pronouns, what they were, and where, with commas between. For example: Maren, she/her, hunter, somewhere new. They may be: " + ", ".join(TRADES)
-            + ". They may begin in: " + ", ".join(s["name"] for s in starts(w)) + ".")
+            + ", or any other trade that is followed where they begin, or 'pick for me'. They may begin in: " + ", ".join(s["name"] for s in starts(w)) + "."
+            + (f" In {where['name']} they may be: {', '.join(callings.here(w, where['id']))}." if where else " Write only the name of a place to see every trade there."))
 
 
 def begin(w, name, pronouns, trade, where):
     """where: the id of a place, already checked and, if new, already made ready."""
     name = "".join(ch for ch in name if ch.isalpha() or ch in " -'").strip()[:30]
-    if not name or trade not in TRADES:
+    if trade == "any":
+        trade = callings.pick(w, where)
+    if not name or trade not in callings.here(w, where):
         raise TurnError(how_to(w))
     if name.lower() in {x["name"].lower() for x in past(w)} | {r["name"].lower() for r in w.all("SELECT name FROM npcs")} | {r["name"].split()[0].lower() for r in w.all("SELECT name FROM npcs WHERE known_name=1")}:
         raise TurnError("Somebody already has that name. Choose another.")
     from .actions import make_item
     spot = "yard" if where == "hollin" else where
-    skills, kit = TRADES[trade]
+    skills, kit = callings.bring(trade)
+    settled = callings.belongs(w, trade, where)  # who follows a trade of the place has lived there for years; anybody else comes along the road
+    folk = names.folk(w, where) if settled else []
     # the world goes on for three days before anybody new comes along the road
     w.set("dead", None)
     w.set("place", spot)
@@ -159,16 +158,19 @@ def begin(w, name, pronouns, trade, where):
     sim.jump(w, 3 * 1440 + (1440 + 9 * 60 - rules.tod(w.minute)) % 1440)
     w.set("asleep", False)
     w.set("player", dict(name=name, pronouns=pronouns, coin=300, hunger=30, fatigue=15, cold=0, exposure=0, stage=-1, fog_mod=0, skills={**{k: 0 for k in SKILLS}, **skills}))
-    w.set("trade", trade); w.set("origin", "road"); w.set("life_day", rules.day(w.minute)); w.set("life_start", w.minute)
+    w.set("trade", trade); w.set("origin", "settled" if settled else "road"); w.set("neighbours", folk); w.set("life_day", rules.day(w.minute)); w.set("life_start", w.minute)
     w.set("life_from", w.val("SELECT COALESCE(MAX(id),0) FROM lines"))
-    for k, v in dict(details_seen=[], looked=[], learning={}, lessons={}, made={}, tried={}, pieces={}, fitted={}, edge=40, for_sale=None, wages_due=0, quarry=None, trail=None, shop_hand=False, orders=[], missing=[]).items():
+    for k, v in dict(details_seen=[], looked=[], learning={}, lessons={}, made={}, tried={}, pieces={}, fitted={}, edge=40, for_sale=None, wages_due=0, quarry=None, trail=None, shop_hand=False, orders=[], missing=[], coin_left=[]).items():
         w.set(k, v)
     w.x("UPDATE npcs SET known_name=0, knows_player=0")
+    for nid in folk:
+        w.x("UPDATE npcs SET known_name=1, knows_player=1 WHERE id=?", nid)
     w.x("UPDATE places SET known=0"); w.x("UPDATE links SET known=0"); w.x("UPDATE prices SET known=0"); w.x("UPDATE lore SET discovered_by_player=0"); w.x("UPDATE encyclopedia SET known=0"); w.x("UPDATE recipes SET known=0")
     w.x("UPDATE beasts SET known=(area='')"); w.x("UPDATE plants SET known=(area='')")
-    if trade == "woodworker":
+    callings.know_country(w, trade, spot)
+    if callings.like(trade) == "woodworker":
         w.x("UPDATE recipes SET known=1 WHERE teachers='[]' AND dc_unknown-dc<4 OR lower(name) IN ('spoon','wooden spoon','elder whistle','whistle','walking stick','mallet','axe handle')")
-    for t in parts.KNOWN.get(trade, ()):
+    for t in parts.KNOWN.get(callings.like(trade), ()):
         w.x("UPDATE recipes SET known=1 WHERE id=?", f"fit-{t}")
     w.x("UPDATE places SET known=1, visited=visited+1 WHERE id=?", spot)
     wild.outskirts(w)
@@ -182,10 +184,11 @@ def begin(w, name, pronouns, trade, where):
             w.x("UPDATE items SET qty=? WHERE id=?", it[4], i)
     w.set("left", {})
     w.set("opened", [])
-    looks.begin_again(w)
+    w.set("scars", [])
     carry.arrange(w)
+    came = f"{name}, {'an' if trade[:1] in tuple('aeiou') else 'a'} {trade}, has lived here for years and knows everybody by name." if settled else f"{name} has come in off the road."
     w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible) VALUES(?,?,?,'','narration',?,1)", w.turn, w.minute, spot,
-        f"{name} has come in off the road. It is {rules.stamp(w, w.minute)}. This is {w.place(spot)['name']}: {w.place(spot)['description']}")
+        f"{came} It is {rules.stamp(w, w.minute)}. This is {w.place(spot)['name']}: {w.place(spot)['description']}")
 
 
 def new_place(w):

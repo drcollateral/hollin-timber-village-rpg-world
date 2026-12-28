@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, carry, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
+from . import alter, carry, craft, gear, harm, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
 from .db import asleep
 
 J = json.loads
@@ -19,6 +19,7 @@ class Ctx:
         self.w, self.facts, self.rolls, self.minutes = world, [], [], 0
         self.seen, self.spoke, self.arrived, self.addressed, self.did = sim.Seen(), False, False, [], False
         self.happened = False  # whether anything the player tried came to anything
+        self.had = {i["id"] for i in manifest.carried(world)}  # what the player had when the turn began
         self.unseen, self.became = False, {}  # one taken off a stack is a new thing, and is meant by the same id for the rest of the turn
 
     def fact(self, s):
@@ -54,6 +55,8 @@ def record(w, text, speaker, kind, visible, quiet_to=None, place=None, minute=No
         if quiet_to and n not in quiet_to:
             version = f"({speaker} says something under their breath to {' and '.join(w.npc(q)['name'] if w.npc(q) else w.me['name'] for q in quiet_to)}. You can't make it out.)"
         w.x("INSERT OR IGNORE INTO witness VALUES(?,?,?)", lid, n, version)
+        if kind in ("speech", "voice") and not version and place == w.here and names.said(w, text):  # said aloud with the player there, by whoever it was
+            w.x("UPDATE npcs SET knows_player=1 WHERE id=?", n)
     return lid
 
 
@@ -64,6 +67,9 @@ def person(w, ref):
         n = w.one("SELECT * FROM npcs WHERE rowid=?", int(ref[1:]))
     else:
         n = w.one("SELECT * FROM npcs WHERE place=? AND (id=? OR lower(name)=? OR lower(name) LIKE ?)", w.here, ref.lower(), ref.lower(), ref.lower() + " %") if ref else None
+        if ref and not n:  # "the baker", said before the player had walked in
+            its = [x for x in w.all("SELECT * FROM npcs WHERE place=?", w.here) if x["trade"] and x["trade"].lower() == ref.lower().removeprefix("the ")]
+            n = its[0] if len(its) == 1 else None
     return n if n and n["place"] == w.here else None
 
 
@@ -128,9 +134,25 @@ def owner_name(w, it):
 SEEING = ("look", "search", "gesture", "wait")  # these are done even when they change nothing
 
 
+HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack"}
+
+
+def _brought(w, ref, c):
+    """Something an earlier step of the same turn brought to hand. It had no id when the plan was made, so it is asked for by name."""
+    if ref in c.became:
+        return c.became[ref]
+    said = _plain(w, ref)
+    if not said or item(w, ref) or person(w, ref):
+        return ref
+    got = [i for i in manifest.carried(w) if i["id"] not in c.had and _words(said) and _words(said) <= _words(i["name"])]
+    return f"i{got[-1]['id']}" if got else ref
+
+
 def perform(w, act, c):
     fn = globals()["do_" + act.verb]
-    if act.verb != "take":
+    if act.verb in HANDLING:
+        act = act.model_copy(update=dict(target=_brought(w, act.target, c), weapon=_brought(w, act.weapon, c), parts=[_brought(w, x, c) for x in act.parts]))
+    elif act.verb != "take":
         act = act.model_copy(update={k: c.became.get(getattr(act, k), getattr(act, k)) for k in ("target", "weapon")})
     c.unseen = False
     mark = lambda: (w.con.total_changes, c.minutes, len(c.rolls), len(c.addressed), c.spoke)
@@ -155,8 +177,6 @@ def do_say(w, a, c):
         if asleep(who):
             w.x("UPDATE npcs SET doing='just woken, and not pleased', held_until=? WHERE id=?", w.minute + 30, who["id"])
             c.fact(f"{sim.label(who)} was asleep and wakes.")
-    if me.lower() in text.lower():
-        w.x("UPDATE npcs SET knows_player=1 WHERE place=?", w.here)
     quiet = [who["id"]] if a.quiet and who else None
     c.line(f"\"{text}\"" + (f" (to {who['name']})" if who else ""), me, "speech", quiet)
     c.pass_time(max(1, len(text) // 400 + 1))
@@ -531,18 +551,47 @@ def _deliver(w, name, kind, tags, material, c, qty=1, by=""):
     """Put bought goods in hand, in the bag, or at your feet."""
     iid = make_item(w, name, kind, tags, "place", w.here, "", material)
     w.x("UPDATE items SET qty=?,notes=? WHERE id=?", qty, f"from the forge, by {by}" if by else "", iid)
-    if not into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid)):
+    got = into_hands(w, w.one("SELECT * FROM items WHERE id=?", iid))
+    if not got:
         c.fact(f"You have no way to carry the {name} as you are, so it is set down beside you.")
+    return got or iid
+
+
+ANY = {"food": re.compile(r"\b(bite|food|meal|breakfast|dinner|supper|to eat)\b"), "drink": re.compile(r"\bto drink\b|^(a )?drink$")}
+SMALL = {"a", "an", "of", "the", "and", "pound", "quart", "sack", "score", "pint", "cup", "bowl", "pot", "pair", "half", "some"}
+
+
+def _words(s):
+    return {x.rstrip("s") for x in re.findall(r"[a-z]+", s.lower())} - SMALL
+
+
+def _any_kind(what):
+    """'food' or 'drink' when somebody only says they want something to eat or to drink."""
+    return next((k for k, r in ANY.items() if r.search(what.lower().strip())), None)
 
 
 def _on_sale(w, what):
-    """Something sold here, by id or by plain name: the referee cannot see a shop's ids until the player is standing in it."""
+    """Something sold here, by id, by plain name, or as any food or drink: the referee cannot see a shop's ids until the player is standing in it."""
     rows = w.all("SELECT * FROM prices WHERE place=?", w.here)
-    words = lambda s: {x.rstrip("s") for x in re.findall(r"[a-z]+", s.lower())} - {"a", "of", "the", "and", "pound", "quart", "sack", "score", "pint", "cup", "bowl", "pot", "pair", "half", "some"}
-    want = words(what)
+    want = _words(what)
     exact = [r for r in rows if r["id"] == what]
-    close = [r for r in rows if want and want <= words(r["name"])]
-    return exact[0] if exact else close[0] if len(close) == 1 else None
+    close = [r for r in rows if want and want <= _words(r["name"])]
+    if exact or len(close) == 1:
+        return (exact or close)[0]
+    kind = None if close else _any_kind(what)
+    ready = sorted((r for r in rows if r["kind"] == kind and r["stock"] > 0 and not {"raw", "grain"} & set(J(r["tags"]))), key=lambda r: (r["copper"], r["id"]))
+    return ready[0] if kind and ready else None
+
+
+def _wares(w):
+    names = [r["name"] for r in w.all("SELECT name FROM prices WHERE place=? AND stock>0 ORDER BY copper,id", w.here)]
+    return f" For sale here: {', '.join(names[:8])}." if names else " Nothing is for sale here."
+
+
+def _plain(w, ref):
+    """What a wrong ref was meant for, in words a person would use; empty if it is only an id."""
+    it = item(w, ref)
+    return it["name"] if it else "" if re.fullmatch(r"[a-z]?\d+|\w:\S*", ref or "") else (ref or "").strip()
 
 
 def do_buy(w, a, c):
@@ -567,10 +616,12 @@ def do_buy(w, a, c):
         label = o["label"]
         w.x("UPDATE offers SET open=0 WHERE id=?", o["id"])
     else:
-        p = _on_sale(w, a.target.removeprefix("p:"))
+        said = _plain(w, a.target)
+        tries = (a.target.removeprefix("p:"), said, a.detail, a.outward if _any_kind(a.outward) else "")
+        p = next((x for t in tries if t and (x := _on_sale(w, t))), None)
         seller = w.npc(p["seller"]) if p else None
         if not p:
-            c.fact("That is not sold here.")
+            c.fact(f"You buy nothing: {said or 'what you wanted'} is not sold here, or it is not clear which is meant." + _wares(w))
             return
         if seller["place"] != w.here or asleep(seller):
             deputy = {"berta": "joss", "edda": "rafe", "hetty": "colm", "isa": "pip", "hew": "nan", "nan": "hew"}.get(p["seller"])
@@ -591,7 +642,7 @@ def do_buy(w, a, c):
         w.x("UPDATE prices SET stock=stock-?, known=1 WHERE id=?", n, p["id"])
         label = p["name"] + (f" (x{n})" if n > 1 else "")
         if p["kind"] != "service":
-            _deliver(w, p["name"], p["kind"], J(p["tags"]), p["material"], c, n, seller["name"] if p["kind"] == "part" else "")
+            c.became[a.target] = f"i{_deliver(w, p['name'], p['kind'], J(p['tags']), p['material'], c, n, seller['name'] if p['kind'] == 'part' else '')}"
     me = w.me
     me["coin"] -= cost
     w.set("player", me)
@@ -614,8 +665,21 @@ def do_sell(w, a, c):
     c.pass_time(1)
 
 
+def _to_eat(w, what):
+    """Food or drink of the player's own, by plain name or just as something to eat."""
+    kind, want = _any_kind(what), _words(what)
+    own = [i for i in manifest.carried(w) + [i for i in manifest.items_at(w, w.here) if i["owner"] in ("", "player")] if i["kind"] in ("food", "drink")]
+    named = [i for i in own if want and want <= _words(i["name"])]
+    return (named or [i for i in own if kind and i["kind"] == kind and "raw" not in J(i["tags"])] or [None])[0]
+
+
 def do_eat(w, a, c):
     it = item(w, a.target)
+    if not it and _plain(w, a.target):
+        it = _to_eat(w, a.target)
+        if not it:
+            c.fact(f"You have nothing of that kind with you to eat or drink ({_plain(w, a.target)})." + _wares(w))
+            return
     if not it or it["kind"] not in ("food", "drink", "remedy"):
         c.fact("That is not something to eat or drink.")
         return

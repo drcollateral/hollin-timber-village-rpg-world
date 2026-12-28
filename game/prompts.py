@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, gear, harm, looks, manifest, owners, parts, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, gear, harm, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -151,16 +151,15 @@ def npc_messages(world, npc, ask, place=None):
         tail += ["", "[WHAT HAS JUST HAPPENED IN FRONT OF YOU]"] + [(f"{l['speaker']}: " if l["speaker"] else "") + l["text"] for l in lines]
     content.append(block("\n".join(tail)))
     content.append(block(ask))
+    for b in content[:-1]:
+        b["text"] = names.hidden(world, npc, b["text"])
     return system, [{"role": "user", "content": content}]
-
-
-SPOKEN = re.compile(r'["\u201c][^"\u201d]*["\u201d]')
 
 
 def worn(world, npc):
     """What this person has lately done with their hands and face while talking, and the phrases they keep using, so that they do not do it again."""
     rows = [r["text"] for r in world.all("SELECT text FROM lines WHERE speaker=? AND kind='voice' ORDER BY id DESC LIMIT 12", npc["name"])]
-    gestures = [g for g in (" ".join(SPOKEN.sub(" ", t).split()).strip(" .") for t in rows[:6]) if g]
+    gestures = [g for g in (" ".join(names.SPOKEN.sub(" ", t).split()).strip(" .") for t in rows[:6]) if g]
     count = {}
     for t in rows:
         words = re.findall(r"[a-z']+", t.lower())
@@ -295,7 +294,7 @@ def narrator_messages(world, facts, seen, player_text):
 REFEREE = """You are the referee of a grounded text roleplay. The player types freely. You turn that into a short list of acts for the rules engine, which decides what actually happens. You never narrate and never decide outcomes.
 
 - Use only ids listed in the view. If the player refers to something that is not there, leave the act out and say so in 'aside' in one plain sentence.
-- Keep to what the player said. Do not add acts they did not ask for. Order matters: going somewhere comes before speaking there. People and goods at a place you are sending the player to are not listed yet, so 'to' may then be a plain name.
+- Keep to what the player said. Do not add acts they did not ask for. Order matters: going somewhere comes before speaking there. People and goods at a place you are sending the player to are not listed yet, so 'to' may then be a plain name. In the same way, buy or eat after going somewhere takes a plain name in target, in the player's own words: loaf, or 'something to eat' if they did not say what. Never put the id of a thing listed here in its place. Getting something to eat at a shop or a stall is buy; add eat after it only if they say they eat it. A thing an earlier act of the same turn buys, makes, takes or is given has no id yet: in the acts after it, target is its plain name.
 - go is for another place. Walking over to somebody who is here is go with that person as target. To go somewhere and come back in one turn, the second go has the id of the place the player is in now.
 - Spoken words go in a say act, word for word where the player gave words. If they only described what they say ("ask Odrun about ash"), write a short plain line in first person that does that and adds nothing.
 - Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.

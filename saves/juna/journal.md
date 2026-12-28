@@ -3,11 +3,12 @@
 
 ## Belongings
 
+- **In hand**: quinoa flat cake.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, dull edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; pair of flamingo feet; flamingo bill.
-- **The load**: easily carried. Purse: 3 silver 18 copper.
-- **Left at your house**: basket of dung cakes, last seen 11th of Nutting, 8:13 pm; mirror board, last seen 11th of Nutting, 8:13 pm; bundle of pink feathers (x2), last seen 11th of Nutting, 8:13 pm; raw flamingo (x2), last seen 11th of Nutting, 8:13 pm; set of flamingo bones, last seen 11th of Nutting, 8:13 pm; flamingo bill, last seen 11th of Nutting, 8:13 pm; lump of flamingo fat, last seen 11th of Nutting, 8:13 pm.
+- **The load**: easily carried. Purse: 3 silver 12 copper.
+- **Left at your house**: basket of dung cakes, last seen 11th of Nutting, 8:23 pm; mirror board, last seen 11th of Nutting, 8:23 pm; bundle of pink feathers (x2), last seen 11th of Nutting, 8:23 pm; raw flamingo (x2), last seen 11th of Nutting, 8:23 pm; set of flamingo bones, last seen 11th of Nutting, 8:23 pm; flamingo bill, last seen 11th of Nutting, 8:23 pm; lump of flamingo fat, last seen 11th of Nutting, 8:23 pm; pair of flamingo feet, last seen 11th of Nutting, 8:23 pm.
 
 ## People
 
@@ -39,7 +40,8 @@
 - **Fuel house**: A dry plank-roofed house two minutes through the rain, with one side stacked to the roof with packed dry green cushions and courses of flat dung cakes, baskets, pack ropes and a fuel mattock, and two sleeping mats on the clear side.
 - **Flamingos**: A flamingo stood on one leg in the shallow water with its head hanging upside down and its bill just under the surface, moving its head side to side while the rest of it stayed still.; While feeding, a flamingo sometimes lifted its head and stood tall on one leg, showing the side of its face, and at other times only paused with its bill under or set down its folded leg without a splash and drew up the other.; From flat on the water about three paces off, I saw a flamingo raise its head and listen, standing on one red-pink, knobbed leg, with a small yellow eye, a heavy crooked black-tipped bill and drops falling from the bill.; A flamingo that took off burst up with black and deep red showing on its opened wings, ran beating across the shallows, then rose east into the breeze with its neck stretched ahead and legs trailing until it was out of sight.; In the drizzle, a flamingo asleep on one leg, its neck laid back and bill tucked among its feathers, looked the same grey as the weather, and I took it for nothing until I was about seventeen paces off.; I took two flamingos by hand on the flats, one asleep at 9:45 am and one wide awake at 2:09 pm, each seized by the leg and killed by breaking its neck.; At 12:37 pm, after fifty minutes of creeping to within three paces, my fingers touched a flamingo's leg and slipped off, and it flew away unhurt.
 - **Mirror board**: Ten minutes of drawing myself face down on the board by my fingertips through shallow water, stopping when the flamingo's head swung my way, brought me from seventy paces to about forty-two without it noticing.; When I drove off from the board to grab a flamingo's leg, the board shot back over the wet salt, a splinter snagged my sleeve, and my fingers slid off the wet shin.
-- **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.; By lamplight, several rafts had the salt crust broken away along one side and still left hard against the logs on the other three.
+- **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.; By lamplight, several rafts had the salt crust broken away along one side and still left hard against the logs on the other three.; By 8:23 pm many of the two hundred houses had let their stoves go out for the night to save fuel, and only some still showed a thread of smoke or a line of light under the door.
+- **Fuel**: Nothing that burns grows out here and it all comes in by llama or off the backs of llamas, with dung cakes stacked under covers against the wet and guarded like food.
 
 ## Prices
 

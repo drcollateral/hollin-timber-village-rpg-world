@@ -445,3 +445,11 @@ You go in at your own door, leaving it open for the little lamplight from the ro
 You cross the dark rafts from your house, the logs creaking and dipping a little under your boots, and step into the low warmth of the Achard bakehouse, where the air smells of quinoa. Fermin Achard is mixing meal and water for the morning. You take the bird out of the canvas bag and hold it out under the lamp, plucked and gutted and clean, the skin whole all over. You offer it for thirty copper and ask for the bill, the bones and the fat back, if that will not cut into your thirty, and for the feet as well.
 
 Fermin Achard: "That's a lovely clean bird, Juna, and there's your thirty, not a copper less. You may have the bill and the feet now, and the bones when I've eaten it, if you'll come by tomorrow evening. The fat cooks with the bird, so that stays on, but whatever's left in the pan afterwards you're welcome to along with the bones."
+
+## Turn 42, 8:19 pm
+
+**I pay for a cake and head home, this fuel situation is a real problem**
+
+You count six copper into Fermin Achard's keeping and take a flat quinoa cake hot off the salt slab. You carry it home across the dark rafts with the fuel trouble on your mind. There are two hundred houses here, and many have already let their stoves go out for the night to save what they burn. Only some still show a thread of smoke or a line of light under the door. Stacks of dung cakes sit under covers against the wet, guarded like food. Nothing that burns grows out here. All of it comes in by llama, or off the backs of llamas.
+
+Inside your own house the stove is cold, with grey ash lying in it. Beside it stands the basket of dung cakes, three gone. The bones, the meat, the lump of fat and the pink feathers are where you put them down. You are tired, and your hands are cold except where the cake rests. It is 8:23 pm, and you have not yet eaten it.

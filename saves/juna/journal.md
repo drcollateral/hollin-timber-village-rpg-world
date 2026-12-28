@@ -7,11 +7,12 @@
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
-- **The load**: easily carried. Purse: 3 silver 2 copper.
+- **The load**: easily carried. Purse: 2 silver 92 copper.
 - **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:16 pm; bundle of pink feathers (x2), last seen 12th of Nutting, 5:16 pm; salted raw flamingo (x2), last seen 12th of Nutting, 5:16 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; raw flamingo (x2), last seen 12th of Nutting, 5:16 pm.
 
 ## People
 
+- **Peg Arrow**: 71, herbwoman and midwife. Small, bent, sharp-chinned, brown as a nut, with very clean hands. A stick she uses more for pointing than walking.
 - **Benat Urrutz**: 19, raft freer. A long-armed young man, white to the knees, carries a pick over one shoulder and a flat cake in his other hand.
 - **Casilda Umbert**: 37, rope splicer. A quick, thin woman sits astride the rope between two rafts, working strands apart with a wooden spike.
 - **Domitila Huanca**: 34, ox driver, who drives the log carts and looks after the oxen's feet and rawhide boots. A broad freckled woman in a leather apron, with rawhide laces looped round her neck and an awl stuck in her hat band.
@@ -59,7 +60,7 @@
 - **Sharpening a knife**: Wenceslao Ticona said he would take the knife's edge back properly for 4 copper.; Juna paid Wenceslao Ticona 4 copper, and the belt knife came back with a proper edge.
 - **Flamingo fat**: Veronka Salas offered five copper for the two lumps and no more.
 - **Mirror board**: Quiteria Dorn said putting the front edge right is an evening's work, fifteen copper if it is no worse than it looks.
-- **Learning the knife**: Quiteria Dorn said that for ten copper I can sit by her with my own knife and she will show me how to go with the wood.
+- **Learning the knife**: Quiteria Dorn said that for ten copper I can sit by her with my own knife and she will show me how to go with the wood.; Juna paid Quiteria Dorn 10 copper to sit by her and put the board's front edge right with his own knife.
 - **Black feathers**: Nuria Castell offered three copper for the small bunch of black feathers and said I could keep them if that was not worth parting with them.
 
 ## Timber
@@ -70,6 +71,8 @@
 - **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.
 - **Flamingo bones**: In the bird cut up on the 12th of Nutting, the right upper wing bone, a thigh bone and one leg splint were very fine, straight and even, both long lower leg bones were good, the left upper wing bone and one thick forewing bone were poor, thin and pitted, and none was flawless.
 - **Salt-softened wood**: Quiteria Dorn said the soft fur wants scraping back till the knife bites hard wood, and where it has gone too deep she would let a piece in flush, the same shape as before.
+- **Working the board's edge**: With Quiteria Dorn beside me, where the knife tried to dig I turned the board about and cut the other way, and the shavings came long and whole.
+- **Letting in a piece**: Where the grey went too deep it was cut out square, and a thin fitted piece was set in with warm hide glue, pegged and pared level.
 
 ## Hearsay
 

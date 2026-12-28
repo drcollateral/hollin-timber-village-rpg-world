@@ -17,7 +17,7 @@ class Act(BaseModel):
     copper: float = Field(description="coin offered or asked, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     speech: str = Field(description="for say: the exact words spoken aloud, first person, faithful to the player's wording. Otherwise empty")
     quiet: bool = Field(description="true only if whispered or said privately to one person, or for take: if the player means not to be seen taking it")
-    skill: Literal["none", "woodwork", "timber", "woodcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
+    skill: Literal["none", "woodwork", "timber", "fieldcraft", "labour", "notice", "footing", "fighting", "shooting", "healing"]
     difficulty: Literal["easy", "ordinary", "hard", "very_hard", "extreme"]
     detail: str = Field(description="for attempt: what is being tried. For new work: the name of the thing being made. For alter: what the thing is called once it is changed. Otherwise empty")
     hours: float = Field(description="for alter, and for new work with no matching recipe: honest hours of labour for a competent hand. Otherwise 0")
@@ -53,7 +53,7 @@ class Someone(BaseModel):
 class Job(BaseModel):
     work: str = Field(description="the work itself in a few plain words, e.g. 'stacking flour sacks'")
     hours: float = Field(description="honest hours it takes")
-    skill: Literal["labour", "woodwork", "timber", "woodcraft", "notice", "footing", "healing"] = Field(description="what it calls for; labour for nearly everything")
+    skill: Literal["labour", "woodwork", "timber", "fieldcraft", "notice", "footing", "healing"] = Field(description="what it calls for; labour for nearly everything")
     coin: float = Field(description="what you will pay when it is done, in copper; 0 if none")
     goods: str = Field(description="id of one thing from your own list that you will give for it as well or instead; empty if none")
     where: str = Field(description="the place it is to be done, by its name, if it is not here; otherwise empty")

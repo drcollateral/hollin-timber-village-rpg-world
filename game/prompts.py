@@ -365,7 +365,7 @@ CHRONICLER = """You keep the player's private notebook in a text roleplay. You a
 
 - Only what was actually seen or said. If someone claimed it, write that they said so. Never infer, never explain, never speculate, never connect it to anything.
 - Most turns give one or two notes, or none. Leave lists empty freely. Do not note greetings, weather or the player's own actions.
-- prices: only sums actually named or paid. timber: only woodcraft or tree lore actually told or observed. hearsay: things said about people, places or events that the player has not seen.
+- prices: only sums actually named or paid. timber: only wood lore or tree lore actually told or observed. hearsay: things said about people, places or events that the player has not seen.
 - talk: only if villagers were present and the player said or did something people would really repeat."""
 
 

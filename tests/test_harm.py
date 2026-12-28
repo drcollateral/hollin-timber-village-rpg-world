@@ -95,7 +95,7 @@ def test_children_are_never_struck(world, play):
 
 def test_hunting_from_sign_to_supper(world, play):
     world.set("place", "near_coupe")
-    world.set("player", {**world.me, "skills": {**world.me["skills"], "woodcraft": 10, "shooting": 10}})
+    world.set("player", {**world.me, "skills": {**world.me["skills"], "fieldcraft": 10, "shooting": 10}})
     give(world, "yew bow", 6, "yew"); give(world, "arrow", 6, "ash", 40, "pack"); k = give(world, "belt knife", 5, "", slot="belt")
     world.x("UPDATE items SET tags='[\"cut\",\"carve\"]' WHERE id=?", k["id"])
     for _ in range(60):
@@ -131,7 +131,7 @@ def test_poison_can_be_put_on_a_dart_and_felt(world):
     p = world.one("SELECT * FROM items WHERE id=?", actions.make_item(world, "greywort", "remedy", ["plant"], "player", "player", "pack"))
     world.x("UPDATE items SET qty=30 WHERE id=?", p["id"])
     d = give(world, "dart", 4, "pear", 12, "pack")
-    world.set("player", {**world.me, "skills": {**world.me["skills"], "woodcraft": 10}})
+    world.set("player", {**world.me, "skills": {**world.me["skills"], "fieldcraft": 10}})
     for _ in range(4):
         wild.coat(world, p, d, c)
     assert any(g.get("tip") == 3 for g in world.get("gear").values())

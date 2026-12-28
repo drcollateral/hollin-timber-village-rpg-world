@@ -156,7 +156,7 @@ def _seek(w, a, p, c):
         w.set("sign", None)
         b = r.choices(about or pool, [(6 - x["size"]) * (1 + land.numbers(w, p, x)) for x in about or pool])[0]
     knack, n = habits(w, b), land.numbers(w, p, b)
-    got = c.roll("hunt", "woodcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a, c, c.minutes - before) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
+    got = c.roll("hunt", "fieldcraft", b["wary"] + min(5, w.get("taken", {}).get(w.here, 0)), "Reading the ground", knack + way(w, a, c, c.minutes - before) - (2 if w.get("weather")["rain"] > 1 else 0), spent=c.minutes - before)
     read = 3 if got["ok"] and got["margin"] >= 5 else 2 if got["ok"] else 1
     what = f"a {b['name']}" if b["known"] else f"an animal you do not know, about the size of {LIKE[b['size']]}"
     if not about:
@@ -202,7 +202,7 @@ def _creep(w, a, k, c):
     before = c.minutes
     c.pass_time(10)
     wind = w.get("weather")["wind"]
-    r = c.roll("creep", "woodcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before), spent=c.minutes - before)
+    r = c.roll("creep", "fieldcraft", k["wary"] - (1 if 2 <= wind <= 4 else 0), f"Creeping nearer to the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before), spent=c.minutes - before)
     if r["ok"]:
         k["paces"] = max(3, int(k["paces"] * (.4 if r["margin"] >= 5 else .6)))
         c.fact(f"You are about {k['paces']} paces from the {k['name']} now.")
@@ -218,7 +218,7 @@ HOLDS = (("net", 3), ("noose", 2), ("snare", 2), ("loop", 2), ("hook", 2), ("cro
 
 
 def catch(w, a, c):
-    """Take an animal alive. It is woodcraft and knowing the animal, not a blow: the nearer and the calmer it is, the better."""
+    """Take an animal alive. It is fieldcraft and knowing the animal, not a blow: the nearer and the calmer it is, the better."""
     from .actions import free_hand, into_hands, item, make_item
     k = quarry(w)
     if not k:
@@ -245,7 +245,7 @@ def catch(w, a, c):
         t = craft.quality(w, it)  # a poor net has holes in it
         help_ += 0 if t is None else max(-1, min(2, t - 2))
     dc = 9 + k["wary"] // 2 + (k["paces"] - 3) + 3 * k["alert"] - (2 if k["depth"] else 0)
-    r = c.roll("catch", "woodcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before) + help_, spent=c.minutes - before)
+    r = c.roll("catch", "fieldcraft", dc, f"Taking hold of the {k['name']}", habits(w, k) + way(w, a, c, c.minutes - before) + help_, spent=c.minutes - before)
     if not r["ok"]:
         c.fact(f"The {k['name']} is out of your reach before you have hold of it.")
         if k["fierce"] >= 2:
@@ -362,7 +362,7 @@ def _follow(w, k, c):
         return
     w.set("trail", None)
     hours = (w.minute - k["minute"]) / 60
-    r = c.roll("track", "woodcraft", 14 - 2 * k["depth"] + int(hours) + (3 if w.get("weather")["rain"] else 0), f"Following the {k['name']}", spent=c.minutes - before)
+    r = c.roll("track", "fieldcraft", 14 - 2 * k["depth"] + int(hours) + (3 if w.get("weather")["rain"] else 0), f"Following the {k['name']}", spent=c.minutes - before)
     if not r["ok"]:
         c.fact("The blood thins out to a drop here and there, and then to nothing.")
         return
@@ -396,7 +396,7 @@ def butcher(w, it, c):
         return
     b = w.one("SELECT * FROM beasts WHERE id=?", k["id"])
     c.pass_time(15 * b["size"] ** 2, "work")
-    r = c.roll("butcher", "woodcraft", 9 + b["size"], f"Dressing the {b['name']}", 0, False)
+    r = c.roll("butcher", "fieldcraft", 9 + b["size"], f"Dressing the {b['name']}", 0, False)
     meals = max(1, round(b["meat"] * (1 if r["ok"] else .6)))
     m = make_item(w, f"raw {b['name']}", "food", ["food", "raw"] + (["tainted"] if k["tip"] else []), "place", w.here, "", notes="raw meat")
     w.x("UPDATE items SET qty=?,holder_id=? WHERE id=?", meals, w.here, m)
@@ -447,7 +447,7 @@ def gather(w, a, c):
         return
     r = rules.rng(w, "gather", w.here, w.minute)
     x = r.choice(pool)
-    got = c.roll("gather", "woodcraft", x["dc"], "Looking for plants")
+    got = c.roll("gather", "fieldcraft", x["dc"], "Looking for plants")
     if not got["ok"]:
         c.fact("You look for a good while and come back with nothing.")
         return
@@ -509,7 +509,7 @@ def coat(w, poison, it, c):
     c.pass_time(15, "work")
     if it["qty"] > 3:  # one lot does three points
         it = w.one("SELECT * FROM items WHERE id=?", actions.move_item(w, it, it["holder_type"], it["holder_id"], it["slot"], 3))
-    r = c.roll("coat", "woodcraft", 10 + x["power"], f"Putting {poison['name']} on the {it['name']}", 0)
+    r = c.roll("coat", "fieldcraft", 10 + x["power"], f"Putting {poison['name']} on the {it['name']}", 0)
     w.x("UPDATE items SET qty=qty-1 WHERE id=?", poison["id"])
     if r["ok"]:
         g = gear.of(w, it)

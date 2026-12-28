@@ -362,7 +362,7 @@ def do_search(w, a, c):
     found = _details(w, c, 3)
     for l in w.all("SELECT * FROM links WHERE known=0 AND hidden_dc>0 AND (a=? OR b=?)", w.here, w.here):
         r = rules.rng(w, "trail", l["id"], rules.day(w.minute))
-        if r.randint(1, 10) + r.randint(1, 10) + w.me["skills"]["woodcraft"] + 3 >= l["hidden_dc"]:
+        if r.randint(1, 10) + r.randint(1, 10) + w.me["skills"]["fieldcraft"] + 3 >= l["hidden_dc"]:
             w.x("UPDATE links SET known=1 WHERE id=?", l["id"])
             c.fact(f"You find a way you had not known: {l['label_ab'] if l['a'] == w.here else l['label_ba']}.")
             found += 1
@@ -977,7 +977,7 @@ def do_attempt(w, a, c):
         me["fatigue"] = min(100, me["fatigue"] + 15)
         w.set("player", me)
         c.fact("You hurt yourself a little doing it: a wrench, not a break.")
-    if r["ok"] and skill in ("notice", "woodcraft", "timber"):
+    if r["ok"] and skill in ("notice", "fieldcraft", "timber"):
         _details(w, c, max(0, r["margin"] // 2))
 
 

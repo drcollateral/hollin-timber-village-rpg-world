@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, carry, craft, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -405,6 +405,9 @@ def do_take(w, a, c):
             do_buy(w, a, c)  # there is somebody to take the money
         else:
             wares.help_oneself(w, ware, a, c)
+        return
+    if bodies.set_of(w, it) and a.detail:  # one bone out of a set, wherever the set is
+        bodies.take_out(w, it, a.detail, a.quantity, c)
         return
     it = it or _lying(w, a.target, False)
     if not it and (said := _words(_plain(w, a.target))):
@@ -875,6 +878,9 @@ def _start(w, a, c):
         c.fact(f"A new {name} has to be made out of something." + (f" To change the {like['name']} you have is to alter that one, and leaves you with one." if like else " Say what you mean to use."))
         return None
     if stock:
+        if bodies.set_of(w, stock):
+            c.fact(f"The {stock['name']} is all the bones of one animal. Say which of them you mean to use.")
+            return None
         if stock["kind"] != "material" and alter._refuse(w, stock) or carry.within(w, stock["id"]):
             c.fact("There are things in it." if carry.within(w, stock["id"]) else f"The {stock['name']} is not something you can use up for that.")
             return None
@@ -902,7 +908,12 @@ def _start(w, a, c):
     using = ", ".join(f"{u:g} {i['name']}" for i, u in picked) or "what is to hand"
     c.fact(f"You start on a {name}, using {using}." + ("" if rec["known"] or craft.teacher(w, rec) else " You have never been shown how, and are guessing."))
     if picked:
-        craft.choose_wood(w, jid, a.careful, c, craft.stuff_of([i for i, _ in picked]))
+        used, known = [i for i, _ in picked], w.get("graded", {})
+        levels = [known[str(i["id"])] for i in used if i["kind"] == "material" and str(i["id"]) in known]
+        if levels:  # how good it is was settled long before anybody chose it
+            craft.known_stuff(w, jid, craft.stuff_of(used), min(levels), c)
+        else:
+            craft.choose_wood(w, jid, a.careful, c, craft.stuff_of(used))
     return w.one("SELECT * FROM projects WHERE id=?", jid)
 
 

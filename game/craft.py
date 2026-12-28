@@ -93,7 +93,7 @@ def _pieces(w):
 def stuff_of(items):
     """What a piece of work is made of, in a word."""
     ws = {x for i in items for x in gear.words(f"{i['name']} {i['material'] or ''} {i['tags'] or ''}")}
-    return "wood" if ws & set(gear.WOODS) else "leather" if ws & {"leather", "hide", "boot", "shoe"} else "cloth" if ws & {"wool", "linen", "canvas", "cloth", "hemp", "blanket", "shirt", "coat"} else "wood"
+    return "wood" if ws & set(gear.WOODS) else "bone" if ws & {"bone", "horn", "antler"} else "leather" if ws & {"leather", "hide", "boot", "shoe"} else "cloth" if ws & {"wool", "linen", "canvas", "cloth", "hemp", "blanket", "shirt", "coat"} else "wood"
 
 
 def choose_wood(w, jid, careful, c, stuff="wood"):
@@ -106,6 +106,14 @@ def choose_wood(w, jid, careful, c, stuff="wood"):
     p[str(jid)] = dict(wood=luck, hours=0, edges=0, light=0, clear=0, care=0, **({} if stuff == "wood" else {"stuff": stuff}))
     w.set("pieces", p)
     c.fact({1: "The wood is a choice piece, straight and clean." if stuff == "wood" else f"The {stuff} is choice, sound all through.", 0: f"The {stuff} is ordinary and will do.", -1: f"The {stuff} has a fault in it that you do not see until you have begun."}[luck])
+
+
+def known_stuff(w, jid, stuff, t, c):
+    """The same for stuff that has a quality of its own, as a bone has. Good stuff helps and bad stuff hinders, and nothing much comes of what is really bad."""
+    p = _pieces(w)
+    p[str(jid)] = dict(wood=(-2, -1, 0, 1, 1)[min(t, 4)], more=int(t >= 4), own=t, hours=0, edges=0, light=0, clear=0, care=0, **({} if stuff == "wood" else {"stuff": stuff}))
+    w.set("pieces", p)
+    c.fact(f"The {stuff} is of {TIERS[t]} quality.")
 
 
 def before(w):
@@ -138,7 +146,7 @@ def right(w, j):
         out.insert(0, "wood")
     if w.get("made", {}).get(j["output"], 0) >= PRACTISED:
         out.append("practised")
-    return out, min(0, d.get("wood", 0))
+    return out, min(0, d.get("wood", 0)) + d.get("more", 0)
 
 
 # ------------------------------------------------------------ the finish
@@ -156,6 +164,8 @@ def tier(level, natural, margin, all_right):
 
 def finish(w, j, rec, went, c):
     good, fault = right(w, j)
+    own = _pieces(w).get(str(j["id"]), {}).get("own", 9)
+    most = own + 2 if own < 2 else PERFECT  # as with a bad part in a thing made of several
     made_tools = [i for i in manifest.carried(w) + manifest.items_at(w, w.here) if str(i["id"]) in w.get("gear", {}) and set(json.loads(i["tags"])) & set(json.loads(j["tools"]))]
     tools = gear.helps(w, made_tools)
     for i in made_tools:
@@ -168,6 +178,7 @@ def finish(w, j, rec, went, c):
     t = tier(level, natural, r["margin"], len(good) == len(RIGHT))
     if not rec["known"]:  # you cannot do better than you understand
         t = min(t, 3 if teacher(w, rec) or natural == 20 else 2)
+    t = min(t, most)
     parts = names
     j["parts"] = {first: t, **done} if parts else {}
     c.rolls[-1] += f": {TIERS[t]}" + (f" (in your favour: {', '.join(RIGHT[k] for k in good)})" if good else "") + (" (a natural 20)" if natural == 20 else "")
@@ -377,9 +388,9 @@ def quality(w, it):
     m = w.get("worth", {}).get(str(it["id"]))
     if m:
         return m["tier"]
-    if it["kind"] not in HAS_QUALITY and not (it["kind"] == "material" and _part(it)):
-        return None
     seen = w.get("graded", {})
+    if it["kind"] not in HAS_QUALITY and not (it["kind"] == "material" and (_part(it) or str(it["id"]) in seen)):
+        return None
     if str(it["id"]) in seen:
         return seen[str(it["id"])]
     t = rules.rng(w, "quality", it["id"]).choices(range(5), (5, 20, 45, 22, 8))[0]  # crude to fine; masterwork is never just lying about

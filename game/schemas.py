@@ -48,17 +48,27 @@ class Someone(BaseModel):
     can_teach: str = Field(description="one wooden thing they really know how to make and might show somebody, e.g. 'cart wheel'; empty for most people")
 
 
+class Job(BaseModel):
+    work: str = Field(description="the work itself in a few plain words, e.g. 'stacking flour sacks'")
+    hours: float = Field(description="honest hours it takes")
+    skill: Literal["labour", "woodwork", "timber", "woodcraft", "notice", "footing", "healing"] = Field(description="what it calls for; labour for nearly everything")
+    coin: float = Field(description="what you will pay when it is done, in copper; 0 if none")
+    goods: str = Field(description="id of one thing from your own list that you will give for it as well or instead; empty if none")
+    where: str = Field(description="the place it is to be done, by its name, if it is not here; otherwise empty")
+
+
 class Reaction(BaseModel):
     thought: str = Field(description="your private thought, in your own voice, one to three sentences. Nobody ever hears it")
     stance: Literal["interrupt", "speak", "gesture", "stay_quiet", "leave"]
     urge: int = Field(description="0 to 10: how much you want to speak right now")
     addressing: str = Field(description="who you would speak to: 'player', a name, or 'room'")
     manner: str = Field(description="for gesture or leave: what others see you do, third person present, one short sentence starting with your name. Otherwise empty")
-    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_best_order", "take_on", "go_with", "show_self", "ask_to_bed"]
+    deed: Literal["none", "give_item", "offer_for_sale", "give_coin", "buy_item", "teach", "tell_of_someone", "strike", "strike_to_kill", "tend_wound", "name_plant", "take_order", "take_best_order", "take_on", "offer_work", "go_with", "show_self", "ask_to_bed"]
     deed_ref: str = Field(description="id of the item, goods or recipe involved; for take_order and take_best_order the plain name of the thing, such as spear head; empty if none")
     deed_to: str = Field(description="'player' or a name; empty if none")
     deed_copper: float = Field(description="any sum involved, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")
     someone: Someone | None = Field(default=None, description="only for tell_of_someone; otherwise null")
+    job: Job | None = Field(default=None, description="only for offer_work; otherwise null")
     own: str = Field(default="", description="what is on your own mind that you might bring up or ask of whoever is here, one sentence; empty if nothing")
     drew: int = Field(default=0, description="-1, 0 or 1, and 0 unless you have been told of a private leaning: did something just now draw you to the player, or put you off")
     regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. Almost always 0")

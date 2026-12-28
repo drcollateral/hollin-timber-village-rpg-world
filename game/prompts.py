@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, gear, harm, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, gear, harm, jobs, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -232,6 +232,7 @@ def react_ask(world, npc, addressed):
     mine = [o for o in world.get("orders", []) if o["npc"] == npc["id"]]
     if mine:
         L.append("You have work in hand for them, not finished: " + "; ".join(f"{o['thing']} for {rules.money(o['copper'])}" for o in mine) + ".")
+    L += jobs.lines(world, npc)
     if npc["id"] == "odrun" and not world.get("shop_hand", True):
         L.append("They do not work for you. If they ask for work and you would truly have them, use take_on. You have a living to make and have been let down before.")
     if harm.words(world):
@@ -299,7 +300,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - Spoken words go in a say act, word for word where the player gave words. If they only described what they say ("ask Odrun about ash"), write a short plain line in first person that does that and adds nothing.
 - Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.
 - An ordinary easy thing just happens: use the plain verb. Use attempt, with an honest difficulty, only when it could fail and failing would matter. Convincing or deceiving people is never an attempt; the people themselves decide.
-- work: use an existing project id, a recipe id, 'shop' for ordinary shop work, or leave target empty and describe a new thing in detail, hours, materials and tools. 'detail' is only the plain name of the thing, such as stool. Judge hours and difficulty honestly for one competent person who knows how. Never refuse a making because the player has not been taught it: let them try, and the engine will see to how it goes.
+- work: use the h id for work somebody has offered them, whatever they call it (the job, the chore, helping out, getting on with it); an existing project id, a recipe id, 'shop' for the woodshop's ordinary work and only when they are in the woodshop or name it, or leave target empty and describe a new thing in detail, hours, materials and tools. 'detail' is only the plain name of the thing, such as stool. Judge hours and difficulty honestly for one competent person who knows how. Labour for somebody that makes nothing and has no h id, such as stacking or carrying, is an attempt with skill labour and the minutes it takes. Never refuse a making because the player has not been taught it: let them try, and the engine will see to how it goes.
 - Wanting to learn or be shown how is a say act to the person asked. The learning itself is then work on that thing with them there.
 - stow: putting a thing away on the person, or into a container within reach: to is then that container's id. hold also takes a thing out again. wear is for clothes, and for slinging on a bag. Emptying a container is one put_down for each thing in it.
 - wash: washing themselves, or tidying up to be seen.

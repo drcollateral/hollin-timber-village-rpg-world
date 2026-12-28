@@ -3,12 +3,12 @@
 
 ## Belongings
 
-- **In hand**: mirror board: poor quality, sound.
+- **In hand**: mirror board: plain quality, sound; small bunch of black flamingo feathers.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: nearly empty. tinderbox: plain quality, sound.
-- **The load**: easily carried. Purse: 3 silver 2 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:30 am; bundle of pink feathers (x2), last seen 12th of Nutting, 5:30 am; salted raw flamingo (x2), last seen 12th of Nutting, 5:30 am; set of flamingo bones, last seen 12th of Nutting, 5:30 am; flamingo bill, last seen 12th of Nutting, 5:30 am; lump of flamingo fat, last seen 12th of Nutting, 5:30 am; pair of flamingo feet, last seen 12th of Nutting, 5:30 am.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
+- **The load**: easily carried. Purse: 2 silver 92 copper.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:16 pm; bundle of pink feathers (x2), last seen 12th of Nutting, 5:16 pm; salted raw flamingo (x2), last seen 12th of Nutting, 5:16 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; raw flamingo (x2), last seen 12th of Nutting, 5:16 pm.
 
 ## People
 
@@ -27,7 +27,7 @@
 - **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
 - **Saturnina Poma**: 31, trader with the carts, and sewer of wool coats and hide boots. A thin woman in a coat too big for her sits on a sack with a curved needle stuck through her collar.
 - **Ulises Paredes**: 45, fuel cutter, who grubs the hard green cushion plants off the brown ridges and brings them in to burn. A thickset man with a mattock over his shoulder leads two llamas loaded with lumps of grey-green turf.
-- **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight.
+- **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight. She said bird fat is soft, burns quick and runs, so she would not put it in a lamp that has to last a night, but it would do for a short one.
 - **Wenceslao Ticona**: 57, smith who makes and mends picks, salt saws and knives. A short bald man with a white moustache turns a half made pick this way and that, frowning at its shape. He asked to see what the salt had done to the underside of the board and said its edge would not be right, whoever shaped it.; He said he has no old pick to lend, and that what is on his bench is other people's, waiting on him.; He said to bring the board in and he would turn it over and look.
 
 ## Places
@@ -36,13 +36,17 @@
 - **The drying wall**: A spare cart axle and a two-wheeled log cart were by the drying wall.
 - **Achard bakehouse**: A low house of planks a minute's walk from Quillamar, warm and smelling of quinoa, with a stove in the middle of the floor, a salt baking slab on it, and meal sacks up on blocks clear of the wet.
 - **Salt Gate**: Fermin said it is a market town off to the southeast, and that quinoa and everybody's flour are carried in because nothing will grow out here.
-- **Your house**: A one-room plank house on the last raft of its row, a minute's walk away, with a loose door, a sleeping mat, a little stove, two pegs and clear floor by the door for the board, and no fuel, food or water standing ready.; The sleeping mat is straw in wool, flattened in the middle by years of one sleeper, and the clay and iron stove takes two dung cakes.; Under the floor are nine logs roped to the neighbours', sound enough; salt does not rot them, though after some eighty years they go soft from the middle.; Two dung cakes in the stove had burned to cold ash by first light, and overnight on the pegs the thinner things dried stiff and the wool coat dried all but its thick seams, while the boots by the stove were still slightly damp inside.; Just outside the door, clean dry salt crust could be knocked off the tops of the logs, where it stands above the wet, and at home the raw flamingo now lies buried in salt against the wall, with some pieces left too thick and some of the salt gone in damp.; By 9:43 pm the flamingo was packed again in fresh dry crumbled salt, most slices thin, but three or four still plump in the middle and two lapped one on the other with no salt between.; On the morning of the 12th of Nutting there was no board there to take.
+- **Your house**: A one-room plank house on the last raft of its row, a minute's walk away, with a loose door, a sleeping mat, a little stove, two pegs and clear floor by the door for the board, and no fuel, food or water standing ready.; The sleeping mat is straw in wool, flattened in the middle by years of one sleeper, and the clay and iron stove takes two dung cakes.; Under the floor are nine logs roped to the neighbours', sound enough; salt does not rot them, though after some eighty years they go soft from the middle.; Two dung cakes in the stove had burned to cold ash by first light, and overnight on the pegs the thinner things dried stiff and the wool coat dried all but its thick seams, while the boots by the stove were still slightly damp inside.; Just outside the door, clean dry salt crust could be knocked off the tops of the logs, where it stands above the wet, and at home the raw flamingo now lies buried in salt against the wall, with some pieces left too thick and some of the salt gone in damp.; By 9:43 pm the flamingo was packed again in fresh dry crumbled salt, most slices thin, but three or four still plump in the middle and two lapped one on the other with no salt between.; On the morning of the 12th of Nutting there was no board there to take.; Flamingo sliced thin and packed in dry salt came out cleanly, every piece thin, buried and none touching.
 - **Fuel house**: A dry plank-roofed house two minutes through the rain, with one side stacked to the roof with packed dry green cushions and courses of flat dung cakes, baskets, pack ropes and a fuel mattock, and two sleeping mats on the clear side.
-- **Flamingos**: A flamingo stood on one leg in the shallow water with its head hanging upside down and its bill just under the surface, moving its head side to side while the rest of it stayed still.; While feeding, a flamingo sometimes lifted its head and stood tall on one leg, showing the side of its face, and at other times only paused with its bill under or set down its folded leg without a splash and drew up the other.; From flat on the water about three paces off, I saw a flamingo raise its head and listen, standing on one red-pink, knobbed leg, with a small yellow eye, a heavy crooked black-tipped bill and drops falling from the bill.; A flamingo that took off burst up with black and deep red showing on its opened wings, ran beating across the shallows, then rose east into the breeze with its neck stretched ahead and legs trailing until it was out of sight.; In the drizzle, a flamingo asleep on one leg, its neck laid back and bill tucked among its feathers, looked the same grey as the weather, and I took it for nothing until I was about seventeen paces off.; I took two flamingos by hand on the flats, one asleep at 9:45 am and one wide awake at 2:09 pm, each seized by the leg and killed by breaking its neck.; At 12:37 pm, after fifty minutes of creeping to within three paces, my fingers touched a flamingo's leg and slipped off, and it flew away unhurt.
-- **Mirror board**: Ten minutes of drawing myself face down on the board by my fingertips through shallow water, stopping when the flamingo's head swung my way, brought me from seventy paces to about forty-two without it noticing.; When I drove off from the board to grab a flamingo's leg, the board shot back over the wet salt, a splinter snagged my sleeve, and my fingers slid off the wet shin.
+- **Flamingos**: A flamingo stood on one leg in the shallow water with its head hanging upside down and its bill just under the surface, moving its head side to side while the rest of it stayed still.; While feeding, a flamingo sometimes lifted its head and stood tall on one leg, showing the side of its face, and at other times only paused with its bill under or set down its folded leg without a splash and drew up the other.; From flat on the water about three paces off, I saw a flamingo raise its head and listen, standing on one red-pink, knobbed leg, with a small yellow eye, a heavy crooked black-tipped bill and drops falling from the bill.; A flamingo that took off burst up with black and deep red showing on its opened wings, ran beating across the shallows, then rose east into the breeze with its neck stretched ahead and legs trailing until it was out of sight.; In the drizzle, a flamingo asleep on one leg, its neck laid back and bill tucked among its feathers, looked the same grey as the weather, and I took it for nothing until I was about seventeen paces off.; I took two flamingos by hand on the flats, one asleep at 9:45 am and one wide awake at 2:09 pm, each seized by the leg and killed by breaking its neck.; At 12:37 pm, after fifty minutes of creeping to within three paces, my fingers touched a flamingo's leg and slipped off, and it flew away unhurt.; On the 12th of Nutting I caught one flamingo by hand on the flats at 3:03 pm, seizing it by the leg and breaking its neck.
+- **Mirror board**: Ten minutes of drawing myself face down on the board by my fingertips through shallow water, stopping when the flamingo's head swung my way, brought me from seventy paces to about forty-two without it noticing.; When I drove off from the board to grab a flamingo's leg, the board shot back over the wet salt, a splinter snagged my sleeve, and my fingers slid off the wet shin.; After twenty minutes of scraping along the grain with the sharpened knife, the torn place on the board's top was smooth and nothing caught.
 - **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.; By lamplight, several rafts had the salt crust broken away along one side and still left hard against the logs on the other three.; By 8:23 pm many of the two hundred houses had let their stoves go out for the night to save fuel, and only some still showed a thread of smoke or a line of light under the door.; At 5:35 am on the 12th of Nutting the Achard bakehouse was lit, most other chimney pipes stood bare, and no smoke showed yet at the Ticona smithy or the Salas lamp house.
 - **Fuel**: Nothing that burns grows out here and it all comes in by llama or off the backs of llamas, with dung cakes stacked under covers against the wet and guarded like food.
 - **Lying board**: The underside has a long raised splinter, one that would hiss and catch on water.
+
+## Feats
+
+- **Caught a living flamingo with their bare hands**: fieldcraft, 75 hours of practice. 12th of Nutting, 3:02 pm.
 
 ## Prices
 
@@ -53,6 +57,10 @@
 - **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.; Fermin Achard paid 30 copper for a plucked and gutted flamingo with its skin whole.
 - **Dung cakes**: Juna paid twelve copper, the full price, for one basket of Sabela Ormaechea's dung cakes, leaving the coins on the boards in the fuel house.
 - **Sharpening a knife**: Wenceslao Ticona said he would take the knife's edge back properly for 4 copper.; Juna paid Wenceslao Ticona 4 copper, and the belt knife came back with a proper edge.
+- **Flamingo fat**: Veronka Salas offered five copper for the two lumps and no more.
+- **Mirror board**: Quiteria Dorn said putting the front edge right is an evening's work, fifteen copper if it is no worse than it looks.
+- **Learning the knife**: Quiteria Dorn said that for ten copper I can sit by her with my own knife and she will show me how to go with the wood.; Juna paid Quiteria Dorn 10 copper to sit by her and put the board's front edge right with his own knife.
+- **Black feathers**: Nuria Castell offered three copper for the small bunch of black feathers and said I could keep them if that was not worth parting with them.
 
 ## Timber
 
@@ -60,10 +68,15 @@
 - **Riding the board**: Your feet found their places, one just ahead of the middle and one well back but short of the tail, and the plank carried you upright, in time until it stopped of its own accord.
 - **Your footing**: Your back foot lands late when you are tired, you bend at the waist more than the knees, your head goes out past your toes, and when you outrun the board it shoots out behind you.
 - **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.
+- **Flamingo bones**: In the bird cut up on the 12th of Nutting, the right upper wing bone, a thigh bone and one leg splint were very fine, straight and even, both long lower leg bones were good, the left upper wing bone and one thick forewing bone were poor, thin and pitted, and none was flawless.
+- **Salt-softened wood**: Quiteria Dorn said the soft fur wants scraping back till the knife bites hard wood, and where it has gone too deep she would let a piece in flush, the same shape as before.
+- **Working the board's edge**: With Quiteria Dorn beside me, where the knife tried to dig I turned the board about and cut the other way, and the shavings came long and whole.
+- **Letting in a piece**: Where the grey went too deep it was cut out square, and a thin fitted piece was set in with warm hide glue, pegged and pared level.
 
 ## Hearsay
 
 - **Flamingos**: Fermin said flamingos are taken lying down once the flat is wet.
+- **Black feathers**: Nuria Castell said it is the pink that sells and she does not get much asking for black.
 
 ## Encyclopedia
 

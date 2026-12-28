@@ -537,3 +537,73 @@ From the smithy you carried the board out, and by 6:58 am you were on the open s
 An hour of following prints gave you nothing. At 11:39 am there was another, about 55 paces off. Through a slow hour you closed to 33, 19, 11 and 6. At 12:29 pm it lifted its head to listen. You lay still, then went on to 3 paces. At 12:40 pm your hands went out, and that one got away too.
 
 Now, at 1:00 pm, the gale that has blown all morning still drags at your coat. The cloud is mostly broken and the puddles have dwindled to almost nothing. Only old tracks remain. You have taken no birds. A bit tired and only a little hungry, you lift the board from the salt.
+
+## Turn 52, 3:03 pm
+
+**I take my knife and sand down that splinter, then I hunt until I get at least one flamingo, can't go home empty handed**
+
+At 1:01 pm you sit down on the open salt in the gale with the board across your knees. You hold your keen knife upright and draw it along the grain, scraping and never cutting, over the torn place on top where the splinter once lifted. Pale curls of wood come off and the wind whips them away. After twenty minutes you run your palm over the spot and nothing catches. It has gone very well.
+
+Then you walk for an hour into the blow, reading the salt as it dries. At 2:21 pm there is a flamingo about 35 paces off, unaware of you. You stretch out on your front along the board and work nearer: 14 paces, then 8, 4, and at last 3. It takes forty minutes, and the last two creeps are close things.
+
+At 3:03 pm your hand goes out, and this time it closes round the leg. The bird is alive in your bare grip, its wings thrashing in the gale. You pay your respects as you always do, and break its neck quickly and cleanly. It goes into the canvas bag. You are somewhat tired and a little hungry, not cold, and you take up the board.
+
+## Turn 53, 3:04 pm
+
+**Head home, pluck gut and take apart the bird, inspect the bones (always on the hunt for perfect parts) then think about my todo list**
+
+*(Plucking the flamingo: fieldcraft, 5+3+4 = 12 against 11)*
+
+You walk in off the flat, reach your house in the lee of the row, and lay the mirror board down. By the open door, where the light is, you kneel on the planks with rain blowing past outside. The pink feathers come away into a bundle. The keen knife opens the bird and then divides it, two meals of meat, from a bigger flamingo than either of the two before.
+
+Then the slower work, joint by joint. You free the bill and the feet, draw the long tendons out of the legs, and set a yellow lump of fat aside. Each bone is scraped, wiped and laid in its row. Your knees ache a little on the boards and your face is cold on the door side.
+
+Tipped to the light, the right upper wing bone runs straight and even, very fine, and so do a thigh bone and one leg splint. Both long lower leg bones are good. The left upper wing bone is poor, thin and pitted, and one thick forewing bone is no better. None is flawless.
+
+While you work, Rosenda Mayta, Saturnina Poma, Ulises Paredes, Heriberto Quilca, Benat Urrutz, Ilario Penhale, Oyelle Sabban, Casilda Umbert and Nuria Castell come along.
+
+## Turn 54, 5:16 pm
+
+**I slice up the bird and preserve it in salt, sort the black feathers out of the bundles and keep the pink ones, then take my fat to Veronka and ask if she'd buy it**
+
+*(To slice the fresh flamingo thin and pack every piece in dry salt so that it keeps: fieldcraft, 5+9+4 = 18 against 8: done)*
+
+With the gale shoving at the loose door and rain ticking on the planks, you set the bundle down and get to the meat. The keen knife goes through it smoothly, and each slice comes away thin. You scoop salt from the dry heap in the house, then duck out for more from under the lip of the logs, where the rain has not reached. Grain by gritty grain it goes over every side. It comes out cleanly, better than you hoped: every piece thin, buried, none touching its neighbour.
+
+Your fingers sting a little as you pick through the feathers. The black ones are few, long and stiff, and you lay them in a small bunch of their own, apart from the pink.
+
+A lump of fat in each hand, cool and slick, you make the short wet walk along Quillamar to the Salas lamp house. Inside it is dim and warm and smells of hot fat. The rendering pot sits on its little stove, twists of wick hang from their cord, and filled lamps stand in a row behind the lip of their plank. You hold out a pale yellow lump for Veronka Salas to see.
+
+Veronka Salas: "Is it getting late? Bird fat, that is, off your own birds, I should think. It's soft stuff, Juna, it burns quick and runs, so I'd not put it in a lamp that has to last a night, but for a short one it'll do. I'd give you five copper for the two lumps, and no more than that." Veronka Salas goes on filling the lamp in front of her.
+
+## Turn 55, 6:19 pm
+
+**I keep the fat for now, stow it, fetch my board and the black feathers, and go see Nuria about the black ones and Quiteria about my board and learning some woodwork**
+
+You push the two lumps of fat down into the canvas bag and step out of the lamp house into Quillamar, where the rain comes across on a strong wind and the light is half gone. Picks knock under the logs. It is a minute along the row to your own house.
+
+There you take up the small bunch of black feathers in one hand and the long mirror board in the other, and go straight back out. The boards are slick, the llamas stand about between the rows, and your face is cold by the time you are among the houses again.
+
+## Turn 56, 6:27 pm
+
+**I go in to the Dorn house, ask Nuria what she'd give for the black feathers, and ask Quiteria about putting my board right and teaching me some woodwork**
+
+You shove the loose door and step in out of the wet into the Dorn house, where the low stove has warmed the air and quinoa cakes smell of themselves and the hot salt under them. By the entrance lie sorted wood and pale goggle blanks. Quiteria Dorn is at the slab, feeding whoever has stopped by; Casilda Umbert has her tea, and Nuria Castell sits working grease into her fingertips. You hold the black feathers out where Nuria can see them, then bring the long board round for Quiteria, its furred front edge toward the light of the half-gone day.
+
+Quiteria Dorn: "Bring it nearer, Juna, and stop wrinkling. That soft fur wants scraping back till the knife bites hard wood, and where it's gone too deep I'd let a piece in flush, same shape as it was. An evening's work, fifteen copper if it's no worse than it looks, or ten and you sit by me with your own knife and I show you how to go with the wood."
+
+Nuria Castell: "Three copper, Juna. It's the pink that sells, and I don't get much asking for black, so keep them if that's not worth the parting."
+
+## Turn 57, 6:35 pm
+
+**Alright I pay 10 copper to fix up my board and watch also**
+
+*(To scrape the soft front edge of the mirror board back to hard wood and let in a flush piece, with quiteria dorn beside you showing you how to go with the wood: woodwork, 8+7-1 = 14 against 8: done)*
+
+You settle on the floor by the slab with the board across your knees, Quiteria Dorn beside you, and set your knife to the front edge. The wind worries the loose door. Grey fur rolls up under the blade and drops on your coat, stroke after stroke, until the steel catches on something pale and firm. Where the edge tries to dig, you turn the board about and come at it the other way, and the shavings start to lift long and whole.
+
+In one spot the grey goes down too deep. You cut it out square, shape a thin piece of wood to the gap, warm it with hide glue, ease it home and peg it, then pare it down level.
+
+By the end it is full dark outside. The stove is warm on one side of you, your eyes are tired and your back is stiff. You draw your fingers along the front of the board and find a clean, square, hard edge. With your eyes shut you can hardly tell where the new piece begins.
+
+Quiteria Dorn: "There, that's come out well. You stopped pushing at it and let the wood tell you which way, and I can't find the join with my thumb. Leave it be now, Juna, before one of us takes it into our head to pare it some more."

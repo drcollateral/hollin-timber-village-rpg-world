@@ -11,7 +11,7 @@ Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show"
 class Act(BaseModel):
     verb: Verb
     target: str = Field(description="id of the thing, place, exit, person, price, offer, project or recipe acted on; empty if none")
-    to: str = Field(description="id of the person spoken to, given to or shown to; for stow: id of the container it goes in, if one is named. Empty if nobody in particular")
+    to: str = Field(description="id of the person spoken to, given to or shown to; for stow: id of the container it goes in, if one is named. For attempt: id of whoever here has agreed, or been paid, to sit or work with the player and show them how. Empty if nobody in particular")
     quantity: float = Field(description="how many; 1 if not stated")
     minutes: int = Field(description="how long the player means to spend; 0 to let the engine decide")
     copper: float = Field(description="coin offered or asked, all in copper (1 silver = 100, 1 gold = 10000); 0 if none")

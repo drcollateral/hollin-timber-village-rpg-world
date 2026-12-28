@@ -52,30 +52,31 @@ def lesson(r, hard):
     return 1.25 if hard and r["margin"] >= CLEAR else 1 if r["ok"] else .75 if r["margin"] >= NEAR else .5
 
 
-def learned(got, spent, r, hard, easy=False):
+def learned(got, spent, r, hard, easy=False, taught=0):
     """(hours of practice, the day's tries as they stand after). It counts as one of the day's tries or by the time it took, whichever teaches more, and never both.
     The day's best tries are the ones that count: once there are enough, a better one takes the place of the worst, for the difference. So nothing is lost by failing first.
+    Hours beside somebody who is showing them how pay by the clock, however easy it is and however it goes. taught: 1, or a quarter more beside a master.
     got is what each of them was worth; older saves have only how many there were, and those were all worth the same."""
     got = [POINT] * got if isinstance(got, int) else list(got)
     full = POINT * lesson(r, hard)
     as_try = 0 if easy else full - (min(got) if len(got) >= DAILY else 0)
-    by_time = spent / 60 * min(1, lesson(r, hard)) * (1.25 if hard else .5 if easy else 1)
+    by_time = spent / 60 * (taught or min(1, lesson(r, hard)) * (1.25 if hard else .5 if easy else 1))
     if by_time >= as_try:
         return by_time, got
     return as_try, sorted([*got, full], reverse=True)[:DAILY]
 
 
-def tried(w, skill, dc, c, r, spent=0):
+def tried(w, skill, dc, c, r, spent=0, taught=0):
     """A real try at something teaches a little, a few times a day. Things too easy for you teach nothing.
     Where the time is what teaches, as in hunting, spent is the minutes it took."""
     from . import crafts
-    if skill in crafts.ALL:  # learned at the work, by the hour
+    if skill in crafts.ALL and not taught:  # learned at the work, by the hour
         return
     today, log, level = rules.day(w.minute), w.get("tried", {}), w.me["skills"].get(skill, 0)
     if log.get("day") != today:
         log = {"day": today}
     was = log.get(skill, [])
-    hours, got = learned(was, spent, r, dc >= level + 9, dc < 6 + level)
+    hours, got = learned(was, spent, r, dc >= level + 9, dc < 6 + level or skill in crafts.ALL, taught)
     if hours > 0:
         if got != was:
             log[skill] = got

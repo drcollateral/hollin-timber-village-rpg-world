@@ -26,12 +26,12 @@ class Ctx:
     def fact(self, s):
         self.facts.append(s)
 
-    def roll(self, stream, skill, dc, what, extra=0, verdict=True, spent=0):
+    def roll(self, stream, skill, dc, what, extra=0, verdict=True, spent=0, taught=0):
         me = self.w.me
         bonus = me["skills"].get(skill, 0) + crafts.helps(self.w, skill) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
         r = rules.roll(self.w, stream, bonus, dc)
         self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
-        craft.tried(self.w, skill, dc, self, r, spent)
+        craft.tried(self.w, skill, dc, self, r, spent, taught)
         return r
 
     def line(self, text, speaker="", kind="act", quiet_to=None):
@@ -1075,10 +1075,20 @@ def do_sleep(w, a, c):
 
 def do_attempt(w, a, c):
     skill = a.skill if a.skill != "none" else "labour"
-    c.pass_time(max(2, min(a.minutes or 10, 240)), "work" if skill == "labour" else "idle")
+    minutes, by = max(2, min(a.minutes or 10, 240)), person(w, a.to) if a.to else None
+    by = None if by and asleep(by) else by
+    level = crafts.level_of(w, by, skill) if by else None
+    better = level is not None and level > w.me["skills"].get(skill, 0)
+    if by:
+        c.addressed.append(by["id"])
+        w.x("UPDATE npcs SET held_until=MAX(held_until,?) WHERE id=?", w.minute + minutes + 10, by["id"])
+    before = c.minutes
+    c.pass_time(minutes, "work" if skill == "labour" else "idle")
     if c.seen.cut:
         return
-    r = c.roll("attempt", skill, rules.DIFFICULTY[a.difficulty], a.detail.capitalize() or "The attempt")
+    r = c.roll("attempt", skill, rules.DIFFICULTY[a.difficulty], a.detail.capitalize() or "The attempt", spent=c.minutes - before if better else 0, taught=(1.25 if level >= craft.MASTER else 1) if better else 0)
+    if by:
+        c.fact(f"{sim.label(by)} works at it beside you and shows you how it is done." if better else f"{sim.label(by)} is beside you, and knows no more of {skill} than you do.")
     how = "cleanly, better than you hoped" if r["margin"] >= 5 else "it comes off" if r["ok"] else "it nearly comes off, but does not" if r["margin"] >= -3 else "it goes plainly wrong"
     c.fact(f"You try: {a.detail}. Result: {how}.")
     if r["margin"] <= -8 and skill in ("footing", "labour"):

@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, crafts, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, crafts, feats, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -289,6 +289,7 @@ def do_go(w, a, c):
             break
     here = w.place(w.here)
     wild.outskirts(w)
+    life.arrive(w)
     c.arrived = True
     feats.saw(w, c, "walked", minutes=c.minutes - before, new=first)
     c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {_minutes(c.minutes - before)}.")

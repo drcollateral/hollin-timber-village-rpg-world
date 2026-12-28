@@ -3,16 +3,19 @@ import json
 
 import pytest
 
-from game import craft, land, manifest, view, wild
+from game import craft, land, life, manifest, view, wild
 
 
 @pytest.fixture
-def flat(world):
+def flat(world, monkeypatch):
     """Open low ground with one water bird that lives on it, by day."""
     p = {**world.one("SELECT * FROM places WHERE id='yard'"), "id": "zz", "name": "the test flat", "kind": "country", "x": 400.0, "y": 400.0, "visited": 1, "known": 1, "indoor": 0, "tags": '["open","low"]'}
     world.x(f"INSERT INTO places({','.join(p)}) VALUES({','.join('?' * len(p))})", *p.values())
     world.x("DELETE FROM beasts")
     world.x("INSERT INTO beasts(id,name,size,tags,wary,fierce,meat,hide,hours,known,area) VALUES('b1','flamingo',2,'[\"low\"]',10,0,2,'','[0,24]',1,'zz')")
+    monkeypatch.setattr(life, "_list", lambda: {})  # this one kind and no other, and no other water but what falls
+    monkeypatch.setattr(life, "_waters", lambda w, rid: None)
+    monkeypatch.setattr(life, "together", lambda *a: 1)
     world.set("place", "zz")
     world.set("minute", 5 * 1440 + 600)
     world.set("weather", dict(cloud=1, blow=2, wind=1, rain=0, offset=0, dry_hours=60))
@@ -20,7 +23,11 @@ def flat(world):
 
 
 def water(w, wet):
+    """So much water on the ground, and long enough for the animals to have come or gone."""
     w.set("wet", wet)
+    w.set("regions", {}); w.set("feeds", {})
+    w.x("DELETE FROM living")
+    life.arrive(w)
 
 
 def days_about(w):
@@ -28,14 +35,14 @@ def days_about(w):
     n = 0
     for d in range(200):
         w.set("minute", start + d * 1440)
-        n += land.abroad(w, w.place("zz"), b)
+        n += life.abroad(w, w.place("zz"), b)
     w.set("minute", start)
     return n / 200
 
 
 def day_when(w, about):
     b = w.one("SELECT * FROM beasts")
-    while land.abroad(w, w.place("zz"), b) != about:
+    while life.abroad(w, w.place("zz"), b) != about:
         w.set("minute", w.minute + 1440)
 
 
@@ -69,9 +76,9 @@ def test_bone_dry_they_are_very_sparse_and_after_rain_common(flat):
     """The player's own rule for them."""
     water(flat, 0)
     b, p = flat.one("SELECT * FROM beasts"), flat.place("zz")
-    assert land.numbers(flat, p, b) == 0 and days_about(flat) < .2
+    assert life.numbers(flat, p, b) == 0 and days_about(flat) < .2
     water(flat, 30)
-    assert land.numbers(flat, p, b) == 3 and days_about(flat) == 1
+    assert life.numbers(flat, p, b) == 3 and days_about(flat) == 1
 
 
 def test_the_water_is_a_fact_for_whoever_writes(flat):

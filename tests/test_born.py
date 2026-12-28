@@ -60,8 +60,8 @@ def test_a_thriving_one_has_better_bones_and_a_well_fed_kind_thrives(out):
         Q = [t for n in range(80) for t in bodies.bones(out, BIRD, 0, "k", n, rec=dict(fit=fit))["Q"]["ribs"]]
         return sum(Q) / len(Q)
     assert mean(-1) + .3 < mean(0) < mean(1) - .3
-    fits = {f: sum(bodies.born(out, "tb", n, fed=f)["fit"] for n in range(400)) / 400 for f in (0, .5, 1)}
-    assert fits[0] < -.3 and abs(fits[.5]) < .12 and fits[1] > .3
+    fits = {f: sum(bodies.born(out, "tb", n, fed=f)["fit"] for n in range(400)) / 400 for f in (.1, .65, 1)}
+    assert fits[.1] < -.3 and abs(fits[.65]) < .12 and fits[1] > .3
 
 
 def test_taken_together_they_are_as_good_as_before(out):

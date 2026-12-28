@@ -34,8 +34,12 @@ def places(w):
     return w.val("SELECT COUNT(*) FROM places"), w.val("SELECT COUNT(*) FROM links")
 
 
-def test_out_to_the_flats_to_look_for_birds(town, play):
+def test_out_to_the_flats_to_look_for_birds(town, play, monkeypatch):
     """The player typed, in a town: Head out to the flats and look for flamingos"""
+    from game import life
+    monkeypatch.setattr(life, "_list", lambda: {})
+    town.x("DELETE FROM beasts WHERE id<>'b1'")
+    town.set("wet", 60); town.set("regions", {}); town.set("feeds", {})
     assert play("wait")[0]  # an older save gets the ground with its next turn
     out = next(e for e in manifest.exits(town) if e["to"] == "zz_out")
     assert out["minutes"] == 15 and "Testham" in out["name"] and out["id"] in manifest.referee_view(town)
@@ -46,7 +50,7 @@ def test_out_to_the_flats_to_look_for_birds(town, play):
     for _ in range(3):  # looking adds up until the bird itself is found
         if not town.get("quarry"):
             assert (town.get("sign") or {}).get("id") == "b1" and play("hunt test wader")[0]
-    assert (town.get("quarry") or {}).get("name") == "test wader"
+    assert ((town.get("quarry") or {}).get("name") == "test wader")
     assert play("go zz")[0] and town.here == "zz"
 
 

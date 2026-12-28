@@ -487,3 +487,11 @@ You sit down on the boards beside the dead stove and bite into the cold quinoa c
 You wake on the mat with your coat wrapped round you and the cold on your face. The room is grey. A thin, dull light stands in the gap around the loose door, and the wind pushes at it so that it knocks softly and settles. Over by the wall the salt still humps pale above the meat. The stove has given nothing all night, because nothing was lit in it. Your fingers are stiff and slow to close, but the sleep has done you good.
 
 Beyond the planks the raft town is beginning to stir under a covered sky. The logs groan against one another as somebody walks along the row, and each step comes up faintly through the boards beneath you. Farther off an iron stove door clanks open and shuts again. Then another door bangs, and a cough carries across on the wind from one of the two hundred houses. It is 5:30 am on the 12th of Nutting.
+
+## Turn 47, 5:30 am
+
+**Look over the huts and think about my list, prio things that will include warmth, also put all of my bones and bills and such into the basket**
+
+You gather the flamingo bones, both bills and both pairs of feet and lay them in the basket on top of the dung cakes. They settle with a dry little clatter. Then you pull the loose door open and step out into the half light, where the wind finds your face and hands at once. Under the logs the picks are knocking. Wenceslao Ticona and Heriberto Quilca are just leaving, off along the row.
+
+You look down the lines of raft houses for smoke. The low Achard bakehouse is lit, its chimney trailing sideways in the wind above the big stove. Most of the other pipes stand bare against the cloud. No smoke shows yet at the Ticona smithy, none at the Salas lamp house. At the fuel house the stacks sit under their covers. Beyond the rafts, grey puddles lie in the hollows of the salt. Close by, the underside of the lying board shows a long raised splinter, one that would hiss and catch on water.

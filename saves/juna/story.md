@@ -575,3 +575,11 @@ Your fingers sting a little as you pick through the feathers. The black ones are
 A lump of fat in each hand, cool and slick, you make the short wet walk along Quillamar to the Salas lamp house. Inside it is dim and warm and smells of hot fat. The rendering pot sits on its little stove, twists of wick hang from their cord, and filled lamps stand in a row behind the lip of their plank. You hold out a pale yellow lump for Veronka Salas to see.
 
 Veronka Salas: "Is it getting late? Bird fat, that is, off your own birds, I should think. It's soft stuff, Juna, it burns quick and runs, so I'd not put it in a lamp that has to last a night, but for a short one it'll do. I'd give you five copper for the two lumps, and no more than that." Veronka Salas goes on filling the lamp in front of her.
+
+## Turn 55, 6:19 pm
+
+**I keep the fat for now, stow it, fetch my board and the black feathers, and go see Nuria about the black ones and Quiteria about my board and learning some woodwork**
+
+You push the two lumps of fat down into the canvas bag and step out of the lamp house into Quillamar, where the rain comes across on a strong wind and the light is half gone. Picks knock under the logs. It is a minute along the row to your own house.
+
+There you take up the small bunch of black feathers in one hand and the long mirror board in the other, and go straight back out. The boards are slick, the llamas stand about between the rows, and your face is cold by the time you are among the houses again.

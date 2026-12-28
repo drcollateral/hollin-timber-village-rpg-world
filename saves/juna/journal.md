@@ -3,12 +3,12 @@
 
 ## Belongings
 
-- **In hand**: lump of flamingo fat; lump of flamingo fat.
+- **In hand**: mirror board: poor quality, sound; small bunch of black flamingo feathers.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: nearly empty. tinderbox: plain quality, sound.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 3 silver 2 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:16 pm; bundle of pink feathers (x2), last seen 12th of Nutting, 5:16 pm; salted raw flamingo (x2), last seen 12th of Nutting, 5:16 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; mirror board, last seen 12th of Nutting, 5:16 pm; raw flamingo (x2), last seen 12th of Nutting, 5:16 pm.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 5:16 pm; bundle of pink feathers (x2), last seen 12th of Nutting, 5:16 pm; salted raw flamingo (x2), last seen 12th of Nutting, 5:16 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; raw flamingo (x2), last seen 12th of Nutting, 5:16 pm.
 
 ## People
 

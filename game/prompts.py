@@ -187,6 +187,23 @@ def scene_for(world, npc):
     return s
 
 
+FEW = 4  # turns of talk before somebody new is no longer quite a stranger
+
+
+def exchanges(world, npc):
+    """In how many turns this person has spoken with the player there to hear it."""
+    return world.val("SELECT COUNT(DISTINCT v.turn) FROM lines v WHERE v.speaker=? AND v.kind='voice' AND v.id>? AND EXISTS("
+                     "SELECT 1 FROM lines l JOIN witness x ON x.line_id=l.id WHERE x.npc_id=? AND l.turn=v.turn AND l.place=v.place AND l.kind IN ('speech','act'))",
+                     npc["name"], world.get("life_from", 0), npc["id"]) or 0
+
+
+def new_to_them(world, npc):
+    """Whether the player is still a stranger to this person: no old neighbour, hardly spoken with, and not yet liked."""
+    if npc["is_local"] and world.get("origin", "hollin") == "hollin":
+        return False
+    return exchanges(world, npc) < FEW and (world.val("SELECT trust FROM relations WHERE a=? AND b='player'", npc["id"]) or 0) < 1
+
+
 def react_ask(world, npc, addressed):
     goods = "; ".join(f"{r} = {l}" for r, l in actions.goods_of(world, npc)) or "nothing"
     some = parts.begun(world)[0]
@@ -237,7 +254,11 @@ def react_ask(world, npc, addressed):
     if harm.words(world):
         L.append("They are hurt. If you would see to it, use tend_wound.")
     L += looks.inner(world, npc)
-    L.append("In 'own', put what is on your own mind that you might bring up with whoever is here: a question you would really ask them, something about your work or your day, an opinion, a thing you want from them. Empty if there is honestly nothing, or you would keep it to yourself.")
+    if new_to_them(world, npc):
+        L.append("You hardly know this person. In 'own', put what you might say to somebody new while you deal with them: who they are, where they have come from, the weather, the place, how the day is going. A favour or a job you would like done is not for now, and you keep it to yourself, unless they ask what there is to do: then it is a fair answer, so put it there. "
+                 "Only if somebody will come to harm, or something will be lost within the hour, put that there instead and set pressing. Empty if you would not trouble to talk.")
+    else:
+        L.append("In 'own', put what is on your own mind that you might bring up with whoever is here: a question you would really ask them, something about your work or your day, an opinion, a thing you want from them. Empty if there is honestly nothing, or you would keep it to yourself.")
     if fresh(world, npc):
         L.append("If others see you do something (manner), let it be part of the work or the moment. " + fresh(world, npc)[0])
     L.append("If it has truly come to blows, or you would start it, strike (to hurt or drive off) or strike_to_kill, with deed_to the person and deed_ref what you strike with, if anything. Nearly everybody, nearly always, would shout, back off, run (stance leave), give in or fetch help sooner. The rules decide whether you hit.")
@@ -253,8 +274,12 @@ def speak_ask(world, npc, reaction, deed_note, last):
     L.append(f"Now speak, to {reaction.addressing if reaction.addressing not in ('player', '') else who}." + (" You are cutting in." if reaction.stance == "interrupt" else ""))
     if reaction.own.strip():
         L.append(f"On your own mind, to bring up if it fits: {reaction.own.strip()}")
+    new = new_to_them(world, npc) and not reaction.pressing
+    if new:
+        L.append("You hardly know them. Deal with what is in front of you: the greeting, what they came for, who they are. Meet small talk with small talk. Do not ask a favour of them or any work, and do not hint at one, unless they have asked you what work there is: then tell them of it.")
+    L.append("Whenever you do ask somebody to do work for you, say in the same breath what you would give for it, or plainly that you have nothing to give.")
     lately = [r["text"] for r in world.all("SELECT text FROM lines WHERE speaker=? AND kind='voice' ORDER BY id DESC LIMIT 3", npc["name"])]
-    if len(lately) == 3 and not any("?" in t for t in lately):
+    if not new and len(lately) == 3 and not any("?" in t for t in lately):
         L.append("Lately you have only given answers. If there is anything you would ask them or tell them unprompted, now is a natural time.")
     if last:
         L.append("Others have spoken since then; you heard them. Answer what is in the air now, not what was a minute ago.")

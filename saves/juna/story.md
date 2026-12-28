@@ -473,3 +473,9 @@ It is not all right. Some of the pieces have been left too thick, and some of th
 You dig into the heap with your fingers and find the meat by feel, piece after cold, tacky piece, brushing each one off. The used salt, grey and clotted, goes out of the door. On a clean board of the floor you spread everything flat and take the knife back through the fat pieces, slowly, the dull edge sawing more than cutting. Outside, you break new crust from the tops of the logs and rub it between your palms until it is fine and grits dryly, then build it all up again: a bed of salt, a row of meat, salt over that.
 
 It very nearly answers. Most of the slices are thin enough to droop over your finger. But three or four from the thickest part are still plump in the middle, where the blade slid off, and near the end two of them lie lapped one on the other with no salt between. By 9:43 pm fewer doorways along the row show any light. On the stove the quinoa cake has lost the last of its warmth.
+
+## Turn 45, 9:43 pm
+
+**Also I eat the cake**
+
+You sit down on the boards beside the dead stove and bite into the cold quinoa cake. It is dense and a little salty, and it takes a good deal of chewing before each mouthful will go down. This is the first food you have had since early morning, and you eat it to the end, picking the last crumbs out of your palm.

@@ -209,7 +209,7 @@ def exchanges(world, npc):
 
 def new_to_them(world, npc):
     """Whether the player is still a stranger to this person: no old neighbour, hardly spoken with, and not yet liked."""
-    if npc["is_local"] and world.get("origin", "hollin") == "hollin":
+    if names.neighbour(world, npc):
         return False
     return exchanges(world, npc) < FEW and (world.val("SELECT trust FROM relations WHERE a=? AND b='player'", npc["id"]) or 0) < 1
 

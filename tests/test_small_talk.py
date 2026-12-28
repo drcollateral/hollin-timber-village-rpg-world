@@ -75,3 +75,12 @@ def test_a_new_character_is_a_stranger_again(baker):
 
 def test_neighbours_of_nine_years_are_not_strangers(world):
     assert not prompts.new_to_them(world, world.npc("odrun"))
+
+
+def test_a_neighbour_of_years_is_no_stranger_wherever_that_is(baker):
+    """Somebody who began in a local trade has lived beside these people, though not a word has been said since the life began."""
+    baker.set("origin", "settled")
+    baker.set("neighbours", ["hetty"])
+    assert not prompts.new_to_them(baker, baker.npc("hetty")) and not any(HOLD in str(t) for t in told(baker))
+    baker.set("neighbours", [])
+    assert prompts.new_to_them(baker, baker.npc("hetty"))

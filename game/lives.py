@@ -4,7 +4,7 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import callings, carry, config, craft, gear, harm, names, parts, rules, sim, social, vectors
+from . import callings, carry, config, craft, gear, harm, names, parts, rules, sim, social, vectors, wild
 from .callings import TRADES
 from .db import in_hollin
 from .llm import Declined, TurnError, block
@@ -173,6 +173,7 @@ def begin(w, name, pronouns, trade, where):
     for t in parts.KNOWN.get(callings.like(trade), ()):
         w.x("UPDATE recipes SET known=1 WHERE id=?", f"fit-{t}")
     w.x("UPDATE places SET known=1, visited=visited+1 WHERE id=?", spot)
+    wild.outskirts(w)
     for l in w.all("SELECT * FROM links WHERE hidden_dc=0 AND (a=? OR b=?)", spot, spot):
         w.x("UPDATE links SET known=1 WHERE id=?", l["id"])
         w.x("UPDATE places SET known=1 WHERE id=?", l["b"] if l["a"] == spot else l["a"])

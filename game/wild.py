@@ -364,6 +364,18 @@ def loose(w, c):
             c.fact(f"The {it['name'].removeprefix('live ')} is loose, and off and gone.")
 
 
+LOUD = re.compile(r"\b(shout|yell|scream|holler|bellow|clap|whistl|bang|stamp|wav(e|es|ing)|jump|charg|run(s|ning)? at|throw)", re.I)
+
+
+def noise(w, c, words, loud):
+    """An animal in sight hears what is said and done as well as anybody does. words: what it looks like from outside; loud: whether it was said for others to hear."""
+    k = quarry(w)
+    if k and not k["depth"]:
+        by = 2 if LOUD.search(words) and k["paces"] <= 150 else 1 if loud and k["paces"] <= 40 else 0
+        if by:
+            startle(w, k, c, by, f"The {k['name']} has heard you: its head is up.")
+
+
 def startle(w, k, c, by, warn):
     k["alert"] += by
     k["minute"] = w.minute

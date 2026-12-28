@@ -123,6 +123,13 @@ def test_years_go_by_and_nothing_dies_out_or_swamps_the_rest(flats):
     assert all(.25 * was[i] < now[i] < 4 * was[i] for i in was), (was, now)
 
 
+def test_what_makes_no_nest_has_young_all_the_same(flats, monkeypatch):
+    monkeypatch.setitem(KINDS, "test-hopper", {**KINDS["test-hopper"], "breeds": list(range(1, 13)), "young": 2, "nest": "none"})
+    go_on(flats, 90, 20)
+    assert flats.val("SELECT SUM(young) FROM living WHERE kind=?", HOPPER) > 0
+    assert not any(b["id"] == HOPPER for b, _, _ in life.nesting(flats, flats.place("t0")))
+
+
 def test_who_comes_for_one_season_is_gone_in_the_others(flats):
     goose = "winter-test-goose@t0"
     m = lambda: rules.date(flats, flats.minute)[0] + 1
@@ -283,7 +290,45 @@ def test_people_talk_of_them_when_it_comes_up_and_a_fowler_knows_where(flats):
     assert not any(p in x for x in life.talk(flats, flats.npc("odrun"), "Seen any waders lately?") for p in lasting)
 
 
+def test_people_can_point_the_way_to_the_waters(flats):
+    flats.x("UPDATE npcs SET home='t3',place='t0',trade='fowler' WHERE id='odrun'")
+    W = flats.get("waters")
+    ways = lambda said: [x for x in life.talk(flats, flats.npc("odrun"), said) if x.startswith("The way to")]
+    assert len(ways("Where is the nearest water?")) == min(4, len(W)) and all(" of here" in x and "on foot" in x or "close by" in x for x in ways("Is there any water?"))
+    one = flats.place(next(iter(W)))["name"]
+    assert len(ways(f"How do I get to {one}?")) == 1 and not ways("Nice weather.")
+    flats.x("UPDATE npcs SET trade='baker' WHERE id='odrun'")
+    home = flats.place("t3")
+    near = {flats.place(i)["name"] for i, x in W.items() if x["lasting"] and ((flats.place(i)["x"] - home["x"]) ** 2 + (flats.place(i)["y"] - home["y"]) ** 2) ** .5 <= 10}
+    assert len(ways("Is there any water?")) == min(4, len(near))
+
+
+@pytest.mark.parametrize("miles,said", [(.4, "close by"), (1.5, "30 minutes"), (3, "an hour on foot"), (4, "hour and a half"), (6, "two hours"), (12, "4 hours")])
+def test_how_far_is_said_as_people_say_it(miles, said):
+    assert said in life._far(miles)
+
+
+@pytest.mark.parametrize("words,loud,paces,after", [("claps both hands and shouts", False, 40, "up"), ("", True, 20, "wary"), ("", True, 90, "still"), ("", False, 10, "still"), ("nods", False, 10, "still"), ("whistles", False, 100, "up")])
+def test_an_animal_hears_what_is_going_on(flats, words, loud, paces, after):
+    k = quarry(flats, paces=paces)
+    c = actions.Ctx(flats)
+    wild.noise(flats, c, words, loud)
+    now = flats.get("quarry")
+    up = "go up all together" in " ".join(c.facts)
+    assert up == (after == "up") and (up or now["alert"] == (after == "wary"))
+
+
+@pytest.mark.parametrize("a", [dict(verb="attempt", detail="clapping hands to put them up", minutes=1), dict(verb="gesture", outward="Tam claps both hands."), dict(verb="say", speech="Hey! Up you go!")])
+def test_noise_counts_whatever_it_was_meant_as(flats, a):
+    quarry(flats, paces=20)
+    c = actions.Ctx(flats)
+    actions.perform(flats, act(a.pop("verb"), **a), c)
+    assert "go up all together" in " ".join(c.facts)
+
+
 def test_a_water_somebody_names_can_be_gone_to(flats):
+    pid = next(iter(flats.get("waters")))
+    assert not life.told(flats, f"There is {flats.place(pid)['name'].lower()} water, and that is all.")
     pid, p = next((i, flats.place(i)) for i in flats.get("waters"))
     assert not life.told(flats, "There is nothing out there.") and life.told(flats, f"They are out at {p['name']}, most of them.") == [p["name"]]
     assert flats.place(pid)["known"] and actions.route(flats, pid)[0]

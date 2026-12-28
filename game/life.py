@@ -378,7 +378,7 @@ def _day(w, rid, first=False, only=None):
 
 def _breed(w, rid, k, i, mine, f, month, C, N, ground):
     """Eggs in the months for it, where there is food and peace. What nests in crowds does it in one place only, and with water round it."""
-    if month not in k["breeds"] or k["nest"] == "none":
+    if month not in (k["breeds"] or (4, 5, 6)):  # what makes no nest bears or spawns its young all the same
         for r in mine.values():
             r["eggs"], r["laid"] = r["eggs"] * .8, 0
     else:
@@ -390,7 +390,7 @@ def _breed(w, rid, k, i, mine, f, month, C, N, ground):
             spots = sat[:1] or sorted(wet, key=lambda x: (-mine[x]["n"], x))[:1]
         for x in spots:
             r = mine[x]
-            want = (N * .8 if sat or len(spots) == 1 and k["flock_high"] >= 40 else r["n"]) / 2 * min(k["young"], 12) * min(1, .3 + f[x])
+            want = (N * .8 if sat or len(spots) == 1 and k["flock_high"] >= 40 else r["n"]) / 2 * max(1, min(k["young"], 12)) * min(1, .3 + f[x])
             if r["laid"] < want:
                 new = min(want - r["laid"], want * .12)
                 r["eggs"] += new
@@ -568,7 +568,7 @@ EGGY = {"egg", "eggs", "nest", "nests", "nesting", "chick", "chicks", "colony"}
 def nesting(w, p):
     """[(the animal, how it lives, its row)] of what has eggs here that a person could find."""
     B = {b["id"]: b for b in game(w, p)}
-    return [(B[r["kind"]], nature(B[r["kind"]]), r) for r in w.all("SELECT * FROM living WHERE place=? AND eggs>=1 ORDER BY kind", p["id"]) if r["kind"] in B and nature(B[r["kind"]])["group"] in ("bird", "reptile")]
+    return [(B[r["kind"]], nature(B[r["kind"]]), r) for r in w.all("SELECT * FROM living WHERE place=? AND eggs>=1 ORDER BY kind", p["id"]) if r["kind"] in B and nature(B[r["kind"]])["group"] in ("bird", "reptile") and nature(B[r["kind"]])["nest"] != "none"]
 
 
 def eggs(w, p, words, want, c):
@@ -667,6 +667,37 @@ def _words(r, k, n, _, known):
 ASKS = re.compile(r"\b(birds?|animals?|beasts?|game|hunt\w*|flocks?|herds?|eggs?|nests?|creatures?|vermin|insects?|fish\w*|snares?|traps?|waters?|lagoons?|pools?|springs?)\b")
 
 
+WATERS = re.compile(r"\b(waters?|lakes?|pools?|lagoons?|springs|meres?|ponds?|marsh(es)?)\b", re.I)
+
+
+def _far(d):
+    m = d * 22  # minutes on foot over open ground
+    if m < 20:
+        return "close by, a little way"
+    if m < 55:
+        return f"about {round(m / 10) * 10} minutes on foot"
+    return next((x for n, x in ((80, "about an hour on foot"), (105, "about an hour and a half on foot"), (150, "about two hours on foot")) if m < n), f"about {round(m / 60)} hours on foot")
+
+
+def way_to(w, p):
+    """Which way a place lies from where the player is, and how far, as anybody says it who has been there."""
+    q = w.place(w.here)
+    d = math.dist((q["x"], q["y"]), (p["x"], p["y"]))
+    return "right here" if d < .3 else f"{_far(d)} {_compass(q['x'], q['y'], p['x'], p['y'])} of here"
+
+
+def _ways(w, npc, rid, spoken):
+    """The waters somebody can point the way to when they are asked: those near home, or all of them for whoever is out on the land for a living."""
+    waters = {i: w.place(i) for i, x in w.get("waters", {}).items() if region_of(w, i) == rid}
+    named = {i for i, p in waters.items() if p["name"].lower() in spoken.lower()}
+    if not named and not WATERS.search(spoken):
+        return []
+    home, roams = w.place(npc["home"]) or w.place(npc["place"]), HUNTS.search(npc["trade"].lower())
+    known = [p for i, p in waters.items() if roams or w.get("waters")[i]["lasting"] and math.dist((home["x"], home["y"]), (p["x"], p["y"])) <= 10]
+    known = sorted((p for p in known if not named or p["id"] in named), key=lambda p: math.dist((home["x"], home["y"]), (p["x"], p["y"])))[:4]
+    return [f"The way to {p['name']}: {way_to(w, p)}." for p in known]
+
+
 def talk(w, npc, spoken):
     """What somebody who lives here can say of the animals, when the talk comes round to them. Who hunts for a living knows roughly where they are and how many."""
     rid = region_of(w, npc["home"] or npc["place"])
@@ -677,8 +708,9 @@ def talk(w, npc, spoken):
     B = beasts(w, rid)
     K = {**{i: _list()[i] for i in R["cast"] if i in _list()}, **{i: nature(b) for i, b in B.items() if "@" not in i}}
     said = [k for k in K.values() if re.search(rf"\b{re.escape(last(k['name']))}(e?s)?\b", low)]
+    ways = _ways(w, npc, rid, spoken)
     if not said and not ASKS.search(low):
-        return []
+        return ways
     r = rules.rng(w, "knows of", npc["id"])
     some = said[:3] or r.sample(sorted((k for k in K.values() if k["people"]), key=lambda k: k["name"]), min(3, sum(bool(k["people"]) for k in K.values())))
     L = [f"{k['name']}: {k['people']}" + (f" People say: {k['belief']}" if k["belief"] and r.random() < .6 else "") for k in some if k["people"]]
@@ -687,8 +719,8 @@ def talk(w, npc, spoken):
         ids = [i for i, b in B.items() if any(last(b["name"]) == last(k["name"]) for k in said)] or sorted((i for i in B if nature(B[i])["size"] in (1, 2, 3)), key=lambda i: -sum(x["n"] for x in w.all("SELECT n FROM living WHERE kind=? AND place NOT LIKE '@%'", i)))[:3]
         for i in ids[:3]:
             at = [x for x in w.all("SELECT * FROM living WHERE kind=? AND n>=1 ORDER BY n DESC", i) if x["place"] in here][:2]
-            L.append(f"{plural(B[i]['name'])} just now: " + ("; ".join(f"{'many' if numbers(w, here[x['place']], B[i]) == 3 else 'some' if numbers(w, here[x['place']], B[i]) == 2 else 'a few'} at {here[x['place']]['name']}" + (", nesting" if x["eggs"] >= 1 else "") for x in at) or "hardly any left in the country; they have gone where there is food"))
-    return L
+            L.append(f"{plural(B[i]['name'])} just now: " + ("; ".join(f"{'many' if numbers(w, here[x['place']], B[i]) == 3 else 'some' if numbers(w, here[x['place']], B[i]) == 2 else 'a few'} at {here[x['place']]['name']}, {way_to(w, here[x['place']])}" + (", nesting" if x["eggs"] >= 1 else "") for x in at) or "hardly any left in the country; they have gone where there is food"))
+    return L + ways
 
 
 def told(w, spoken):
@@ -696,7 +728,7 @@ def told(w, spoken):
     out = []
     for pid in w.get("waters", {}):
         p = w.place(pid)
-        if p and not p["known"] and p["name"].lower() in spoken.lower():
+        if p and not p["known"] and re.search(rf"\b{re.escape(p['name'])}\b", spoken):  # as a name is written: a long pool is not the Long Pool
             w.x("UPDATE places SET known=1 WHERE id=?", pid)
             w.x("UPDATE links SET known=1 WHERE a=? OR b=?", pid, pid)
             out.append(p["name"])

@@ -164,6 +164,9 @@ def perform(w, act, c):
     mark = lambda: (w.con.total_changes, c.minutes, len(c.rolls), len(c.addressed), c.spoke)
     was = mark()
     fn(w, act, c)
+    if act.verb not in ("hunt", "attack", "catch", "go"):  # those see to it themselves
+        shouted = act.verb == "say" and act.speech.strip().endswith("!") and not act.quiet
+        wild.noise(w, c, f"{act.outward} {act.detail}" + " shout" * shouted, act.verb == "say" and not act.quiet)
     wild.loose(w, c)
     if act.verb not in SEEING and mark() == was:
         return  # it was refused: nothing in the world is different, so there was nothing for anybody to see

@@ -3,7 +3,7 @@
 "Cask Haven",
 "port",
 "port",
-"The Sea's Well",
+"Belisque",
 -4.3,
 -75.8
 ],
@@ -11,7 +11,7 @@
 "Reef Landing",
 "port",
 "fishing port",
-"Hoop",
+"Motulani",
 -8.2,
 -83.2
 ],
@@ -19,7 +19,7 @@
 "Gull Strand",
 "port",
 "fishing port",
-"Summerpools",
+"Lensora",
 29.1,
 -74.4
 ],
@@ -27,7 +27,7 @@
 "Rimgate",
 "town",
 "market town",
-"Thousand Stairs",
+"Havasol",
 23.9,
 -71.5
 ],
@@ -35,7 +35,7 @@
 "Millet Cross",
 "town",
 "market town",
-"Skywell",
+"Baorani",
 -10.8,
 -66.1
 ],
@@ -43,7 +43,7 @@
 "Lowford",
 "village",
 "river village",
-"Parrot Wall",
+"Colpamayo",
 1.0,
 -60.2
 ],
@@ -51,7 +51,7 @@
 "Dray Cross",
 "town",
 "market town",
-"Tabletop",
+"Roramay",
 -13.1,
 -61.2
 ],
@@ -59,7 +59,7 @@
 "Heron Stairs",
 "port",
 "river port",
-"Stormlight",
+"Catarumbo",
 5.2,
 -50.9
 ],
@@ -67,7 +67,7 @@
 "Terrace End",
 "village",
 "farming village",
-"Netting",
+"Camanchay",
 23.9,
 -47.8
 ],
@@ -75,7 +75,7 @@
 "Shea Market",
 "town",
 "market town",
-"Rosewater",
+"Retamba",
 14.7,
 -46.3
 ],
@@ -83,7 +83,7 @@
 "Sledge End",
 "village",
 "trading village",
-"Starwell",
+"Nunaqul",
 46.1,
 -41.9
 ],
@@ -91,7 +91,7 @@
 "Orle Green",
 "village",
 "farming village",
-"Reedhome",
+"Totoray",
 13.6,
 -40.3
 ],
@@ -99,7 +99,7 @@
 "Cartwright's Ford",
 "village",
 "farming village",
-"Glasshall",
+"Naiquel",
 19.0,
 -38.1
 ],
@@ -107,7 +107,7 @@
 "Barley Cross",
 "town",
 "market town",
-"The Palette",
+"Okalune",
 40.9,
 -38.9
 ],
@@ -115,7 +115,7 @@
 "Tanner's Staithe",
 "village",
 "lakeshore village",
-"The Ringing Ice",
+"Olkhara",
 44.5,
 -35.9
 ],
@@ -123,7 +123,7 @@
 "Muleford",
 "town",
 "market town",
-"Grassrope",
+"Keshwara",
 17.8,
 -33.0
 ],
@@ -131,7 +131,7 @@
 "Mossop Landing",
 "port",
 "river port",
-"Tidewood",
+"Igapura",
 -0.3,
 -32.6
 ],
@@ -139,7 +139,7 @@
 "Chalkfield",
 "village",
 "farming village",
-"Hundred Wells",
+"Tzonotal",
 11.0,
 -33.4
 ],
@@ -147,7 +147,7 @@
 "Dunnock",
 "village",
 "farming village",
-"Brimwell",
+"Afdallo",
 26.2,
 -26.1
 ],
@@ -155,7 +155,7 @@
 "Elver Quay",
 "port",
 "fishing port",
-"Highhang",
+"Minaskeg",
 38.6,
 -19.0
 ],
@@ -163,7 +163,7 @@
 "Lowder",
 "town",
 "market town",
-"Sparkwater",
+"Luzquera",
 19.0,
 -15.3
 ],
@@ -171,7 +171,7 @@
 "Paddyford",
 "village",
 "farming village",
-"Backmask",
+"Baghkhal",
 -1.6,
 -14.0
 ],
@@ -179,7 +179,7 @@
 "Skerry Haven",
 "port",
 "fishing port",
-"Red Falls",
+"Blodisen",
 71.9,
 23.7
 ],
@@ -187,7 +187,7 @@
 "Marden",
 "town",
 "market town",
-"Rootspan",
+"Nongrai",
 1.8,
 32.8
 ],
@@ -195,7 +195,7 @@
 "Sorghum Hill",
 "town",
 "market town",
-"The Smoke",
+"Tunyasa",
 -16.9,
 34.6
 ],
@@ -203,7 +203,7 @@
 "Tarbet",
 "port",
 "fishing port",
-"Whale Door",
+"Arvilik",
 68.7,
 20.9
 ],
@@ -211,7 +211,7 @@
 "Sorrel Bank",
 "village",
 "farming village",
-"Lostwater",
+"Maunkavo",
 -25.0,
 47.0
 ],
@@ -219,7 +219,7 @@
 "Kolo Landing",
 "port",
 "fishing port",
-"Fatwood",
+"Renalavo",
 -24.9,
 64.1
 ],
@@ -227,7 +227,7 @@
 "Iron Ford",
 "town",
 "market town",
-"Skysteps",
+"Payawan",
 -4.1,
 57.0
 ],
@@ -235,7 +235,7 @@
 "Ricefold",
 "village",
 "hamlet",
-"The Knives",
+"Tsingavo",
 -10.9,
 61.0
 ],
@@ -243,7 +243,7 @@
 "Wether Cross",
 "town",
 "market town",
-"Twice-an-Island",
+"Grevelin",
 46.3,
 62.1
 ],
@@ -251,7 +251,7 @@
 "Barley End",
 "village",
 "farming village",
-"Ribtown",
+"Walbeen",
 28.8,
 69.3
 ],
@@ -259,7 +259,7 @@
 "Dunwell",
 "village",
 "farming village",
-"Rosecut",
+"Reqmah",
 29.6,
 71.3
 ],
@@ -267,7 +267,7 @@
 "Larch Ferry",
 "port",
 "river port",
-"The Slump",
+"Tyllakh",
 51.2,
 70.2
 ],
@@ -275,7 +275,7 @@
 "Oxley",
 "village",
 "farming village",
-"Mudspire",
+"Hadruma",
 37.0,
 72.0
 ],
@@ -283,7 +283,7 @@
 "Sandby",
 "port",
 "fishing port",
-"Kettle",
+"Hverness",
 56.7,
 76.1
 ],
@@ -291,7 +291,7 @@
 "Mallin",
 "port",
 "port",
-"Umbrel",
+"Damakwa",
 -3.6,
 91.8
 ],
@@ -299,7 +299,7 @@
 "Colby",
 "village",
 "farming village",
-"The Perches",
+"Stylonas",
 32.7,
 81.5
 ],
@@ -307,7 +307,7 @@
 "Westcombe",
 "village",
 "woodcutting village",
-"The Orange Weeks",
+"Angueva",
 34.7,
 82.5
 ],
@@ -315,7 +315,7 @@
 "Oatley",
 "village",
 "farming village",
-"Saltcellar",
+"Halstok",
 40.0,
 86.3
 ],
@@ -323,7 +323,7 @@
 "Greyford",
 "town",
 "market town",
-"Underchimney",
+"Derinkal",
 24.3,
 98.3
 ],
@@ -331,7 +331,7 @@
 "Lissom",
 "village",
 "rice village",
-"Driftfold",
+"Tonlevai",
 8.8,
 104.3
 ],
@@ -339,7 +339,7 @@
 "Chapel Barley",
 "town",
 "market town",
-"Whitestairs",
+"Akbasar",
 31.9,
 111.0
 ],
@@ -347,7 +347,7 @@
 "Stenna",
 "port",
 "timber port",
-"Kelproof",
+"Tangsund",
 50.5,
 111.8
 ],
@@ -355,7 +355,7 @@
 "Lowick",
 "town",
 "market town",
-"Highposts",
+"Pengsha",
 15.4,
 133.0
 ],
@@ -363,7 +363,7 @@
 "Cotford",
 "port",
 "river port",
-"The Paintbox",
+"Chensha",
 38.3,
 137.1
 ],
@@ -371,7 +371,7 @@
 "Millbeck",
 "village",
 "milling village",
-"The Walking Stones",
+"Keshgul",
 42.2,
 136.6
 ],
@@ -379,7 +379,7 @@
 "Stonewell",
 "village",
 "village",
-"The Rings",
+"Tirassa",
 -23.9,
 144.3
 ],
@@ -387,7 +387,7 @@
 "Long Paddy",
 "village",
 "farming village",
-"Undersky",
+"Khevang",
 9.5,
 143.9
 ],
@@ -395,7 +395,7 @@
 "Salt Gate",
 "town",
 "market town",
-"Skyfloor",
+"Quillamar",
 27.9,
 151.7
 ],
@@ -403,7 +403,7 @@
 "Reed Quay",
 "port",
 "river port",
-"Loom Bay",
+"Lanhoi",
 11.0,
 149.1
 ],
@@ -411,7 +411,7 @@
 "Willow Ford",
 "village",
 "farming village",
-"Thumbprint",
+"Hualcay",
 26.7,
 152.3
 ],
@@ -419,7 +419,7 @@
 "Sheep Hill",
 "village",
 "farming village",
-"Glowroof",
+"Anatiti",
 -17.9,
 156.0
 ],
@@ -427,7 +427,7 @@
 "Colt Fair",
 "town",
 "market town",
-"The Choir",
+"Duulang",
 29.8,
 162.5
 ],
@@ -435,7 +435,7 @@
 "Bell Town",
 "town",
 "market town",
-"The Lamp",
+"Darghaz",
 33.6,
 166.0
 ],
@@ -443,7 +443,7 @@
 "Kiln Barley",
 "town",
 "market town",
-"Ringstead",
+"Tezerat",
 24.0,
 165.4
 ],
@@ -451,7 +451,7 @@
 "Camel Ford",
 "village",
 "farming village",
-"Downbright",
+"Coorabel",
 29.1,
 174.1
 ],
@@ -459,7 +459,7 @@
 "Sago Landing",
 "port",
 "fishing port",
-"Hotsand",
+"Matupai",
 -4.0,
 -176.6
 ],
@@ -467,7 +467,7 @@
 "Timber Cove",
 "port",
 "port",
-"Blackglass",
+"Kalapahoe",
 38.3,
 -141.6
 ],
@@ -475,7 +475,7 @@
 "Rice Stair",
 "village",
 "farming village",
-"Breathhold",
+"Lautama",
 -5.4,
 -144.6
 ],
@@ -483,7 +483,7 @@
 "Sarrac",
 "city",
 "capital city",
-"The Choir",
+"Duulang",
 24.0,
 157.0
 ],
@@ -491,7 +491,7 @@
 "Orrance",
 "city",
 "capital city",
-"Mudspire",
+"Hadruma",
 41.2,
 66.4
 ],
@@ -499,7 +499,7 @@
 "Portmain",
 "city",
 "port city",
-"Netting",
+"Camanchay",
 29.8,
 -48.6
 ],
@@ -507,7 +507,7 @@
 "Pell Anhu",
 "city",
 "half empty capital",
-"Skysteps",
+"Payawan",
 -8.4,
 52.3
 ],
@@ -515,7 +515,7 @@
 "The Averne Wheat Plain",
 "country",
 "wheat country",
-"Mudspire",
+"Hadruma",
 44.0,
 66.0
 ],
@@ -523,7 +523,7 @@
 "The Cattle Levels",
 "country",
 "cattle and tied tenants",
-"Reedhome",
+"Totoray",
 30.0,
 -30.0
 ],
@@ -531,7 +531,7 @@
 "The Barley Steppe",
 "country",
 "barley and horses",
-"Ringstead",
+"Tezerat",
 38.0,
 155.0
 ],
@@ -539,7 +539,7 @@
 "The Orchard Shore",
 "country",
 "fruit country",
-"Driftfold",
+"Tonlevai",
 9.0,
 110.0
 ],
@@ -547,7 +547,7 @@
 "The Yam Hills",
 "country",
 "yams and small villages",
-"Skysteps",
+"Payawan",
 -6.0,
 52.0
 ],
@@ -555,7 +555,7 @@
 "The Maize Bottoms",
 "country",
 "river maize",
-"Parrot Wall",
+"Colpamayo",
 8.0,
 -66.0
 ]

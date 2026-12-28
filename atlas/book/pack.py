@@ -2,7 +2,7 @@
 import json,re,base64,pathlib,xml.dom.minidom as X
 B=pathlib.Path(__file__).parent; P=json.loads((B/'plan.json').read_text()); by={w[0]:w for w in json.loads((B/'../globe/wonders.js').read_text(encoding='utf8').split('=',1)[1])}
 LAND={'Averne':(44,68),'Ostrey':(38,152),'Karrem':(7,93),'Morvane':(-13,43),'Tarrow':(33,-32),'Hesk':(2,-68),'Sellin':(-11,-169),'Quill':(-34,154)}
-WHERE={'Red Falls':'White End','Whale Door':'White End',"The Sea's Well":'The Quiet Sea','Hoop':'The Quiet Sea','Cupwater':'The Quiet Sea','Blackglass':'The Quiet Sea','Breathhold':'The Quiet Sea','Umbrel':'The Saffron Sea','Hotsand':'Sellin','Whitestairs':'Karrem','Netting':'Tarrow','Stormlight':'Tarrow'}
+WHERE={'Blodisen':'White End','Arvilik':'White End',"Belisque":'The Quiet Sea','Motulani':'The Quiet Sea','Aogara':'The Quiet Sea','Kalapahoe':'The Quiet Sea','Lautama':'The Quiet Sea','Damakwa':'The Saffron Sea','Matupai':'Sellin','Akbasar':'Karrem','Camanchay':'Tarrow','Catarumbo':'Tarrow'}
 from math import radians as r,sin,cos,acos
 def land(n,la,lo): return WHERE.get(n) or min(LAND,key=lambda k:acos(max(-1,min(1,sin(r(la))*sin(r(LAND[k][0]))+cos(r(la))*cos(r(LAND[k][0]))*cos(r(lo-LAND[k][1]))))))
 BAD=re.compile(r"whisper|ancient|tapestry|testament|echo(es)?\b|it is said|some say|legend has it|—|–|\bnot just\b",re.I); out=[];art={};mp={}

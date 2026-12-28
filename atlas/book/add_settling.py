@@ -1,4 +1,4 @@
-# adds The Settling (the Veshti), the 65th people. Safe to run again.
+# adds Veshara (the Veshti), the 65th people. Safe to run again.
 import json,re
 e=dict(
 people="Their forebears washed salt for the Karavel emperors, who in 371 turned a river into the bed beneath the town of Oram because it was cheaper than digging. The ground has been going down ever since. Pay stopped in 598. About 3,100 stayed, in 24 villages. Their name for themselves, Veshti, means the let-down.",
@@ -31,32 +31,32 @@ wedding="Each family brings half a floor. The planks are older than anyone prese
 death="The body is let down on ropes into the nearest open sink, standing, with a stone at the feet. The rope is kept and used for hauling again. Mourners from both opinions agree on that.",
 calendar="Age is counted in steps, three to a year, so a woman of sixty is a hundred and eighty. On Step Day every village walks to the cliff to cut the new ones, and a year's quarrels are had at once.",
 danger="A deep drop without warning, a hole that closes over, or a neighbour's house arriving on top. Villages with a Listener fall about every thirty years and villages without about every twenty, which is worth paying for and is not safety.",
-neighbours="Downbright, 350 miles north, buys their tar and regards falling as bad workmanship. They regard digging down on purpose as an illness. Camel Ford sells them lentils on the road there. Hardest to forgive are the Edgers, sixty cousins who climbed out in 1094, live in stone houses at the top of the stair, and claim not to know them.",
+neighbours="Coorabel, 350 miles north, buys their tar and regards falling as bad workmanship. They regard digging down on purpose as an illness. Camel Ford sells them lentils on the road there. Hardest to forgive are the Edgers, sixty cousins who climbed out in 1094, live in stone houses at the top of the stair, and claim not to know them.",
 unsolved="Since last spring four villages in the middle have heard nothing: no groan, no tick, not a goose awake. Their Listeners are accused of going deaf. A family there has started a wall, knee high so far, and nobody has told them to stop.")
 P=json.load(open('book/plan.json'))
 assert list(e)==P['fields']
 json.dump(e,open('book/entries/the-settling.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
-if ['The Settling','the-settling'] not in P['order']: P['order'].append(['The Settling','the-settling']); json.dump(P,open('book/plan.json','w'))
+if ['Veshara','the-settling'] not in P['order']: P['order'].append(['Veshara','the-settling']); json.dump(P,open('book/plan.json','w'))
 text="A desert bowl forty miles across whose floor sinks two feet a year. The houses are round tarred baskets, weighted with stones. They fall with the ground, roll upright and float, until the neighbours come with ropes."
 s=open('globe/wonders.js',encoding='utf8').read(); h,b=s.split('=',1); end=';' if b.rstrip().endswith(';') else ''; w=json.loads(b.rstrip().rstrip(';'))
-w=[q for q in w if q[0]!='The Settling']+[["The Settling","wonder",25.2,177.3,2.1,text,"Falling villages · like the sinkholes of the Dead Sea"]]
+w=[q for q in w if q[0]!='Veshara']+[["Veshara","wonder",25.2,177.3,2.1,text,"Falling villages · like the sinkholes of the Dead Sea"]]
 open('globe/wonders.js','w',encoding='utf8').write(h+'='+json.dumps(w,ensure_ascii=False)+end)
 s=open('globe/sim/wonders.py',encoding='utf8').read()
-if 'The Settling' not in s:
-    i=s.index('("Downbright"'); s=s[:i]+'("The Settling","Falling villages","the sinkholes of the Dead Sea",25.2,177.3,DES,"",0,"'+text+'"),\n'+s[i:]; open('globe/sim/wonders.py','w',encoding='utf8').write(s)
+if 'Veshara' not in s:
+    i=s.index('("Coorabel"'); s=s[:i]+'("Veshara","Falling villages","the sinkholes of the Dead Sea",25.2,177.3,DES,"",0,"'+text+'"),\n'+s[i:]; open('globe/sim/wonders.py','w',encoding='utf8').write(s)
 def put(f,k,add,key='f'):
     j=json.load(open(f,encoding='utf8'))
     if isinstance(k,str):
         if add not in j[k]: j[k]=j[k].rstrip()+' '+add
     elif add not in j['f'][k]: j['f'][k]=j['f'][k].rstrip()+' '+add
     json.dump(j,open(f,'w',encoding='utf8'),ensure_ascii=False,indent=1)
-put('book/entries/downbright.json','neighbours',"Roof tar comes up from the Settling, where whole villages fall into the ground on a regular basis and are proud of how they land.")
+put('book/entries/downbright.json','neighbours',"Roof tar comes up from Veshara, where whole villages fall into the ground on a regular basis and are proud of how they land.")
 put('book/plain/camel-ford.json',6,"Tar carriers from the eastern basin pass twice a year. They walk well apart, buy lentils, and look hard at the ground before they sit on it.")
 put('book/history/the-long-road.json',3,"When silver ran short the garrisons were paid in salt from Oram, in the far eastern desert, where a river had been turned underground to wash it out. The town was still sinking when the last wage was missed, in 598.")
-put('book/history/the-long-road.json',8,"In the Settling, which was Oram, they say the diggers were theirs, borrowed because they could hear water through the ground, and never sent home.")
-put('book/powers/the-karavel-remnant.json',2,"It has never claimed the Settling. Asked about the salt works there, the archive finds that the file is out.")
+put('book/history/the-long-road.json',8,"In Veshara, which was Oram, they say the diggers were theirs, borrowed because they could hear water through the ground, and never sent home.")
+put('book/powers/the-karavel-remnant.json',2,"It has never claimed Veshara. Asked about the salt works there, the archive finds that the file is out.")
 c=open('book/canon.md',encoding='utf8').read()
-if 'The Settling' not in c: open('book/canon.md','a',encoding='utf8').write("\n## Added 2026-12-27 at the user's wish: The Settling (25.2, 177.3), the Veshti, 65th people\nKaravel salt works at Oram: river turned into the salt bed in 371, pay stopped 598. Two feet a year, cliffs now 1,500 feet. The Long Road's well diggers were Veshti. Left over by the empire, work brought them. Law: the Listener's pledge. Sarrac takes one block of tar in six at the cliff stair. The Edgers, cousins, left in 1094. The middle has gone quiet since last spring: is it stopping? Reworked from a mock-up on GitHub (branch claude/loving-clarke-wjqbnv, worlds/).\n")
+if 'Veshara' not in c: open('book/canon.md','a',encoding='utf8').write("\n## Added 2026-12-27 at the user's wish: Veshara (25.2, 177.3), the Veshti, 65th people\nKaravel salt works at Oram: river turned into the salt bed in 371, pay stopped 598. Two feet a year, cliffs now 1,500 feet. The Long Road's well diggers were Veshti. Left over by the empire, work brought them. Law: the Listener's pledge. Sarrac takes one block of tar in six at the cliff stair. The Edgers, cousins, left in 1094. The middle has gone quiet since last spring: is it stopping? Reworked from a mock-up on GitHub (branch claude/loving-clarke-wjqbnv, worlds/).\n")
 for k,v in e.items():
     n=len(v.split())
     if n>(95 if k=='tale' else 40): print(k,n)

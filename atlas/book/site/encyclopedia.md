@@ -8,59 +8,59 @@ An invented world, about as advanced as our 1400 to 1700. No guns, engines or wo
 
 
 ## The Crown of Averne
-Wheat plain monarchy. The oldest working monarchy in Averne, holding the wheat plain firmly and the forests loosely. Its courts, lowland roads and stamped weights are trusted even by people who resent the queen. Mudspire pays it grain; Ribtown pays it oil, grudgingly.
+Wheat plain monarchy. The oldest working monarchy in Averne, holding the wheat plain firmly and the forests loosely. Its courts, lowland roads and stamped weights are trusted even by people who resent the queen. Hadruma pays it grain; Walbeen pays it oil, grudgingly.
 
-**Who holds it now.** Queen Maud Orrance IV, seventy-one, who likes account rolls and pears, has named no heir. Her niece Ysolde of Mudspire, forty-four, is capable. Her grandson Piers is nine and has a formidable mother, the Lady Sabine. Her cousin Aymer, fifty-eight, holds the army's pay chest and both its keys.
+**Who holds it now.** Queen Maud Orrance IV, seventy-one, who likes account rolls and pears, has named no heir. Her niece Ysolde of Hadruma, forty-four, is capable. Her grandson Piers is nine and has a formidable mother, the Lady Sabine. Her cousin Aymer, fifty-eight, holds the army's pay chest and both its keys.
 
 **How it came to be.** The Grain Kings of the House of Orrance joined Averne's river lords by marriage from 420. Blight broke them in 790. A junior branch kept the toll books, two bridges and the seal, then bought back the plain town by town over three centuries, chiefly with marriages and patient lawsuits about water.
 
-**What it rules, and what it only claims.** Sheriffs sit in every lowland hundred from Twice-an-Island to Mudspire. North of the causeway the writ thins: Kettle's lords keep their own court, the Slump's diggers meet under mittens, and forest villages pay when a collector finds them. Maps in the chancery still shade Saltcellar as royal.
+**What it rules, and what it only claims.** Sheriffs sit in every lowland hundred from Grevelin to Hadruma. North of the causeway the writ thins: Hverness's lords keep their own court, Tyllakh's diggers meet under mittens, and forest villages pay when a collector finds them. Maps in the chancery still shade Halstok as royal.
 
-**The great families.** Orrance married its cousins until the bishops objected, then married its creditors. Beneath the throne stand the Fauconers, who breed judges; the Brisacs of Mudspire, who own river silt; and the Lady Sabine's Montaubes, new, rich from timber, and very attentive to the health of a boy of nine.
+**The great families.** Orrance married its cousins until the bishops objected, then married its creditors. Beneath the throne stand the Fauconers, who breed judges; the Brisacs of Hadruma, who own river silt; and the Lady Sabine's Montaubes, new, rich from timber, and very attentive to the health of a boy of nine.
 
-**How orders travel.** Riders take sealed writs along the King's Causeway, changing horses at twelve post houses, and reach Mudspire in six days. Off the causeway a writ goes by whoever is travelling. The chancery keeps a copy, the sheriff reads it aloud at market, and three market days later ignorance stops being a defence.
+**How orders travel.** Riders take sealed writs along the King's Causeway, changing horses at twelve post houses, and reach Hadruma in six days. Off the causeway a writ goes by whoever is travelling. The chancery keeps a copy, the sheriff reads it aloud at market, and three market days later ignorance stops being a defence.
 
-**What it takes.** A tenth of threshed grain, a hearth penny, causeway tolls and a week of road labour from every household. Twice-an-Island sends salt mutton in place of coin. Ribtown's lamp oil goes to royal beacons at a price fixed in 1064, which the light tenders recite with feeling on every delivery.
+**What it takes.** A tenth of threshed grain, a hearth penny, causeway tolls and a week of road labour from every household. Grevelin sends salt mutton in place of coin. Walbeen's lamp oil goes to royal beacons at a price fixed in 1064, which the light tenders recite with feeling on every delivery.
 
-**What it gives.** Lowland roads that stay open in rain, a bushel that measures the same in every market, and a paid bench that will hear a tenant against a sheriff. Mudspire's lane masons carry boundary quarrels there and sometimes win. In lean years the royal barns sell at last autumn's price.
+**What it gives.** Lowland roads that stay open in rain, a bushel that measures the same in every market, and a paid bench that will hear a tenant against a sheriff. Hadruma's lane masons carry boundary quarrels there and sometimes win. In lean years the royal barns sell at last autumn's price.
 
 **The army and the ships.** The standing army is three thousand foot and four hundred horse, paid quarterly and at present two quarters behind, except the regiments Lord Aymer visits in person. Eight river barges serve as a navy. For salt water the crown hires the Seven Ports, who charge extra for the western passage.
 
-**Money and debt.** The crown owes the Seven Ports more than two years of wheat tithe, secured on the causeway tolls. Its silver penny has been clipped by law twice in the queen's reign. Saltcellar still takes it by weight only. Lord Aymer lends to the treasury privately and enters the interest nowhere obvious.
+**Money and debt.** The crown owes the Seven Ports more than two years of wheat tithe, secured on the causeway tolls. Its silver penny has been clipped by law twice in the queen's reign. Halstok still takes it by weight only. Lord Aymer lends to the treasury privately and enters the interest nowhere obvious.
 
 **The court on an ordinary day.** Petitions are heard from the third bell while the queen shells walnuts. A secretary reads, the queen interrupts, and a man from the forest waits four days to learn that his paper wanted a different stamp. Dinner is mutton. Piers attends for one hour, and his mother counts who bows to him.
 
 **Its worst deed.** In 1083 the forest hamlets of Crook Hollow withheld three years of hearth pennies. The royal answer burned their seed store in February and barred the lowland markets to them. By harvest ninety people were dead. The queen, then twenty-eight, signed the order herself and has never withdrawn or mentioned it.
 
-**Its quarrel with a neighbour.** The March of Cazal holds the southern passes and calls its homage a courtesy. A clause of their treaty lets the margrave withhold levies if tolls rise at Rosecut without consultation. Tolls rose last year. The crown says a letter was sent; Cazal says it was addressed to a dead man.
+**Its quarrel with a neighbour.** The March of Cazal holds the southern passes and calls its homage a courtesy. A clause of their treaty lets the margrave withhold levies if tolls rise at Reqmah without consultation. Tolls rose last year. The crown says a letter was sent; Cazal says it was addressed to a dead man.
 
-**Who will come next.** Three claims are being dressed. Ysolde has the judges and the law of 902 allowing nieces. Piers has the male line and a mother who bargains well. Aymer has the pay chest. The Seven Ports will lend to whichever seems likeliest, and Whitestairs has quietly asked each about school endowments.
+**Who will come next.** Three claims are being dressed. Ysolde has the judges and the law of 902 allowing nieces. Piers has the male line and a mother who bargains well. Aymer has the pay chest. The Seven Ports will lend to whichever seems likeliest, and Akbasar has quietly asked each about school endowments.
 
-**What its subjects call it.** Lowlanders say the Crown and mean the tax office. In the forests it is the Stamp, after the only part of it they see. Kettle people say the Cousin Downhill. Older farmers near Mudspire still say Her Grace's trouble of anything official, from a bad bridge to a summons.
+**What its subjects call it.** Lowlanders say the Crown and mean the tax office. In the forests it is the Stamp, after the only part of it they see. Hverness people say the Cousin Downhill. Older farmers near Hadruma still say Her Grace's trouble of anything official, from a bad bridge to a summons.
 
 
 ## The Seven Ports
-Ship owners' republic. A merchant republic strung along the Rift Sea and western Averne, governed by ship owners who vote by the ton. It lends to every crown and runs the best harbours afloat. Netting, Sparkwater, Highhang and Twice-an-Island trade with it, not always on their own terms.
+Ship owners' republic. A merchant republic strung along the Rift Sea and western Averne, governed by ship owners who vote by the ton. It lends to every crown and runs the best harbours afloat. Camanchay, Luzquera, Minaskeg and Grevelin trade with it, not always on their own terms.
 
 **Who holds it now.** The Board of Owners, sixty-one seats, sits at Portmain. Its Chair, Dame Orsola Venn, sixty-three, owns nine hundred tons and collects barometer glasses. Her rival, Casimir Doole, forty, owns more debt than shipping and wants votes weighted by coin. Nobody without a hull may speak unless invited.
 
 **How it came to be.** Seven tidal harbours agreed in 946 to share buoys, pilots and a fine for wreckers. The buoy fund took loans, then made them. By 990 the fund's subscribers were voting on harbour law, and after the Rowers' Rising they rewrote the charter so that only registered tonnage counted.
 
-**What it rules, and what it only claims.** Seven harbour towns are governed outright, their moles and a mile inland. It claims the right to search any hull that has borrowed from a Port bank, which covers most hulls. Netting is a water station by its charter of 958, a phrase Netting's cistern mistress and Portmain's lawyers read very differently.
+**What it rules, and what it only claims.** Seven harbour towns are governed outright, their moles and a mile inland. It claims the right to search any hull that has borrowed from a Port bank, which covers most hulls. Camanchay is a water station by its charter of 958, a phrase Camanchay's cistern mistress and Portmain's lawyers read very differently.
 
 **The great families.** Venns in pilotage, Dooles in paper, the Arrabits in rope and timber, and the Quennell widows, who have held one seat through five husbands. Sons are apprenticed to rival houses so that each knows another's books. Marriages are drawn up by notaries, with a clause for ships lost that year.
 
-**How orders travel.** Letters go by the weekly packet, triplicated on three hulls, and by lamp signal between moles on clear nights. Factors abroad receive sealed instructions dated for opening. Stormlight's lightning slows every southern message, since the captains there will not put out until a bright night has shown them the water.
+**How orders travel.** Letters go by the weekly packet, triplicated on three hulls, and by lamp signal between moles on clear nights. Factors abroad receive sealed instructions dated for opening. Catarumbo's lightning slows every southern message, since the captains there will not put out until a bright night has shown them the water.
 
-**What it takes.** Harbour dues by the ton, a fortieth on cargo, interest at eight in the hundred, and pilots' sons for five years' service. Sparkwater's ferry rowers pay a mooring fee they dispute annually. Highhang pays in smoked clams and in first refusal on timber, which costs it more than the clams.
+**What it takes.** Harbour dues by the ton, a fortieth on cargo, interest at eight in the hundred, and pilots' sons for five years' service. Luzquera's ferry rowers pay a mooring fee they dispute annually. Minaskeg pays in smoked clams and in first refusal on timber, which costs it more than the clams.
 
-**What it gives.** Lit channels, sworn pilots, a court that will hear a foreigner's contract on the same day as a citizen's, and credit at planting time. A poorhouse for seamen's families opens on proof of five years' service. Netting's new cistern linings were lent without interest, and gratefully received, with conditions.
+**What it gives.** Lit channels, sworn pilots, a court that will hear a foreigner's contract on the same day as a citizen's, and credit at planting time. A poorhouse for seamen's families opens on proof of five years' service. Camanchay's new cistern linings were lent without interest, and gratefully received, with conditions.
 
-**The army and the ships.** Soldiers are limited to harbour watches of fifty each. Twenty-six armed galleys and round ships, rowed and sailed by free crews on wages, with bows and grapnels. In war the Board hires captains by contract and lets them keep a third. Cupwater once sold them steamed pitch and declined to sell it twice.
+**The army and the ships.** Soldiers are limited to harbour watches of fifty each. Twenty-six armed galleys and round ships, rowed and sailed by free crews on wages, with bows and grapnels. In war the Board hires captains by contract and lets them keep a third. Aogara once sold them steamed pitch and declined to sell it twice.
 
 **Money and debt.** The bank of Arrabit and Sons stopped payment in 1098, taking the savings of nine thousand households and the dowries of a generation. Families in Portmain still marry late because of it. The Board now requires a tenth of deposits in coin, inspected yearly, by inspectors whom the banks pay.
 
-**The court on an ordinary day.** Business opens with the grain price from Averne, chalked on the hall door. Owners doze through buoy accounts and wake for insurance. A Netting delegate in a damp cloak waits on the gallery stairs. The Chair's clerk rings a ship's bell to close, and the real voting is finished at supper.
+**The court on an ordinary day.** Business opens with the grain price from Averne, chalked on the hall door. Owners doze through buoy accounts and wake for insurance. A Camanchay delegate in a damp cloak waits on the gallery stairs. The Chair's clerk rings a ship's bell to close, and the real voting is finished at supper.
 
 **Its worst deed.** When the Anhu war began in 948, three harbour houses sold bows and passage to all claimants and lent each the price. The Board voted it lawful by 4,100 tons to 900. Thirteen years of killing followed, and the Venn counting house was built from the returns. A plaque names the architect.
 
@@ -68,71 +68,71 @@ Ship owners' republic. A merchant republic strung along the Rift Sea and western
 
 **Who will come next.** The Doole party wants votes by coin and has bought enough small owners to try at the spring sitting. Averne's succession will decide whether its largest loan is ever repaid. Sarrac has begun asking shipwrights about hulls for its eastern rivers, and two Portmain yards have answered politely.
 
-**What its subjects call it.** Portmain citizens say the Tonnage. Tenants who have fled there call it the Year and a Day. In Twice-an-Island, where the bell ringer governs and owes a Port bank for his second bell, it is the Cousins with the Ledger, spoken quietly and only at high water.
+**What its subjects call it.** Portmain citizens say the Tonnage. Tenants who have fled there call it the Year and a Day. In Grevelin, where the bell ringer governs and owes a Port bank for his second bell, it is the Cousins with the Ledger, spoken quietly and only at high water.
 
 
 ## The Karavel Remnant
-Court without provinces. Forty people at the edge of Ringstead maintain the court of the Karavel emperors, who once ruled the middle of Ostrey. They appoint governors to provinces lost five centuries ago. Collectors prize their seals, and in three towns a sealed judgment is still law.
+Court without provinces. Forty people at the edge of Tezerat maintain the court of the Karavel emperors, who once ruled the middle of Ostrey. They appoint governors to provinces lost five centuries ago. Collectors prize their seals, and in three towns a sealed judgment is still law.
 
 **Who holds it now.** The Twenty-Ninth Keeper of the Road, Ilvane Karavel, fifty-two, breeds quail and signs in green. Her chancellor, old Master Tobit Anso, eighty, remembers the order of precedence unaided. Her son Daro, twenty-six, sells appointments to foreign gentlemen and has kept the household fed that way since he was twenty.
 
-**How it came to be.** Emperors held Kelproof to Loom Bay from 180, taxing a thirtieth and digging a well every day's walk. Twin heirs fought from 611 to 640. The victor's grandson lost the last garrison, kept the archive, and settled beside Ringstead, whose well keepers let him stay on condition that he judged nothing there.
+**How it came to be.** Emperors held Tangsund to Lanhoi from 180, taxing a thirtieth and digging a well every day's walk. Twin heirs fought from 611 to 640. The victor's grandson lost the last garrison, kept the archive, and settled beside Tezerat, whose well keepers let him stay on condition that he judged nothing there.
 
-**What it rules, and what it only claims.** Its actual territory is one house, a walled garden and a right to two buckets daily from the fourth ring's well. It claims thirty-six provinces, including Rosecut's vault, Undersky's swiftlet caves and the beacon rim at The Lamp. A governor of Undersky was appointed this winter. The nests went to market as usual. It has never claimed the Settling. Asked about the salt works there, the archive finds that the file is out.
+**What it rules, and what it only claims.** Its actual territory is one house, a walled garden and a right to two buckets daily from the fourth ring's well. It claims thirty-six provinces, including Reqmah's vault, Khevang's swiftlet caves and the beacon rim at Darghaz. A governor of Khevang was appointed this winter. The nests went to market as usual. It has never claimed Veshara. Asked about the salt works there, the archive finds that the file is out.
 
-**The great families.** Seven lineages of clerks hold every office by inheritance: Anso for the seals, Perrin for protocol, the Hollo sisters for ink. They marry among themselves and, lately, into Ringstead's outer rings, which Ringstead counts as a step up for the clerks. The bride brings barley. The groom brings a title.
+**The great families.** Seven lineages of clerks hold every office by inheritance: Anso for the seals, Perrin for protocol, the Hollo sisters for ink. They marry among themselves and, lately, into Tezerat's outer rings, which Tezerat counts as a step up for the clerks. The bride brings barley. The groom brings a title.
 
-**How orders travel.** Commissions are written in full, sealed in green wax and handed to any caravan going the right way. Highposts, founded to pass Karavel signals, still flashes its mirrors and will forward a court message for a sack of flour. It has not guaranteed that anyone at the far end reads it.
+**How orders travel.** Commissions are written in full, sealed in green wax and handed to any caravan going the right way. Pengsha, founded to pass Karavel signals, still flashes its mirrors and will forward a court message for a sack of flour. It has not guaranteed that anyone at the far end reads it.
 
-**What it takes.** Fees for titles, fees for copies, and a yearly gift from three towns: a saddle cloth, a jar of oil and twelve dried fish. Daro's foreign gentlemen pay up to sixty silver for a governorship of somewhere dry. Kettle collectors bought nine old seals last year and resold four.
+**What it takes.** Fees for titles, fees for copies, and a yearly gift from three towns: a saddle cloth, a jar of oil and twelve dried fish. Daro's foreign gentlemen pay up to sixty silver for a governorship of somewhere dry. Hverness collectors bought nine old seals last year and resold four.
 
-**What it gives.** An archive that settles boundaries no other paper can. Kelproof's roof guild paid to have its beach rights copied and won with the copy. In the three towns that accept the seal, judgments come quickly, cost a chicken, and carry no interest in who the litigant's uncle is.
+**What it gives.** An archive that settles boundaries no other paper can. Tangsund's roof guild paid to have its beach rights copied and won with the copy. In the three towns that accept the seal, judgments come quickly, cost a chicken, and carry no interest in who the litigant's uncle is.
 
-**The army and the ships.** Its forces are a doorkeeper named Osk, sixty-six, and a ceremonial spear that he leans on. The last imperial ships were built at Loom Bay, where market women still moor to the stone bollards. The court's admiral is a post currently held, by courtesy, by a child of seven.
+**The army and the ships.** Its forces are a doorkeeper named Osk, sixty-six, and a ceremonial spear that he leans on. The last imperial ships were built at Lanhoi, where market women still moor to the stone bollards. The court's admiral is a post currently held, by courtesy, by a child of seven.
 
-**Money and debt.** Arrears to the Ringstead baker stand at fourteen months. The court pays in commissions, which he frames. A Seven Ports loan of 1094, taken against the revenue of all thirty-six provinces, was accepted by a junior clerk in Portmain who has since been much spoken to.
+**Money and debt.** Arrears to the Tezerat baker stand at fourteen months. The court pays in commissions, which he frames. A Seven Ports loan of 1094, taken against the revenue of all thirty-six provinces, was accepted by a junior clerk in Portmain who has since been much spoken to.
 
 **The court on an ordinary day.** Audience begins at sunrise so that it may end before the heat. Officers stand in the order of lost provinces, north first. Reports are read from governors who have never travelled, composed by the Hollo sisters with seasonable weather. Then the Keeper feeds her quail and the chancellor sleeps.
 
 **Its worst deed.** In 629, short of silver, the Karavel closed the wells at five stations to starve her sister's supply columns. Traders, herders and villagers who had no part in the war died between them. The archive holds the order with the well master's receipt, and Master Anso will show it if asked directly.
 
-**Its quarrel with a neighbour.** The Hegemony of Sarrac surrounds everything and tolerates the court as harmless. A dispute is coming: Sarrac moved families to Downbright on land the archive deeds to one of the three loyal towns. That town has appealed under seal. The Hegemon's clerks asked, with interest, to borrow the seal.
+**Its quarrel with a neighbour.** The Hegemony of Sarrac surrounds everything and tolerates the court as harmless. A dispute is coming: Sarrac moved families to Coorabel on land the archive deeds to one of the three loyal towns. That town has appealed under seal. The Hegemon's clerks asked, with interest, to borrow the seal.
 
 **Who will come next.** Daro expects to reign and intends to sell harder. Master Anso favours a niece who reads the old hand. Sarrac has twice suggested that a Hegemon's daughter would make a suitable wife, which would give horse and barley a paper claim to the whole Long Road. The Keeper has mislaid both letters.
 
-**What its subjects call it.** Ringstead calls it the Fortieth Household, having thirty-nine neighbours. Loyal townsfolk say the Court and remove their hats. Caravan people say the Old Stamp. Downbright, where nobody was born within a thousand miles of a Karavel province, had not heard of it until the appeal.
+**What its subjects call it.** Tezerat calls it the Fortieth Household, having thirty-nine neighbours. Loyal townsfolk say the Court and remove their hats. Caravan people say the Old Stamp. Coorabel, where nobody was born within a thousand miles of a Karavel province, had not heard of it until the appeal.
 
 
 ## The Hegemony of Sarrac
-Horse and barley state. The living power of Ostrey, built on cavalry, barley and a very good filing system. It conquers by moving whole villages a thousand miles, with tools and seed. Downbright and the Walking Stones were peopled that way. Its roads are safe and its lists are complete.
+Horse and barley state. The living power of Ostrey, built on cavalry, barley and a very good filing system. It conquers by moving whole villages a thousand miles, with tools and seed. Coorabel and Keshgul were peopled that way. Its roads are safe and its lists are complete.
 
 **Who holds it now.** The Hegemon Teodar, forty-six, studies soils and has not led a charge since a fall in 1114. His sister Oriel, forty-nine, runs the Office of Settlement and is better at it than anyone alive. His heir Kesh, nineteen, likes horses and has said in public that moving people is unkind.
 
 **How it came to be.** Horse captains of the eastern rivers took the barley town of Sarrac in 897 and kept its clerks. For a century they raided. From 1040, after two risings in one valley, the fourth Hegemon tried moving the valley instead. It stayed quiet, and the method has been policy ever since.
 
-**What it rules, and what it only claims.** Sarrac governs the eastern rivers and the grass to the edge of Ringstead's barley. It claims Skyfloor, which pays salt and otherwise floats. It claims The Choir, whose camps answer to their oldest fiddle and move before the assessor arrives. Thumbprint pays in dates and is left alone.
+**What it rules, and what it only claims.** Sarrac governs the eastern rivers and the grass to the edge of Tezerat's barley. It claims Quillamar, which pays salt and otherwise floats. It claims Duulang, whose camps answer to their oldest fiddle and move before the assessor arrives. Hualcay pays in dates and is left alone.
 
 **The great families.** The Hegemon's own Tessarids; the Varro horse lords, who resent ledgers; and the Office families, who are three generations of clerks married to each other. A Hegemon takes one wife from the horse and one from the desk. The present desk wife, Ama, writes most of his letters.
 
-**How orders travel.** Post riders change mounts every twenty miles and carry numbered tablets and paper. An order that is not acknowledged by number is sent again with a horse troop. At Downbright, instructions go down a shaft in a basket, where the reeve initials the slip and sends it back up the same way.
+**How orders travel.** Post riders change mounts every twenty miles and carry numbered tablets and paper. An order that is not acknowledged by number is sent again with a horse troop. At Coorabel, instructions go down a shaft in a basket, where the reeve initials the slip and sends it back up the same way.
 
 **What it takes.** Barley by the measured field, one horse in twenty, one son in six for five years, and, when the Office decides, the whole village. Those moved may bring what two carts hold. Graves stay. The Office keeps a register of names, ages and trades, accurate to the infant.
 
-**What it gives.** Seed for three harvests, tools, a surveyed well and remission of tax until the fourth year. Schools teach every child to read the common hand, girls included. Famine has not killed in the river provinces since 1061. A widow in Downbright can sue a captain and be heard.
+**What it gives.** Seed for three harvests, tools, a surveyed well and remission of tax until the fourth year. Schools teach every child to read the common hand, girls included. Famine has not killed in the river provinces since 1061. A widow in Coorabel can sue a captain and be heard.
 
 **The army and the ships.** Twelve thousand horse archers, thirty thousand levied foot with pike and crossbow, and bridge builders who can span a river in a day. No sea navy. Fifty river galleys patrol the eastern waters, rowed by convicts in spite of 1019, a fact the Office records under maintenance.
 
-**Money and debt.** Taxes come in grain, so Sarrac is rich in barley and short of silver. Officers are paid in land taken from the moved. Tally notes on the state granaries pass as money from Loom Bay to Kelproof. In a bad year there are more notes than barley, and the Office knows the exact figure.
+**Money and debt.** Taxes come in grain, so Sarrac is rich in barley and short of silver. Officers are paid in land taken from the moved. Tally notes on the state granaries pass as money from Lanhoi to Tangsund. In a bad year there are more notes than barley, and the Office knows the exact figure.
 
-**The court on an ordinary day.** By noon the Hall of Settlement has decided where four hundred people will live. Oriel moves pegs on a sand table and asks about drainage. A delegation from The Walking Stones requests leave to return home and is offered better roofing. The Hegemon attends briefly to discuss a marl sample.
+**The court on an ordinary day.** By noon the Hall of Settlement has decided where four hundred people will live. Oriel moves pegs on a sand table and asks about drainage. A delegation from Keshgul requests leave to return home and is offered better roofing. The Hegemon attends briefly to discuss a marl sample.
 
 **Its worst deed.** The Ardu valley was emptied in midwinter 1077 because one village hid a rebel. Seven thousand walked. Snow caught them short of the first depot, which had been stocked for autumn. Nearly two thousand died, mostly the old and the very young. The register marks each name with a small circle and records the depot as stocked.
 
-**Its quarrel with a neighbour.** The quarrel is with the Remnant and, behind it, with Ringstead, whose seven well keepers refuse to number their rings for the register. An old clause in the Ringstead submission of 1052 forbids any well being surveyed. Without a survey there can be no levy. Oriel is reading the clause closely.
+**Its quarrel with a neighbour.** The quarrel is with the Remnant and, behind it, with Tezerat, whose seven well keepers refuse to number their rings for the register. An old clause in the Tezerat submission of 1052 forbids any well being surveyed. Without a survey there can be no levy. Oriel is reading the clause closely.
 
 **Who will come next.** Kesh inherits unless Oriel finds him wanting. The horse lords court him because he dislikes the desk; the desk families court his half sister Nim, twelve, who is good at sums. A Varro marriage has been proposed. Teodar, who has a weak chest, postpones deciding until after harvest.
 
-**What its subjects call it.** Settlers call it the Cart. Unmoved farmers say the Office and lower their voices around anyone with a tablet. The Choir sings of it as the Man Who Counts Tents. In Sarrac itself the people say the Peace, and most of them mean it sincerely.
+**What its subjects call it.** Settlers call it the Cart. Unmoved farmers say the Office and lower their voices around anyone with a tablet. Duulang sings of it as the Man Who Counts Tents. In Sarrac itself the people say the Peace, and most of them mean it sincerely.
 
 
 ## The Orchard League
@@ -142,29 +142,29 @@ Treaty of fruit towns. Forty small towns round the Orchard Sea share one treaty,
 
 **How it came to be.** A flood in 734 drowned the lower orchards of a dozen towns, each of which blamed another's dyke. Arbitration took six years and produced a common dyke fund. The fund needed a coin, the coin needed a mint, and the Treaty of 741 has been amended at every sitting since.
 
-**What it rules, and what it only claims.** The League governs dykes, weights, the coin and the sea's level as far as that can be governed. Each town keeps its own courts. It claims the whole shore; in fact it holds the eastern and southern sides and argues for the rest. Driftfold moves on its water under a flood treaty.
+**What it rules, and what it only claims.** The League governs dykes, weights, the coin and the sea's level as far as that can be governed. Each town keeps its own courts. It claims the whole shore; in fact it holds the eastern and southern sides and argues for the rest. Tonlevai moves on its water under a flood treaty.
 
 **The great families.** Orchard families marry across town lines to keep grafting rights: Maros of Quince Landing, Teklas of the southern plum slopes, Ambers who mint. A dowry is counted in bearing trees, and the trees stay in the ground, so a divorce requires surveyors and usually outlives both parties.
 
 **How orders travel.** Resolutions go by fruit boat round the sea in nine days, read aloud on each quay. A town may return a resolution unopened if the seal is crooked, and several have made an art of finding it so. Urgent news travels by pigeon, which carries no seal and binds nobody.
 
-**What it takes.** A penny on each crate, a day a month of dyke labour, and court fees that fund most of the rest. Driftfold pays for its moorings in eels and in taking the flood: under the treaty of 1009 its Tow Master must anchor where the League's sluices will send the water.
+**What it takes.** A penny on each crate, a day a month of dyke labour, and court fees that fund most of the rest. Tonlevai pays for its moorings in eels and in taking the flood: under the treaty of 1009 its Tow Master must anchor where the League's sluices will send the water.
 
 **What it gives.** Dykes that have held for ninety years, a coin that has never been clipped, free passage between forty markets and a judge for any quarrel worth a penny. A failed harvest in one town is lent through by the others at two in the hundred, after suitable delay and remarks.
 
 **The army and the ships.** Armies are unknown. Every town has a bell, a night watch and a pantry reserved for bribing whoever arrives. The navy is the fruit fleet, three hundred broad boats, which in 1066 blockaded a river mouth by being in the way until a Sarrac captain grew tired and went home.
 
-**Money and debt.** Everybody lends to the League because everybody is owed by it. Whitestairs holds its dyke bonds, the Seven Ports its shipping paper, and Averne buys prunes against loans never called. Amberlin's principle is that no creditor should hold more than a sixth, so none can afford its failure.
+**Money and debt.** Everybody lends to the League because everybody is owed by it. Akbasar holds its dyke bonds, the Seven Ports its shipping paper, and Averne buys prunes against loans never called. Amberlin's principle is that no creditor should hold more than a sixth, so none can afford its failure.
 
 **The court on an ordinary day.** The assembly meets in a drying shed that smells of apricots. A motion on barrel staves is taken before lunch and recalled after. The Speaker drops a stitch. Delegates from the western towns walk out on a point of order, stand in the yard, and return when the soup is carried in.
 
-**Its worst deed.** The treaty of 1009 moved two thousand lake people onto rafts so that their villages could become a flood basin. They were promised land within ten years. The towns have renewed the promise eight times. Driftfold's children are now born afloat, and the basin grows very good melons.
+**Its worst deed.** The treaty of 1009 moved two thousand lake people onto rafts so that their villages could become a flood basin. They were promised land within ten years. The towns have renewed the promise eight times. Tonlevai's children are now born afloat, and the basin grows very good melons.
 
 **Its quarrel with a neighbour.** The upland headmen above the northern shore say the sluices drown their winter grazing and cite a charter of 802. The League says the charter is forged, the ink being wrong. The headmen reply that the League's own founding map has the same ink, which Amberlin has not yet disputed.
 
-**Who will come next.** Sarrac wants a granary port on the sea and offers to guarantee the debt. Five poor towns are tempted. Whitestairs offers the same in exchange for tithe. A young party at Quince Landing wants a standing guard, and the old members answer that a guard is the first thing creditors can seize.
+**Who will come next.** Sarrac wants a granary port on the sea and offers to guarantee the debt. Five poor towns are tempted. Akbasar offers the same in exchange for tithe. A young party at Quince Landing wants a standing guard, and the old members answer that a guard is the first thing creditors can seize.
 
-**What its subjects call it.** Inside it people say the Treaty, as of a tiresome relative. Upland neighbours call it the Forty Lawyers. Driftfold calls it the Sluice, and times its year by it. A Portmain insurer's handbook lists it under weather, between monsoon and hail, and advises caution in both.
+**What its subjects call it.** Inside it people say the Treaty, as of a tiresome relative. Upland neighbours call it the Forty Lawyers. Tonlevai calls it the Sluice, and times its year by it. A Portmain insurer's handbook lists it under weather, between monsoon and hail, and advises caution in both.
 
 
 ## The Anhu Houses
@@ -174,17 +174,17 @@ Four royal lines. Four noble lines in Morvane, each with a sound claim to the th
 
 **How it came to be.** Anhu's last undisputed king, Amadu, died in 948 with two wills and a pregnant wife. Eleven kings followed in thirteen years, each backed by foreign money. When the last was poisoned, four generals each seized what was nearest in the treasury. A truce of exhaustion let them keep it until a lawful heir held all four.
 
-**What it rules, and what it only claims.** Together they rule from the Gold Track to the coast road, in quarters drawn around the mines. Each claims the whole. All four claim Skysteps, which pays its rice to whoever's collector arrives first and shows the others the receipt. The Knives, once the royal guard, admit no house at all.
+**What it rules, and what it only claims.** Together they rule from the Gold Track to the coast road, in quarters drawn around the mines. Each claims the whole. All four claim Payawan, which pays its rice to whoever's collector arrives first and shows the others the receipt. Tsingavo, once the royal guard, admit no house at all.
 
 **The great families.** Marriage runs through mothers and counts through fathers, which gives every child two arguments. No house may wed within itself. The great prize is a child descended from all four, and the nearest candidate, Ife Marra, aged six, has three lines and lives under very heavy supervision.
 
-**How orders travel.** Speakers carry messages in memory, with a notched staff to prove the sender, and recite them without altering a word. A message of insult is delivered with the same calm face as a proposal. Skysteps elders receive four in a week at planting and answer each in the same terms.
+**How orders travel.** Speakers carry messages in memory, with a notched staff to prove the sender, and recite them without altering a word. A message of insult is delivered with the same calm face as a proposal. Payawan elders receive four in a week at planting and answer each in the same terms.
 
-**What it takes.** A share of mine gold, grain from tenant villages, and unpaid days carrying ore down the Gold Track. Rootspan men are hired to mend the track's crossings, and paid late. Each house also demands attendance at its funerals, with gifts, and notes who went to whose.
+**What it takes.** A share of mine gold, grain from tenant villages, and unpaid days carrying ore down the Gold Track. Nongrai men are hired to mend the track's crossings, and paid late. Each house also demands attendance at its funerals, with gifts, and notes who went to whose.
 
 **What it gives.** Safe mine villages, arbitration by trained genealogists, granaries opened at house funerals and the finest goldsmiths in the south. Because four rulers compete for tenants, a family badly used may move to another quarter and be welcomed with seed. Nothing else in Morvane restrains a steward so well.
 
-**The army and the ships.** Each house keeps five hundred spears as an honour guard, to be shown and not used. No navy. Coastal shipping is bought from the Seven Ports, who carried soldiers here in the war and now carry wedding silks. The Knives would fight any of the four, and each knows it.
+**The army and the ships.** Each house keeps five hundred spears as an honour guard, to be shown and not used. No navy. Coastal shipping is bought from the Seven Ports, who carried soldiers here in the war and now carry wedding silks. Tsingavo would fight any of the four, and each knows it.
 
 **Money and debt.** Gold leaves as dust and returns as interest. House Oro has pledged two years of its mine to a Portmain bank and has reportedly asked what a staff would fetch as security. The other three have sent a joint protest, the first paper they have all signed since 961.
 
@@ -192,11 +192,11 @@ Four royal lines. Four noble lines in Morvane, each with a sound claim to the th
 
 **Its worst deed.** Nine years into the war, Sefu and Marra spearmen shut the granary town of Lusa to deny it to Oro, and held it shut through the hunger season. Some three thousand townspeople died. Both houses fund a yearly feeding there now and neither calls it anything but charity.
 
-**Its quarrel with a neighbour.** The Knives hold the stone forest and keep the old guard oath, to a king of all four pieces and nobody less. When Kinte cut timber on their edge last year, the gullies answered with arrows and then proposed a truce, in correct form, listing every breach back to 1012.
+**Its quarrel with a neighbour.** Tsingavo hold the stone forest and keep the old guard oath, to a king of all four pieces and nobody less. When Kinte cut timber on their edge last year, the gullies answered with arrows and then proposed a truce, in correct form, listing every breach back to 1012.
 
 **Who will come next.** Lord Tayo wants a Sefu bride and would give a mine for her. Ife Marra will be of age in twelve years, and three embassies already send her toys. A man from the coast claims descent from Amadu's posthumous son, with a charter in suspiciously fresh ink and a Portmain backer.
 
-**What its subjects call it.** Townspeople say the Four, in fixed order of whichever house owns the ground they stand on. Mine hands say the Aunts. Skysteps says the Collectors, plural. The Knives say the Caretakers, and mean by it that not one of the four owns what it sits in.
+**What its subjects call it.** Townspeople say the Four, in fixed order of whichever house owns the ground they stand on. Mine hands say the Aunts. Payawan says the Collectors, plural. Tsingavo say the Caretakers, and mean by it that not one of the four owns what it sits in.
 
 
 ## The Tarrow Estates
@@ -206,13 +206,13 @@ Parliament of landlords. The great landowners of the worn Tarrow plains, ruling 
 
 **How it came to be.** The last king, Aldo the Short, died in 688 owing every magnate money. They declined to choose a successor who might collect. A committee to manage the interval became the parliament. Old families trace their title to Sill surveyors, and three of them have papers that would survive inspection.
 
-**What it rules, and what it only claims.** Its law runs on estate land, which is most of the plain. It claims Hundred Wells, which holds its own juries, and Grassrope, whose villages feud on their own terms and sell wool to whoever pays. Brimwell is a convict camp leased from the parliament. Reedhome exists because cattle wanted its pasture.
+**What it rules, and what it only claims.** Its law runs on estate land, which is most of the plain. It claims Tzonotal, which holds its own juries, and Keshwara, whose villages feud on their own terms and sell wool to whoever pays. Afdallo is a convict camp leased from the parliament. Totoray exists because cattle wanted its pasture.
 
 **The great families.** Harbins of the north, Mules of the river meadows, the Cordery brothers who hold the salt, and the Fitzwarrens, land poor and antique in manner. Daughters carry acreage, so a marriage can shift the majority. Two votes on the Petition were decided by a wedding and a funeral.
 
 **How orders travel.** Each proprietor's steward receives resolutions by rider and applies those he likes. Nothing binds an estate until its owner countersigns. The Reed Island clearance order reached the islands by a man shouting from a punt, which the reed people thought was fair, that being their own manner.
 
-**What it takes.** Rent in kind, a third of the wheat; boon days at harvest; a fee to marry off the estate; and the tenancy itself, which passes to a son with his father's arrears attached. From Brimwell it takes sulphur, measured in convicts' blocks, for sheep dip and for sale to the Ports.
+**What it takes.** Rent in kind, a third of the wheat; boon days at harvest; a fee to marry off the estate; and the tenancy itself, which passes to a son with his father's arrears attached. From Afdallo it takes sulphur, measured in convicts' blocks, for sheep dip and for sale to the Ports.
 
 **What it gives.** Land, seed, drainage, a manor barn that feeds its own people in famine, and protection from all other landlords. A good estate school turns out stewards' clerks. Some proprietors forgive arrears at weddings. Tenants know which these are, and the knowledge governs where their daughters seek husbands.
 
@@ -220,15 +220,15 @@ Parliament of landlords. The great landowners of the worn Tarrow plains, ruling 
 
 **Money and debt.** Proprietors are rich in acres and short of coin. Half the northern estates are mortgaged to Portmain, and the 1098 failure called in loans that fell on tenants as new charges. The plains have lost soil for a century, so each field carries a heavier debt on a lighter crop.
 
-**The court on an ordinary day.** The sitting opens in the largest barn with a motion to elect a chairman. It fails on the sixth ballot, as usual. Business proceeds under the oldest member, who is deaf. Fodder prices get two hours. A tenants' delegate from near Highhang stands in the yard holding the Petition in oilcloth.
+**The court on an ordinary day.** The sitting opens in the largest barn with a motion to elect a chairman. It fails on the sixth ballot, as usual. Business proceeds under the oldest member, who is deaf. Fodder prices get two hours. A tenants' delegate from near Minaskeg stands in the yard holding the Petition in oilcloth.
 
-**Its worst deed.** The clearances of 1088 turned the reed meadows to cattle. Stewards burned the houses of some four hundred families and drove them into the marsh with a week's notice in a flood season. The people of Reedhome built on the water. The parliament records an improvement to pasture.
+**Its worst deed.** The clearances of 1088 turned the reed meadows to cattle. Stewards burned the houses of some four hundred families and drove them into the marsh with a week's notice in a flood season. The people of Totoray built on the water. The parliament records an improvement to pasture.
 
 **Its quarrel with a neighbour.** Runaway tenants reach the Seven Ports and, after a year and a day, are free. The Estates want them returned with their families. The treaty clause says a tenant aboard, and lawyers on both sides have spent two decades on whether a man standing on a quay is aboard.
 
 **Who will come next.** The party round Lady Harbin would commute boon days for coin and could win if the Corderys cross over; their price is the salt monopoly. Failing reform, the younger tenants talk of withholding the harvest. A Still Church preacher has been reading the Petition aloud in barns, without comment.
 
-**What its subjects call it.** Stewards say the Parliament. Tenants say the Barns, or simply Them Over the Ditch. Brimwell calls it the Lease. Hundred Wells, asked by an assessor what it called its lawful government, drew a jury by lot to consider the question and has not yet reported.
+**What its subjects call it.** Stewards say the Parliament. Tenants say the Barns, or simply Them Over the Ditch. Afdallo calls it the Lease. Tzonotal, asked by an assessor what it called its lawful government, drew a jury by lot to consider the question and has not yet reported.
 
 
 ## The Pact of Hesk
@@ -236,15 +236,15 @@ Rotating river kingship. A league of river kingdoms under a High Chief who serve
 
 **Who holds it now.** High Chief Obren of the Upper Fork, sixty-one, a fine boatbuilder, says the count of years omits a season of mourning. The next in turn, Queen Sallat of the Broad Mouth, thirty-eight, says it does not. Five other river kings are weighing her claim against his timber concessions.
 
-**How it came to be.** Skywell's kings once ruled all the rivers from a city of ninety thousand. When it failed, seven of their governors fought for two generations, then swore in 817 to take turns. The oath was cut into a paddle. Each High Chief keeps it over his sleeping mat.
+**How it came to be.** Baorani's kings once ruled all the rivers from a city of ninety thousand. When it failed, seven of their governors fought for two generations, then swore in 817 to take turns. The oath was cut into a paddle. Each High Chief keeps it over his sleeping mat.
 
-**What it rules, and what it only claims.** The Pact rules the landings and a bowshot either side. It claims all forest drained by its rivers, including Parrot Wall, which feeds its envoys and agrees to nothing, and Tidewood, whose families untie and drift off. Tabletop's lords send feathers and keep their own harsh court above the clouds.
+**What it rules, and what it only claims.** The Pact rules the landings and a bowshot either side. It claims all forest drained by its rivers, including Colpamayo, which feeds its envoys and agrees to nothing, and Igapura, whose families untie and drift off. Roramay's lords send feathers and keep their own harsh court above the clouds.
 
 **The great families.** Seven royal lines, bound by a rule that each High Chief's daughter marries two turns downstream. By this arrangement every chief has a child hostage and a future ally. Obren's own daughter is married into the Broad Mouth, and has written to both sides begging them to count again.
 
-**How orders travel.** Drum relays pass short words from landing to landing in a day. Long orders go by canoe with a knotted cord that records the number of clauses. Stormlight receives its instructions only when a canoe can cross the southern water, which keeps its keepers admirably independent in detail.
+**How orders travel.** Drum relays pass short words from landing to landing in a day. Long orders go by canoe with a knotted cord that records the number of clauses. Catarumbo receives its instructions only when a canoe can cross the southern water, which keeps its keepers admirably independent in detail.
 
-**What it takes.** Landing tolls, one canoe in thirty, paddlers for the chief's progress and, from the old royal city, Skywell's stone masons for two months a year. Stormlight's duty is to keep a fire and watch for wrecks, unpaid beyond rice, under a charter that says for as long as rivers run.
+**What it takes.** Landing tolls, one canoe in thirty, paddlers for the chief's progress and, from the old royal city, Baorani's stone masons for two months a year. Catarumbo's duty is to keep a fire and watch for wrecks, unpaid beyond rice, under a charter that says for as long as rivers run.
 
 **What it gives.** Open rivers, peace between seven peoples for three hundred years, a shared rice store against flood, and a court of seven where no king may judge his own subjects. Any trader may carry salt from mouth to head waters and pay once. Before 817 he paid at every bend.
 
@@ -258,31 +258,31 @@ Rotating river kingship. A league of river kingdoms under a High Chief who serve
 
 **Its quarrel with a neighbour.** Above all it is a quarrel within. Sallat has closed the Broad Mouth to Upper Fork timber, and Obren has stopped the salt going up past her villages. Her marriage treaty says a chief may stay one season for mourning. It does not say whose death, or how long ago.
 
-**Who will come next.** If the oath holds, Sallat. If it breaks, the five will each want a turn of their own choosing, and Skywell's Stepmaster has a genealogy showing that the old royal line survives in a water carrier. The Seven Ports are said to prefer whoever signs for the debt.
+**Who will come next.** If the oath holds, Sallat. If it breaks, the five will each want a turn of their own choosing, and Baorani's Stepmaster has a genealogy showing that the old royal line survives in a water carrier. The Seven Ports are said to prefer whoever signs for the debt.
 
-**What its subjects call it.** River people call it the Paddle. Those off the rivers call it the Canoes, since that is how it arrives. Skywell says Our Governors, without irony, after three hundred years. Parrot Wall calls every envoy Uncle and serves him the same fish whatever he has come to demand.
+**What its subjects call it.** River people call it the Paddle. Those off the rivers call it the Canoes, since that is how it arrives. Baorani says Our Governors, without irony, after three hundred years. Colpamayo calls every envoy Uncle and serves him the same fish whatever he has come to demand.
 
 
 ## The Cousinry
-Web of kin obligations. No chief, treasury or border: the Double Canoe peoples are held together by remembered debts of pigs, pots, brides and rescue. Reciters on one small island keep the count. A canoe from Hoop or Blackglass with a good claim cannot be refused food, however inconvenient.
+Web of kin obligations. No chief, treasury or border: the Double Canoe peoples are held together by remembered debts of pigs, pots, brides and rescue. Reciters on one small island keep the count. A canoe from Motulani or Kalapahoe with a good claim cannot be refused food, however inconvenient.
 
-**Who holds it now.** Nobody, and saying otherwise gives offence. The senior Reciter, Mother Teha, about seventy, chews ginger and holds some nine thousand names. Two pupils compete to follow her: Manu of Hoop, thirty-one, who is exact, and Liko of Ashgarden, twenty-four, who has lately begun writing things down.
+**Who holds it now.** Nobody, and saying otherwise gives offence. The senior Reciter, Mother Teha, about seventy, chews ginger and holds some nine thousand names. Two pupils compete to follow her: Manu of Motulani, thirty-one, who is exact, and Liko of Geriosa, twenty-four, who has lately begun writing things down.
 
 **How it came to be.** Voyages planned over six hundred years each left with a promise: the new island would feed the old one's canoes, and the old would take back the new one's orphans. First Landing, a rock with one spring, became the place to compare promises. Meetings fall every eighth year.
 
-**What it rules, and what it only claims.** Nothing is ruled. Claims run wherever a descendant lives: Hoop, Breathhold, Hotsand, Ashgarden, Cupwater and Blackglass. A man of Cupwater may claim a sleeping mat at Hotsand, two thousand miles off, if he can name the shared grandmother and the pig that travelled with her.
+**What it rules, and what it only claims.** Nothing is ruled. Claims run wherever a descendant lives: Motulani, Lautama, Matupai, Geriosa, Aogara and Kalapahoe. A man of Aogara may claim a sleeping mat at Matupai, two thousand miles off, if he can name the shared grandmother and the pig that travelled with her.
 
-**The great families.** Lineages are called canoes and ranked by sailing order, which everyone disputes by one place. Marriage should cross two canoes, so reciters are consulted before courting and occasionally after, with painful results. The Hoop navigator lines carry great weight and marry carefully. Divers marry whom they like.
+**The great families.** Lineages are called canoes and ranked by sailing order, which everyone disputes by one place. Marriage should cross two canoes, so reciters are consulted before courting and occasionally after, with painful results. The Motulani navigator lines carry great weight and marry carefully. Divers marry whom they like.
 
-**How orders travel.** News goes with whoever sails: a short chant for births, a longer one for claims, a knotted cord for counted goods. Breathhold fleets, always moving, carry most of it and are fed for the service. A claim can take five years to arrive and loses nothing of its force.
+**How orders travel.** News goes with whoever sails: a short chant for births, a longer one for claims, a knotted cord for counted goods. Lautama fleets, always moving, carry most of it and are fed for the service. A claim can take five years to arrive and loses nothing of its force.
 
-**What it takes.** Food, mats and labour on demand, a pig at each eighth year meeting and, hardest, people. An island short of hands may ask for a young couple. Ashgarden sent twelve after its pits filled with ash. Two did not wish to go, and went, weeping, because the grandmother was named.
+**What it takes.** Food, mats and labour on demand, a pig at each eighth year meeting and, hardest, people. An island short of hands may ask for a young couple. Geriosa sent twelve after its pits filled with ash. Two did not wish to go, and went, weeping, because the grandmother was named.
 
-**What it gives.** Nobody on these islands starves alone. After a storm, canoes arrive with taro before anyone asks, and an orphan has a choice of households. Bluefire's sulphur carriers, taking no part, have watched a flattened village rebuilt in one season by people who had never seen it before.
+**What it gives.** Nobody on these islands starves alone. After a storm, canoes arrive with taro before anyone asks, and an orphan has a choice of households. Kawirang's sulphur carriers, taking no part, have watched a flattened village rebuilt in one season by people who had never seen it before.
 
-**The army and the ships.** No fleet, only voyaging canoes and an agreement that no cousin's canoe is attacked at sea. In 1071 a Port galley seized two Hoop canoes as vagrants. For seven years no island sold the Ports water or pitch. The canoes came back with an apology, engraved, which is used as a tray.
+**The army and the ships.** No fleet, only voyaging canoes and an agreement that no cousin's canoe is attacked at sea. In 1071 a Port galley seized two Motulani canoes as vagrants. For seven years no island sold the Ports water or pitch. The canoes came back with an apology, engraved, which is used as a tray.
 
-**Money and debt.** Debts never lapse and are never quite settled, since a balanced count would end the relation. Coin does not enter it. Port traders at Blackglass who tried to buy off a claim with silver were thanked warmly, and are now recorded as cousins owing hospitality for three generations.
+**Money and debt.** Debts never lapse and are never quite settled, since a balanced count would end the relation. Coin does not enter it. Port traders at Kalapahoe who tried to buy off a claim with silver were thanked warmly, and are now recorded as cousins owing hospitality for three generations.
 
 **The court on an ordinary day.** Mother Teha sits under a thatch roof while two households argue whether a pig given in the year of the red moon was a gift or a loan. Liko checks her marks. Teha recites instead, naming the pig. Both households accept it and go to lunch together.
 
@@ -292,7 +292,7 @@ Web of kin obligations. No chief, treasury or border: the Double Canoe peoples a
 
 **Who will come next.** Young people ask whether a promise made by the dead binds someone who would like to keep their own pigs. Liko's written count could let a single household hold the record and, in time, the authority. Teha has allowed the writing to continue and has not allowed herself to be read to.
 
-**What its subjects call it.** Islanders say the Count or simply Family. A tired host says the Relatives Are Here. Seven Ports charts mark it as a native league with no known head, and Bluefire people, fire folk not cousins to anybody, call it the reason Hotsand never has anything left in the store.
+**What its subjects call it.** Islanders say the Count or simply Family. A tired host says the Relatives Are Here. Seven Ports charts mark it as a native league with no known head, and Kawirang people, fire folk not cousins to anybody, call it the reason Matupai never has anything left in the store.
 
 
 ## The March of Cazal
@@ -302,13 +302,13 @@ Hill pass margravate. A dry upland lordship holding the southern passes of Avern
 
 **How it came to be.** A Grain King planted a captain here in 604 to stop raiders, giving him the tolls in lieu of pay. When the Hungry Decade broke the kings, the captain's heir simply continued. A charter of 611 naming the office hereditary is the family's pride and was written around 850.
 
-**What it rules, and what it only claims.** Four passes, sixty cisterns and the villages between, as far as a lamp on Cazal tower can be seen. It claims toll rights at Rosecut, whose water wardens pay one year in three under protest, and lordship over Ribtown's inland track, which the light tenders have never noticed.
+**What it rules, and what it only claims.** Four passes, sixty cisterns and the villages between, as far as a lamp on Cazal tower can be seen. It claims toll rights at Reqmah, whose water wardens pay one year in three under protest, and lordship over Walbeen's inland track, which the light tenders have never noticed.
 
 **The great families.** Cazals above; the Ferrands, who hold the fort captaincies; the Obi, a Karrem merchant house married in twice; and the Dusac cistern masters. Every third bride is from over the border, as insurance. Berengar married a Ferrand, and Iselda noted the date in her own hand.
 
-**How orders travel.** Fire by night and mirrors by day run between towers, a system borrowed from Highposts and simplified to eight signals. Anything subtler goes by a Dusac water carrier, who reaches every village weekly. The margravine writes her own letters and dates them by the feast of whichever church the reader keeps.
+**How orders travel.** Fire by night and mirrors by day run between towers, a system borrowed from Pengsha and simplified to eight signals. Anything subtler goes by a Dusac water carrier, who reaches every village weekly. The margravine writes her own letters and dates them by the feast of whichever church the reader keeps.
 
-**What it takes.** Toll by the pack animal, water money by the jar, a fifth of goats and watch duty one night in eight. Rosecut's wardens pay, when they do, in coin and in masons. Pilgrims to The Perches are charged half going up and double coming down, when they are grateful and careless.
+**What it takes.** Toll by the pack animal, water money by the jar, a fifth of goats and watch duty one night in eight. Reqmah's wardens pay, when they do, in coin and in masons. Pilgrims to Stylonas are charged half going up and double coming down, when they are grateful and careless.
 
 **What it gives.** Full cisterns in the worst summer, a road where a woman with mules may travel unharmed, and courts that sit at the wells on fixed days. Those fleeing the lowland tithe or a Sarrac register are given a plot after a year's labour. Their numbers have doubled the upper villages.
 
@@ -318,9 +318,9 @@ Hill pass margravate. A dry upland lordship holding the southern passes of Avern
 
 **The court on an ordinary day.** The margravine flies a hawk at dawn, then sits on a bench by the great cistern where the level is marked in chalk. A muleteer disputes a toll on a foal. Amaury is made to judge it, lets the foal go free, and is praised by his mother and corrected by his uncle.
 
-**Its worst deed.** When drought struck in 1109 the margrave shut the cisterns to strangers to keep his own villages alive. A column of some three hundred lowland families was turned back at the second pass. Fewer than half reached Rosecut. The chalk marks show the water would have held.
+**Its worst deed.** When drought struck in 1109 the margrave shut the cisterns to strangers to keep his own villages alive. A column of some three hundred lowland families was turned back at the second pass. Fewer than half reached Reqmah. The chalk marks show the water would have held.
 
-**Its quarrel with a neighbour.** Averne says tolls at Rosecut are royal; Cazal cites the treaty of 1031, which grants the margrave the road as far as water he maintains. The argument is therefore about who last repaired a single cistern. Iselda has a mason's receipt, and the crown has a different mason.
+**Its quarrel with a neighbour.** Averne says tolls at Reqmah are royal; Cazal cites the treaty of 1031, which grants the margrave the road as far as water he maintains. The argument is therefore about who last repaired a single cistern. Iselda has a mason's receipt, and the crown has a different mason.
 
 **Who will come next.** Amaury comes of age in five years if he reaches it. Berengar is patient, popular with the forts and unmarried daughters aside has no heir of the male line. The crown favours whichever Cazal promises the passes, and has made each the same promise in return.
 
@@ -328,17 +328,17 @@ Hill pass margravate. A dry upland lordship holding the southern passes of Avern
 
 
 ## The Lamp Church
-Church of teaching. The wealthier of the two churches, seated among the warm basins of Whitestairs. It keeps hospitals, schools, a calendar and a very thorough tithe. Its doctrine is that people are meant to be taught, including those who did not ask and have their own ideas.
+Church of teaching. The wealthier of the two churches, seated among the warm basins of Akbasar. It keeps hospitals, schools, a calendar and a very thorough tithe. Its doctrine is that people are meant to be taught, including those who did not ask and have their own ideas.
 
-**Who holds it now.** Mother Superintendent Clemence Aury, sixty-six, a former hospital bursar who keeps bees, presides over nineteen bishops. Her likely rival is Bishop Lothar of Orrance, forty-nine, preacher and friend to the Lady Sabine. The bathers who vote on water at Whitestairs have twice outvoted them both.
+**Who holds it now.** Mother Superintendent Clemence Aury, sixty-six, a former hospital bursar who keeps bees, presides over nineteen bishops. Her likely rival is Bishop Lothar of Orrance, forty-nine, preacher and friend to the Lady Sabine. The bathers who vote on water at Akbasar have twice outvoted them both.
 
-**How it came to be.** It began in 512 as a charter for a hospital at the hot pools, paid by a widow and two river lords. Physicians taught apprentices, apprentices taught children, and the lamp lit for night lessons became the badge. The Peace of Whitestairs in 869 confirmed its tithe in the north.
+**How it came to be.** It began in 512 as a charter for a hospital at the hot pools, paid by a widow and two river lords. Physicians taught apprentices, apprentices taught children, and the lamp lit for night lessons became the badge. The Peace of Akbasar in 869 confirmed its tithe in the north.
 
-**What it rules, and what it only claims.** Church courts govern clergy, wills and marriages in its own dioceses. It claims every soul taught a letter by a Lamp teacher, which is a generous test. The Lamp, founded as a Karavel beacon, keeps its own oath court, and the Church lists its bakers as parishioners. They list themselves as bakers.
+**What it rules, and what it only claims.** Church courts govern clergy, wills and marriages in its own dioceses. It claims every soul taught a letter by a Lamp teacher, which is a generous test. Darghaz, founded as a Karavel beacon, keeps its own oath court, and the Church lists its bakers as parishioners. They list themselves as bakers.
 
 **The great families.** Clergy may marry, and bishoprics drift through cousins. The Aurys, the Vells of the hospital stewardship and the bath families who lease the Church its water form a tight circle. A promising orphan can rise through the schools; Aury did. Her nephews have risen noticeably faster.
 
-**How orders travel.** Pastoral letters are copied by the upper school and carried by mule with the medicine chests, so that no road is wasted. Each parish reads them on the first rest day. The Orange Weeks receives its letter once a year, and its Listener rules it must be read in a low voice.
+**How orders travel.** Pastoral letters are copied by the upper school and carried by mule with the medicine chests, so that no road is wasted. Each parish reads them on the first rest day. Angueva receives its letter once a year, and its Listener rules it must be read in a low voice.
 
 **What it takes.** Parishes owe a tenth of crops and young stock, fees for marriage and burial, bequests, and rent from a great deal of land left by the dying. Tithe days are fixed by its calendar, so a parish that keeps the Still count can be in arrears without knowing it, and is charged.
 
@@ -348,7 +348,7 @@ Church of teaching. The wealthier of the two churches, seated among the warm bas
 
 **Money and debt.** The Church is solvent and lends cautiously, chiefly to the Orchard League and against church land. It is owed thirty years of tithe by Averne forest parishes and carries the sum in its books as an asset. The Seven Ports have offered to buy the debt and collect it themselves.
 
-**The court on an ordinary day.** Dawn lessons sound from the lower terraces while the bishops soak above. Aury reads hospital linen accounts in the small basin and signs on a board. A deputation arrives about a disputed marriage. By noon she has ruled on leeches, a roof at Mudspire and whether a goat can be a bequest.
+**The court on an ordinary day.** Dawn lessons sound from the lower terraces while the bishops soak above. Aury reads hospital linen accounts in the small basin and signs on a board. A deputation arrives about a disputed marriage. By noon she has ruled on leeches, a roof at Hadruma and whether a goat can be a bequest.
 
 **Its worst deed.** During the Pilgrim Wars the Lamp bishop of the eastern march ordered Still families to surrender their children to Lamp schools. Those who refused saw them taken. About eight hundred were renamed and taught. Some became priests and physicians. The Church's history calls this a period of expanded admissions.
 
@@ -360,35 +360,35 @@ Church of teaching. The wealthier of the two churches, seated among the warm bas
 
 
 ## The Still Church
-Church of silence. The poorer church, seated at the northern monastery above Longsong's walking country and spread along hard coasts. It pays no priest, keeps long silence and asks little money. It is strong among tenants and rowers, which has made several governments take an interest.
+Church of silence. The poorer church, seated at the northern monastery above Yirrakurra's walking country and spread along hard coasts. It pays no priest, keeps long silence and asks little money. It is strong among tenants and rowers, which has made several governments take an interest.
 
 **Who holds it now.** Nobody presides in the Lamp manner. The Doorkeeper of North House, Brother Ansel, seventy-four, deaf in one ear and fond of turnips, answers letters. A synod of members chosen in each meeting gathers every seventh year. Sister Perpetua of the Rift ports, forty-one, rowers' daughter, is the voice people heed.
 
-**How it came to be.** Its founder, a tally clerk called Merrow, quit a bishop's service around 590 over the sale of burial places and sat down in a boat shed. Others sat with her. Longsong walkers, who already kept silence between verses, gave the travelling brothers a site and no particular opinion.
+**How it came to be.** Its founder, a tally clerk called Merrow, quit a bishop's service around 590 over the sale of burial places and sat down in a boat shed. Others sat with her. Yirrakurra walkers, who already kept silence between verses, gave the travelling brothers a site and no particular opinion.
 
-**What it rules, and what it only claims.** It owns North House, a few hundred plain rooms and nothing that can be distrained. It claims no territory. Its calendar is followed by coast villages whether or not they sit in meeting, and in Lamp dioceses that alone puts them in default. Stormlight keepers sit Still on moonless nights.
+**What it rules, and what it only claims.** It owns North House, a few hundred plain rooms and nothing that can be distrained. It claims no territory. Its calendar is followed by coast villages whether or not they sit in meeting, and in Lamp dioceses that alone puts them in default. Catarumbo keepers sit Still on moonless nights.
 
 **The great families.** There are meant to be none. In practice the Cordwell net makers have supplied doorkeepers for four generations, and a Still marriage between two old meeting families is quietly celebrated. The Harbins of Tarrow have one daughter in grey, which explains more of Lady Cecily's votes than her speeches do.
 
-**How orders travel.** Letters travel in the sleeves of anyone going that way: rowers, pedlars, Longsong walkers, who carry them one verse to the mile. No letter commands. Each begins with what a meeting has found and asks others to sit with it. An answer may take three years and is not chased.
+**How orders travel.** Letters travel in the sleeves of anyone going that way: rowers, pedlars, Yirrakurra walkers, who carry them one verse to the mile. No letter commands. Each begins with what a meeting has found and asks others to sit with it. An answer may take three years and is not chased.
 
 **What it takes.** No tithe. Members give a meal, a night's lodging, a share of labour for the sick and, if they can, one coin at midwinter. What it takes heavily is time: two hours of silence on each rest day, at harvest too, which stewards in Tarrow count as theft of daylight.
 
-**What it gives.** Burial without fee, a room for any traveller, meetings where a tenant and a proprietor's cousin sit on the same bench, and patience with the dying. Backmask villages send their quarrelsome to sit a week. It teaches letters only when asked, and is asked more than it admits.
+**What it gives.** Burial without fee, a room for any traveller, meetings where a tenant and a proprietor's cousin sit on the same bench, and patience with the dying. Baghkhal villages send their quarrelsome to sit a week. It teaches letters only when asked, and is asked more than it admits.
 
 **The army and the ships.** None, and its members argue about whether they may serve in another's. Many rowers refused to pull for war galleys after 1019 and some still do. The one Still vessel is a leaking supply boat called the Sufficient, which takes flour round the southern coasts when weather permits.
 
-**Money and debt.** Debt is permitted and lending at interest is not. North House owes a Longsong family for sixty years of firewood and repays in roof repairs. Meetings keep a box, counted aloud, for members' rent arrears. In 1098 the boxes on the Rift coast were emptied in a month.
+**Money and debt.** Debt is permitted and lending at interest is not. North House owes a Yirrakurra family for sixty years of firewood and repays in roof repairs. Meetings keep a box, counted aloud, for members' rent arrears. In 1098 the boxes on the Rift coast were emptied in a month.
 
-**The court on an ordinary day.** Ansel rises in the dark, lights no lamp and sits. Later he digs, answers a letter from Highhang about whether an oath may be sworn on a contract, and concludes that he does not know. A visitor from the Estates asks who is in charge and is given soup.
+**The court on an ordinary day.** Ansel rises in the dark, lights no lamp and sits. Later he digs, answers a letter from Minaskeg about whether an oath may be sworn on a contract, and concludes that he does not know. A visitor from the Estates asks who is in charge and is given soup.
 
 **Its worst deed.** A Still host under no doorkeeper's order once, in the Pilgrim Wars, barred the doors of a Lamp school at Sedge Cross and set it alight with the masters inside. Twenty-two died. The church keeps their names on the one inscribed wall at North House and reads them yearly.
 
-**Its quarrel with a neighbour.** The Lamp Church claims the travelling burial rite, since a fee is owed to the parish whether or not its priest officiates. Still families bury at night. Three gravediggers near Mudspire are in a church prison over it, and the Peace of Whitestairs can be read to support either side.
+**Its quarrel with a neighbour.** The Lamp Church claims the travelling burial rite, since a fee is owed to the parish whether or not its priest officiates. Still families bury at night. Three gravediggers near Hadruma are in a church prison over it, and the Peace of Akbasar can be read to support either side.
 
 **Who will come next.** A party on the Tarrow plains wants meetings to take up the Tenants' Petition openly. North House fears that a church with a cause soon has officers, then wages. Perpetua says silence in a barn full of hungry people is already a position. The next synod is in two years.
 
-**What its subjects call it.** Members say the Meeting. Neighbours say the Sitters. Stewards say worse when the bell goes at harvest and the hands lay down their sickles. Among Longsong walkers it is the North Neighbours, who are quiet, keep good paths, mend other people's roofs and cannot sing.
+**What its subjects call it.** Members say the Meeting. Neighbours say the Sitters. Stewards say worse when the bell goes at harvest and the hands lay down their sickles. Among Yirrakurra walkers it is the North Neighbours, who are quiet, keep good paths, mend other people's roofs and cannot sing.
 
 
 ## The House of Reckoning
@@ -398,21 +398,21 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **How it came to be.** When peace came in 869 it needed someone neither side had baptised too thoroughly to say what day it was. Both churches endowed a house with a sundial court and six scholars. Its first Master was a Lamp physician's daughter married to a Still netmaker, a qualification never since repeated.
 
-**What it rules, and what it only claims.** It commands a courtyard, an observing tower and a library of dated things: tree slices, tax rolls, Sill foot rules. It claims final word on any date disputed in a court bound by the Peace. Hotsand's moon count and Ringstead's recited depths it records as evidence, not as rivals.
+**What it rules, and what it only claims.** It commands a courtyard, an observing tower and a library of dated things: tree slices, tax rolls, Sill foot rules. It claims final word on any date disputed in a court bound by the Peace. Matupai's moon count and Tezerat's recited depths it records as evidence, not as rivals.
 
 **The great families.** Places run in scholarly households, the Corvels, the Amsels and the Pardews, whose children learn angles before letters. A Fellow may marry outside but seldom meets anyone there. Each church may name two Fellows. Both have learned that their nominees go over to arithmetic within a year.
 
 **How orders travel.** Its rulings go out as sealed tables, one copy to each church on the same hour of the same day, by two riders who leave by the same gate. A table sent early to either side is void. A rider once waited three days for the other's horse to be shod.
 
-**What it takes.** Fees from both churches, a penny for each date certified, and observations. Voyagers from Hoop are paid to report where stars stand in the south. Whale Door hunters, asked for the length of midsummer, sent back that it was long. The Fellows filed the answer and paid half.
+**What it takes.** Fees from both churches, a penny for each date certified, and observations. Voyagers from Motulani are paid to report where stars stand in the south. Arvilik hunters, asked for the length of midsummer, sent back that it was long. The Fellows filed the answer and paid half.
 
-**What it gives.** Dates that courts accept, so a lease made in a Sarrac count can be enforced in an Averne one. It warns of high tides for Twice-an-Island and Highhang, and publishes eclipse days a year ahead, which has spared several villages an expensive panic and ruined one doom preacher's living.
+**What it gives.** Dates that courts accept, so a lease made in a Sarrac count can be enforced in an Averne one. It warns of high tides for Grevelin and Minaskeg, and publishes eclipse days a year ahead, which has spared several villages an expensive panic and ruined one doom preacher's living.
 
 **The army and the ships.** No force of any kind. A porter, a dog and a clause in the Peace making violence against the House a breach by whichever church's flock commits it. This has protected it better than a wall, although a window was broken in 1090 over the date of a cheese fair.
 
 **Money and debt.** The endowment was fixed in coin in 869 and has lost most of its worth. Fellows moonlight casting interest tables for Port banks and drawing genealogies for Anhu houses. Corvel has refused one such genealogy, worth a new roof, on the ground that two ancestors were born after their children.
 
-**The court on an ordinary day.** Noon is observed, as it has been for two hundred and fifty years, by two clerks who must agree. Amsel argues about printing. A widow from Rosewater waits to learn whether her husband's indenture expired before he did. It had, by nine days, and she weeps and pays her penny.
+**The court on an ordinary day.** Noon is observed, as it has been for two hundred and fifty years, by two clerks who must agree. Amsel argues about printing. A widow from Retamba waits to learn whether her husband's indenture expired before he did. It had, by nine days, and she weeps and pays her penny.
 
 **Its worst deed.** In 1006 a Master named Odo Pardew shifted a single disputed date to oblige a Lamp bishop who had mended the tower. A Still village was thereby in default, lost its boats for arrears and dispersed. The error was found in 1041. The House published a correction and restored no boats.
 
@@ -420,7 +420,7 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **Who will come next.** If Corvel is deposed it will be for publishing that error. Amsel would succeed and print. The Lamp wants a safer Master and is cultivating a Pardew. Sarrac has offered to house the whole college with fires and salaries, asking only that the year henceforth be counted from the founding of Sarrac. Corvel has not replied.
 
-**What its subjects call it.** Farmers say the Sundial Men, though half are women. Lawyers say the House with respect and irritation. Lamp clergy say the Reckoners, Still members the Counters, and Ringstead's well keepers, who have their own arithmetic, call them the neighbours who check. Children say the clock people.
+**What its subjects call it.** Farmers say the Sundial Men, though half are women. Lawyers say the House with respect and irritation. Lamp clergy say the Reckoners, Still members the Counters, and Tezerat's well keepers, who have their own arithmetic, call them the neighbours who check. Children say the clock people.
 
 # PART 2: THE PAST
 
@@ -430,7 +430,7 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 ## The Sill
 1400 to 0 before the Breaking. A farming empire of field walls and straight ditches on a plain now under salt water. It ruled eastern Tarrow chiefly by lending seed corn. It left a measure of length, an unread script and more claimed descendants than it can ever have had.
 
-**What happened.** For fourteen centuries a court of surveyors governed a flat, drained country. Villages beyond the plain borrowed seed in spring and repaid with a fifth added after harvest. Arrears were worked off on ditches. The lands of Highhang and Brimwell lay within the lending, and Hundred Wells just beyond it.
+**What happened.** For fourteen centuries a court of surveyors governed a flat, drained country. Villages beyond the plain borrowed seed in spring and repaid with a fifth added after harvest. Arrears were worked off on ditches. The lands of Minaskeg and Afdallo lay within the lending, and Tzonotal just beyond it.
 
 **What led to it.** Good silt, few stones and a slope so slight that only careful measurement would drain it. The families who could measure became officials. Their granaries grew larger than any neighbour's, and a hill village facing a blighted spring had one place to go for seed, on the lender's terms.
 
@@ -442,9 +442,9 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **Two scholars who disagree.** Dr Perrine Amsel holds that the loans were a famine insurance, fairly run, and points to remissions in bad years. Brother Hew of the Still Church holds that no village ever got clear, and points to the same tablets, where the remitted sums reappear the following spring under another heading.
 
-**What is left on the ground.** At low water near Highhang the walls show for miles, chest high once and now ankle high, dead straight, green with weed. Clam diggers walk them to keep out of the soft mud. Inland, ditches still carry water, and a few farmers clear them without knowing who laid them.
+**What is left on the ground.** At low water near Minaskeg the walls show for miles, chest high once and now ankle high, dead straight, green with weed. Clam diggers walk them to keep out of the soft mud. Inland, ditches still carry water, and a few farmers clear them without knowing who laid them.
 
-**What people still do because of it.** The Sill foot measures cloth at Portmain, timber at Kelproof and vine spacing at Ashgarden's trading wharf. Tenants on the Tarrow plain still borrow seed and repay a fifth more. The stewards call this the customary rate and can give no reason for the number.
+**What people still do because of it.** The Sill foot measures cloth at Portmain, timber at Tangsund and vine spacing at Geriosa's trading wharf. Tenants on the Tarrow plain still borrow seed and repay a fifth more. The stewards call this the customary rate and can give no reason for the number.
 
 **What nobody wrote down.** How the script sounded. The surveyors recorded every basket and wall but never a song, a joke or the name they gave their own country. Sill is a later word for a threshold or step, probably given by hill people who saw the flat land ending at their doors.
 
@@ -460,15 +460,15 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **What it cost, in numbers.** Three capitals, something like two thousand villages and an unknown part of the people. A grain account from the second capital shows rations for 90,000; the third shows 34,000. Some of the missing walked inland and some starved. The accounts stop without distinguishing them. Sill clerks did not count them.
 
-**Who gained.** Holders of hill land, who bought labour for bread. Netmakers and boatmen, suddenly needed. The mud itself became rich fishing, and Highhang's clam beds lie on what were wheat fields. Upland borrowers found that their debts had drowned with the registers, and some held a feast.
+**Who gained.** Holders of hill land, who bought labour for bread. Netmakers and boatmen, suddenly needed. The mud itself became rich fishing, and Minaskeg's clam beds lie on what were wheat fields. Upland borrowers found that their debts had drowned with the registers, and some held a feast.
 
-**Two scholars who disagree.** An earlier Pardew of the House argued that the land sank because the court drained it, and laid out the ditch depths. Sister Perpetua's teacher, Joan Cordwell, answered that walls on undrained ground at Sparkwater drowned in the same decades. Each thinks the other has chosen his measuring places.
+**Two scholars who disagree.** An earlier Pardew of the House argued that the land sank because the court drained it, and laid out the ditch depths. Sister Perpetua's teacher, Joan Cordwell, answered that walls on undrained ground at Luzquera drowned in the same decades. Each thinks the other has chosen his measuring places.
 
-**What is left on the ground.** Walls in the tide, the stumps of orchards in grey mud and the third capital's gate, which shows at the lowest springs with a crust of mussels. Divers from Sparkwater bring up dressed stone and sell it for doorsteps. No office has ever managed to tax the trade.
+**What is left on the ground.** Walls in the tide, the stumps of orchards in grey mud and the third capital's gate, which shows at the lowest springs with a crust of mussels. Divers from Luzquera bring up dressed stone and sell it for doorsteps. No office has ever managed to tax the trade.
 
-**What people still do because of it.** Peoples from Tarrow to Averne date leases from it. Tide wardens at Highhang read the water with a marked post and report any change to the whole town. On the last night of the year Scattering families pour a cup of fresh water on the doorstep.
+**What people still do because of it.** Peoples from Tarrow to Averne date leases from it. Tide wardens at Minaskeg read the water with a marked post and report any change to the whole town. On the last night of the year Scattering families pour a cup of fresh water on the doorstep.
 
-**What nobody wrote down.** What became of those who stayed on the islands as the plain broke up. The registers follow the court inland. A woman who meant to stay, like Senna's daughter, has no further line. Highhang people do not claim her, and say their own beginning was an accident.
+**What nobody wrote down.** What became of those who stayed on the islands as the plain broke up. The registers follow the court inland. A woman who meant to stay, like Senna's daughter, has no further line. Minaskeg people do not claim her, and say their own beginning was an accident.
 
 
 ## The Scattering
@@ -480,9 +480,9 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **Somebody who was there.** Account book of the headman of a ford village, year 37: "Took on the salt man Deru to mend our ditch. He asks bed, bread and a goat at harvest. He has a cord with knots and will not let my son touch it. Third month: the water goes where he said. Fifth month: he has asked for my niece. She is willing and can manage him. I have added to the terms that he teach the knots to her children and to mine, or else no goat."
 
-**What it cost, in numbers.** No count exists. Of one column of 1,200 recorded leaving the third capital, a later village roll near Grassrope country names 310 heads of household by origin. Families were split among masters. Many served seven years for their keep before holding any land in their own names.
+**What it cost, in numbers.** No count exists. Of one column of 1,200 recorded leaving the third capital, a later village roll near Keshwara country names 310 heads of household by origin. Families were split among masters. Many served seven years for their keep before holding any land in their own names.
 
-**Who gained.** Villages that received them got drains, straighter boundaries and more lawsuits about both. Kettle's and Mudspire's river neighbours learned field measure. The incomers who married well founded houses that later ruled, and in Averne two river lordships of the House of Orrance's ancestry do seem to be among them.
+**Who gained.** Villages that received them got drains, straighter boundaries and more lawsuits about both. Hverness's and Hadruma's river neighbours learned field measure. The incomers who married well founded houses that later ruled, and in Averne two river lordships of the House of Orrance's ancestry do seem to be among them.
 
 **Two scholars who disagree.** Lady Harbin's tutor, Dr Wace, holds that Sill blood runs through most proprietor families and offers their pedigrees. Ysanne Corvel replies that the pedigrees begin around 400 and leap back in one step, and that a ditch digger's grandchildren would have had no reason to remember him fondly.
 
@@ -494,53 +494,53 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 
 ## The Long Road
-180 to 640. One guarded caravan road crossed the dry middle of Ostrey from Kelproof to Loom Bay by way of Ringstead. The Karavel emperors taxed every load a thirtieth and in return dug a well every day's walk. For four centuries it mostly worked.
+180 to 640. One guarded caravan road crossed the dry middle of Ostrey from Tangsund to Lanhoi by way of Tezerat. The Karavel emperors taxed every load a thirtieth and in return dug a well every day's walk. For four centuries it mostly worked.
 
-**What happened.** Caravans carried kelp ash, salt, barley, cave nests and silk, with soldiers at each tenth station. Highposts relayed signals between pillars, The Lamp kept a beacon burning over its pit, and Loom Bay built ships for the onward trade. A traveller who paid once and showed his tally was not charged again.
+**What happened.** Caravans carried kelp ash, salt, barley, cave nests and silk, with soldiers at each tenth station. Pengsha relayed signals between pillars, Darghaz kept a beacon burning over its pit, and Lanhoi built ships for the onward trade. A traveller who paid once and showed his tally was not charged again.
 
 **What led to it.** Herders had long crossed the middle, but only in wet years and in strength. A line of dug wells turned a gamble into a timetable. The first emperor was a well contractor who noticed that whoever owned water at forty places could set a price at all of them.
 
-**Somebody who was there.** Deposition of Hamu, camel master, before the judge at Ringstead, year 604: "I reached the Station of the White Stone with thirty beasts. The keeper let down the rope and it came up dry for the third arm's length. He said the digger was expected. I asked when he had last been paid. He said, which one, the digger or himself. We went on by night. I lost seven camels and my sister's boy, who was twelve. I paid the thirtieth at Ringstead and I want some of it back."
+**Somebody who was there.** Deposition of Hamu, camel master, before the judge at Tezerat, year 604: "I reached the Station of the White Stone with thirty beasts. The keeper let down the rope and it came up dry for the third arm's length. He said the digger was expected. I asked when he had last been paid. He said, which one, the digger or himself. We went on by night. I lost seven camels and my sister's boy, who was twelve. I paid the thirtieth at Tezerat and I want some of it back."
 
 **What it cost, in numbers.** Upkeep took 1,400 well hands and 6,000 soldiers. The thirtieth brought in, in a good year, the worth of 90,000 silver. By 600 the mines that supplied the silver were failing and receipts had halved. Sand took about two wells a year, and after 590 they were not redug. When silver ran short the garrisons were paid in salt from Oram, in the far eastern desert, where a river had been turned underground to wash it out. The town was still sinking when the last wage was missed, in 598.
 
-**Who gained.** Ringstead grew fat where the two halves met, and Kelproof, Loom Bay and Rosecut lived off the flow. Herders off the road lost wells that soldiers fenced. When it failed, the herders on the far grass, whose descendants now live at Skyfloor, hardly noticed, and the sea carriers gained most of what was lost. Caravan families moved to the ports or to farming.
+**Who gained.** Tezerat grew fat where the two halves met, and Tangsund, Lanhoi and Reqmah lived off the flow. Herders off the road lost wells that soldiers fenced. When it failed, the herders on the far grass, whose descendants now live at Quillamar, hardly noticed, and the sea carriers gained most of what was lost. Caravan families moved to the ports or to farming.
 
 **Two scholars who disagree.** Professor Aline Obi of Noon Court blames silver: no pay, no diggers. Master Anso of the Remnant blames the sand and the war, in that order, and denies any arrears. The station accounts show wages fourteen months late at three wells and punctual at a fourth, which pleases neither.
 
 **What is left on the ground.** Mile stones with a number and a crown, dry shafts capped with slabs, ramparts round square yards and, at about a fifth of the stations, water. Herders use these. The rest are called the Dead Road, and a stranger is advised not to trust a well merely because it is drawn on his map.
 
-**What people still do because of it.** Highposts still flashes mirrors at noon. Caravan leaders drop a pebble down each dry shaft and listen. Kelproof roof guilds keep a weight stamped with the imperial thirtieth, and one of The Lamp's ovens is still called the Customs. Loom Bay boatmen still charge strangers a thirtieth over the fare.
+**What people still do because of it.** Pengsha still flashes mirrors at noon. Caravan leaders drop a pebble down each dry shaft and listen. Tangsund roof guilds keep a weight stamped with the imperial thirtieth, and one of Darghaz's ovens is still called the Customs. Lanhoi boatmen still charge strangers a thirtieth over the fare.
 
-**What nobody wrote down.** The diggers. Their names appear only as numbers drawing barley. How they found water under flat ground, whom they asked, whether the knowledge was bought from herders and on what terms, is in no book, and new wells sunk by Sarrac beside old ones come up dry more often than not. In the Settling, which was Oram, they say the diggers were theirs, borrowed because they could hear water through the ground, and never sent home.
+**What nobody wrote down.** The diggers. Their names appear only as numbers drawing barley. How they found water under flat ground, whom they asked, whether the knowledge was bought from herders and on what terms, is in no book, and new wells sunk by Sarrac beside old ones come up dry more often than not. In Veshara, which was Oram, they say the diggers were theirs, borrowed because they could hear water through the ground, and never sent home.
 
 
 ## The War of Two Sisters
 611 to 640. Twin daughters of a Karavel emperor, each with an equal claim and a coronation from half the clergy, fought for twenty-nine years over one road. Neither could hold all of it. By the end there was little left to hold.
 
-**What happened.** The elder by custom, Sael, took Ringstead and the north; Ione took the southern stations and Loom Bay. Campaigns followed the wells, because an army could go nowhere else. Stations changed hands, were stripped and were filled in. Peace came when the second sister died and no one remained to contest.
+**What happened.** The elder by custom, Sael, took Tezerat and the north; Ione took the southern stations and Lanhoi. Campaigns followed the wells, because an army could go nowhere else. Stations changed hands, were stripped and were filled in. Peace came when the second sister died and no one remained to contest.
 
 **What led to it.** The midwife gave sworn statements twice and they disagree. The dying father named each daughter in a separate audience. The high clergy were already split over the sale of burial places, and each party saw a ruler it could use. Silver was short, so soldiers followed whoever had some.
 
 **Somebody who was there.** Letter of Captain Iver Hollo to his wife, preserved in the Seal House: "We hold the station at Red Cairn for the Lady Ione, and across the yard wall I can hear my brother Fen, who holds the granary for the Lady Sael. We have agreed that his men draw water at dawn and mine at dusk. This is treason on both sides and I commend it. Headquarters asks why I have not taken the granary. I answer that I have no ladders. I have four ladders. Kiss the children and sell the grey mare."
 
-**What it cost, in numbers.** The archive counts 26,000 soldiers dead and does not count others. Twenty-one of some ninety wells were stopped or fouled, and nine have never been found again. Whole caravan families took up farming. Caravan tallies through Ringstead fell from 4,000 a year to 300. Loom Bay's yard launched sixty warships and was owed for fifty of them.
+**What it cost, in numbers.** The archive counts 26,000 soldiers dead and does not count others. Twenty-one of some ninety wells were stopped or fouled, and nine have never been found again. Whole caravan families took up farming. Caravan tallies through Tezerat fell from 4,000 a year to 300. Lanhoi's yard launched sixty warships and was owed for fifty of them.
 
-**Who gained.** Sea captains took the cargoes that no longer crossed by land, and tidal harbours far away later profited by the same habit. Rosecut's vault officers kept the tax in hand and never surrendered it. Undersky's nest monopoly, cut off from its masters, went into business for itself.
+**Who gained.** Sea captains took the cargoes that no longer crossed by land, and tidal harbours far away later profited by the same habit. Reqmah's vault officers kept the tax in hand and never surrendered it. Khevang's nest monopoly, cut off from its masters, went into business for itself.
 
 **Two scholars who disagree.** Dr Obi argues that the road would have lasted another century without the war. Her colleague Amsel argues that the war was fought over a revenue already too small to share, and would not have been worth fighting over a full one. Both rest their cases on the same Red Cairn tallies, which stop in 633.
 
 **What is left on the ground.** Filled wells with scorched curbs, two sets of coins of the same year with almost the same face, and Red Cairn itself, where a dividing wall still crosses the yard. A single tamarisk grows on the dawn side, and herders say it should be left alone.
 
-**What people still do because of it.** Ringstead households recite their well's depth before their name, a habit that dates from proving which water was sound. In the three loyal towns twins are crowned together with barley on their first birthday, so that neither can say she was not. Neither crown is ever set down first.
+**What people still do because of it.** Tezerat households recite their well's depth before their name, a habit that dates from proving which water was sound. In the three loyal towns twins are crowned together with barley on their first birthday, so that neither can say she was not. Neither crown is ever set down first.
 
 **What nobody wrote down.** What Sael and Ione said to each other. They were reared in one nursery, met once under a truce in 622, and dismissed their clerks. The meeting lasted an afternoon. Both came out, ordered supper, and resumed hostilities in the spring without altering a single demand.
 
 
 ## The House of Orrance
-420 to 790. River lords who joined their neighbours by marriage until they were kings from Twice-an-Island to the Oxback. They cleared great forests for wheat, built the causeway and measured everything. Their junior line still sits at Orrance, smaller and more careful.
+420 to 790. River lords who joined their neighbours by marriage until they were kings from Grevelin to the Oxback. They cleared great forests for wheat, built the causeway and measured everything. Their junior line still sits at Orrance, smaller and more careful.
 
-**What happened.** Beginning with a toll on one ford, the family married upstream and down for six generations. In 468 Hawise Orrance was crowned with three lordships in her own right. Her successors founded the toll priory at Twice-an-Island, planted a court at Mudspire and set a captain to watch the southern passes.
+**What happened.** Beginning with a toll on one ford, the family married upstream and down for six generations. In 468 Hawise Orrance was crowned with three lordships in her own right. Her successors founded the toll priory at Grevelin, planted a court at Hadruma and set a captain to watch the southern passes.
 
 **What led to it.** River trade wanted one toll, not nine. The Orrances had daughters in quantity and the patience to lend each with a clause returning land if she had no child. Sill surveyors' methods let them measure what they acquired, and cleared forest paid for the next marriage.
 
@@ -548,11 +548,11 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **What it cost, in numbers.** At their height the kings drew tithe from some 4,000 villages. Forest rolls record 700,000 acres cleared between 500 and 750. The causeway took forty years and a week of labour from every household on either side of it, each summer, including widows, who could send a son.
 
-**Who gained.** Settlers got land at light rent for ten years. Towns got one weight and one coin. Mudspire got a court and paid judges, which it has kept. Forest peoples lost their hunting and were pushed north and uphill. Kettle's conquering lords got recognition in exchange for a daughter and iron.
+**Who gained.** Settlers got land at light rent for ten years. Towns got one weight and one coin. Hadruma got a court and paid judges, which it has kept. Forest peoples lost their hunting and were pushed north and uphill. Hverness's conquering lords got recognition in exchange for a daughter and iron.
 
 **Two scholars who disagree.** Judge Imber Fauconer writes that the Grain Kings gave Averne law and two centuries without private war. The forest schoolmaster Alys Reed writes that the peace was for people who grew wheat. Each cites the court rolls, which have many tenants suing lords and no forest people suing anyone.
 
-**What is left on the ground.** The King's Causeway, still used, with its squared kerbs. Toll houses that are now inns. Lines of old plough ridges under second-growth woods, and the priory bell at Twice-an-Island, whose ringer inherited the government along with the rope. Boundary posts with a sheaf cut on them mark the old royal fields as far as the Oxback.
+**What is left on the ground.** The King's Causeway, still used, with its squared kerbs. Toll houses that are now inns. Lines of old plough ridges under second-growth woods, and the priory bell at Grevelin, whose ringer inherited the government along with the rope. Boundary posts with a sheaf cut on them mark the old royal fields as far as the Oxback.
 
 **What people still do because of it.** Averne markets measure by the Orrance bushel. The crown claims whatever an Orrance held, which its lawyers find on maps with some creativity. Cazal does homage on the same day of the year its first captain was appointed, in careful words that commit the March to nothing whatever beyond that one day. The queen accepts them politely.
 
@@ -562,13 +562,13 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 ## The Hungry Decade
 781 to 790. A blight took the royal wheat, which had been sown nearly everywhere, and returned for nine harvests. The Grain Kings could neither feed their people nor tax them. A third of Averne's villages were left empty and were never settled again.
 
-**What happened.** The first brown ears appeared near Mudspire in 781. Seed saved from the sick crop carried it on. By 784 the royal barns were empty; by 786 columns were on the causeway eating what they could find. Lords closed their gates, sheriffs stopped reporting and the last general court did not reach a quorum.
+**What happened.** The first brown ears appeared near Hadruma in 781. Seed saved from the sick crop carried it on. By 784 the royal barns were empty; by 786 columns were on the causeway eating what they could find. Lords closed their gates, sheriffs stopped reporting and the last general court did not reach a quorum.
 
 **What led to it.** One heavy-yielding wheat, required by reeves because it paid the tithe best. Cleared valleys that washed away in the wet summers of those years. A crown that had lent its reserve to build a palace, and grain contracts abroad that were honoured, on legal advice, during the first two seasons.
 
-**Somebody who was there.** Wenna Ashdown, deposing at Whitestairs hospital, year 786: "We ate the seed in February because the children could not wait for it to fail. Then we walked. My husband stopped at the third bridge and said he would follow. At the fourth they would not open the gate without a token from our own lord, who was gone. A woman of the Still sort gave us nettle broth and asked nothing. My youngest is here in your bed. I do not know the names of the other places. We went where there was smoke."
+**Somebody who was there.** Wenna Ashdown, deposing at Akbasar hospital, year 786: "We ate the seed in February because the children could not wait for it to fail. Then we walked. My husband stopped at the third bridge and said he would follow. At the fourth they would not open the gate without a token from our own lord, who was gone. A woman of the Still sort gave us nettle broth and asked nothing. My youngest is here in your bed. I do not know the names of the other places. We went where there was smoke."
 
-**What it cost, in numbers.** About one village in three abandoned. Tithe receipts fell from 90,000 measures to under 8,000. Mudspire's parish rolls show burials at seven times the usual rate in 785. Estimates of the dead run from a fifth to a third of the kingdom, depending on how many are assumed to have walked away alive.
+**What it cost, in numbers.** About one village in three abandoned. Tithe receipts fell from 90,000 measures to under 8,000. Hadruma's parish rolls show burials at seven times the usual rate in 785. Estimates of the dead run from a fifth to a third of the kingdom, depending on how many are assumed to have walked away alive.
 
 **Who gained.** Land fell cheap to whoever had eaten. Church hospitals gained bequests from the dying. Southern hill lords who kept old seed, Cazal among them, gained tenants and independence. Forest families who had never grown the royal wheat came through thinner but whole, and took back much of their ground.
 
@@ -576,7 +576,7 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **What is left on the ground.** Empty village sites marked by nettles and pear trees. The orchards still bear, and people drive carts out in autumn to pick from trees planted by families who are not remembered. Some keep a rule of leaving the lowest branch for whoever owned it. Children are told why.
 
-**What people still do because of it.** Careful farmers in Averne sow at least two kinds of grain. Landless households went to the forests in that decade and after, and have been going since; Hollin's great-grandparents went that way. Mudspire fills a jar with mixed seed when a lane mason is elected.
+**What people still do because of it.** Careful farmers in Averne sow at least two kinds of grain. Landless households went to the forests in that decade and after, and have been going since; Hollin's great-grandparents went that way. Hadruma fills a jar with mixed seed when a lane mason is elected.
 
 **What nobody wrote down.** Who was turned away, and by whom. Towns that survived did so partly by shutting gates, and their records pass from a full market in one year to a repaired roof in the next. Families whose forebears held the bridge gates still own the toll houses, and do not discuss that winter. Some have since endowed hospitals.
 
@@ -584,43 +584,43 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 ## The Pilgrim Wars
 802 to 869. Sixty-seven years of intermittent war between the Lamp Church and the Still Church over who might keep the calendar, and therefore name the tithe days. It was fought largely on pilgrim roads and at harvest. It ended because both sides had run out.
 
-**What happened.** No single front existed. Armed tithe parties met armed villages, lords joined whichever side excused their debts, and pilgrims were seized as hostages or recruits. Monks who would not choose climbed the pillars of The Perches and drew up the ladders. Whitestairs was besieged twice and nursed both armies.
+**What happened.** No single front existed. Armed tithe parties met armed villages, lords joined whichever side excused their debts, and pilgrims were seized as hostages or recruits. Monks who would not choose climbed the pillars of Stylonas and drew up the ladders. Akbasar was besieged twice and nursed both armies.
 
 **What led to it.** After the Grain Kings fell, the tithe had no royal collector and each church claimed to set its date. A day's difference decided whether grain in the barn was owed to one or the other. Behind that lay older grievances about paid priests and burial fees.
 
-**Somebody who was there.** Gervase, a hospital porter at Whitestairs, writing to his brother in 833: "They brought in forty from the ford, both kinds, and Mother Ilse laid them alternate so they should not plot. One of ours and one of theirs lie by the warm channel arguing the date. Yours says it is the sixth and ours the seventh, and the man with the belly wound has asked them to settle it, as he wishes to know when he died. She has told them both it is washing day. Send boots if you have any."
+**Somebody who was there.** Gervase, a hospital porter at Akbasar, writing to his brother in 833: "They brought in forty from the ford, both kinds, and Mother Ilse laid them alternate so they should not plot. One of ours and one of theirs lie by the warm channel arguing the date. Yours says it is the sixth and ours the seventh, and the man with the belly wound has asked them to settle it, as he wishes to know when he died. She has told them both it is washing day. Send boots if you have any."
 
 **What it cost, in numbers.** Perhaps 60,000 dead over the whole period, more from disease and lost harvests than from arms. Some 300 villages paid tithe twice in at least one year. The Lamp Church melted two thirds of its plate. Still meetings lost their meeting houses in every inland diocese.
 
-**Who gained.** Lords who changed sides at good moments added to their land. The Perches gained endowments for staying out. The Lamp kept the north and its money; the Still kept the poor coasts and the right to exist. Calendar scholars gained a permanent livelihood from both.
+**Who gained.** Lords who changed sides at good moments added to their land. Stylonas gained endowments for staying out. The Lamp kept the north and its money; the Still kept the poor coasts and the right to exist. Calendar scholars gained a permanent livelihood from both.
 
 **Two scholars who disagree.** Canon Vell calls it a war of doctrine, sincerely held, and quotes the sermons. Dr Obi calls it a war of collection and plots the battles, which fall overwhelmingly within three weeks of a tithe day. Vell answers that devout people fight when devotion is tested, and it was tested at harvest.
 
-**What is left on the ground.** Broken towers, the ladder holes on The Perches, and boundary stones of the Peace with a lamp on one face and a blank on the other. Judges in Averne and Karrem still send clerks to scrape the lichen off them when a parish line is disputed.
+**What is left on the ground.** Broken towers, the ladder holes on Stylonas, and boundary stones of the Peace with a lamp on one face and a blank on the other. Judges in Averne and Karrem still send clerks to scrape the lichen off them when a parish line is disputed.
 
-**What people still do because of it.** The Peace of Whitestairs is quoted in marriage suits, grazing suits and one case about bees. Neither church may move a tithe day alone. In some valleys Lamp and Still neighbours thresh together and set aside two heaps on successive evenings, pretending not to see.
+**What people still do because of it.** The Peace of Akbasar is quoted in marriage suits, grazing suits and one case about bees. Neither church may move a tithe day alone. In some valleys Lamp and Still neighbours thresh together and set aside two heaps on successive evenings, pretending not to see.
 
 **What nobody wrote down.** Which side began it. Each church's chronicle opens with the other's first outrage and is silent about the year before. The records of the eastern march for 815 have been cut from both sets of volumes, by someone using what appears to be the very same knife.
 
 
 ## The Double Canoe Voyages
-300 to 900 SB. Over six hundred years the Double Canoe peoples settled the islands of the great ocean on purpose, in planned voyages with pigs, pots, seedlings and cousins. Hoop, Breathhold, Hotsand, Ashgarden, Cupwater and Blackglass all descend from those departures.
+300 to 900 SB. Over six hundred years the Double Canoe peoples settled the islands of the great ocean on purpose, in planned voyages with pigs, pots, seedlings and cousins. Motulani, Lautama, Matupai, Geriosa, Aogara and Kalapahoe all descend from those departures.
 
-**What happened.** A voyage was prepared for years. Scouts went out against the usual wind so that they could run home before it, watching birds and swell. If land was found, two-hulled canoes followed with thirty to sixty people. Cupwater was reached last, after three scouting seasons, by sailors who nearly turned back.
+**What happened.** A voyage was prepared for years. Scouts went out against the usual wind so that they could run home before it, watching birds and swell. If land was found, two-hulled canoes followed with thirty to sixty people. Aogara was reached last, after three scouting seasons, by sailors who nearly turned back.
 
 **What led to it.** Small islands fill. Younger lines ranked low at home and could rank first elsewhere. Navigators won fame by finding land, and elders were content to see restless nephews busy. A drought or quarrel might fix the date, but the stores show seasons of preparation, never a scramble to get away.
 
-**Somebody who was there.** Recited account of the navigator Ruha, held at First Landing and taken down by Liko: "My mother's brother said there was land where the dark birds sleep. I sailed with forty-four people, nine pigs and the taro in wet moss. On the twentieth day the young men spoke of eating the breeding sow. I sat on her. On the twenty-sixth a swell came crossed from the north, and I knew something stood in it. We owe Hoop for the sails, two seasons of mats. Say it each time, so that we pay."
+**Somebody who was there.** Recited account of the navigator Ruha, held at First Landing and taken down by Liko: "My mother's brother said there was land where the dark birds sleep. I sailed with forty-four people, nine pigs and the taro in wet moss. On the twentieth day the young men spoke of eating the breeding sow. I sat on her. On the twenty-sixth a swell came crossed from the north, and I knew something stood in it. We owe Motulani for the sails, two seasons of mats. Say it each time, so that we pay."
 
 **What it cost, in numbers.** Reciters name ninety-three departures and sixty-one arrivals. The rest are recited as not yet heard from. A canoe carried about forty, so some fourteen hundred people are in that state. Each settled island also gave up its best timber and a season's surplus to send the next one out.
 
 **Who gained.** Those who sailed gained land and rank. Those who stayed gained room and a debtor. The peoples already in Sellin's hills, whom the voyagers met late, traded stone for pigs and kept their slopes. Elsewhere birds that had never seen a person were eaten in a generation or two.
 
-**Two scholars who disagree.** Charcoal from the cooking pits leads Dr Corvel to put the first crossing near 300. Manu of Hoop puts it two centuries earlier from the count of generations. She suggests that reciters have added revered names; he suggests that her charcoal comes from somebody's grandfather's driftwood, burned long after the tree died.
+**Two scholars who disagree.** Charcoal from the cooking pits leads Dr Corvel to put the first crossing near 300. Manu of Motulani puts it two centuries earlier from the count of generations. She suggests that reciters have added revered names; he suggests that her charcoal comes from somebody's grandfather's driftwood, burned long after the tree died.
 
 **What is left on the ground.** Stone canoe slips facing the sailing wind, pits dug for stores, pigs on islands that had none before and, on a few empty atolls, a ring of hearth stones beside a taro pit gone wild, where somebody tried to settle and either left or did not.
 
-**What people still do because of it.** The eighth year meeting at First Landing. Children learn their canoe's sailing place before counting. A Blackglass household moving to a new lava flow still loads pot, pig and cousin in the old order, even when the whole journey is four miles on foot. Nobody suggests changing this.
+**What people still do because of it.** The eighth year meeting at First Landing. Children learn their canoe's sailing place before counting. A Kalapahoe household moving to a new lava flow still loads pot, pig and cousin in the old order, even when the whole journey is four miles on foot. Nobody suggests changing this.
 
 **What nobody wrote down.** The names of those who did not arrive are partly recited, but never what was done at home when no word came. How long a family watched the sea, and when a neighbour was first permitted to take over a lost sailor's garden, is nowhere in the count at all.
 
@@ -636,13 +636,13 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **What it cost, in numbers.** Eleven kings, of whom three died in bed. Perhaps 140,000 dead, many in the hunger of the ninth year. Mine output fell to a quarter. Pell Anhu's market tax rolls drop from 2,200 stalls to 400. Port loans of the period were still being collected in 990.
 
-**Who gained.** The four generals' houses kept what they seized. The lenders kept mine concessions for a generation. Skysteps, being high and poor in gold, sold rice to everyone and prospered. The disbanded guard walled itself into the stone forest and became The Knives, masters of nothing but their own gullies.
+**Who gained.** The four generals' houses kept what they seized. The lenders kept mine concessions for a generation. Payawan, being high and poor in gold, sold rice to everyone and prospered. The disbanded guard walled itself into the stone forest and became Tsingavo, masters of nothing but their own gullies.
 
 **Two scholars who disagree.** Kwame Sefu, house genealogist, holds that the war was forced on Anhu by foreign money. Professor Obi holds that the money arrived after the second king and was invited, with letters to prove it. Sefu observes that two of the letters concern his rivals, and accepts those.
 
 **What is left on the ground.** Collapsed mine galleries, the royal audience platform with grass between its stones, and three small tombs of kings who reigned less than a season. House Kinte's forts stand in good repair. The town of Lusa, fed yearly by two of them, has a granary twice the size it needs.
 
-**What people still do because of it.** No house will eat before another at a shared table; four bowls are set down together. Children learn the eleven kings by a counting game. The Knives renew the guard oath each dry season to a king they describe in detail and do not expect to meet.
+**What people still do because of it.** No house will eat before another at a shared table; four bowls are set down together. Children learn the eleven kings by a counting game. Tsingavo renew the guard oath each dry season to a king they describe in detail and do not expect to meet.
 
 **What nobody wrote down.** What happened to Amadu's posthumous child. A son is recorded born. One chronicle has him dead of fever, one carried to the coast, one does not mention that he was a boy. A claimant now in Pell Anhu relies on the second and has not let anyone test the third.
 
@@ -658,13 +658,13 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 **What it cost, in numbers.** About 3,800 rowers took part. The Board records 212 dead in the storming attempt and 40 executed in breach of its own amnesty. Freight rates rose by a fifth for a decade. Owners were compensated at twelve silver a head from a harbour levy. The rowers received nothing for past years.
 
-**Who gained.** Free seamen, at first fearing lower wages, got a guild and better ones. Still meetings, which had fed the mole, gained members by thousands. Owners gained the compensation and a new charter counting only their tonnage. Sparkwater's ferry rowers, always free, got the harbour court they still hold.
+**Who gained.** Free seamen, at first fearing lower wages, got a guild and better ones. Still meetings, which had fed the mole, gained members by thousands. Owners gained the compensation and a new charter counting only their tonnage. Luzquera's ferry rowers, always free, got the harbour court they still hold.
 
 **Two scholars who disagree.** Venn family historians credit the Board's humane vote. The Still writer Joan Cordwell counts that vote as taken on day forty, after the insurers refused to renew, with the grain fleet waiting outside. The Venns reply that a good act with a reason remains a good act.
 
-**What is left on the ground.** Iron rings in old quay stones, a bench from the Constance in the guild hall worn into two hollows, and the mass grave on the mole, unmarked by order and marked every spring with oars laid flat. Stormlight keepers can point out the harbour mouth where the galleys lay across it.
+**What is left on the ground.** Iron rings in old quay stones, a bench from the Constance in the guild hall worn into two hollows, and the mass grave on the mole, unmarked by order and marked every spring with oars laid flat. Catarumbo keepers can point out the harbour mouth where the galleys lay across it.
 
-**What people still do because of it.** Rowers ship oars and sit with hands in laps for one verse before the first voyage of the year. On no Rift galley does a captain call the stroke until the crew has begun it. Passengers are warned not to clap. In Sparkwater a quarrel rowed to the middle stays there until both parties choose to take an oar.
+**What people still do because of it.** Rowers ship oars and sit with hands in laps for one verse before the first voyage of the year. On no Rift galley does a captain call the stroke until the crew has begun it. Passengers are warned not to clap. In Luzquera a quarrel rowed to the middle stays there until both parties choose to take an oar.
 
 **What nobody wrote down.** The name of the man from Hesk. The inquiry did not ask for it, the muster lists him as a number bought at Manaca Ford, and Sabu Attar said he never learned to pronounce it. He is not among the dead or among those paid off.
 
@@ -672,21 +672,21 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 ## The Resettlements
 1040 to now. Since 1040 the Hegemony of Sarrac has held conquered and troublesome country by moving its people, whole villages at a time, up to a thousand miles, with tools and seed. It is still being done. The register is excellent and runs to eighty volumes.
 
-**What happened.** An order arrives after harvest. Families have ten days, two carts and a numbered tablet. Columns march between depots to surveyed plots, often next to strangers of another speech. Downbright was peopled so, underground, and The Walking Stones beside their moving rocks. Older ground is given to settlers from somewhere else.
+**What happened.** An order arrives after harvest. Families have ten days, two carts and a numbered tablet. Columns march between depots to surveyed plots, often next to strangers of another speech. Coorabel was peopled so, underground, and Keshgul beside their moving rocks. Older ground is given to settlers from somewhere else.
 
 **What led to it.** Two risings in the same valley persuaded the fourth Hegemon that the fault lay in the place. Removal proved cheaper than garrisons and produced taxpayers instead of corpses, an argument its officers still make with some pride. Vacated land also rewards loyal captains, and villages mixed from four places find it very hard to conspire.
 
-**Somebody who was there.** Letter dictated by Yeva Arun at Downbright to her sister, left behind by marriage, year 1093: "We are alive. The house is under the ground, which is cool, and you must not imagine a grave. They gave barley and a hoe each. The neighbours are from the river and put fennel in everything. Little Sim speaks as they do. Do you still cut mother's vine. Cut it low in the second month or it runs to leaf. I have asked for a pass to visit. The clerk was polite and wrote the request down, and that was three years ago."
+**Somebody who was there.** Letter dictated by Yeva Arun at Coorabel to her sister, left behind by marriage, year 1093: "We are alive. The house is under the ground, which is cool, and you must not imagine a grave. They gave barley and a hoe each. The neighbours are from the river and put fennel in everything. Little Sim speaks as they do. Do you still cut mother's vine. Cut it low in the second month or it runs to leaf. I have asked for a pass to visit. The clerk was polite and wrote the request down, and that was three years ago."
 
 **What it cost, in numbers.** The registers show 410,000 persons moved in eighty-six years. Deaths on the road are entered at about six in the hundred, higher in winter. Some 900 villages were emptied. Grain tax from resettled districts exceeds that of the same land before, which the Office publishes.
 
-**Who gained.** Captains given vacated fields, and the treasury. Some of the moved gained too: debtors left their debts behind, and a few river tenants got better soil than they had ever touched. Kelproof sold them roofing. The Choir, always moving, was entered as already resettled and has not corrected the entry.
+**Who gained.** Captains given vacated fields, and the treasury. Some of the moved gained too: debtors left their debts behind, and a few river tenants got better soil than they had ever touched. Tangsund sold them roofing. Duulang, always moving, was entered as already resettled and has not corrected the entry.
 
 **Two scholars who disagree.** The Office historian Varus Tal writes that famine and feud have fallen in every resettled province. Professor Obi grants the figures and observes that they are collected by the Office, which does not ask after anyone's home. Tal replies that she was welcome to inspect the schools.
 
-**What is left on the ground.** Roofless villages on the river road with swept wells kept up by the post. New villages laid out on one plan. Old people at The Walking Stones who keep a jar of home soil indoors, and grandchildren who cannot see why, having soil enough outside.
+**What is left on the ground.** Roofless villages on the river road with swept wells kept up by the post. New villages laid out on one plan. Old people at Keshgul who keep a jar of home soil indoors, and grandchildren who cannot see why, having soil enough outside.
 
-**What people still do because of it.** Families in Sarrac lands keep two carts in repair. Children are taught the name of a village they have never seen and the way to it. Quarrels at Downbright go to a reeve chosen by whoever turns up, since no lineage there is older than another. Old people still number their doors as their tablets were numbered.
+**What people still do because of it.** Families in Sarrac lands keep two carts in repair. Children are taught the name of a village they have never seen and the way to it. Quarrels at Coorabel go to a reeve chosen by whoever turns up, since no lineage there is older than another. Old people still number their doors as their tablets were numbered.
 
 **What nobody wrote down.** Who informed. An order usually rests on a report, and the reports are kept apart from the register and burned after twenty years. Neighbours moved together have lived side by side ever since, some knowing, others only supposing. A few families hold that they know a name, and have taught it to their children.
 
@@ -695,7 +695,7 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 # Ostrey
 
 
-## Skyfloor
+## Quillamar
 Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kingdom. In the dry months they sit on hard white salt. Then the rain comes, a hand's depth of water turns the whole flat into a mirror, and the town floats on the sky. Children learn the ropes before they learn to walk.
 
 **Their own map, "Where the Floor Holds".** Raft masters sounded and paced the flat through forty dry seasons, then stitched it. Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark. It marks no shade anywhere, because the Level have stopped expecting any.
@@ -746,7 +746,7 @@ Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kin
 
 **A tall tale.** Old Marrit lost her best kettle through a hole in the salt. Next wet season she saw the other Marrit, underneath, drinking tea. She shouted until her voice went. In the morning the kettle was back on its hook, scrubbed clean, with a note inside in backwards writing. Her grandson held it to a mirror. It said: LID STICKS. She has never fixed the lid, so as not to seem ungrateful.
 
-**Music.** The rope harp: one long wet cord stretched between two rafts and stroked with a waxed glove. It is really played by the town, since every raft that shifts changes the note. The Level hold that this is the only honest tuning, and say so whenever a fiddler from the Choir is within earshot.
+**Music.** The rope harp: one long wet cord stretched between two rafts and stroked with a waxed glove. It is really played by the town, since every raft that shifts changes the note. The Level hold that this is the only honest tuning, and say so whenever a fiddler from Duulang is within earshot.
 
 **A game.** Skim. Two teams slide a block of salt across the wet flat with poles, and there are no edges to the field. A game ends when somebody can't see the town any more. Whoever can still see it wins.
 
@@ -760,12 +760,12 @@ Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kin
 
 **What will kill you.** The eyes of the salt: round holes where warm water has eaten the crust thin. They look exactly like the rest. A cart and four people went into one in the year of the late rain.
 
-**The neighbours.** The Choir were Level until a quarrel over whether the rope harp should be tuned to the rafts or the dunes. They left with a third of the herds and have not returned the bronze tuning peg. Thumbprint sends caravans for salt. Flour and tea come from Salt Gate, a market town to the southeast, where the tollkeeper's daughter has married two Level men in turn.
+**The neighbours.** Duulang were Level until a quarrel over whether the rope harp should be tuned to the rafts or the dunes. They left with a third of the herds and have not returned the bronze tuning peg. Hualcay sends caravans for salt. Flour and tea come from Salt Gate, a market town to the southeast, where the tollkeeper's daughter has married two Level men in turn.
 
 **Nobody knows why.** Each year, when the water goes, a line of single footprints is found leading in from the west to the middle of the town. They are pressed in from below.
 
 
-## Ringstead
+## Tezerat
 Ring city. Stone rings inside stone rings, thirty miles across. Each ring has its own families, its own well and its own accent. Marrying inward is a step up.
 
 **Their own map, "Us, and the Rings Outward".** Ring masons carved it over six generations, pacing every spoke road twice. Pour water into the centre and it runs down exactly the troughs that flash floods take. Each neighbourhood's own ring is cut a little deeper than its neighbours'.
@@ -830,12 +830,12 @@ Ring city. Stone rings inside stone rings, thirty miles across. Each ring has it
 
 **What will kill you.** Wells cut with bad air, flash water racing round a trough from a storm nobody saw, and horned vipers that lie under the sunny side of every third stone.
 
-**The neighbours.** Downbright, to the northeast, buys millstones and pays in small opals, several of them disputed. The Choir bring felt and camels and will not be lodged indoors. Barley and timber come through Kiln Barley, a market town to the west on what is left of the Dead Road, where Sarrac weighs every cart and the Ringers believe the scales lean.
+**The neighbours.** Coorabel, to the northeast, buys millstones and pays in small opals, several of them disputed. Duulang bring felt and camels and will not be lodged indoors. Barley and timber come through Kiln Barley, a market town to the west on what is left of the Dead Road, where Sarrac weighs every cart and the Ringers believe the scales lean.
 
 **Nobody knows why.** At the very centre, one well rises and falls twice a day, though no sea lies within hundreds of miles. Keepers have marked the levels for ninety years.
 
 
-## Highposts
+## Pengsha
 Pillar villages. Stone pillars a thousand feet tall with a farm on top of each. Neighbours meet by rope bridge. Goats go across in baskets, complaining.
 
 **Their own map, "Who Is Across From Whom".** Bridge menders whittled each pillar to height, sighting from neighbouring tops for sixty years. Stretch a thread between any two pillars and its sag matches the real bridge. The ground below is smooth, since the Perched rarely stand on it.
@@ -900,12 +900,12 @@ Pillar villages. Stone pillars a thousand feet tall with a farm on top of each. 
 
 **What will kill you.** Fog with wind in it. A bridge that cannot be seen still swings, and people who set out on a calm white morning may meet the gale halfway across.
 
-**The neighbours.** Potters from the Paintbox buy mist tea and send roof tiles, which break on the windlass more often than anyone admits. Turfers from the Walking Stones bring wool and try to get people to bet. The market town of Lowick, below, supplies salt and needles. It paid Sarrac's horse tax for the whole district last year and wants the pillars' share.
+**The neighbours.** Potters from Chensha buy mist tea and send roof tiles, which break on the windlass more often than anyone admits. Turfers from Keshgul bring wool and try to get people to bet. The market town of Lowick, below, supplies salt and needles. It paid Sarrac's horse tax for the whole district last year and wants the pillars' share.
 
 **Nobody knows why.** One pillar, taller than the rest, has no bridge and no path. On still evenings smoke rises from it in a thin straight line, as if someone up there is cooking supper.
 
 
-## The Lamp
+## Darghaz
 Burning pit. A hole in the desert that has been on fire for longer than anybody has kept count. The bakers have the best places round the rim.
 
 **Their own map, "The Glow and Who Walks There".** Potters modelled it in clay, pacing with herders, and refired corrections for eighty years. Set it by the pit and tiny hollows catch the light exactly where wells stand. The pit is modelled far deeper than it is, out of loyalty.
@@ -942,7 +942,7 @@ Burning pit. A hole in the desert that has been on fire for longer than anybody 
 
 **A cure.** Stiff joints are buried to the hip in warm sand at the third ring for an hour. The relief is real and lasts until supper, and patients return daily.
 
-**Who decides.** Places on the rim pass from baker to apprentice, and the bakers sit as the council. Herders and potters, who live in the cooler rings, are consulted when bread is short. The Karavel court at Ringstead still appoints a governor, whom they feed and ignore. The Lamp Church has offered a priest and a hospital for the best six places. Burned apprentices make some people inclined to accept.
+**Who decides.** Places on the rim pass from baker to apprentice, and the bakers sit as the council. Herders and potters, who live in the cooler rings, are consulted when bread is short. The Karavel court at Tezerat still appoints a governor, whom they feed and ignore. The Lamp Church has offered a priest and a hospital for the best six places. Burned apprentices make some people inclined to accept.
 
 **An odd law.** An oath sworn holding a loaf hot from the oven settles a case, under the eye of the oldest baker, who serves as its priest. This winter Aylar swore that her neighbour had moved a boundary peg toward the cool side. He swore he had not and held his loaf longer. He kept the ground. Potters point out that bakers have no feeling left in their fingers.
 
@@ -970,12 +970,12 @@ Burning pit. A hole in the desert that has been on fire for longer than anybody 
 
 **What will kill you.** Undercut ground that looks solid and breaks off with a person standing on it. Each morning a herder walks the rim roped, tapping with a pole and moving the marker stones back.
 
-**The neighbours.** The Choir are friends, trading felt and cheese for hard biscuit, and take payment late without comment. Downbright sends opal for rim glass and water jars, and haggles in the dark. Flour comes from Bell Town, a market town to the south, whose temple calls the pit a door to punishment while its millers sell to the Rimfolk at a markup.
+**The neighbours.** Duulang are friends, trading felt and cheese for hard biscuit, and take payment late without comment. Coorabel sends opal for rim glass and water jars, and haggles in the dark. Flour comes from Bell Town, a market town to the south, whose temple calls the pit a door to punishment while its millers sell to the Rimfolk at a markup.
 
 **Nobody knows why.** On a few windless nights a year the whole fire sinks almost out of sight for an hour, then returns. The bread on those nights comes out unusually good.
 
 
-## Undersky
+## Khevang
 Jungle inside a cave. The cave is so big that it has its own clouds. Part of the roof fell in long ago, and a jungle grew on the floor. The village inside sees the sun for two hours a day.
 
 **Their own map, "The Floor and the Lid".** Painters of the Two Hours mapped by drum timing, one gallery per generation. Cave and jungle outside are painted so the two skies meet at the hole without a gap. Anything that happens outside after noon is poorly reported.
@@ -1040,12 +1040,12 @@ Jungle inside a cave. The cave is so big that it has its own clouds. Part of the
 
 **What will kill you.** Rain far overhead swells the river inside with hardly a sound. Every house keeps a gourd floating in a marked crack, and when it knocks twice the family climbs.
 
-**The neighbours.** Loom Bay, to the east, takes nests in its holds and sends back cloth and iron. The Thumbprint caravans buy cave pearls to count their loads, and still owe for a string lost in sand. Rice comes from Long Paddy, a farming village west of the cave, where the miller weighs generously for himself and the Two Hours cannot see his scales.
+**The neighbours.** Lanhoi, to the east, takes nests in its holds and sends back cloth and iron. The Hualcay caravans buy cave pearls to count their loads, and still owe for a string lost in sand. Rice comes from Long Paddy, a farming village west of the cave, where the miller weighs generously for himself and the Two Hours cannot see his scales.
 
 **Nobody knows why.** Deep in a passage with no known mouth stands a rice pot, sealed, under a thick skin of stone. Stone grows there the width of a hair each lifetime.
 
 
-## Loom Bay
+## Lanhoi
 Floating market. Three thousand steep green islands standing in flat water. The market is all boats and is never in the same place twice. You ask the birds, or a grandmother.
 
 **Their own map, "Ask A Grandmother First".** Three grandmothers lashed it from cane and shell, adding every tide they outlived. It gives no fixed channels, yet its tide sticks find the market on any day of the month. Islands are placed by how they feel to row to, not how far they are.
@@ -1110,12 +1110,12 @@ Floating market. Three thousand steep green islands standing in flat water. The 
 
 **What will kill you.** Sudden squalls funnel between the islands and roll a loaded boat before the oar can be shipped. Old hands watch the monkeys, who climb down to the lee side first.
 
-**The neighbours.** Undersky sends nests out through the Shuttles, who take a carrying share that Undersky calls theft. Thumbprint caravans meet the boats for dried fish and leave flour. Reed Quay, a plain river port on the mainland to the west, sells rice, nails and pitch. Its merchants give credit until the gales end and have long memories afterwards.
+**The neighbours.** Khevang sends nests out through the Shuttles, who take a carrying share that Khevang calls theft. Hualcay caravans meet the boats for dried fish and leave flour. Reed Quay, a plain river port on the mainland to the west, sells rice, nails and pitch. Its merchants give credit until the gales end and have long memories afterwards.
 
 **Nobody knows why.** Still mornings sometimes find the market birds circling an empty stretch of water, waiting there exactly as they do over boats. The next day nobody can find the spot.
 
 
-## Downbright
+## Coorabel
 Town underground. From above there are only chimneys and doors. Below are cool white halls, and now and then somebody adding a cupboard finds an opal and becomes rich.
 
 **Their own map, "Holes We Can Recommend".** Miners modelled it in clay, surveying with shaft lamps and levels for four generations. Turn the tile over and every hall is modelled underneath, lined up with its chimney. Surface trees are dabs, since nobody digs under them.
@@ -1180,12 +1180,12 @@ Town underground. From above there are only chimneys and doors. Below are cool w
 
 **What will kill you.** Roof falls, open shafts left by hopeful diggers, and foul air that drowses a person before they notice. A lamp burning low is reason enough to leave.
 
-**The neighbours.** Ringstead, to the southwest, sells millstones and buys opals cheaper than it admits. The Lamp's bakers trade biscuit and rim glass, and are thought very hot people. Lentils, straw and water come from Camel Ford, a farming village whose families were also moved by Sarrac, from somewhere else, and who were given the only spring. Roof tar comes up from the Settling, where whole villages fall into the ground on a regular basis and are proud of how they land.
+**The neighbours.** Tezerat, to the southwest, sells millstones and buys opals cheaper than it admits. Darghaz's bakers trade biscuit and rim glass, and are thought very hot people. Lentils, straw and water come from Camel Ford, a farming village whose families were also moved by Sarrac, from somewhere else, and who were given the only spring. Roof tar comes up from Veshara, where whole villages fall into the ground on a regular basis and are proud of how they land.
 
 **Nobody knows why.** Behind the western gallery something knocks back, in answer, always one more knock than given. Three tunnels have been driven toward it, and it is always a little farther.
 
 
-## The Paintbox
+## Chensha
 Striped hills. Hills in bands of red, cream, rust and blue-green, as if poured. Potters come from three countries for the clay, and fight about which stripe is best.
 
 **Their own map, "Which Stripe Is Best".** Potters of three families levelled every stripe with water troughs for eighty years. Its tinted steps predict where each clay comes out on hills nobody has dug. Dyers' country downriver is given the dullest tint available.
@@ -1250,12 +1250,12 @@ Striped hills. Hills in bands of red, cream, rust and blue-green, as if poured. 
 
 **What will kill you.** Slumping banks. A bench dug too far under can fold without a sound, so no one digs alone, and a child sits above watching for the first small crack.
 
-**The neighbours.** The Turfers of the Walking Stones sell lake clay and wool, and owe for jars lost on a wager. The Perched of the Highposts take tiles and pay in tea, complaining of breakage. The river port of Cotford ships the army jars east. Its boatmen charge for every crack found on arrival and are suspected of bringing a few cracks with them.
+**The neighbours.** The Turfers of Keshgul sell lake clay and wool, and owe for jars lost on a wager. The Perched of Pengsha take tiles and pay in tea, complaining of breakage. The river port of Cotford ships the army jars east. Its boatmen charge for every crack found on arrival and are suspected of bringing a few cracks with them.
 
 **Nobody knows why.** One thin white stripe appears on no hill but one, runs for forty paces and stops. It will not fire, melt, dissolve or take a scratch from iron.
 
 
-## The Walking Stones
+## Keshgul
 Rocks that move. Boulders cross this dry lake by themselves and leave long tracks. Nobody has seen one go. Bets are taken every spring, and one stone has a small following.
 
 **Their own map, "The Stones and Their Odds".** Bookkeepers surveyed every track with cords each spring for seventy years. Each stone's whole path is engraved, dated by season, to within a hand's width. Country without moving rocks is shaded rather quickly.
@@ -1320,12 +1320,12 @@ Rocks that move. Boulders cross this dry lake by themselves and leave long track
 
 **What will kill you.** Flash floods down the dry washes, winter nights cold enough to kill a sleeping lookout, and summer heat on the flat, where a twisted ankle can finish a person.
 
-**The neighbours.** The Paintbox buys lake clay and sells jars, and each side holds that the other has not paid. The Perched of the Highposts take wool and will not bet, which is found very unfriendly. The village of Millbeck grinds their barley and keeps a tenth. It was there before them, lost half its grazing when they arrived, and has not been compensated.
+**The neighbours.** Chensha buys lake clay and sells jars, and each side holds that the other has not paid. The Perched of Pengsha take wool and will not bet, which is found very unfriendly. The village of Millbeck grinds their barley and keeps a tenth. It was there before them, lost half its grazing when they arrived, and has not been compensated.
 
 **Nobody knows why.** Two stones once travelled side by side for three hundred paces, turned sharply at the same place, and crossed tracks. One of them has not moved since.
 
 
-## Thumbprint
+## Hualcay
 Pool in the dunes. One small green lake with palms round it, and sand hills five hundred feet high on every side. There are nineteen houses. The caravans have booked them for years ahead.
 
 **Their own map, "Nineteen Doors and The Ways".** Keepers compiled it from a century of caravan guests, cross-checked by star heights. Every well on five hundred miles of caravan road is marked with its taste. Places no guest has complained about are barely there.
@@ -1390,12 +1390,12 @@ Pool in the dunes. One small green lake with palms round it, and sand hills five
 
 **What will kill you.** Sandstorms that fill a garden in one night, and slip faces that let go above a climber. Every child knows the soft hiss and runs sideways, never down.
 
-**The neighbours.** Skyfloor caravans bring salt and are lodged in the best rooms, since salt cannot be grown. Loom Bay traders send dried fish and complain of the sand in it. Willow Ford, a farming village on the river to the northwest, sells maize and beans. Its planters dug new wells after a dry year, and the Keepers' post has dropped a finger since.
+**The neighbours.** Quillamar caravans bring salt and are lodged in the best rooms, since salt cannot be grown. Lanhoi traders send dried fish and complain of the sand in it. Willow Ford, a farming village on the river to the northwest, sells maize and beans. Its planters dug new wells after a dry year, and the Keepers' post has dropped a finger since.
 
 **Nobody knows why.** One morning a year the pool stands a full hand higher, with no rain, wind or cloud. The water is cold, and in it are tiny shells of a kind found only at the sea.
 
 
-## The Choir
+## Duulang
 Singing dunes. When the wind is right the dunes hum one deep note that can be felt in the teeth. The tent people tune their fiddles to it, so their music is never in tune with anyone else's.
 
 **Their own map, "Towards Where The Hum Is".** Herders felted it over generations, fixing each camp by stars and days ridden. Each dune's note is stitched in coloured knots, and a blindfolded rider can place herself by ear. Country with no sound is felted plain.
@@ -1460,12 +1460,12 @@ Singing dunes. When the wind is right the dunes hum one deep note that can be fe
 
 **What will kill you.** Black storms that arrive as a brown wall at midday. A person caught twenty paces from the tent may walk the wrong way, so families string a rope to the latrine.
 
-**The neighbours.** The Level of the Skyfloor are cousins, visited often and argued with promptly, and the bronze tuning peg is still in an Afternote tent. The bakers of the Lamp take felt and cheese for biscuit. Flour and needles come from Colt Fair, a market town to the south, where Sarrac officers choose their horses and the innkeepers charge herders double.
+**The neighbours.** The Level of Quillamar are cousins, visited often and argued with promptly, and the bronze tuning peg is still in an Afternote tent. The bakers of Darghaz take felt and cheese for biscuit. Flour and needles come from Colt Fair, a market town to the south, where Sarrac officers choose their horses and the innkeepers charge herders double.
 
 **Nobody knows why.** On some still nights one dune sounds with no wind and nobody on it. The note is higher than usual, the dogs refuse to bark, and the slope shows no slide at all.
 
 
-## Kelproof
+## Tangsund
 Seaweed houses. There are no trees left on this shore, so the roofs are seaweed, a yard thick and two hundred years old. They don't burn, they don't leak, and in spring they flower.
 
 **Their own map, "The Bare Island and Neighbours".** Thatch mistresses compiled it from a century of timber skippers' logs and own soundings. Its tide arrows are correct for every channel on the sound, hour by hour. Behind the coast there are only a few hills, drawn for steering by.
@@ -1530,12 +1530,12 @@ Seaweed houses. There are no trees left on this shore, so the roofs are seaweed,
 
 **What will kill you.** Spring tides over the flats, and autumn gales that drive the sea across the low pastures. A sodden roof can also settle suddenly, so beams are tapped and listened to each month.
 
-**The neighbours.** Whitestairs buys amber and sends barley, and its hospital takes their worst chests. Potters in the Paintbox send jars for pickled herring, packed in straw that the islanders envy more than the jars. The timber port of Stenna, across the water, sells the beams. It has not forgotten that Kelproof once burned its own forest and now lectures Stenna about felling.
+**The neighbours.** Akbasar buys amber and sends barley, and its hospital takes their worst chests. Potters in Chensha send jars for pickled herring, packed in straw that the islanders envy more than the jars. The timber port of Stenna, across the water, sells the beams. It has not forgotten that Tangsund once burned its own forest and now lectures Stenna about felling.
 
 **Nobody knows why.** One house at the north end has a roof that nobody remembers laying, green in midwinter and warm to the hand. Its beams carry no tool marks, and the sheep will not climb it.
 
 
-## The Settling
+## Veshara
 Falling villages. A desert bowl forty miles across whose floor sinks two feet a year. The houses are round tarred baskets, weighted with stones. They fall with the ground, roll upright and float, until the neighbours come with ropes.
 
 **Their own map, "Correct as of Step Day".** Listeners paint it on tarred linen each year, straight over last year's, from paced distances. Hold it to a lamp and forty older maps show through, every village walking slowly about the bowl. It was right on the day it is dated, and has not been since.
@@ -1600,7 +1600,7 @@ Falling villages. A desert bowl forty miles across whose floor sinks two feet a 
 
 **What will kill you.** A deep drop without warning, a hole that closes over, or a neighbour's house arriving on top. Villages with a Listener fall about every thirty years and villages without about every twenty, which is worth paying for and is not safety.
 
-**The neighbours.** Downbright, 350 miles north, buys their tar and regards falling as bad workmanship. They regard digging down on purpose as an illness. Camel Ford sells them lentils on the road there. Hardest to forgive are the Edgers, sixty cousins who climbed out in 1094, live in stone houses at the top of the stair, and claim not to know them.
+**The neighbours.** Coorabel, 350 miles north, buys their tar and regards falling as bad workmanship. They regard digging down on purpose as an illness. Camel Ford sells them lentils on the road there. Hardest to forgive are the Edgers, sixty cousins who climbed out in 1094, live in stone houses at the top of the stair, and claim not to know them.
 
 **Nobody knows why.** Since last spring four villages in the middle have heard nothing: no groan, no tick, not a goose awake. Their Listeners are accused of going deaf. A family there has started a wall, knee high so far, and nobody has told them to stop.
 
@@ -1608,7 +1608,7 @@ Falling villages. A desert bowl forty miles across whose floor sinks two feet a 
 # Karrem
 
 
-## Underchimney
+## Derinkal
 Carved town. Cones of soft rock, hollowed into houses, with eleven floors of streets below. When raiders come, the town rolls a stone across each stair and carries on with supper.
 
 **Their own map, "The Lodgers' Stair Plan Outward".** Lodger carvers shaped it from soft tuff, checking heights from every roof. It lifts apart into twelve layers, and the streets on each one line up with the stairs below. Sea and sky are left as bare rock, being nobody's house.
@@ -1673,12 +1673,12 @@ Carved town. Cones of soft rock, hollowed into houses, with eleven floors of str
 
 **What will kill you.** Cones wear through. A wall that was two feet thick in your grandmother's day may be a hand now, and one spring the whole face of a house falls off into the orchard.
 
-**The neighbours.** Whitestairs takes their apricots and has a bed in its hospital for bad chests, at a price paid in wine. Saltcellar sends salt on donkeys and is paid in sweet dust for its storerooms. The market town of Greyford buys the pigeon manure. Its melon growers say the sacks have been getting smaller since 1121, and Underchimney says the melons have.
+**The neighbours.** Akbasar takes their apricots and has a bed in its hospital for bad chests, at a price paid in wine. Halstok sends salt on donkeys and is paid in sweet dust for its storerooms. The market town of Greyford buys the pigeon manure. Its melon growers say the sacks have been getting smaller since 1121, and Derinkal says the melons have.
 
 **Nobody knows why.** Below the eleventh floor is a twelfth that nobody dug in any family's memory. Its millstone door is shut from the far side. Once a year someone oils it anyway.
 
 
-## Whitestairs
+## Akbasar
 Bath town. Warm water runs down a hill of white stone basins, one below another. The old sit in the top pools, the young in the bottom ones, and moving up is a birthday present.
 
 **Their own map, "The Pools and Lesser Places".** Bath masters painted it over thirty years, timing every walk with water clocks. Gold leaf marks every warm spring within reach, and each one has been found exactly there. Roads that bathers cannot manage on a stick are drawn very faint.
@@ -1743,12 +1743,12 @@ Bath town. Warm water runs down a hill of white stone basins, one below another.
 
 **What will kill you.** Hollow ledges. Crust grows out over empty space and looks as sound as the rest until a grown man stands on it. Bath-masters tap new edges with a pole and listen.
 
-**The neighbours.** Saltcellar sends old hewers to soak and pays in salt, always a little short. Kelproof sends amber and takes barley, and its merchants complain that the pool fee doubles for strangers. The market town of Chapel Barley supplies the firewood and grain. It pays tithe to the hospital and resents that its own sick wait behind paying visitors from farther off.
+**The neighbours.** Halstok sends old hewers to soak and pays in salt, always a little short. Tangsund sends amber and takes barley, and its merchants complain that the pool fee doubles for strangers. The market town of Chapel Barley supplies the firewood and grain. It pays tithe to the hospital and resents that its own sick wait behind paying visitors from farther off.
 
 **Nobody knows why.** One basin halfway down stays cold, although the same channel fills it and the pools above and below are warm. Nothing lives in it, and the old refuse to discuss moving it.
 
 
-## Driftfold
+## Tonlevai
 Lake town that moves. The lake is five times bigger in the rains than in the dry. The whole town, school, pigs and all, is on rafts, and is towed after the water twice a year.
 
 **Their own map, "Where The Water Goes Next".** Tow captains painted and gilded it, sounding the lake at every level for generations. Painted rings show the shore for each month, and the town is never caught aground. Dry country that never floods is left in plain gold.
@@ -1813,7 +1813,7 @@ Lake town that moves. The lake is five times bigger in the rains than in the dry
 
 **What will kill you.** Sudden squalls swamp low boats and snap mooring lines at night. Crocodiles take careless bathers, and a toddler over the side in dark water is every parent's dread.
 
-**The neighbours.** Underchimney sends apricots and buys nothing but dried fish, which it haggles over. The bathers of Whitestairs take swim bladder glue for their gutters and pay promptly, which is thought suspicious. The rice village of Lissom, on the rim, sells what the League fails to send. In the dry months its buffalo wade into the bean plots, and there is a standing bill.
+**The neighbours.** Derinkal sends apricots and buys nothing but dried fish, which it haggles over. The bathers of Akbasar take swim bladder glue for their gutters and pay promptly, which is thought suspicious. The rice village of Lissom, on the rim, sells what the League fails to send. In the dry months its buffalo wade into the bean plots, and there is a standing bill.
 
 **Nobody knows why.** Every year at the slackest water, one empty raft with a swept floor and a warm cooking stove joins the end of the line. It leaves before anyone can board.
 
@@ -1821,7 +1821,7 @@ Lake town that moves. The lake is five times bigger in the rains than in the dry
 # Averne
 
 
-## Rosecut
+## Reqmah
 City in a cliff. You walk a mile down a crack in the rock, just wide enough for a camel, and then a city front opens over you, cut from one pink cliff. The water runs in channels no wider than a finger.
 
 **Their own map, "The Water and Who Drinks".** Water wardens hammered it in copper, levelling every channel for two centuries. Water poured at the spring end runs the whole model and arrives in proportion at every quarter. Other people's rivers are shown as dry grooves.
@@ -1886,12 +1886,12 @@ City in a cliff. You walk a mile down a crack in the rock, just wide enough for 
 
 **What will kill you.** Rain falling on hills far out of sight, arriving as a brown wall in the crack under a clear blue sky. Iron rungs are set every thirty paces.
 
-**The neighbours.** Mudspire, to the north, takes rose lime for its drains and pays in indigo, usually a season late. The monks of the Perches send weather warnings by the caravans and get lamp oil back. The farm village of Dunwell grows most of the city's barley. In the dry year of 1117 Rosecut sold it water at double the price, and Dunwell has mentioned this at every harvest since.
+**The neighbours.** Hadruma, to the north, takes rose lime for its drains and pays in indigo, usually a season late. The monks of Stylonas send weather warnings by the caravans and get lamp oil back. The farm village of Dunwell grows most of the city's barley. In the dry year of 1117 Reqmah sold it water at double the price, and Dunwell has mentioned this at every harvest since.
 
 **Nobody knows why.** One channel high on the eastern face stays wet all summer. It joins no tank and starts at blank stone, and the wardens have twice cut behind it and found nothing but dry rock.
 
 
-## Kettle
+## Hverness
 Steam city. Snow to the eaves, and nobody has ever lit a stove. Bread bakes in the ground, streets are warm underfoot, and the great spout goes up every ninety minutes. They ring a bell first.
 
 **Their own map, "Where the Ground Is Kind".** Lodgers stitched it in pony hair, feeling ground warmth mile by mile for generations. Red thread follows the warm ground, giving a winter route on which no traveller need freeze. Cold country between warm patches is stitched in one plain white.
@@ -1956,17 +1956,17 @@ Steam city. Snow to the eaves, and nobody has ever lit a stove. Bread bakes in t
 
 **What will kill you.** Thin crust near the vents looks like solid white ground and hides scalding mud. A pony feels it before a person does, which is why nobody argues when a pony stops.
 
-**The neighbours.** The diggers of the Slump are close by and come to soak, paying in bone and hide. Mudspire, far south, buys sulphur for its vine growers and sends flour, which arrives mouldy often enough to be a grievance. The fishing port of Sandby trades smoked herring for dyed cloth and free baths. It owes for neither, and likes to point this out.
+**The neighbours.** The diggers of Tyllakh are close by and come to soak, paying in bone and hide. Hadruma, far south, buys sulphur for its vine growers and sends flour, which arrives mouldy often enough to be a grievance. The fishing port of Sandby trades smoked herring for dyed cloth and free baths. It owes for neither, and likes to point this out.
 
 **Nobody knows why.** Once in a long while the great spout comes up cold, clear and smelling of apples. It has happened in three lifetimes. There are no apples within five hundred miles.
 
 
-## The Perches
+## Stylonas
 Monasteries on pillars. Six stone houses on six bare towers of rock. Visitors go up in a net. The rope is replaced, the monks say, whenever it breaks.
 
 **Their own map, "The World Below, Regrettably".** Nuns surveyed from six towers with sighting rods and illuminated it over decades. Sight lines from the six towers cross so truly that a mule road measures to the stride. Places sending no cheese receive no gold.
 
-**Who lives here.** At every dawn the names of three hanged brothers are read. In 838, during the Pilgrim Wars, soldiers of both churches demanded that their priory say which day it was, and the three answered. The rest climbed. The Peace of Whitestairs came in 869 and nobody came down. Six houses of monks and nuns, some ninety souls, are called the Sitters by the valley.
+**Who lives here.** At every dawn the names of three hanged brothers are read. In 838, during the Pilgrim Wars, soldiers of both churches demanded that their priory say which day it was, and the three answered. The rest climbed. The Peace of Akbasar came in 869 and nobody came down. Six houses of monks and nuns, some ninety souls, are called the Sitters by the valley.
 
 **How they use the land.** Every tower top holds what soil was carried up in baskets: a bean patch, a few hives, one walnut tree. Rain runs off every roof into a cistern cut in the rock.
 
@@ -2026,12 +2026,12 @@ Monasteries on pillars. Six stone houses on six bare towers of rock. Visitors go
 
 **What will kill you.** Gusts that come round the towers without warning and take a person off a gallery. Every door has a hook beside it, and every habit a loop.
 
-**The neighbours.** The Hushfolk of the Orange Weeks send fir syrup up in spring and want quiet bells in winter, which they mostly get. Mudspire buys law books and has twice asked the monks to say which heir the law favours. The village of Colby below sends flour and cheese. It also pays the bishop double tithe for feeding them, and has lately raised the matter.
+**The neighbours.** The Hushfolk of Angueva send fir syrup up in spring and want quiet bells in winter, which they mostly get. Hadruma buys law books and has twice asked the monks to say which heir the law favours. The village of Colby below sends flour and cheese. It also pays the bishop double tithe for feeding them, and has lately raised the matter.
 
 **Nobody knows why.** On the highest tower, which nobody had climbed before the founders, they found a stone step already worn hollow in the middle by feet.
 
 
-## Twice-an-Island
+## Grevelin
 Tide town. A town on a rock that is an island twice a day. The sand road is good for four hours. There is a bell, and there is a wall of hats belonging to people who didn't listen for it.
 
 **Their own map, "The Sand Road, When Allowed".** Bell keepers timed every tide and took every bearing for two hundred years. Its knotted margin gives the safe crossing time for any day of any year. The mainland beyond one day's walk gets less care than one sandbank.
@@ -2096,12 +2096,12 @@ Tide town. A town on a rock that is an island twice a day. The sand road is good
 
 **What will kill you.** Quicksand takes more than the sea does. It grips to the knee and holds while the water comes. They teach everyone to lie flat, spread out and wriggle, and never to pull.
 
-**The neighbours.** Ribtown sends lamp oil and sealskin and buys shell lime for its tower. Mudspire, at the far end of the King's Causeway, sends judges' letters that the steward mislays. Flour and firewood come from Wether Cross, a market town on the causeway, where carters wait out the tides and charge for waiting. Sitters owe its miller through most winters and settle in smoked eel.
+**The neighbours.** Walbeen sends lamp oil and sealskin and buys shell lime for its tower. Hadruma, at the far end of the King's Causeway, sends judges' letters that the steward mislays. Flour and firewood come from Wether Cross, a market town on the causeway, where carters wait out the tides and charge for waiting. Sitters owe its miller through most winters and settle in smoked eel.
 
 **Nobody knows why.** On the lowest ebb of some years, a second sand road appears, paved with flat stones, running straight out to sea. Nobody has had time to reach the end.
 
 
-## Ribtown
+## Walbeen
 Houses of ships and whales. Fog, cold current, desert to the water's edge. Every roof beam was once a ship or a whale. They light a good lighthouse, too, which strangers find surprising.
 
 **Their own map, "What the Fog Lets Us Know".** Lighthouse keepers compiled it from shipwrecked pilots of many nations over a century. Its coast is so true that three wreck survivors recognised their own home harbours at its edges. Inland has wells, hyenas and not much benefit of the doubt.
@@ -2138,7 +2138,7 @@ Houses of ships and whales. Fog, cold current, desert to the water's edge. Every
 
 **A cure.** Sore joints are rubbed with warm whale oil and wrapped in sealskin. The warmth helps for an evening. The smell lasts a week and keeps the patient's relations at a restful distance.
 
-**Who decides.** Whoever tends the light leads, chosen by household heads who have a named roof, so fresh castaways wait years for a say. Ribtown keeps the light partly for pay: the Seven Ports send grain for it, weighed by their own measure. Since the bank failure of 1098 the grain has been a fifth short. Some argue for darkening the tower until it is made good, and others will not hear of it.
+**Who decides.** Whoever tends the light leads, chosen by household heads who have a named roof, so fresh castaways wait years for a say. Walbeen keeps the light partly for pay: the Seven Ports send grain for it, weighed by their own measure. Since the bank failure of 1098 the grain has been a fifth short. Some argue for darkening the tower until it is made good, and others will not hear of it.
 
 **An odd law.** Quarrellers must carry the night's oil up the tower together, all hundred and six steps, one jar slung on a pole between them. Last fog season two sisters fighting over their father's dogs made the climb. The jar arrived, and they agreed to share by turns. The younger now says the turns fall always in her hungry months, and that halfway up is no place to argue.
 
@@ -2166,12 +2166,12 @@ Houses of ships and whales. Fog, cold current, desert to the water's edge. Every
 
 **What will kill you.** Surf that rolls small boats, thirst inland, and the fog itself, in which people walk in circles on the dunes. Brown hyenas of the wild sort raid meat stores.
 
-**The neighbours.** Twice-an-Island sells shell lime for the tower and takes oil and sealskin, with a Crown toll added that Gleaners resent. Letters and salvaged copper go to Mudspire, which once claimed this shore and sends no help with it. Barley and wick come by caravan from Barley End, a dry farming village beyond the dunes, where one failed rain doubles the price of bread in Ribtown.
+**The neighbours.** Grevelin sells shell lime for the tower and takes oil and sealskin, with a Crown toll added that Gleaners resent. Letters and salvaged copper go to Hadruma, which once claimed this shore and sends no help with it. Barley and wick come by caravan from Barley End, a dry farming village beyond the dunes, where one failed rain doubles the price of bread in Walbeen.
 
 **Nobody knows why.** Some mornings a line of wet seawater footprints, webbed and as long as a man's arm, runs up to the lighthouse door and back. The dogs refuse to smell them.
 
 
-## The Slump
+## Tyllakh
 Ivory diggers. The frozen ground is melting into a pit a mile long, and out of its walls come tusks, seeds and whole animals with the fur still on. The diggers' dogs won't go down.
 
 **Their own map, "This Week's Edge of Pit".** Diggers chained and sighted it every summer for five generations of moving walls. Old pit edges are engraved inside one another, so next year's wall can be foretold. Anywhere with no frozen ground is drawn in a hurry.
@@ -2236,12 +2236,12 @@ Ivory diggers. The frozen ground is melting into a pit a mile long, and out of i
 
 **What will kill you.** Walls that let go on warm afternoons, a house-sized piece at once, and mud below that holds a leg like a fist. Nobody digs alone or after noon.
 
-**The neighbours.** Kettle, close by, buys bone and hide and lets diggers soak their joints for a small fee. Mudspire carvers far to the south take the best blue ivory and grumble at the company's price. The river port of Larch Ferry ships the tusks and supplies the rye. Its boatmen are owed for two seasons and have begun holding back one sack in ten.
+**The neighbours.** Hverness, close by, buys bone and hide and lets diggers soak their joints for a small fee. Hadruma carvers far to the south take the best blue ivory and grumble at the company's price. The river port of Larch Ferry ships the tusks and supplies the rye. Its boatmen are owed for two seasons and have begun holding back one sack in ten.
 
 **Nobody knows why.** Deep in the north wall lies a layer of charcoal in a neat ring, with fitted stones inside, far below any depth where a person should have stood.
 
 
-## Mudspire
+## Hadruma
 Tower town. Five hundred mud houses, eight floors tall, packed so close that you can pass salt across the street. After every rain the whole town turns out to plaster.
 
 **Their own map, "The Neighbourly Plaster Round Sheet".** Master plasterers modelled it in clay, pacing the valleys for five generations. The model floods correctly, and elders pour a jug on it to plan for spring. Upstream villages are modelled a little lower than they are.
@@ -2280,7 +2280,7 @@ Tower town. Five hundred mud houses, eight floors tall, packed so close that you
 
 **Who decides.** Lady Ysolde, niece to Queen Maud and a likely heir, governs from the old court hall. Lane Masons, elected by householders, run walls, drains and the watch; lodgers get no vote. The town sends the Crown honey and grain and, lately, sixty young people a year to Ysolde's guard. Everyone understands the guard is in case the cousin with the pay chest moves first. Mothers understand it best.
 
-**An odd law.** Darro the dyer took down his new eighth floor brick by brick while a widow watched. This year he was ordered to, because it shaded her drying roof at midwinter noon. Shade is the favourite subject of Mudspire's written code of two hundred clauses, applied by a judge paid from the gate toll. His lane says the judge measured on a cloudy day, which the code forbids.
+**An odd law.** Darro the dyer took down his new eighth floor brick by brick while a widow watched. This year he was ordered to, because it shaded her drying roof at midwinter noon. Shade is the favourite subject of Hadruma's written code of two hundred clauses, applied by a judge paid from the gate toll. His lane says the judge measured on a cloudy day, which the code forbids.
 
 **Saying hello.** "Is your roof sound?" opens any talk, and "Sound, and yours?" closes it. A guest answering that he has no roof will be taken upstairs and given one for three nights.
 
@@ -2306,12 +2306,12 @@ Tower town. Five hundred mud houses, eight floors tall, packed so close that you
 
 **What will kill you.** Long rain is the great killer. A wall that drinks too deeply gives no warning beyond a soft tick and a trickle of grit, and then eight floors come down together.
 
-**The neighbours.** Rosecut sends rose lime for the drain spouts and waits a season for its indigo. The monks of the Perches sell honey and copied law books, and refuse to lend the older ones to the bishop. Oxley, an upstream farming village, takes the first flood and sends down what is left. Mudspire has sued five times, won twice, and received the same amount of water.
+**The neighbours.** Reqmah sends rose lime for the drain spouts and waits a season for its indigo. The monks of Stylonas sell honey and copied law books, and refuse to lend the older ones to the bishop. Oxley, an upstream farming village, takes the first flood and sends down what is left. Hadruma has sued five times, won twice, and received the same amount of water.
 
 **Nobody knows why.** Deep in the foundations of the oldest house is a brick stamped with a child's hand. It has six fingers, and it is still soft.
 
 
-## The Orange Weeks
+## Angueva
 Butterfly forest. For five weeks each winter the trees turn orange and bend under the weight of butterflies. No axe is lifted in that time, and talking is done in whispers.
 
 **Their own map, "A Quiet Map Of Quiet".** Hushfolk painted it in soft washes, pacing every roost through sixty quiet winters. Each grove is dated with the day the butterflies arrive, never wrong by more than two. Forests where axes are used are painted very thinly.
@@ -2322,7 +2322,7 @@ Butterfly forest. For five weeks each winter the trees turn orange and bend unde
 
 **Their houses.** Cabins of split shingle sit in clearings well downhill. Chimneys run sideways underground for thirty paces and come out in a ditch, so no smoke rises near the roosting trees.
 
-**Everyday food.** Blue maize flatcakes, beans and dried mushrooms, with green herbs from the stream. In the Orange Weeks everything is soaked the night before, because pounding and chopping are too loud.
+**Everyday food.** Blue maize flatcakes, beans and dried mushrooms, with green herbs from the stream. In Angueva everything is soaked the night before, because pounding and chopping are too loud.
 
 **The great dish.** When the last cloud of wings lifts north, they steam little maize parcels filled with wild cherry and smoked chilli, then crack walnuts with mallets, all at once, as loudly as possible.
 
@@ -2360,7 +2360,7 @@ Butterfly forest. For five weeks each winter the trees turn orange and bend unde
 
 **Never done.** Nobody steps on a fallen butterfly, living or dead. In deep drifts they shuffle without lifting their feet, pushing the wings gently aside, and a short walk can take an hour.
 
-**A tall tale.** Big Orlo could not stop talking, so in the Orange Weeks his wife stuffed him into a felt sack. He talked on. The sack filled with words until it swelled, floated up and caught in a fir. Come spring the butterflies left and the Listener untied him. All five weeks came out at once, and flattened the sheep.
+**A tall tale.** Big Orlo could not stop talking, so in Angueva his wife stuffed him into a felt sack. He talked on. The sack filled with words until it swelled, floated up and caught in a fir. Come spring the butterflies left and the Listener untied him. All five weeks came out at once, and flattened the sheep.
 
 **Music.** Their frame drum of felt, struck with bare fingertips, can barely be heard past the third listener. Families sit close with foreheads nearly touching, and the drummer is chosen for short nails.
 
@@ -2372,16 +2372,16 @@ Butterfly forest. For five weeks each winter the trees turn orange and bend unde
 
 **The dead.** Bodies are buried standing on their feet at the roost's edge, wrapped in undyed felt, and a fir seedling planted above. Mourners may weep, but sobbing waits until spring.
 
-**The year.** The year is the Orange Weeks and everything else. Days are counted from the first wing seen, called One, and anything in summer is vaguely "back before One".
+**The year.** The year is Angueva and everything else. Days are counted from the first wing seen, called One, and anything in summer is vaguely "back before One".
 
 **What will kill you.** Clear winter nights after rain freeze butterflies and unlucky walkers alike. Loaded branches snap without warning, and hungry pumas know perfectly well that no axes are about.
 
-**The neighbours.** The Sitters of the Perches take fir syrup and lend slates, and their bells are a standing complaint. Saltcellar buys felt to line its sick chambers and pays in grey salt. Westcombe, on the western slope, still fells pine and sings while doing it. It sells the Hushfolk maize at a little above the fair price, and both sides know by how much.
+**The neighbours.** The Sitters of Stylonas take fir syrup and lend slates, and their bells are a standing complaint. Halstok buys felt to line its sick chambers and pays in grey salt. Westcombe, on the western slope, still fells pine and sings while doing it. It sells the Hushfolk maize at a little above the fair price, and both sides know by how much.
 
 **Nobody knows why.** Alone at the head of the valley, one old fir never gets a single butterfly, though it is the warmest and tallest there. Its bark hums on still afternoons.
 
 
-## Saltcellar
+## Halstok
 Town cut in salt. A mine so old that it has streets, stables and a hall with salt lamps, all carved from the grey salt. People come down for their lungs and stay for the dancing.
 
 **Their own map, "The Downstairs and Upstairs Country".** Mine surveyors levelled it with lamps and plumb lines over twenty generations. Its lines run unbroken from the deepest gallery to the mountain tops, on one scale. The sea floor is left blank, being a damp sort of place.
@@ -2446,7 +2446,7 @@ Town cut in salt. A mine so old that it has streets, stables and a hall with sal
 
 **What will kill you.** Fresh water finding a crack can melt a chamber wide in a week. Foul air collects in low pockets, so a caged finch goes first into any reopened working.
 
-**The neighbours.** Whitestairs sends the hospital's account for retired hewers, and takes salt against it, never quite enough. The Hushfolk of the Orange Weeks sell felt for the sick chambers and ask that the salt carts pass quietly in winter. The village of Oatley grows the miners' oats. It has two bad harvests behind it and an unpaid bill in front of the Lampmaster.
+**The neighbours.** Akbasar sends the hospital's account for retired hewers, and takes salt against it, never quite enough. The Hushfolk of Angueva sell felt for the sick chambers and ask that the salt carts pass quietly in winter. The village of Oatley grows the miners' oats. It has two bad harvests behind it and an unpaid bill in front of the Lampmaster.
 
 **Nobody knows why.** Deep in one gallery sits a wooden wheel sealed wholly inside clear salt, taller than a man, with no tool marks round it and no shaft wide enough to have brought it.
 
@@ -2454,7 +2454,7 @@ Town cut in salt. A mine so old that it has streets, stables and a hall with sal
 # Morvane
 
 
-## Rootspan
+## Nongrai
 Living bridges. The bridges here are grown. Fig roots are led across the river on bamboo, and forty years later they carry carts. Nobody crosses a bridge their own family planted without touching it.
 
 **Their own map, "The Roots and Where They Reach".** Planter elders painted it, walking every gorge in flood and dry for two generations. Each river is drawn with a second faint line showing exactly how high it has ever risen. Places without figs are painted paler, as if less real.
@@ -2519,12 +2519,12 @@ Living bridges. The bridges here are grown. Fig roots are led across the river o
 
 **What will kill you.** Floods that come from rain nobody here saw, falling ten miles up the gorge. The river can rise the height of three people while a fisher is still admiring the catch.
 
-**The neighbours.** Skysteps wall builders, far to the east, buy root gum and are admired for thinking in generations. Fishers from The Smoke send dried bream and want rope fibre, and argue about weight. Planters do their selling at Marden, the market town their ancestors left, where the toll keeper counts baskets and the pepper price is fixed by men who have never climbed the stairs.
+**The neighbours.** Payawan wall builders, far to the east, buy root gum and are admired for thinking in generations. Fishers from Tunyasa send dried bream and want rope fibre, and argue about weight. Planters do their selling at Marden, the market town their ancestors left, where the toll keeper counts baskets and the pepper price is fixed by men who have never climbed the stairs.
 
 **Nobody knows why.** In the deepest gorge stands a finished bridge with no stair, path or planting site at either end. The roots are led with great skill. Nobody's family claims it, and it is weeded.
 
 
-## The Knives
+## Tsingavo
 Stone forest. Miles of limestone blades, sharp enough to open a boot. The people walk on it in shoes of folded bark and have never once been invaded.
 
 **Their own map, "What the Mallet Has Passed".** Path testers carved every fin from memory and mallet, over three lifetimes. Tap a carved fin and it rings dull exactly where the real one is rotten. Beyond the last stone the wood is left smooth and unplaned.
@@ -2573,7 +2573,7 @@ Stone forest. Miles of limestone blades, sharp enough to open a boot. The people
 
 **Never done.** Striking a ringing stone for fun is unthinkable. The note carries for miles and means a fall, so even a toddler who taps one is snatched up and apologised for to the whole gully.
 
-**A tall tale.** An army once marched on the Knives with three hundred men in iron boots. The Unfollowed did nothing at all but sell them directions. Abo, aged nine, sold one captain the same directions twice. The army left after a week, barefoot and carrying each other. Years later a parcel arrived from that captain. It held a fine pair of boots and a bill. Abo's family still has the boots, and disputes the bill.
+**A tall tale.** An army once marched on Tsingavo with three hundred men in iron boots. The Unfollowed did nothing at all but sell them directions. Abo, aged nine, sold one captain the same directions twice. The army left after a week, barefoot and carrying each other. Years later a parcel arrived from that captain. It held a fine pair of boots and a bill. Abo's family still has the boots, and disputes the bill.
 
 **Music.** Chimes of nine stone slabs hung from a beam, struck with bone. A player on one fin starts a tune and a player two gullies off finishes it, having waited for the sound to arrive.
 
@@ -2589,12 +2589,12 @@ Stone forest. Miles of limestone blades, sharp enough to open a boot. The people
 
 **What will kill you.** Rotten stone kills most. Rain hollows a fin from inside and leaves it looking whole. Before trusting a new one they strike it with a mallet and listen for the dull note.
 
-**The neighbours.** Skysteps sends red rice for ringing slabs, and its wall builders are welcome to look but not to improve anything. Lodgers of Fatwood trade hides and pod flour and drive hard bargains in slow voices. Cloth and iron come from Ricefold, a hamlet of tenant farmers below the gullies, who carry loads up for a fee and are paid last when the year is thin.
+**The neighbours.** Payawan sends red rice for ringing slabs, and its wall builders are welcome to look but not to improve anything. Lodgers of Renalavo trade hides and pod flour and drive hard bargains in slow voices. Cloth and iron come from Ricefold, a hamlet of tenant farmers below the gullies, who carry loads up for a fee and are paid last when the year is thin.
 
 **Nobody knows why.** Deep in the middle stands one fin with steps cut up it, all far too high for any human leg. The top is flat, swept clean, and has never been seen with a leaf on it.
 
 
-## Lostwater
+## Maunkavo
 Delta that ends in sand. A great river comes down from the jungle, spreads into a thousand channels, and sinks into the sand without reaching any sea. Everything with legs walks here in the dry season.
 
 **Their own map, "All the Ways the Water Goes".** Paddler families rewove channels every flood, keeping three generations of old strands underneath. Lift any strand and the older course beneath shows where the river will likely return. The dry country is woven plain, one colour to the horizon.
@@ -2659,12 +2659,12 @@ Delta that ends in sand. A great river comes down from the jungle, spreads into 
 
 **What will kill you.** Crocodiles at the washing places, hippos at dusk, and marsh fever. Fire in the dry reeds moves faster than a person can, so every house faces open water.
 
-**The neighbours.** Fatwood herders come to the water in the worst months, pay in honey and pod flour, and owe for grazing from two droughts back. The Drenched of The Smoke send spray moss for reed salt. Sorghum seed and hoes come from Sorrel Bank, a farming village upriver, where a household that eats its seed borrows at double and may spend three harvests repaying it.
+**The neighbours.** Renalavo herders come to the water in the worst months, pay in honey and pod flour, and owe for grazing from two droughts back. The Drenched of Tunyasa send spray moss for reed salt. Sorghum seed and hoes come from Sorrel Bank, a farming village upriver, where a household that eats its seed borrows at double and may spend three harvests repaying it.
 
 **Nobody knows why.** Some years the flood is large after a poor season upriver. In one channel it has twice flowed backwards for a morning, carrying fish that nobody can name.
 
 
-## The Smoke
+## Tunyasa
 Great waterfall. A river a mile wide drops into a crack. The spray stands over it like the smoke of a burning town, and on a full moon there is a rainbow at midnight.
 
 **Their own map, "Downriver, Upriver, and Don't".** Fishers cut it in seasoned wood, pacing every portage and correcting after floods. Every rock in the lip is cut singly, with the water height at which each goes under. Dry country has fine roads and very little else.
@@ -2729,12 +2729,12 @@ Great waterfall. A river a mile wide drops into a crack. The spray stands over i
 
 **What will kill you.** Wet rock kills more than the drop itself. Moss looks like a safe place to plant a foot, and near the edge there is no second attempt.
 
-**The neighbours.** Rootspan Planters buy dried bream and pay in gum for the boats, and are thought to talk very quietly. Lostwater paddlers, far downriver country to the south, send black reed salt for spray moss. Grain and iron come from Sorghum Hill, a market town on the caravan track, where prices double in a dry year and fish sellers are served after farmers.
+**The neighbours.** Nongrai Planters buy dried bream and pay in gum for the boats, and are thought to talk very quietly. Maunkavo paddlers, far downriver country to the south, send black reed salt for spray moss. Grain and iron come from Sorghum Hill, a market town on the caravan track, where prices double in a dry year and fish sellers are served after farmers.
 
 **Nobody knows why.** On still nights a column of spray sometimes rises from dry ground a mile east of the falls. Digging there has turned up nothing except warm, damp sand.
 
 
-## Fatwood
+## Renalavo
 Houses in trees. Trees so thick that each holds a family, a cow, and water for the dry season. The oldest one is the court house.
 
 **Their own map, "The Knocking Walls of Home".** Honey hunters burned fine lines for fifty years, fixing distances by evening stars. Every hollow tree is marked with how many jars of water it holds. Country with no large trees looks emptier than it is.
@@ -2799,12 +2799,12 @@ Houses in trees. Trees so thick that each holds a family, a cow, and water for t
 
 **What will kill you.** Old trunks rot from inside without any sign and can settle in a single night. Householders knock on their walls each morning and move out when the sound turns soft.
 
-**The neighbours.** The Unfollowed of The Knives sell ringing stone for door chimes and buy cattle hides, haggling from the far side of a crack. Lostwater lets the herds drink in bad years and keeps count of the debt. Flour and honey go down to Kolo Landing, a plain port on the coast, where iron is dear, the weights favour the merchant and Tenants bring their own gourd to measure with.
+**The neighbours.** The Unfollowed of Tsingavo sell ringing stone for door chimes and buy cattle hides, haggling from the far side of a crack. Maunkavo lets the herds drink in bad years and keeps count of the debt. Flour and honey go down to Kolo Landing, a plain port on the coast, where iron is dear, the weights favour the merchant and Tenants bring their own gourd to measure with.
 
 **Nobody knows why.** Seven of the eldest trees stand in a perfectly straight line, two hundred paces apart. The oldest grandmother's grandmother found them already huge. No other trees in the country are arranged at all. Their roots do not follow water, and no Tenant can say who would have had the patience to plant them.
 
 
-## Skysteps
+## Payawan
 Mountain of fields. The whole mountain is cut into steps, and each step is a rice field with a mud wall. Laid end to end the walls would go halfway round the world. Somebody checked.
 
 **Their own map, "Every Wall That Counts".** Wall walkers levelled every terrace with water gourds over ten generations. Its lines are the walls themselves, every one, and water can be routed across the whole mountain on it. Unterraced land looks unfinished, which is how Menders see it.
@@ -2869,7 +2869,7 @@ Mountain of fields. The whole mountain is cut into steps, and each step is a ric
 
 **What will kill you.** Long rains soften a wall from behind until it bursts without warning and takes the three below. In wet weeks someone walks the crests with a torch all night.
 
-**The neighbours.** The Unfollowed of The Knives buy rice and sell ringing stone, and neither side likes the other's footing. Lodgers of Fatwood are respected, send pod flour for sailors' gums and owe two seasons of seed. Hoes, salt and pigs come from Iron Ford, a market town at the foot of the road, where rice fetches least just after harvest, exactly when Menders must sell.
+**The neighbours.** The Unfollowed of Tsingavo buy rice and sell ringing stone, and neither side likes the other's footing. Lodgers of Renalavo are respected, send pod flour for sailors' gums and owe two seasons of seed. Hoes, salt and pigs come from Iron Ford, a market town at the foot of the road, where rice fetches least just after harvest, exactly when Menders must sell.
 
 **Nobody knows why.** High above the last wall, inside thick forest, lie more terraces, perfectly made and still full of water. No family claims them, and their edges are never overgrown.
 
@@ -2877,7 +2877,7 @@ Mountain of fields. The whole mountain is cut into steps, and each step is a ric
 # Tarrow
 
 
-## Brimwell
+## Afdallo
 Sulphur camp. Yellow and green pools that would strip a boot. The diggers work by night, because by day the ground cooks, and everything they own smells of eggs.
 
 **Their own map, "Night Shift Walking Sheet".** Three generations of night diggers engraved it, correcting distances by star height. Every hollow that ever held bad air is hatched, with the month it did. Daytime landmarks are thin, since few diggers have looked at them properly.
@@ -2912,7 +2912,7 @@ Sulphur camp. Yellow and green pools that would strip a boot. The diggers work b
 
 **A plant to know.** Doum palm, which grows where a sweet seep reaches the roots. Its leaves make the roofs, mats and lamp wicks, and its hard nut tastes a little like gingerbread.
 
-**A cure.** Itch and mange are treated with sulphur beaten into goat butter. It works very well, on people and camels alike, and is the one thing from Brimwell that customers thank them for.
+**A cure.** Itch and mange are treated with sulphur beaten into goat butter. It works very well, on people and camels alike, and is the one thing from Afdallo that customers thank them for.
 
 **Who decides.** An Estate steward named Corvin holds the water store, the scales and the only seal, and lives upwind. The diggers pay the Estates a fixed weight of sulphur each caravan before they may buy water with the rest. An elected Lamp Captain runs the night's work but has no seal and no vote. Since 1124 the weight has risen twice, and the Captain is being asked to stop the caravans.
 
@@ -2942,12 +2942,12 @@ Sulphur camp. Yellow and green pools that would strip a boot. The diggers work b
 
 **What will kill you.** Bad air that settles in hollows on still nights and has no smell at all. A lamp held at knee height goes dim first, and everyone watching it climbs.
 
-**The neighbours.** Sparkwater buys sulphur to smoke mould out of its storehouses, and pays in dried shrimp that the diggers claim to like. Roped traders from Hundred Wells take sulphur butter for honey, away from the steward's scales when they can. Water and onions come through Dunnock, a farming village on Estate land, whose tenants sell dear because their own rent has risen. The Night Shift resent it and understand it.
+**The neighbours.** Luzquera buys sulphur to smoke mould out of its storehouses, and pays in dried shrimp that the diggers claim to like. Roped traders from Tzonotal take sulphur butter for honey, away from the steward's scales when they can. Water and onions come through Dunnock, a farming village on Estate land, whose tenants sell dear because their own rent has risen. The Night Shift resent it and understand it.
 
 **Nobody knows why.** One pool turns from green to violet for a single night, about once in a lifetime. Nothing is added, nothing dies, and by morning it is green again.
 
 
-## Rosewater
+## Retamba
 Salt boats on a pink lake. The lake is the pink of a cat's tongue. Salt cutters stand in it to the chest all day, rubbed with nut butter so that their skin lasts.
 
 **Their own map, "Cutters' Reckoning of the Pink".** Salt cutters carved it from one block, sounding the lake with poles for decades. The lake bed is carved to true depth, and a drop of brine settles where the deepest hole is. Dry land beyond the shore rises only gently, hills being none of a cutter's business.
@@ -3012,12 +3012,12 @@ Salt boats on a pink lake. The lake is the pink of a cat's tongue. Salt cutters 
 
 **What will kill you.** Brine in an open cut festers fast and kills more cutters than drowning. Heat takes others, standing cool to the chest while the sun cooks their heads, so hats are compulsory.
 
-**The neighbours.** The Combers of Netting, north and west, buy salt and send fog cloth. The Plaiters of Reedhome, east, trade dried lake fish and mats, and ask credit. Millet and nut butter come from Shea Market, a market town on the donkey road, where a bad harvest last year doubled the price of butter and cutters went into the water half greased.
+**The neighbours.** The Combers of Camanchay, north and west, buy salt and send fog cloth. The Plaiters of Totoray, east, trade dried lake fish and mats, and ask credit. Millet and nut butter come from Shea Market, a market town on the donkey road, where a bad harvest last year doubled the price of butter and cutters went into the water half greased.
 
 **Nobody knows why.** In the hottest week the pink drains out of one round pool near the north shore and it turns clear as well water. It tastes sweet for three days. Nobody will cut there.
 
 
-## Glasshall
+## Naiquel
 Crystal mine. Under the mine is a cave of clear crystals as long as ships. It is hot enough to kill in ten minutes, so miners go in with ice sewn into their coats.
 
 **Their own map, "The Coldcoats' Valley and Under".** Mine surveyors levelled it with water tubes, forty years underground and twenty above. The galleries and hills share one set of levels, so a shaft can be aimed from the surface. Far jungle country is one flat green step.
@@ -3082,12 +3082,12 @@ Crystal mine. Under the mine is a cave of clear crystals as long as ships. It is
 
 **What will kill you.** Overheating, above all. Breath turns wet in the chest, thought slows, and the sufferer feels oddly content to sit down for a moment on a warm flat crystal and look about.
 
-**The neighbours.** The Plaiters of Reedhome, south and west, supply mats to pack the panes and are always owed something. The Ends of Grassrope, east, sell the best rope for windlass baskets. Meal, beans and firewood come from Cartwright's Ford, a farming village down the valley, which has grown rich on Glasshall wages and priced its wood to match.
+**The neighbours.** The Plaiters of Totoray, south and west, supply mats to pack the panes and are always owed something. The Ends of Keshwara, east, sell the best rope for windlass baskets. Meal, beans and firewood come from Cartwright's Ford, a farming village down the valley, which has grown rich on Naiquel wages and priced its wood to match.
 
 **Nobody knows why.** One crystal near the far wall has a woven sandal sealed deep inside it. At the rate crystals grow, the owner would have walked there before there was any mine, or any town.
 
 
-## Stormlight
+## Catarumbo
 Lightning town. There is a thunderstorm here three nights in four, always over the same bay. Nobody owns a candle. Sailors steer by it from two hundred miles out.
 
 **Their own map, "Seen By Its Own Flashes".** Wakeful pilots took bearings by flash, night after night, for a hundred years. Each harbour is marked with the seconds between flash and thunder that find it. Daytime landmarks are missing, being hardly ever studied.
@@ -3152,12 +3152,12 @@ Lightning town. There is a thunderstorm here three nights in four, always over t
 
 **What will kill you.** Waterspouts, which walk in under the storm with little warning. They lift roofs, nets and once a whole kitchen, which was set down upright on a neighbour with the pot still on.
 
-**The neighbours.** The Claymouths of Parrot Wall, inland and west, sell clay and take rope. The Rimmers of the Sea's Well send nose clips that do not fog, far though it is. Rice and timber come up the coast from Heron Stairs, a river port where Pact collectors lodge, and where the price of a boatload has climbed since the chief refused to leave.
+**The neighbours.** The Claymouths of Colpamayo, inland and west, sell clay and take rope. The Rimmers of Belisque send nose clips that do not fog, far though it is. Rice and timber come up the coast from Heron Stairs, a river port where Pact collectors lodge, and where the price of a boatload has climbed since the chief refused to leave.
 
 **Nobody knows why.** Once or twice in a lifetime the storm fails to come for forty nights. The next one begins with a single green bolt that strikes the same submerged spot and makes no thunder.
 
 
-## Reedhome
+## Totoray
 Woven islands. The islands on this lake are made by hand from reeds, and a new layer goes on top every month. After a bad quarrel, you saw your half off and move away.
 
 **Their own map, "Where We Could Row Off".** Plaiters wove it strand by strand, checked by every boat for seventy years. Where the lake shoals, the weave is raised, so it reads by touch on moonless water. Shore farms are all woven the same size, as potato places.
@@ -3222,12 +3222,12 @@ Woven islands. The islands on this lake are made by hand from reeds, and a new l
 
 **What will kill you.** Fire is the terror: one spilled stove can take an island in minutes, so every hut keeps a full jar by the door. Soft patches and night wading come next.
 
-**The neighbours.** The Coldcoats of Glasshall, north and east, buy mats for packing panes and pay poorly. The Steeped of Rosewater, west, send salt for drying fish on credit that is now long. Potatoes and firewood come from Orle Green, an estate village down the landlord's road, where tied tenants who stayed behind are forbidden to sell to them and do so after dusk.
+**The neighbours.** The Coldcoats of Naiquel, north and east, buy mats for packing panes and pay poorly. The Steeped of Retamba, west, send salt for drying fish on credit that is now long. Potatoes and firewood come from Orle Green, an estate village down the landlord's road, where tied tenants who stayed behind are forbidden to sell to them and do so after dusk.
 
 **Nobody knows why.** One islet with no owner drifts against the wind every autumn, freshly layered with green reed, neatly crosswise. Boats have watched it all night and seen nobody.
 
 
-## The Palette
+## Okalune
 Spotted lake. In summer the lake dries into hundreds of round pools, each a different green, yellow or white. Healers own one pool each and leave it to a daughter.
 
 **Their own map, "Whose Pool Is Which".** Healer daughters painted it over six generations, pacing each causeway anew every summer. Each pool's colour is mixed from its own mud, so the map can treat a sore. Forest outside the basin gets one green and no names.
@@ -3292,12 +3292,12 @@ Spotted lake. In summer the lake dries into hundreds of round pools, each a diff
 
 **What will kill you.** Soft crust hides black mud deeper than a man is tall, bitter enough to blind. Every causeway post carries a coiled rope and a jar of clean water.
 
-**The neighbours.** The Tenweekers of the Ringing Ice, north and a little east, buy salve for frostbite and pay in lamp oil. The Brimfolk of Starwell send black glass for lancing. Wool patients and flour come from Barley Cross, a market town on the drove road, where the miller, who is also the magistrate, has just raised his toll.
+**The neighbours.** The Tenweekers of Olkhara, north and a little east, buy salve for frostbite and pay in lamp oil. The Brimfolk of Nunaqul send black glass for lancing. Wool patients and flour come from Barley Cross, a market town on the drove road, where the miller, who is also the magistrate, has just raised his toll.
 
 **Nobody knows why.** Near the middle lies a pool as clear as well water, which never dries or freezes. No family has claimed it, and the cranes will not stand in it.
 
 
-## Sparkwater
+## Luzquera
 Glowing bay. Touch the bay after dark and it lights up. Lovers write names in it, smugglers hate it, and the ferry leaves a green road behind it all the way home.
 
 **Their own map, "Where the Water Answers".** Ferry pilots took compass bearings and soundings every dry season for ninety years. Its wind lines glow in the dark, and a ferry can be steered by them without a lamp. Inland is a green edge with a few townsfolk on it.
@@ -3362,12 +3362,12 @@ Glowing bay. Touch the bay after dark and it lights up. Lovers write names in it
 
 **What will kill you.** Hurricanes, and the week after, when the bay goes black with mud and boats hit what they cannot see. More people drown in that week than in the storm.
 
-**The neighbours.** Brimwell's diggers sell the sulphur that keeps mould off the paste sacks, and take shrimp and lamp. Backmask sends beeswax to seal the jars and drives a slow bargain. Plantain, rope and gossip come from Lowder, a market town on the mainland road where the lenders keep a clerk. Wakefolk sell fish there and resent meeting their own debts across the next stall.
+**The neighbours.** Afdallo's diggers sell the sulphur that keeps mould off the paste sacks, and take shrimp and lamp. Baghkhal sends beeswax to seal the jars and drives a slow bargain. Plantain, rope and gossip come from Lowder, a market town on the mainland road where the lenders keep a clerk. Wakefolk sell fish there and resent meeting their own debts across the next stall.
 
 **Nobody knows why.** Some mornings a long glowing path is remembered by everyone who woke, running from the open sea to the north beach. No boat was out. The sand there shows no landing.
 
 
-## Highhang
+## Minaskeg
 Town on tall legs. The tide here climbs fifty feet. Houses stand on legs, boats hang from their own front doors at low water, and shopping is done on the sea bed.
 
 **Their own map, "The Sea Bed Shopping Chart".** Longshanks women sounded the bed at every tide for four generations and carved it. Its levels say which sandbank surfaces at what hour, on a tide of any height. Forest behind the town is one unbroken step.
@@ -3404,7 +3404,7 @@ Town on tall legs. The tide here climbs fifty feet. Houses stand on legs, boats 
 
 **A cure.** Chilblains are packed with warm red mud and wrapped in weed. It soothes while it stays warm and does nothing afterwards, which has never stopped anyone asking for more.
 
-**Who decides.** Tide wardens are elected by house owners, so lodgers and net hands, a third of the town, have no vote. Highhang is a customer of the Seven Ports, not a member. It sells them hay and shad and takes their loans for timber. The bank failure of 1098 took twelve families' savings, and the replacement loan still claims every tenth barrel. Some wardens now want membership, and ships to be counted by tonnage.
+**Who decides.** Tide wardens are elected by house owners, so lodgers and net hands, a third of the town, have no vote. Minaskeg is a customer of the Seven Ports, not a member. It sells them hay and shad and takes their loans for timber. The bank failure of 1098 took twelve families' savings, and the replacement loan still claims every tenth barrel. Some wardens now want membership, and ships to be counted by tonnage.
 
 **An odd law.** The younger of two brothers now rents a corner of his mother's house from the elder, who took it for being quicker up the ladder. Warden Osk had sent them out last autumn, as quarrelling neighbours are sent, to mend one net fence together and stay out until the sea came in. They mended in silence. Lodgers say the chore only settles quarrels between people who already own something.
 
@@ -3432,12 +3432,12 @@ Town on tall legs. The tide here climbs fifty feet. Houses stand on legs, boats 
 
 **What will kill you.** Ground that was firm yesterday can grip to the knee today, with the sea advancing faster than a child walks. Every cart carries planks and a long rope for this.
 
-**The neighbours.** Loom Bay boat folk are cousins of a sort, met at trading time, who sell rope and ask after debts. Brimwell's sulphur comes up in sacks to smoke the grain stores, and is paid for grudgingly in shad. Flour comes from Elver Quay, a plain fishing port with a tide mill. Its miller owns the only dry loft, charges for every night, and is resented in proportion.
+**The neighbours.** Lanhoi boat folk are cousins of a sort, met at trading time, who sell rope and ask after debts. Afdallo's sulphur comes up in sacks to smoke the grain stores, and is paid for grudgingly in shad. Flour comes from Elver Quay, a plain fishing port with a tide mill. Its miller owns the only dry loft, charges for every night, and is resented in proportion.
 
 **Nobody knows why.** One stake fence far out on the flats is older than the town and built of a wood that grows nowhere near. Fish still swim into it. Nobody claims them.
 
 
-## The Ringing Ice
+## Olkhara
 Winter market. When the lake freezes, clear as a window, a market moves out onto it for ten weeks. The ice sings all night as it shifts. When it stops singing, everybody packs.
 
 **Their own map, "Ten Weeks on the Window".** Sledders measured with counted runners every winter for sixty years. Fine lines show the ice's thickness across the whole lake, gathered from ten thousand holes. The lake in summer is drawn as if it hardly counts.
@@ -3502,12 +3502,12 @@ Winter market. When the lake freezes, clear as a window, a market moves out onto
 
 **What will kill you.** Steam holes, where warm springs rise and leave a skin of ice under fresh snow. A sledge breaks through without warning, and cold takes the strength from a swimmer's arms within minutes.
 
-**The neighbours.** The Dapple of the Palette, south, sell salve and buy oil, and argue about the exchange. The Brimfolk of Starwell, northwest, sledge in hides and take needles. Rye and cabbages come from Tanner's Staithe, a village south down the drove road whose landlord takes so much grain that in a bad year the market eats before the growers do.
+**The neighbours.** The Dapple of Okalune, south, sell salve and buy oil, and argue about the exchange. The Brimfolk of Nunaqul, northwest, sledge in hides and take needles. Rye and cabbages come from Tanner's Staithe, a village south down the drove road whose landlord takes so much grain that in a bad year the market eats before the growers do.
 
 **Nobody knows why.** Every year, in the same spot, a ring a mile across appears dark on the ice. It can only be seen from the hills. Nobody pitches inside it, though nothing has happened there.
 
 
-## Backmask
+## Baghkhal
 Village of masks. Mangroves, brown water, tigers. A tiger comes from behind, so everybody here wears a painted face on the back of the head. It works, mostly.
 
 **Their own map, "Creeks With Eyes Behind".** Lookback fishers painted it from their boats, resurveying creeks after every surge. Every creek is painted with its tide, so a boat can cross the whole forest without rowing. Dry ground gets vague, being mostly Auntie's.
@@ -3572,12 +3572,12 @@ Village of masks. Mangroves, brown water, tigers. A tiger comes from behind, so 
 
 **What will kill you.** Auntie, chiefly, followed by crocodiles at the landing steps and storm surges that bring salt into the sweet pond. More people die of bad water than of stripes.
 
-**The neighbours.** Sparkwater buys wax for its jars and sends cold lamp, which Lookbacks hang on the back of boats at night. Hearthboaters from Tidewood trade rubber cloth for honey and are thought reckless for facing only one way. Rice comes from Paddyford, a farming village upriver, where the mill belongs to one family and a bad harvest means wax is owed before it is gathered.
+**The neighbours.** Luzquera buys wax for its jars and sends cold lamp, which Lookbacks hang on the back of boats at night. Hearthboaters from Igapura trade rubber cloth for honey and are thought reckless for facing only one way. Rice comes from Paddyford, a farming village upriver, where the mill belongs to one family and a bad harvest means wax is owed before it is gathered.
 
 **Nobody knows why.** Some mornings a mask lost years before is found hung neatly on a ladder, cleaned of mud. There are no footprints of any kind beneath it.
 
 
-## Netting
+## Camanchay
 Village that drinks fog. It has not rained in living memory. Tall nets stand along the ridge and comb water out of the sea fog, a bucket a night from each. Stealing a net is worse than stealing a horse.
 
 **Their own map, "Catch of the Ridge".** Net menders knotted it from a century of fish traders' courses and ridge sightings. The knots give fog strength along the whole coast, so a new net can be placed unseen. Inland grows coarser the further it gets from moisture.
@@ -3642,12 +3642,12 @@ Village that drinks fog. It has not rained in living memory. Tall nets stand alo
 
 **What will kill you.** Cliff edges in thick cloud, a dry spell that outlasts the cisterns, and great waves that come after the ground shakes, when the fishing huts must be left at once.
 
-**The neighbours.** The Steeped of Rosewater, south and east, send salt for drying fish and take fog cloth. The Downers of Thousand Stairs, far inland to the west, buy cloth and send pots. Maize comes from Terrace End, a farming village in the hills, which lends seed in lean years, remembers each loan, and would like the nets moved nearer its fields.
+**The neighbours.** The Steeped of Retamba, south and east, send salt for drying fish and take fog cloth. The Downers of Havasol, far inland to the west, buy cloth and send pots. Maize comes from Terrace End, a farming village in the hills, which lends seed in lean years, remembers each loan, and would like the nets moved nearer its fields.
 
 **Nobody knows why.** One net, fourth from the north end, gives three buckets on nights when its neighbours give one. It has been swapped, moved posts and all. The spot keeps the gift.
 
 
-## Hundred Wells
+## Tzonotal
 Round pools. No rivers at all, only round holes in the forest floor with blue water far below. They all join up in the dark. Things dropped into one have come up in another, years later.
 
 **Their own map, "What Lies Over the Holes".** Well elders carved it in limewood, tracing hidden water with dyes for generations. Holes drilled beneath carry water between the carved wells just as the real ones connect. Land with no holes in it is given very little thought.
@@ -3712,12 +3712,12 @@ Round pools. No rivers at all, only round holes in the forest floor with blue wa
 
 **What will kill you.** Thin crusts of rock roofed with soil give way underfoot. Farmers clearing new ground tap ahead with a pole and listen for a drum note.
 
-**The neighbours.** Brimwell's sulphur carriers trade itch cure for honey and cool jars, and are given water before anyone asks their business. The Hearthboaters of Tidewood send rubber for bucket seals, always late. Maize surplus goes to Chalkfield, a farming village on the Estate side, where tied tenants buy it to make up their rent. The Roped are sorry for them and still charge the full price.
+**The neighbours.** Afdallo's sulphur carriers trade itch cure for honey and cool jars, and are given water before anyone asks their business. The Hearthboaters of Igapura send rubber for bucket seals, always late. Maize surplus goes to Chalkfield, a farming village on the Estate side, where tied tenants buy it to make up their rent. The Roped are sorry for them and still charge the full price.
 
 **Nobody knows why.** One pool south of the last village tastes of salt for nine days each spring, though the sea is five days off. Old women collect it for pickles and don't care why.
 
 
-## Starwell
+## Nunaqul
 Crater lake. A star fell here and left a perfectly round lake. No stream runs in or out, and the water is so clear that boats seem to hang above the bottom.
 
 **Their own map, "The Round Water and the Caribou".** Brimfolk illuminated it on antler panels, walking with caribou for ten generations. Its gold dots are the night sky's mirror, giving a bearing home from anywhere on it. Forest where caribou never go is nearly blank.
@@ -3782,12 +3782,12 @@ Crater lake. A star fell here and left a perfectly round lake. No stream runs in
 
 **What will kill you.** Fog that hides the rim, thin autumn ice you can see straight through, and cold water that takes the use of the hands in a few dozen breaths.
 
-**The neighbours.** The Dapple of the Palette, south and east, take black glass and send healing mud for chapped hands. The Tenweekers of the Ringing Ice are reached by sledge in the dark months and buy hides. Iron and tea come from Sledge End, a trading village on the southern edge of the tundra, where this year the storekeeper stopped giving credit.
+**The neighbours.** The Dapple of Okalune, south and east, take black glass and send healing mud for chapped hands. The Tenweekers of Olkhara are reached by sledge in the dark months and buy hides. Iron and tea come from Sledge End, a trading village on the southern edge of the tundra, where this year the storekeeper stopped giving credit.
 
 **Nobody knows why.** Though the lake has no stream in or out, its level never changes, wet year or dry. A stick set at the edge by someone's great-grandmother is still exactly at the edge.
 
 
-## Grassrope
+## Keshwara
 Bridge remade each year. The gorge bridge is plaited from grass. Every summer the villages on both sides cut down the old one and weave a new one in three days, whether or not they are speaking.
 
 **Their own map, "Both Lips, One Map".** Both villages plait it each summer, correcting by the muleteers' counted paces. Its cords hang at the true slopes, so a load can be planned by the sag. The two halves quarrel slightly in colour where they join.
@@ -3852,7 +3852,7 @@ Bridge remade each year. The gorge bridge is plaited from grass. Every summer th
 
 **What will kill you.** Wind is the enemy. Afternoon gusts can flip the bridge like a skipping rope, so crossing stops at midday. Those caught on it lie down and hold the floor cables.
 
-**The neighbours.** The Coldcoats of Glasshall, west and a little south, buy windlass rope and pay late. The Plaiters of Reedhome, southwest, send dried fish for grass cord. Iron, salt and dye come up from Muleford, a market town in the valley, whose dealers buy gold wool cheap before the shearing by lending on it in the hungry month.
+**The neighbours.** The Coldcoats of Naiquel, west and a little south, buy windlass rope and pay late. The Plaiters of Totoray, southwest, send dried fish for grass cord. Iron, salt and dye come up from Muleford, a market town in the valley, whose dealers buy gold wool cheap before the shearing by lending on it in the hungry month.
 
 **Nobody knows why.** A single grass cord, older than any anyone can date, hangs from an overhang far below the bridge. Nothing is at the bottom. Some mornings it is taut.
 
@@ -3860,7 +3860,7 @@ Bridge remade each year. The gorge bridge is plaited from grass. Every summer th
 # Hesk
 
 
-## Thousand Stairs
+## Havasol
 Canyon city. A river has cut a mile down through striped rock, and the city goes down with it. The rich live at the bottom, by the water. The mail goes by mule and takes a day.
 
 **Their own map, "Down Is Home".** Mule post carriers counted steps and levelled ledges for six generations. It gives the walking time between any two doors in the canyon, right to the quarter hour. The rim plain is one level, though shepherds insist it has hills.
@@ -3925,12 +3925,12 @@ Canyon city. A river has cut a mile down through striped rock, and the city goes
 
 **What will kill you.** Summer storms far off send a brown wall of water down side gorges under a blue sky. Horn keepers on the rim watch the distant clouds and blow three long notes.
 
-**The neighbours.** The Lenders of Summerpools, northwest, bring dried fish and leave with pots, and are thought very brave for living without stairs. Netting, far to the east, sends fog cloth that lasts well on wet ledges. Timber and salt come from Rimgate, a market town up on the plateau, where mule tolls doubled this year and the Downers have begun saying so loudly.
+**The neighbours.** The Lenders of Lensora, northwest, bring dried fish and leave with pots, and are thought very brave for living without stairs. Camanchay, far to the east, sends fog cloth that lasts well on wet ledges. Timber and salt come from Rimgate, a market town up on the plateau, where mule tolls doubled this year and the Downers have begun saying so loudly.
 
 **Nobody knows why.** High on the sheer north wall, where no stair or rope has ever reached, is a small blue door. Its paint is not flaking.
 
 
-## Summerpools
+## Lensora
 Lakes between dunes. White dunes, and for four months of the year a clear blue pool in every hollow. There are fish in them. Nobody can say where the fish spend the other eight.
 
 **Their own map, "The Blue Months, Where Found".** Lenders traced each dune hollow with level bowls across thirty wet seasons. It predicts which hollows will fill first, from their height alone, and is usually right. The sea is left flat and empty, since it does not come and go.
@@ -3995,12 +3995,12 @@ Lakes between dunes. White dunes, and for four months of the year a clear blue p
 
 **What will kill you.** Losing direction among identical hills, noon without a jar, and the soft floor of a young pool, which can swallow a person to the hips and hold them.
 
-**The neighbours.** The Downers of Thousand Stairs, southeast, send pots and take dried fish, and regard people who move their houses as unwell. The Rimmers of the Sea's Well are too far south for visits, though their seals pass through. Cloth and cord come from Gull Strand, a fishing port on the coast, where the Lenders are known for paying in promises.
+**The neighbours.** The Downers of Havasol, southeast, send pots and take dried fish, and regard people who move their houses as unwell. The Rimmers of Belisque are too far south for visits, though their seals pass through. Cloth and cord come from Gull Strand, a fishing port on the coast, where the Lenders are known for paying in promises.
 
 **Nobody knows why.** Even a thorough dig finds one sleeping fish for every two hundred that will be swimming a week after the rain. Where the others wait, nobody can say.
 
 
-## Tabletop
+## Roramay
 Lands above the clouds. Flat-topped mountains with sides too sheer to climb. Each summit has flowers and frogs found nowhere else, and one of them has cooking smoke.
 
 **Their own map, "Everything We Can See".** Painters worked one view from each edge, at every hour, for twenty years. Every distant ridge is so exact that a basket trader found his own roof on it. Land hidden behind nearer mountains is honestly left as mist.
@@ -4065,12 +4065,12 @@ Lands above the clouds. Flat-topped mountains with sides too sheer to climb. Eac
 
 **What will kill you.** Lightning, which likes anything upright on a flat mountain, and fog, which hides the edge. When either comes, people lie down where they are and sing, so that others know where not to walk.
 
-**The neighbours.** The Rungfolk of Skywell, far to the west, take wax and send cloth. The Claymouths of Parrot Wall, a long way north, buy dried orchids for dye. The Foot People, who farmed here before the company came and still call the summit theirs, carry the wax on to Dray Cross, a market town to the west, and keep whatever share of the price they think fair.
+**The neighbours.** The Rungfolk of Baorani, far to the west, take wax and send cloth. The Claymouths of Colpamayo, a long way north, buy dried orchids for dye. The Foot People, who farmed here before the company came and still call the summit theirs, carry the wax on to Dray Cross, a market town to the west, and keep whatever share of the price they think fair.
 
 **Nobody knows why.** On the next summit, unclimbed and with no way up, a thread of cooking smoke rises most evenings. Nobody has answered the signal fires. On feast days it smells of roasting fish.
 
 
-## Tidewood
+## Igapura
 Drowned jungle. For half the year the river stands forty feet up the trees. Fish eat the fruit, dolphins swim between the branches, and people tie their boats to their own chimneys.
 
 **Their own map, "Where the Address Is Hiding".** River families painted both seasons, sounding every channel from canoes for generations. Hold it to the light and dry season paths show through from the back, matching exactly. Ground that never floods is rather skimpily painted.
@@ -4135,12 +4135,12 @@ Drowned jungle. For half the year the river stands forty feet up the trees. Fish
 
 **What will kill you.** Falling branches, and the dry-season stingray sleeping in warm mud. Waders shuffle their feet instead of stepping, and mothers check by ear that they can hear the splash.
 
-**The neighbours.** Backmask boatmen are welcome, swap honey for rubber cloth and laugh at houses without ladders. The Hundred Wells farmers far to the north are known mostly as a name on good jars. The Hearthboaters sell at Mossop Landing, a muddy river port where the scales belong to the Estate factor. They owe him for hooks taken on credit, and resent that their rubber weighs less there than it did at home.
+**The neighbours.** Baghkhal boatmen are welcome, swap honey for rubber cloth and laugh at houses without ladders. The Tzonotal farmers far to the north are known mostly as a name on good jars. The Hearthboaters sell at Mossop Landing, a muddy river port where the scales belong to the Estate factor. They owe him for hooks taken on credit, and resent that their rubber weighs less there than it did at home.
 
 **Nobody knows why.** One patch of forest stays dry while the flood stands all round it, a ring of water with no bank. The ground there is no higher than anywhere else.
 
 
-## Skywell
+## Baorani
 Upside-down town. The town is built downward: thirteen floors of steps round a square of water. In the dry months everybody lives near the bottom, and moves up ahead of the rain.
 
 **Their own map, "Thirteen Floors and Outwards".** Well masons carved it, levelling from their own steps for eleven generations. Fill it to any step and it shows which fields upstream will flood that week. Countries downhill of the last ladder are carved shallow.
@@ -4205,12 +4205,12 @@ Upside-down town. The town is built downward: thirteen floors of steps round a s
 
 **What will kill you.** Wet lower steps, green and narrow, with no rail. Flash floods are worse: a storm in far hills can raise the water two floors in a night while everybody sleeps.
 
-**The neighbours.** The Left Up of Tabletop, east across the uplands, sell wax that seals butter jars, through the people at the foot of the cliffs. The Claymouths of Parrot Wall, far north, send clay for bad stomachs. Grain and oil come from Millet Cross, a market town on the old royal road, which remembers being taxed by Sefa and charges accordingly.
+**The neighbours.** The Left Up of Roramay, east across the uplands, sell wax that seals butter jars, through the people at the foot of the cliffs. The Claymouths of Colpamayo, far north, send clay for bad stomachs. Grain and oil come from Millet Cross, a market town on the old royal road, which remembers being taxed by Sefa and charges accordingly.
 
 **Nobody knows why.** Sometimes at the end of a very dry year, a fourteenth flight of steps shows under the mud. It goes down. The first rain covers it before anyone agrees to look.
 
 
-## Parrot Wall
+## Colpamayo
 Clay cliff. Every dawn ten thousand parrots come to eat the cliff. The people eat it too, in small amounts, and are the only ones who can safely eat the berries here.
 
 **Their own map, "Where the Birds Say Safe".** Claymouths painted it over generations, pacing trails and following parrots at dawn. Every safe berry bush is painted where it grows, with the month it can be eaten. Country the parrots ignore is washed in pale and hurried.
@@ -4275,7 +4275,7 @@ Clay cliff. Every dawn ten thousand parrots come to eat the cliff. The people ea
 
 **What will kill you.** Slabs of the wall fall after heavy rain, without much warning beyond a few pebbles. Diggers never work there alone, and always with a canoe waiting.
 
-**The neighbours.** The Wakeful of Stormlight, down to the coast and east, buy clay for bellyaches and send needles. The Rungfolk of Skywell, far south, take clay and fallen feathers. Knives and cloth come from Lowford itself, downriver, where the Claymouths are still cousins, still sell, and still will not marry anyone whose family keeps a bird net.
+**The neighbours.** The Wakeful of Catarumbo, down to the coast and east, buy clay for bellyaches and send needles. The Rungfolk of Baorani, far south, take clay and fallen feathers. Knives and cloth come from Lowford itself, downriver, where the Claymouths are still cousins, still sell, and still will not marry anyone whose family keeps a bird net.
 
 **Nobody knows why.** One morning in perhaps ten years, no bird comes at all. The clay tastes the same. By the next dawn every one of them is back.
 
@@ -4283,7 +4283,7 @@ Clay cliff. Every dawn ten thousand parrots come to eat the cliff. The people ea
 # Sellin
 
 
-## Bluefire
+## Kawirang
 Volcano that burns blue. At night, burning gas pours down the mountain like blue water. The carriers go up at midnight for the yellow stone and are home before the wind changes.
 
 **Their own map, "Uphill, Downhill and Wind".** Carriers paced the mountain by night, marking equal heights with knotted plumb cords. Its height lines show which hollows fill with bad air first after any wind shift. The sugar agent's side of the slope has noticeably less detail.
@@ -4348,12 +4348,12 @@ Volcano that burns blue. At night, burning gas pours down the mountain like blue
 
 **What will kill you.** Bad air. A shift of wind rolls the fumes down the slope, or the lake burps and a heavy unseen breath fills a hollow. Sleeping in low places is how people die.
 
-**The neighbours.** Hotsand, to the west, sells shields and accuses the Carriers of undercutting its sulphur. Ashgarden takes brimstone to burn in wine casks and pays in small jugs, which are popular. Anchovies and boat timber come from Anchovy Bay, a fishing port to the south, where the brimstone is weighed again and is always lighter than it was uphill.
+**The neighbours.** Matupai, to the west, sells shields and accuses the Carriers of undercutting its sulphur. Geriosa takes brimstone to burn in wine casks and pays in small jugs, which are popular. Anchovies and boat timber come from Anchovy Bay, a fishing port to the south, where the brimstone is weighed again and is always lighter than it was uphill.
 
 **Nobody knows why.** On certain still nights one stream of blue fire runs uphill for the length of a house, turns, and goes back. The vents along that line have been searched and are cold.
 
 
-## Hotsand
+## Matupai
 Egg diggers of the warm beaches. The mountain heats the beach, and big-footed birds bury their eggs in it by the thousand. The town digs one egg in three. The birds seem to have agreed to this.
 
 **Their own map, "The One Egg in Three Chart".** Egg counters compiled it from canoe traders and beach pacing over a century. Each laying pit is gilded with its yearly count, going back ninety years. Forest without birds' eggs is one even green.
@@ -4418,12 +4418,12 @@ Egg diggers of the warm beaches. The mountain heats the beach, and big-footed bi
 
 **What will kill you.** Bad air pools in hollows near the vents and drops whoever bends into it. Deep pits cave in, so nobody digs without a second person holding their ankles.
 
-**The neighbours.** Bluefire, to the east, trades brimstone tips for shields and competes with them for the same buyers. Ashgarden sends wine that is opened at weddings, against dried fish and sometimes credit. Dry sago comes from Sago Landing, a port on a low island to the north, which raises the price every time the Stokers look hungry.
+**The neighbours.** Kawirang, to the east, trades brimstone tips for shields and competes with them for the same buyers. Geriosa sends wine that is opened at weddings, against dried fish and sometimes credit. Dry sago comes from Sago Landing, a port on a low island to the north, which raises the price every time the Stokers look hungry.
 
 **Nobody knows why.** Once in many years every hen lays in a single straight line from the sea toward the summit. Twice the mountain erupted within three months. The third time, nothing whatever happened.
 
 
-## Ashgarden
+## Geriosa
 Vineyards in black pits. Black ash to the horizon, and in it ten thousand round pits, each with a half wall of stones and one green vine. The ash drinks the dew, and the vine drinks the ash.
 
 **Their own map, "Pit by Pit, and Beyond".** Vintners chained every field and engraved it across seven generations. Under the ash lines, finer lines show the old farms, placed exactly where grandfathers dug. The sea is ruled in plain lines, having no soil.
@@ -4488,7 +4488,7 @@ Vineyards in black pits. Black ash to the horizon, and in it ten thousand round 
 
 **What will kill you.** Hot wind from the east, which carries dust for three days, shrivels fruit and sickens the old. Shutters are closed, wet cloths hung, and nobody argues about anything.
 
-**The neighbours.** Bluefire sends brimstone for cleaning casks and takes wine. Hotsand buys a few jugs for weddings and pays in dried fish, not always on time. Iron, wheat and timber come through North Jetty, a small port where Seven Ports clerks do the counting and northern merchants water the casks while keeping the island's name on them.
+**The neighbours.** Kawirang sends brimstone for cleaning casks and takes wine. Matupai buys a few jugs for weddings and pays in dried fish, not always on time. Iron, wheat and timber come through North Jetty, a small port where Seven Ports clerks do the counting and northern merchants water the casks while keeping the island's name on them.
 
 **Nobody knows why.** On one slope the ground is still so hot an arm's depth down that straw thrust in catches fire. It has not cooled since the first Reeve measured it.
 
@@ -4496,7 +4496,7 @@ Vineyards in black pits. Black ash to the horizon, and in it ten thousand round 
 # Quill
 
 
-## The Rings
+## Tirassa
 Bare circles. The grass grows round thousands of bare circles, all the same size, all the same distance apart. People here lay out their villages the same way and won't say who had the idea first.
 
 **Their own map, "Forty Villages, Properly Spaced".** Spacer grandmothers pricked and lined it, pacing forty villages with counted cord. Every circle within a day is there, thousands of them, each in its true place. Unringed country is drawn politely, but with less attention.
@@ -4561,12 +4561,12 @@ Bare circles. The grass grows round thousands of bare circles, all the same size
 
 **What will kill you.** Thirst kills hunters who follow too far, and the cold kills anyone who lets the fire die. Puff adders like warm sand and lie at the rims where people walk at dusk.
 
-**The neighbours.** The Perched of the Highposts, far to the north, are known through traders, who bring a little tea and take water jars. Sheep bettors of the Walking Stones have sent wool south the same way and once a wager, which was not understood. The village of Stonewell, in the stony east, sells iron and salt. It has begun asking two jars where it asked one.
+**The neighbours.** The Perched of Pengsha, far to the north, are known through traders, who bring a little tea and take water jars. Sheep bettors of Keshgul have sent wool south the same way and once a wager, which was not understood. The village of Stonewell, in the stony east, sells iron and salt. It has begun asking two jars where it asked one.
 
 **Nobody knows why.** After some rains a new circle appears, and every other circle within sight seems to have shuffled a little to make room. Pegs driven at the rims afterwards are found undisturbed.
 
 
-## Longsong
+## Yirrakurra
 Walkers by song. Flat country with nothing to steer by, so the people sing it. Each verse is a mile, each song is a road, and a child who hums the wrong tune ends up at the wrong water.
 
 **Their own map, "All the Verses, In Order".** Singers stitched each verse after walking it, for as long as there have been verses. Sing the stitches at walking pace and you arrive at the right water, every time. The line keeps true distances and lets directions wander as the tune likes.
@@ -4631,12 +4631,12 @@ Walkers by song. Flat country with nothing to steer by, so the people sing it. E
 
 **What will kill you.** Thirst, nearly always. A pan expected to be full is dry, and the next is six verses off. Old singers carry a second song in their heads for exactly that day.
 
-**The neighbours.** The people of Glowroof, far north, send thread glue for bone and boat, and take glass blades. Loom Bay factors sail down twice a year, buy blades and talk without pause. Needles, cord and copper pots come from Cod Harbour, a fishing port on the south coast, where new fences have cut two verses and the landholders want rent for a third.
+**The neighbours.** The people of Anatiti, far north, send thread glue for bone and boat, and take glass blades. Lanhoi factors sail down twice a year, buy blades and talk without pause. Needles, cord and copper pots come from Cod Harbour, a fishing port on the south coast, where new fences have cut two verses and the landholders want rent for a third.
 
 **Nobody knows why.** One verse, on the southern road, counts off a mile to a place where walkers cover two. It has been paced with knotted cord. The verse was right when it was made.
 
 
-## Glowroof
+## Anatiti
 Town in glow-worm caves. Caves whose ceilings are covered in blue living lights. The people below keep quiet, because a shout puts the stars out for an hour.
 
 **Their own map, "Speak Softly, Read This".** Undertones levelled the passages by echo and still water through twelve generations. Lines of equal height show how far each river rise will reach, to the finger. Daylight hills are estimated from how long stones take to fall.
@@ -4701,7 +4701,7 @@ Town in glow-worm caves. Caves whose ceilings are covered in blue living lights.
 
 **What will kill you.** Rain far off can raise the river to the roof of the lower passages within an hour. A watcher at the entrance sends word by rapping a coded knock along the rock.
 
-**The neighbours.** Kin in quiet are the salt cutters below ground at Saltcellar, though their dances sound alarming. The walkers of Longsong, far to the south, send glass blades for thread glue and are asked to hum elsewhere. Oil and grain come from Sheep Hill, a farming village to the north, whose flocks graze over the sinkholes. A fallen ewe is an annual dispute.
+**The neighbours.** Kin in quiet are the salt cutters below ground at Halstok, though their dances sound alarming. The walkers of Yirrakurra, far to the south, send glass blades for thread glue and are asked to hum elsewhere. Oil and grain come from Sheep Hill, a farming village to the north, whose flocks graze over the sinkholes. A fallen ewe is an annual dispute.
 
 **Nobody knows why.** In one sealed side cave the lights form a band that slowly travels from one wall to the other over a year, then starts again. Grubs elsewhere stay put.
 
@@ -4709,7 +4709,7 @@ Town in glow-worm caves. Caves whose ceilings are covered in blue living lights.
 # The Saffron Sea
 
 
-## Umbrel
+## Damakwa
 Island of odd trees. Trees like open umbrellas that bleed red when cut. The sap dyes cloth and seals wounds, and one tree is cut only when somebody is born.
 
 **Their own map, "The Shade and Its Water".** Incense sailors' heirs lashed it from ribs and shells, proved by ninety monsoons. Lay a finger on any bent stick and a pilot can name the island causing it, unseen. It shows the home island's trees one by one and other shores as bare shells.
@@ -4774,7 +4774,7 @@ Island of odd trees. Trees like open umbrellas that bleed red when cut. The sap 
 
 **What will kill you.** Gales in the hot months pick grown people off the ridges. Herders crossing high ground tie on a stone-weighted belt, and in the worst weeks they go on hands and knees.
 
-**The neighbours.** Divers from Hoop bring shell and never ask for wood, so they are welcome. The raft people of Driftfold, a long way north, buy resin by way of coast traders to seal their hulls, and complain of brick dust in it. The mainland port of Mallin sells the island barley on credit. It is owed for three seasons and has started weighing the red cakes itself.
+**The neighbours.** Divers from Motulani bring shell and never ask for wood, so they are welcome. The raft people of Tonlevai, a long way north, buy resin by way of coast traders to seal their hulls, and complain of brick dust in it. The mainland port of Mallin sells the island barley on credit. It is owed for three seasons and has started weighing the red cakes itself.
 
 **Nobody knows why.** Young trees have never been found growing where a gardener planted the seed exactly as nature drops it. They come up only after passing through something, and nobody knows what.
 
@@ -4782,7 +4782,7 @@ Island of odd trees. Trees like open umbrellas that bleed red when cut. The sap 
 # The Quiet Sea
 
 
-## The Sea's Well
+## Belisque
 Blue hole. A round, dark hole in a shallow green sea, with no bottom that a rope has found. Divers bring up stone teeth from its ledges: it was a dry cave once.
 
 **Their own map, "The Hole and Around It".** Line tenders took bearings and soundings from every cay for four generations. Its wind lines let a charcoal boat leave at night and arrive within sight of the right tree. Dry land is a coastline and nothing behind it.
@@ -4847,12 +4847,12 @@ Blue hole. A round, dark hole in a shallow green sea, with no bottom that a rope
 
 **What will kill you.** Going too deep. Below the second ledge a diver feels cheerful and clever and forgets which way is up. Tenders jerk the line hard at a count of one hundred and twenty.
 
-**The neighbours.** The sailors of Hoop, south and a little east, trade rope for conch and think the Rimmers disorderly. Stormlight, far to the northeast, buys nose clips and sends copper. Most water comes from Cask Haven, a plain port on the mainland shore, where the cooper has raised his price twice since 1121 and the Rimmers owe him for forty casks.
+**The neighbours.** The sailors of Motulani, south and a little east, trade rope for conch and think the Rimmers disorderly. Catarumbo, far to the northeast, buys nose clips and sends copper. Most water comes from Cask Haven, a plain port on the mainland shore, where the cooper has raised his price twice since 1121 and the Rimmers owe him for forty casks.
 
 **Nobody knows why.** Far down the wall, at the limit of the best divers, a row of stones is stacked into a neat low step. Fish have no use for it.
 
 
-## Cupwater
+## Aogara
 Village inside a volcano. An island that is a crater, with a smaller crater in the middle and a village between the two. They cook on the steam and are very polite to the mountain.
 
 **Their own map, "Inside the Mountain and Out".** Guests tied it from reed ribs and shell, checked against every landing for centuries. The knots give the one good swell at each landing, month by month. Lands their grandmothers left are shown by one shell, tied with great care.
@@ -4917,12 +4917,12 @@ Village inside a volcano. An island that is a crater, with a smaller crater in t
 
 **What will kill you.** Sea landings kill more than the mountain does. A boat coming in on a swell has one good moment, and a helmsman who misses it is thrown on black rock.
 
-**The neighbours.** Blackglass, far southwest, trades fine blades for rope and vent salt, a visit prepared for a year ahead. A Breathhold fleet once wintered here and left two husbands and a taste for sea grapes. Needles and timber come from Needle Haven, a fishing port to the east, whose chandler gives credit and writes it down in figures nobody else can read.
+**The neighbours.** Kalapahoe, far southwest, trades fine blades for rope and vent salt, a visit prepared for a year ahead. A Lautama fleet once wintered here and left two husbands and a taste for sea grapes. Needles and timber come from Needle Haven, a fishing port to the east, whose chandler gives credit and writes it down in figures nobody else can read.
 
 **Nobody knows why.** In the middle of the inner cone is a dry hole that breathes. It draws air in for about six hours and blows it out for six, out of step with the tides.
 
 
-## Hoop
+## Motulani
 Ring island. A thin ring of land round a calm green pool, nowhere higher than a man. The sailors carry maps made of sticks and shells, and what the maps show is the waves.
 
 **Their own map, "The Waves and What Bends Them".** Navigators tied swell and star lore into it through thirty generations. A pilot who cannot see land can feel this map's swells through the hull and find home. Land is a shell, whatever its size.
@@ -4987,12 +4987,12 @@ Ring island. A thin ring of land round a calm green pool, nowhere higher than a 
 
 **What will kill you.** Great waves from far storms can wash clean over the land in fair weather. Families keep a canoe stocked and tie infants into the strongest palms.
 
-**The neighbours.** The Rimmers of the Sea's Well, a short voyage north and west, buy rope and pay in dried conch, often late. The islanders of Umbrel are good friends, who take pearls and give resin for hulls. Iron and clay pots come from Reef Landing, a fishing port southeast, where a pearl buys less each year and the smith still expects to be fed first.
+**The neighbours.** The Rimmers of Belisque, a short voyage north and west, buy rope and pay in dried conch, often late. The islanders of Damakwa are good friends, who take pearls and give resin for hulls. Iron and clay pots come from Reef Landing, a fishing port southeast, where a pearl buys less each year and the smith still expects to be fed first.
 
 **Nobody knows why.** Far to the west the swells bend around something on every chart handed down. Canoes sent there find open water, and feel the bend all round them.
 
 
-## Blackglass
+## Kalapahoe
 Lava coast. New land arrives here every few years, hissing. The islanders let it cool, wait a season, and then hold a race to plant the first tree.
 
 **Their own map, "The Coast As Of Spring".** Racing pilots take fresh bearings after every eruption and have for two centuries. Every old coastline is kept in faint ink, showing the island growing year by year. Inland is left black, being still warm.
@@ -5057,12 +5057,12 @@ Lava coast. New land arrives here every few years, hissing. The islanders let it
 
 **What will kill you.** Shelves of new land that overhang the surf and drop without warning, taking whoever stands there. Bad air pooling in hollows on windless nights kills sleepers too.
 
-**The neighbours.** Cupwater, far northeast, sends vent salt and climbing rope for glass blades, when the sea allows. Breathhold fleets call with pearl shell and jokes, and are owed a canoe's worth of pumice. Timber and jars come from Timber Cove, a port to the east, where Seven Ports merchants buy glass by the crate and sell it singly at twelve times the price.
+**The neighbours.** Aogara, far northeast, sends vent salt and climbing rope for glass blades, when the sea allows. Lautama fleets call with pearl shell and jokes, and are owed a canoe's worth of pumice. Timber and jars come from Timber Cove, a port to the east, where Seven Ports merchants buy glass by the crate and sell it singly at twelve times the price.
 
 **Nobody knows why.** Inside one old lava tube is a canoe, whole and unburned, set upright on two stones. The tube was full of molten rock within living memory.
 
 
-## Breathhold
+## Lautama
 People of the open sea. They are born, married and buried on boats, and feel ill on land. A good diver can walk about on the sea bed until an egg could have been boiled twice.
 
 **Their own map, "Bottoms Worth Visiting".** Divers tied swell, star and sounding cords, added to by every fleet for centuries. Its knots give the depth under the boat on three thousand miles of coast. Land is only what stops the water.
@@ -5127,7 +5127,7 @@ People of the open sea. They are born, married and buried on boats, and feel ill
 
 **What will kill you.** Fainting on the way up, which gives no warning, so a partner always watches. Also stonefish underfoot, sudden squalls, and slavers who come at dawn in long galleys.
 
-**The neighbours.** Ashgarden, to the southwest, takes pearls for wine and complains of the pole. Bluefire sends brimstone, which the Held burn to clear boats of vermin. Rice comes from Rice Stair, a farming village on the mainland to the west, whose tenants pay their landlord first and sell what is left, so a bad year there is a hungry one afloat.
+**The neighbours.** Geriosa, to the southwest, takes pearls for wine and complains of the pole. Kawirang sends brimstone, which the Held burn to clear boats of vermin. Rice comes from Rice Stair, a farming village on the mainland to the west, whose tenants pay their landlord first and sell what is left, so a bad year there is a hungry one afloat.
 
 **Nobody knows why.** On one shoal stands a flight of stone steps, cut square, running down from seven fathoms into blue water. No diver has found the bottom step or anything above the top.
 
@@ -5135,7 +5135,7 @@ People of the open sea. They are born, married and buried on boats, and feel ill
 # White End
 
 
-## Red Falls
+## Blodisen
 Bleeding ice. A dark red stream runs out of the clean white ice. It is only iron and very old salt water. Knowing that doesn't help much when you see it.
 
 **Their own map, "The One Fire and Outward".** Sealers' descendants carved it on bone, sledging the coast by star for ninety years. Its carved coast edge can be read with a mitten on, in total darkness. Inland ice is smooth bone, though it has moods.
@@ -5200,12 +5200,12 @@ Bleeding ice. A dark red stream runs out of the clean white ice. It is only iron
 
 **What will kill you.** Hidden cracks under fresh snow. Walkers go roped in threes, and the lightest leads, testing with a pole, because she is the easiest to pull back out.
 
-**The neighbours.** Whale Door hunters come down by sledge with ivory and hides, take iron needles, and think stone houses a lot of work. Twice-an-Island lime has mortared the newest chimney, and the price is still partly owed. The yearly ship loads at Skerry Haven, a fishing port far south where flour is dear, rents are dearer, and Hearther children sent to kin learn that other people lock doors.
+**The neighbours.** Arvilik hunters come down by sledge with ivory and hides, take iron needles, and think stone houses a lot of work. Grevelin lime has mortared the newest chimney, and the price is still partly owed. The yearly ship loads at Skerry Haven, a fishing port far south where flour is dear, rents are dearer, and Hearther children sent to kin learn that other people lock doors.
 
 **Nobody knows why.** Somehow the stream runs in the hardest cold, when every other drop of water for a hundred miles is frozen. In some years it stops for a week in high summer.
 
 
-## Whale Door
+## Arvilik
 Hunters at the ice edge. One stretch of sea that never freezes, in the middle of the ice. Everything that breathes has to come up here, and the people wait beside it.
 
 **Their own map, "The Door and the White".** Hunters carved it in whalebone, fixing capes by star through eight generations. It shows where the ice will open in spring, and it has not yet missed. Southern lands are one rim, where ships come from.
@@ -5270,7 +5270,7 @@ Hunters at the ice edge. One stretch of sea that never freezes, in the middle of
 
 **What will kill you.** Thin young ice at the edge, which the current gnaws from below. A hunter prods each step, and bears have learned that a motionless man is very easy to approach.
 
-**The neighbours.** Hearthers of Red Falls are good company, trade iron needles for hides and insist on feeding people bread. Twice-an-Island is where the wine in one treasured flask came from, and is otherwise a rumour. Ivory goes south by stages to Tarbet, a small fishing port where a dealer pays a tenth of what courts pay him. The Doorkeepers have begun to suspect this.
+**The neighbours.** Hearthers of Blodisen are good company, trade iron needles for hides and insist on feeding people bread. Grevelin is where the wine in one treasured flask came from, and is otherwise a rumour. Ivory goes south by stages to Tarbet, a small fishing port where a dealer pays a tenth of what courts pay him. The Doorkeepers have begun to suspect this.
 
 **Nobody knows why.** In the middle of the open water, in the coldest week, a ring of warm bubbles rises every evening at one spot where no whale has ever surfaced.
 
@@ -5298,7 +5298,7 @@ Old royal capital. Mile after mile of market gardens, then a grey wall repaired 
 
 **A bad year.** When the Ports' bank failed in 1098 half the city's savings went with it. Houses on the Hill sold silver; the Shambles sold bedding. The great unfinished hall beside the cathedral, its pillars capped with thatch and let out to rope makers, dates from that spring and is called the Deposit.
 
-**What they say about the famous neighbours.** Mudspire is where Lady Ysolde is, so it is spoken of constantly by people who could not describe it. Her party calls it loyal and well walled. Others call it a mud stack full of goats. Court tailors have noticed a fashion for honey cakes and ochre trim, and are cautious.
+**What they say about the famous neighbours.** Hadruma is where Lady Ysolde is, so it is spoken of constantly by people who could not describe it. Her party calls it loyal and well walled. Others call it a mud stack full of goats. Court tailors have noticed a fashion for honey cakes and ochre trim, and are cautious.
 
 **What is argued about this winter.** Three names are argued in every tavern, in lowered voices: Ysolde, the boy of nine with his formidable mother, and the cousin. The Queen has named none. Guild wardens are quietly pricing shutters and grain. Piers has drafted what he believes were two different wills, on the same ruled paper.
 
@@ -5322,7 +5322,7 @@ Half empty capital. A great gate with no doors, an avenue wide enough for twelve
 
 **A bad year.** In the war of eleven kings, foreign silver armed both sides, the outer canals were cut and the city starved twice. The emptiness dates from then. Old people still will not build on the eastern side, where the ground turns up bones, though newcomers do, and grow good beans there.
 
-**What they say about the famous neighbours.** The Houses send a collector for red rice to the mountain terraces, and now two do, which is discussed here as a matter of precedence. In the lanes Rootspan means nothing and the hills mean rice prices. The nearer wonders interest the law students, who have never walked there.
+**What they say about the famous neighbours.** The Houses send a collector for red rice to the mountain terraces, and now two do, which is discussed here as a matter of precedence. In the lanes Nongrai means nothing and the hills mean rice prices. The nearer wonders interest the law students, who have never walked there.
 
 **What is argued about this winter.** A marriage is proposed between an Ombe granddaughter and a Dray grandson, which would put seal and sceptre under one roof. The other two Houses have each discovered a religious impediment. Grain dealers are buying, to be safe. Kofi would welcome it on account of the weights, and says so only at home.
 
@@ -5342,11 +5342,11 @@ Merchant republic port. A forest of masts below a hill of tall narrow houses, cr
 
 **One household.** Ewart Sillis, 29, is a tally clerk; his wife Jun, 27, stitches sails at piece rate. They rent one room and a half on Cordage Stair for seventy coppers. His grandfather had a house in the Terraces until 1098. The deed is in a tin, and Ewart reads it when drunk.
 
-**The road, and who comes down it.** Few arrive by land, mostly maize carts, drovers and country people looking for a berth. The rest come by water: salt from Sparkwater, timber, wax, glass in straw, envoys asking for loans, and freed or runaway oarsmen, whom the law protects here and the hiring masters cheat in the ordinary way.
+**The road, and who comes down it.** Few arrive by land, mostly maize carts, drovers and country people looking for a berth. The rest come by water: salt from Luzquera, timber, wax, glass in straw, envoys asking for loans, and freed or runaway oarsmen, whom the law protects here and the hiring masters cheat in the ordinary way.
 
 **A bad year.** The bank failure of 1098 is dated by everyone. Counting hall doors shut for eight months, owners sold ships, families sold daughters' dowry plate, and the Wet Wards boiled sail size for soup. Several streets still carry the names of houses that no longer exist, painted over lintels of subdivided tenements.
 
-**What they say about the famous neighbours.** Netting is a water station, in the city's view, staffed by fog farmers who fill casks short and then charge for filling them. A new agent has been sent with a measuring rod. Captains, who have drunk the alternative, say in private that the water is the best on that coast.
+**What they say about the famous neighbours.** Camanchay is a water station, in the city's view, staffed by fog farmers who fill casks short and then charge for filling them. A new agent has been sent with a measuring rod. Captains, who have drunk the alternative, say in private that the water is the best on that coast.
 
 **What is argued about this winter.** The coopers want a vote, or half of one, reckoned by rent paid. Owners say rent sails nowhere. A broadsheet has printed the tonnage of each board member beside the number of pumps in his district, and the printer is now being examined about a small error in the third column.
 
@@ -5366,11 +5366,11 @@ Crowded river capital. Barges jammed gunwale to gunwale, levees lined with grana
 
 **One household.** Nadia Quell, 38, copies resettlement lists at the record house. Her husband shoes remounts. They have two rooms near the Horse Gate, his mother, and a son of 17 whose lot number is low. She has seen how lots are entered and by whom, and lies awake calculating what it would cost.
 
-**The road, and who comes down it.** All roads are measured from the Record Gate. In by them come tribute carts, the Choir's young riders, envoys from the Pact, contractors, petitioners who wait months at the Hall of Petitions, and whole villages in column with their tools, halted at the sorting yard to be given numbers and seed.
+**The road, and who comes down it.** All roads are measured from the Record Gate. In by them come tribute carts, Duulang's young riders, envoys from the Pact, contractors, petitioners who wait months at the Hall of Petitions, and whole villages in column with their tools, halted at the sorting yard to be given numbers and seed.
 
 **A bad year.** Ice broke the upper locks in the hard winter and barley barges sat frozen for seven weeks. The granaries opened to listed households only. Unlisted people, lodgers and runaways, ate what they could. A wide new avenue now runs where their lane stood, cleared that spring for reasons of health.
 
-**What they say about the famous neighbours.** The Choir are admired at a distance for their horses and their fiddling, which fine houses pay for. In the river wards a camp rider is a hired boot who cannot read a street sign. The bronze peg quarrel is unknown here. The fifty new riders appear in Nadia's ledger as a line.
+**What they say about the famous neighbours.** Duulang are admired at a distance for their horses and their fiddling, which fine houses pay for. In the river wards a camp rider is a hired boot who cannot read a street sign. The bronze peg quarrel is unknown here. The fifty new riders appear in Nadia's ledger as a line.
 
 **What is argued about this winter.** Clerks and guildsmen are arguing, carefully, about the eastern canal. It would water a new barley province and needs sixty thousand hands. The Council proposes taking one hearth in eight from the older wards. Ward captains are drawing up names, and gifts of good paper and boiled mutton are unusually frequent.
 
@@ -5397,7 +5397,7 @@ Wheat farming country. Wheat stubble to every horizon, straight lowland roads wi
 
 **A bad year.** A wet August two years back sprouted the wheat in the stook. Lords took rent in sound grain only. Families sold the cow, then the plough, then hired out to the man who bought them. The empty thickets from the Hungry Decade are pointed out to children who leave crusts.
 
-**What they say about the famous neighbours.** Mudspire is the old eastern court on its mound, where the Lady Ysolde sits. Plain folk say the townsmen walk upstairs to bed all their lives and quarrel over water. Sons have gone to her guard for the pay. Their mothers ask carters for news and get honey prices.
+**What they say about the famous neighbours.** Hadruma is the old eastern court on its mound, where the Lady Ysolde sits. Plain folk say the townsmen walk upstairs to bed all their lives and quarrel over water. Sons have gone to her guard for the pay. Their mothers ask carters for news and get honey prices.
 
 **What is argued about this winter.** Whether to pay the autumn levy to the Queen's collector or to the cousin's, who came first and with more men. Some manors paid both. Hob Wray's steward paid neither and buried the coin. In the alehouse it is agreed that whoever wins will want it again.
 
@@ -5421,7 +5421,7 @@ Barley and horses. Rolling grass under a very large sky, barley strips along the
 
 **A bad year.** The white winter froze grass under ice and the horses could not paw through. Carcasses lay till thaw. Sarrac remitted the foal due for one year and took riders instead. Whole clans came down to the villages to labour, and their felt, sold cheap then, is still on many floors.
 
-**What they say about the famous neighbours.** Ringstead is where the maps are wrong and the millstones good. Herders find it funny that forty old people there still send governors, and keep one such sealed grant in a saddlebag anyway, since it gives their clan a well that Sarrac's surveyor has not yet disproved.
+**What they say about the famous neighbours.** Tezerat is where the maps are wrong and the millstones good. Herders find it funny that forty old people there still send governors, and keep one such sealed grant in a saddlebag anyway, since it gives their clan a well that Sarrac's surveyor has not yet disproved.
 
 **What is argued about this winter.** A surveyor has proposed ploughing the upper pasture and settling two hundred more hearths. Villagers from the last planting say the soil there will blow away. Clans say they will not be there to see it if they go. Nobody has been asked, and the stakes are already in.
 
@@ -5493,7 +5493,7 @@ Forty small towns. The road runs between stone walls with citrus and mango crowd
 
 **A bad year.** The blossom rot came three springs ago with a month of warm mist. Sheds refused to cancel forward contracts, families sold trees at a quarter price, and two towns defaulted on their dues. The shippers who bought those trees now sit as syndics, and the court found nothing irregular.
 
-**What they say about the famous neighbours.** The raft people of Driftfold are customers for bamboo and rice and are not liked at court, where their treaty suit is in its thirtieth year. Shore opinion holds that sixty sacks in a hundred is generous for people who move about. Their fish glue is bought in quantity and praised quietly.
+**What they say about the famous neighbours.** The raft people of Tonlevai are customers for bamboo and rice and are not liked at court, where their treaty suit is in its thirtieth year. Shore opinion holds that sixty sacks in a hundred is generous for people who move about. Their fish glue is bought in quantity and praised quietly.
 
 **What is argued about this winter.** This winter's question is whether the League should pay for guard boats. Upriver toll lords have started stopping barges, and every town agrees something must be done by the other towns. The inland ones say it is a coastal matter. A committee has been formed to determine which towns are coastal.
 
@@ -5616,7 +5616,7 @@ Horse market town. Rail pens for half a mile before the first house, churned mud
 
 **A bad year.** Murrain closed the fair eight years ago. No herds were let in, the captain went elsewhere, and the inns ate their own stored oats. The dealer Fitch hanged his ledgers on the wall and left. His pens are still unlet, and people call that corner Fitch's though few remember him.
 
-**What they say about the famous neighbours.** Choir families are thought proud, musical and careless with money, which the innkeepers are glad of. They buy flour and needles in bulk and sleep outside their own wagons sooner than pay for a bed. This spring they are sullen about the riders, and the watch has been doubled.
+**What they say about the famous neighbours.** Duulang families are thought proud, musical and careless with money, which the innkeepers are glad of. They buy flour and needles in bulk and sleep outside their own wagons sooner than pay for a bed. This spring they are sullen about the riders, and the watch has been doubled.
 
 **What is argued about this winter.** The captain wants fifty riders from the camps and has asked the town to find ten grooms besides, by lot among households. Innkeepers propose paying for substitutes out of rail money. Grooms' mothers point out that substitutes are also somebody's sons, mostly poorer ones, and the council has adjourned twice.
 
@@ -5708,11 +5708,11 @@ Dead Road town. A line of squat brick kilns, barley fields cut by a very wide st
 
 **One household.** Dorrit Mott, 57, runs a kiln with her two sons and a son's wife, having buried a husband with a bad chest. Fuel is straw and dung, bought ahead. The younger son wants to marry a wheelwright's girl whose dowry is tools. Dorrit would prefer one whose dowry is straw.
 
-**The road, and who comes down it.** East lies Ringstead and west, where the paving breaks off into sand, very little. Agate, millstones and confident Ringers come in; barley and beams go back. Lately there are gangs of masons with their families and their pots, walking east under escort, who are not allowed to stop at the inns.
+**The road, and who comes down it.** East lies Tezerat and west, where the paving breaks off into sand, very little. Agate, millstones and confident Ringers come in; barley and beams go back. Lately there are gangs of masons with their families and their pots, walking east under escort, who are not allowed to stop at the inns.
 
 **A bad year.** The year the levy took oxen for a Sarrac canal, barley was cut late and sprouted in the swathe. The malt was sour, the brewers refused it, and households ate it as bread that stuck to the teeth. Half a street went to the capital to seek wages. Their doors are still bricked.
 
-**What they say about the famous neighbours.** Ringstead people are held to be clever, stingy and convinced that they live at the centre of something. They dispute every weighing and blame the town for a beam the town does not own. Still, their millstones are excellent, and two brewers' daughters have married well keepers' sons.
+**What they say about the famous neighbours.** Tezerat people are held to be clever, stingy and convinced that they live at the centre of something. They dispute every weighing and blame the town for a beam the town does not own. Still, their millstones are excellent, and two brewers' daughters have married well keepers' sons.
 
 **What is argued about this winter.** This winter a carters' meeting wants a second weighing by town stones before the Sarrac beam, so that differences can be shown to somebody. Nobody can say to whom. Lord Sarre has offered to hear appeals under seal. The brewers think this would be noticed, and not as a joke.
 
@@ -5796,7 +5796,7 @@ Grain and oil. Along the old royal road you pass a verge broad enough for a whol
 
 **Who owns it.** Much of the land is held by the townsfolk themselves, freehold, a matter of pride. The big granary and the two best presses belong to the Verrin family, whose head, Odile Verrin, 57, lends seed at one measure for one and a half. The Pact taxes by the road.
 
-**What a year brings in.** Millet goes south at twenty five coppers the measure, oil at two silver the jar. A middling household sells ten measures beyond its eating and clears a little over two silver. The Verrins clear gold, and send a son to the law school at Skywell.
+**What a year brings in.** Millet goes south at twenty five coppers the measure, oil at two silver the jar. A middling household sells ten measures beyond its eating and clears a little over two silver. The Verrins clear gold, and send a son to the law school at Baorani.
 
 **Church and holy days.** There is a Still Church meeting in a long mud hall, unpaid and well attended, and a smaller Lamp chapel where the Verrins sit. The rain feast has drumming, porridge with honey and sour beer. The quiet fortnight before planting is kept strictly by some and not others.
 
@@ -5876,7 +5876,7 @@ Dusty toll town. A mud brick wall with more gaps than wall, a striped toll pole 
 
 **One household.** Holt's daughter Mirel, 29, keeps the toll ledger. She has married two Level men in turn, the first lost to the flats and the second gone back to them. Her son Aro, 7, learns letters at the chapel and salt cutting words from his aunts, and mixes them at table.
 
-**The road, and who comes down it.** Caravans from the Skyfloor arrive white to the knees and want tea first. Down the other way come Sarrac post riders, tax assessors, needle pedlars and, lately, a surveyor's party that stayed five nights counting roofs. The innkeeper charged them full price and then lay awake about it.
+**The road, and who comes down it.** Caravans from Quillamar arrive white to the knees and want tea first. Down the other way come Sarrac post riders, tax assessors, needle pedlars and, lately, a surveyor's party that stayed five nights counting roofs. The innkeeper charged them full price and then lay awake about it.
 
 **A bad year.** The flour failed to come in the year Sarrac moved three villages off the lower river and their fields stood untilled. Loaves tripled. The lofts sold to the garrison first. Porters boiled barley husks, and the empty houses along the north wall date from the families who walked away that spring.
 
@@ -5946,13 +5946,13 @@ Causeway market town. You come along the causeway past poplars and toll posts to
 
 **Market and prices.** Fridays for corn, the last week of the fifth month for wool. A quartern loaf is two coppers, a ewe one silver, a sound milk cow one gold. Weights are the Crown's, stamped, checked twice a year and the one royal service that people praise without being asked.
 
-**One household.** Joan Pettiford, 36, runs the smaller inn while her husband drives to Mudspire and back. She has five beds, sleeps three to a bed when the tide is wrong, and is saving for a sixth. Their eldest is apprenticed to a farrier for a fee of three silver.
+**One household.** Joan Pettiford, 36, runs the smaller inn while her husband drives to Hadruma and back. She has five beds, sleeps three to a bed when the tide is wrong, and is saving for a sixth. Their eldest is apprenticed to a farrier for a fee of three silver.
 
 **The road, and who comes down it.** Flour and firewood go west to the rock; toll money and mortar come back east. Drovers, pardoners, Seven Ports factors and royal couriers all pass. The very broad green verges date from the Grain Kings, who drove whole harvests along here six wagons abreast.
 
 **A bad year.** Foot rot and a wet harvest came together in 1123. Wheat sprouted in the stooks, half the flock limped to the knacker and Deverel remitted nothing. Four leases were given up. Those fields are now let to one man from the next parish, which has not been forgiven.
 
-**What they say about the famous neighbours.** Twice-an-Island is where the money goes and does not come back. The town sells it flour, resents its tolls and says the Sitters would charge a drowning man for the rope. Carters who have slept there report that the mutton is good and the steward is not.
+**What they say about the famous neighbours.** Grevelin is where the money goes and does not come back. The town sells it flour, resents its tolls and says the Sitters would charge a drowning man for the rope. Carters who have slept there report that the mutton is good and the steward is not.
 
 **What is argued about this winter.** The pay chest is the talk. The Queen is 71, the cousin holds the army's silver, and a recruiter has twice bought drinks at the larger inn. Sir Hamo favours the niece, quietly. Joan Pettiford favours whoever will leave the causeway open and pay for billets.
 
@@ -5971,7 +5971,7 @@ Water and casks. Coming in you pass stave stacks seasoning under palm thatch, th
 
 **Church and holy days.** A whitewashed Lamp chapel stands here, served by a priest who comes by boat every third week and collects the tithe in coin. Between his visits the women hold the lamp. The feast of the Sailing Days brings roast pig, palm toddy and the only day the spring trough is shut.
 
-**Market and prices.** Salt fish and coconut cost next to nothing. Rice, iron and cloth come by sea and cost what the master of the boat says. A hen is eight coppers, a pig a silver and a half. The Sea's Well buys pay in conch, which Dorcas accepts grudgingly and resells.
+**Market and prices.** Salt fish and coconut cost next to nothing. Rice, iron and cloth come by sea and cost what the master of the boat says. A hen is eight coppers, a pig a silver and a half. Belisque buys pay in conch, which Dorcas accepts grudgingly and resells.
 
 **One household.** Jethro, 47, his wife Anet, 44, two sons and a hired lad called Pim, 15, sleep above the yard. The elder son shaves staves well. The younger wants to go on the boats. Their daughter married a net maker last spring with a dowry of two casks and thirty silver.
 
@@ -6191,11 +6191,11 @@ Plain river port. Brown water, a long plank quay on tarred piles, barges two dee
 
 **One household.** Bram Teller, 37, caulker, rents two rooms above the ropewalk at one silver a quarter. His wife Ina, 34, winnows for the Vaunts. They have three children and a lodger, and owe the Vaunts four silver from a winter of fever, which comes out of Ina's wage before she sees it.
 
-**The road, and who comes down it.** By road come timber carts, pig drovers and hill men with pine gum. Most traffic is by water: barges from upriver, squat boats from Loom Bay with dried fish and wax, and once a season a Seven Ports factor who reads the shed tallies and drinks only boiled water.
+**The road, and who comes down it.** By road come timber carts, pig drovers and hill men with pine gum. Most traffic is by water: barges from upriver, squat boats from Lanhoi with dried fish and wax, and once a season a Seven Ports factor who reads the shed tallies and drinks only boiled water.
 
 **A bad year.** In the year of the long gales no boat crossed for eighty days. Stored rice sweated and sprouted, the fish money did not come, and two houses failed. Their sheds still carry the old numbers under the Vaunt paint. Porters ate the spoiled grain and were sick, and were billed for it.
 
-**What they say about the famous neighbours.** Loom Bay is the town's best customer and its favourite complaint. Hull masters there are called proud, slow to pay and particular about nails. Merchants' children are warned against marrying into the boats, where they would have no seat on anything. Several have done it anyway and send fish at midwinter.
+**What they say about the famous neighbours.** Lanhoi is the town's best customer and its favourite complaint. Hull masters there are called proud, slow to pay and particular about nails. Merchants' children are warned against marrying into the boats, where they would have no seat on anything. Several have done it anyway and send fish at midwinter.
 
 **What is argued about this winter.** Lately a young boat owner from the bay offered to carry for Sarrac buyers and asked the Vaunts to hold rice for him. Ledda says the Ports would hear within a week and call every debt on the quay. Her nephew Corin, 26, says their price is a third better.
 
@@ -6215,11 +6215,11 @@ Fishing and ironwork. You hear the hammer before you see anything, then drying r
 
 **One household.** Hesta, her husband Lom, 46, who works the bellows, a niece of 17 learning the hammer and old Aunt Sil share four rooms behind the forge. They eat better than their neighbours and know it is noticed. Lom mends other people's roofs to keep things easy.
 
-**The road, and who comes down it.** Nobody would call anything here a road; there is a footpath inland, and the sea. Hoop canoes come in on the northwest wind with pearls. A Seven Ports trader calls twice a year with bar iron, and a buyer who weighs pearls in a brass pan and frowns.
+**The road, and who comes down it.** Nobody would call anything here a road; there is a footpath inland, and the sea. Motulani canoes come in on the northwest wind with pearls. A Seven Ports trader calls twice a year with bar iron, and a buyer who weighs pearls in a brass pan and frowns.
 
 **A bad year.** The year the trader did not come, 1119, there was no iron after midsummer. Hesta cut up anchors and an old cauldron. Hooks were so scarce that families lent them by the day. Fish catches halved, and Mabey still took his tenth and was cursed openly for it.
 
-**What they say about the famous neighbours.** The Hoop people are liked, being polite and punctual, though their pearls are no longer what they were. It is thought that any people who can refuse the Seven Ports a berth must be either very wise or very far from anything the Seven Ports urgently wants.
+**What they say about the famous neighbours.** The Motulani people are liked, being polite and punctual, though their pearls are no longer what they were. It is thought that any people who can refuse the Seven Ports a berth must be either very wise or very far from anything the Seven Ports urgently wants.
 
 **What is argued about this winter.** Whether Hesta's niece should be allowed to take over the forge when her cousin Dav, 24, a man with no skill but a claim through the eldest line, says it should be his. Mabey has been eating at Dav's mother's house, which has been remarked.
 
@@ -6243,7 +6243,7 @@ Low island harbour. A white beach barely higher than the boats, sago palms stand
 
 **A bad year.** Salt water came over the bank in the year of the great swell and stood in the lower swamps. Palms yellowed and have not all recovered, since a trunk takes twelve years to grow. That winter pigs were killed early, shellfish beds were stripped and Moro's slate doubled in length.
 
-**What they say about the famous neighbours.** Hotsand folk are good natured, smell of sulphur and are always hungry, which Moro regards as their finest quality. The town says they would grow food if they could sit still and trusts them to pay eventually. Their cloth, got from the Ports, is noticeably thinner than it was.
+**What they say about the famous neighbours.** Matupai folk are good natured, smell of sulphur and are always hungry, which Moro regards as their finest quality. The town says they would grow food if they could sit still and trusts them to pay eventually. Their cloth, got from the Ports, is noticeably thinner than it was.
 
 **What is argued about this winter.** Whether to plant the upper ground is the question. New palms there would feed grandchildren and nobody now voting. The lineages that hold it want the poor families to do the planting for a share at first felling. The poor families want the share written on something other than Moro's slate.
 
@@ -6363,7 +6363,7 @@ Rainy timber port. Stumps climbing the hillsides in the drizzle, log rafts penne
 
 **A bad year.** Fire crossed the ridge in a dry autumn and burned the skids, two pits and the cut stock. No planks meant no flour on credit, or flour at a new rate. People ate mussels and fern root till spring. The factor rebuilt his warehouse first, in stone, and the town noticed.
 
-**What they say about the famous neighbours.** Blackglass islanders are thought mad to live on ground that moves and sharp enough to shave with. They load timber themselves and count it twice. The town has no quarrel with them and some shame, since everyone knows what a blade fetches on this pier against what was paid for it.
+**What they say about the famous neighbours.** Kalapahoe islanders are thought mad to live on ground that moves and sharp enough to shave with. They load timber themselves and count it twice. The town has no quarrel with them and some shame, since everyone knows what a blade fetches on this pier against what was paid for it.
 
 **What is argued about this winter.** The near slopes are bare and the next stand is up the creek, where seven families keep gardens. Averil offers two silver a house to move and says the charter covers it. The sawyers need the logs. Meg Rackham's mother was born up the creek, and supper has become difficult.
 
@@ -6386,11 +6386,11 @@ Dry farming village. The caravan track comes over gravel to a huddle of flat mud
 
 **One household.** Hadd's grandson Karim, 23, drives for the caravan and is to marry a girl from two wells east. Her people want six goats. The Hadds have water and barley but lost goats to the cough, and are now negotiating to pay partly in years of drinking rights.
 
-**The road, and who comes down it.** North lies the fog coast and Ribtown, which buys barley and wick and sends back oil and odd salvaged iron. South lie the courts and buyers of grey amber. A line of broken road stones crosses the fields, and the plough goes round each one.
+**The road, and who comes down it.** North lies the fog coast and Walbeen, which buys barley and wick and sends back oil and odd salvaged iron. South lie the courts and buyers of grey amber. A line of broken road stones crosses the fields, and the plough goes round each one.
 
 **A bad year.** The winter of 1121 gave a single shower. Seed was eaten by spring, goats sold at thirty coppers, and seven households walked to the coast towns. Some came back when rain returned and found their lots given out. They were let in again at the next drawing.
 
-**What they say about the famous neighbours.** People here think the Gleaners live damp, smell of seal and have never had to wait for anything, since fog comes every night. They admire the hulls used as roofs. A Ribtown order is welcome; a Ribtown guest is given water and watched while drinking it.
+**What they say about the famous neighbours.** People here think the Gleaners live damp, smell of seal and have never had to wait for anything, since fog comes every night. They admire the hulls used as roofs. A Walbeen order is welcome; a Walbeen guest is given water and watched while drinking it.
 
 **What is argued about this winter.** Hadd wants her share raised to one measure in eight, saying the rope and sweep cost more. The younger men talk of digging a second well where the old road stones bend. An elder recalls that this was tried in his youth and produced a fine dry hole.
 
@@ -6414,7 +6414,7 @@ Resettled spring village. One green patch in brown gravel country, a stone troug
 
 **A bad year.** The spring fell to a trickle for one whole summer after the ground shook. Sales stopped, the dues did not, and three households sent daughters to service in the town to cover them. The flow returned in autumn. Nobody has spoken much since about who took whose turn in August.
 
-**What they say about the famous neighbours.** Downbright people are thought of as cousins in misfortune who got the worse hole and found stones in it. They pay in coin, mostly on time, and haggle for water as if it were opal. There is some envy of the stones and none at all of the digging.
+**What they say about the famous neighbours.** Coorabel people are thought of as cousins in misfortune who got the worse hole and found stones in it. They pay in coin, mostly on time, and haggle for water as if it were opal. There is some envy of the stones and none at all of the digging.
 
 **What is argued about this winter.** The diggers have asked Sarrac to cut a pipe channel north from the spring at their own cost, paying a yearly sum instead of buying skins. It would be more silver at first and no carrying trade ever after. Lise is against. Tam, who carries, is not sure she minds.
 
@@ -6520,7 +6520,7 @@ City's grain village. A straight road between barley plots leads to a walled vil
 
 **The ground and the work.** Barley, chickpeas and olives, on terraces that catch winter rain. Every household also tends doves for the manure. Sowing is late autumn, reaping late spring, and the summer goes in mending walls, cleaning cisterns and hauling sacks to the city's gate for three coppers each.
 
-**Who owns it.** Most land is owned by citizens of Rosecut who seldom walk it. Tenants give two sacks in five and carry them in free. The olive press is the property of a city family named Ostan, which keeps the pulp and a tenth of the oil.
+**Who owns it.** Most land is owned by citizens of Reqmah who seldom walk it. Tenants give two sacks in five and carry them in free. The olive press is the property of a city family named Ostan, which keeps the pulp and a tenth of the oil.
 
 **What a year brings in.** With one donkey a tenant might end the year with nine sacks for the house and one silver in hand. Owner farmers, about a dozen families, do twice as well and marry one another. Seed is kept in the headman's loft, under his lock and another's.
 
@@ -6530,9 +6530,9 @@ City's grain village. A straight road between barley plots leads to a walled vil
 
 **One household.** Salim Qeran, 52, rents from a tally clerk he has met twice. He has a wife, three grown children and one terrace of his own bought over twenty years. His daughter's dowry is linen, two doves' lofts and the right to a quarter of an olive tree.
 
-**The road, and who comes down it.** Barley goes to Rosecut, and city lime carts come out to sell for plastering. Pilgrims and cistern masons pass. On the eastern side the old tax road shows as a paved strip with no wheel ruts for eighty years, used now for drying figs.
+**The road, and who comes down it.** Barley goes to Reqmah, and city lime carts come out to sell for plastering. Pilgrims and cistern masons pass. On the eastern side the old tax road shows as a paved strip with no wheel ruts for eighty years, used now for drying figs.
 
-**A bad year.** The dry year of 1117 emptied the village cisterns by midsummer. Rosecut sold water at double, on account, to its own grain growers. Qeran's account was cleared only last spring. The story is told at each harvest supper, usually within reach of the city's clerk.
+**A bad year.** The dry year of 1117 emptied the village cisterns by midsummer. Reqmah sold water at double, on account, to its own grain growers. Qeran's account was cleared only last spring. The story is told at each harvest supper, usually within reach of the city's clerk.
 
 **What they say about the famous neighbours.** Inward people are reckoned careful, clean and unable to forget a figure. Dunwell says they would measure rain drop by drop if they could catch each one. It also says, more quietly, that the city's cisterns are a wonder of good sense and its own leak.
 
@@ -6568,7 +6568,7 @@ Wet rice village. Flat green squares of water run out on both sides of a raised 
 
 **The ground and the work.** Rice stands in water from the first rains, and a second crop goes in where the channel still runs. Everyone bends: transplanting, weeding, scaring birds, threshing on beaten floors. Buffalo are shared three households to a beast. Ducks clean the stubble, fish come out of the ditches, and beans line every bank.
 
-**Who owns it.** The fields belong to the families on paper and to Osbert Crane, miller, aged 58, in practice, since he holds most of the paper. His grandfather came with a set of weights and lent seed. The Company at Undersky buys through him. No crown officer has stayed past one rainy season.
+**Who owns it.** The fields belong to the families on paper and to Osbert Crane, miller, aged 58, in practice, since he holds most of the paper. His grandfather came with a set of weights and lent seed. The Company at Khevang buys through him. No crown officer has stayed past one rainy season.
 
 **What a year brings in.** A middling household threshes thirty sacks from three plots. Five go back as seed, six to Crane against last year's loan, two for milling, one to the shrine. The rest is food, with perhaps four sacks sold for eight silver, which buys salt, cloth, a hoe blade and nothing for surprises.
 
@@ -6578,11 +6578,11 @@ Wet rice village. Flat green squares of water run out on both sides of a raised 
 
 **One household.** Dela Oru, widow, 44, farms two plots with her son Pim, 19, and daughter Sefa, 16. Pim hires out in the gaps. Sefa's dowry is promised as a pot, two bolts and a duck flock of twenty, of which eleven exist. Dela has spoken to the boy's mother about waiting.
 
-**The road, and who comes down it.** A cart track on the dyke goes east to the cave and west to the river towns. It carries Undersky buyers after rice, pedlars, a Seven Ports clerk twice a year checking what Crane sends, and in the dry season labourers from the hills, who sleep in the granary porch and are counted each morning.
+**The road, and who comes down it.** A cart track on the dyke goes east to the cave and west to the river towns. It carries Khevang buyers after rice, pedlars, a Seven Ports clerk twice a year checking what Crane sends, and in the dry season labourers from the hills, who sleep in the granary porch and are counted each morning.
 
 **A bad year.** Five years ago the rains came six weeks late and the second crop never went in. Crane lent freely at one sack for two. Three households signed over their lower plots and still work them, now as sharers giving half. Their children speak to the miller politely and do not play with his.
 
-**What they say about the famous neighbours.** Undersky people are known here as tiresome buyers who arrive hungry and argue about the weight. Climbing for nests is thought a fine way to earn silver and a quick way to leave a widow. Two Long Paddy boys went to try it. One sends money. The other came home with a stiff hip.
+**What they say about the famous neighbours.** Khevang people are known here as tiresome buyers who arrive hungry and argue about the weight. Climbing for nests is thought a fine way to earn silver and a quick way to leave a widow. Two Long Paddy boys went to try it. One sends money. The other came home with a stiff hip.
 
 **What is argued about this winter.** Talk is all of the mill scales. Pim Oru wants a second set of weights, held at the shrine, and has seven households with him. The older debtors say a man who lends in March must not be insulted in December. Ansa has agreed to store the weights and refuses to say anything more.
 
@@ -6790,7 +6790,7 @@ Upland sheep village. Round stone folds on a bare rise, dry walls looping across
 
 **Church and holy days.** Lamp Church people built a stone chapel with a small bell, rung softly, since the sound carries downhill. A deacon, Perrin, 33, keeps it and teaches letters two mornings a week. Midwinter falls in the month of lambing fires. The children blacken their foreheads with oil soot and collect cakes.
 
-**Market and prices.** Twice a year there is a fair at the fold gate. A breeding ewe is one silver, a ram three, a jar of oil eighty coppers. Wall builders are paid four coppers a day. Glowroof buyers come for oil and grain and pay in coin, tapped out into the seller's hand.
+**Market and prices.** Twice a year there is a fair at the fold gate. A breeding ewe is one silver, a ram three, a jar of oil eighty coppers. Wall builders are paid four coppers a day. Anatiti buyers come for oil and grain and pay in coin, tapped out into the seller's hand.
 
 **One household.** The Trewins are three brothers, their wives, nine children and a grandmother of 81 who holds the purse in her sleeve. The eldest brother's daughter Wenna, 18, is to marry at shearing with six ewes and a blanket chest. Two of the six are lame, which the groom's father has noticed.
 
@@ -6966,7 +6966,7 @@ River farming village. A shallow crossing marked by white stones, pollard willow
 
 **A bad year.** The dry year took two thirds of the maize. Sarrac asked its fifth all the same and took it in goats. The village dug three wells with borrowed iron, paid for over four harvests, and ate acorn meal until the new beans. Two old people and an infant did not see them.
 
-**What they say about the famous neighbours.** Thumbprint folk are polite, patient and ruinous to deal with, since they never name a price. They buy beans and baskets. Lately their elders have sent word that the water at their grove stands lower, with the clear suggestion that somebody upriver is drawing it. Willow Ford considers this very rude.
+**What they say about the famous neighbours.** Hualcay folk are polite, patient and ruinous to deal with, since they never name a price. They buy beans and baskets. Lately their elders have sent word that the water at their grove stands lower, with the clear suggestion that somebody upriver is drawing it. Willow Ford considers this very rude.
 
 **What is argued about this winter.** The wells are the whole quarrel. Those who dug them water a second bean crop and want to dig two more. Those with river strips say the channel drops sooner each summer. Brun would gladly let Sarrac decide and knows what Sarrac does when asked to decide things between villages.
 
@@ -6978,7 +6978,7 @@ River farming village. A shallow crossing marked by white stones, pollard willow
 ## White End
 Ice cap. Ice, as far as anybody has gone. Nobody has walked across it.
 
-**What it is called.** White End is the whalers' name, and they never left the boat. At Whale Door they call it Upstairs. Tobiah Venn's chart has it as Venn's Land, which nobody else has taken up.
+**What it is called.** White End is the whalers' name, and they never left the boat. At Arvilik they call it Upstairs. Tobiah Venn's chart has it as Venn's Land, which nobody else has taken up.
 
 **Who saw it first.** Captain Hesper Quoyle, who took it for a bank of fog and steered at it for two days. She records the mistake in one line, with the time, and does not record who was on watch.
 
@@ -6994,19 +6994,19 @@ Ice cap. Ice, as far as anybody has gone. Nobody has walked across it.
 
 **Seen alive.** One bird, brown, a hundred and sixty miles from any water, seen by Auda. It walked beside her for most of a morning. She did not write down what kind, but mentions that it seemed to be in a hurry.
 
-**Brought home.** A cask of the ice, for the governors of Saltcellar, who had paid for the journey. It arrived as a cask of water. They have kept it, sealed, and it is shown to visitors on request.
+**Brought home.** A cask of the ice, for the governors of Halstok, who had paid for the journey. It arrived as a cask of water. They have kept it, sealed, and it is shown to visitors on request.
 
 **Did not come back.** Piet Lammer, who went out on Oddy's second night to look at the sky. His prints went forty paces and stopped, with the lantern standing upright at the end. The wind had been blowing, so prints prove little.
 
-**What the neighbours say.** At Whale Door they told Oddy that the ice was not for walking on, but for listening to. He put this down as superstition. They had been trying to tell him about the cracks.
+**What the neighbours say.** At Arvilik they told Oddy that the ice was not for walking on, but for listening to. He put this down as superstition. They had been trying to tell him about the cracks.
 
-**Somebody who tried to stay.** Two brothers from Red Falls built a snow house a day's walk in, for a bet of one seal. They stayed till spring and won. Neither has said a word about it, and they no longer speak to each other.
+**Somebody who tried to stay.** Two brothers from Blodisen built a snow house a day's walk in, for a bet of one seal. They stayed till spring and won. Neither has said a word about it, and they no longer speak to each other.
 
-**The way in.** From Whale Door, in the month when the sun does not set, with the wind on your right cheek. When the wind changes, stop. Auda did not stop, and thinks that this accounts for two of her days.
+**The way in.** From Arvilik, in the month when the sun does not set, with the wind on your right cheek. When the wind changes, stop. Auda did not stop, and thinks that this accounts for two of her days.
 
 **What to take.** Fat, lamp oil, slotted goggles and one companion who does not hum. Oddy took a folding table. It is still there, so far as anybody knows, laid for four.
 
-**A claim in doubt.** Tamsin says that he slept each night in ice caves lit blue from beneath. Captain Quoyle points out that by his own dates he was that month in a Kelproof lodging house, owing for two weeks.
+**A claim in doubt.** Tamsin says that he slept each night in ice caves lit blue from beneath. Captain Quoyle points out that by his own dates he was that month in a Tangsund lodging house, owing for two weeks.
 
 **What is thought to lie in the middle.** Venn has drawn a mountain there, because, he says, the wind must come down off something. Doctor Amarant believes in an open warm lake. Auda believes in more of the same, and is the only one who has been near.
 
@@ -7016,9 +7016,9 @@ Ice cap. Ice, as far as anybody has gone. Nobody has walked across it.
 ## The Empty Quarter
 Sand sea. Ostrey's sand sea. The dunes run for a thousand miles and the wells are a week apart.
 
-**What it is called.** Thumbprint, the pool town at its edge, calls it Next Door, as one speaks of a difficult neighbour. Ostrey chart sellers print the Empty Quarter. Tobiah Venn has lettered Venn's Reach across it, in capitals two inches high.
+**What it is called.** Hualcay, the pool town at its edge, calls it Next Door, as one speaks of a difficult neighbour. Ostrey chart sellers print the Empty Quarter. Tobiah Venn has lettered Venn's Reach across it, in capitals two inches high.
 
-**Who saw it first.** Nalo and Sefu Idrin walked in from Thumbprint until the pool was out of sight, and came back to report sand. Venn had published a map of the whole desert the year before, and saw no need to alter it.
+**Who saw it first.** Nalo and Sefu Idrin walked in from Hualcay until the pool was out of sight, and came back to report sand. Venn had published a map of the whole desert the year before, and saw no need to alter it.
 
 **In their own words.** "Day 8. We filled twenty skins at the last well and marked our way with sixty canes. Day 11. Turned to admire our line. There are three canes. The dune they stood on has walked off with the rest. Sefu says the wind did it. I never supposed the canes left by themselves. Day 13. Climbed a ridge it would take six houses, stacked, to reach. From the top, more ridges, all facing the same way, like people in a queue. Sefu wants one more day. I have counted the skins and he has not." (Nalo Idrin)
 
@@ -7032,15 +7032,15 @@ Sand sea. Ostrey's sand sea. The dunes run for a thousand miles and the wells ar
 
 **Seen alive.** Beetles that stand on their heads at dawn, seen by both Idrins, who noted beads of wet on their backs. Sefu licked one. Nalo records this without comment, and records that the beetle then left.
 
-**Brought home.** A glass tube as long as a forearm, rough outside and smooth within, dug from a dune by Sefu. He gave it to a woman at Thumbprint for two skins of water. She uses it to blow up her fire.
+**Brought home.** A glass tube as long as a forearm, rough outside and smooth within, dug from a dune by Sefu. He gave it to a woman at Hualcay for two skins of water. She uses it to blow up her fire.
 
-**Did not come back.** Aron, a camel boy of Venn's party, went back alone for a dropped measuring chain. The others waited two days on the same dune, by which time it was a different place. His bowl is still kept at Thumbprint.
+**Did not come back.** Aron, a camel boy of Venn's party, went back alone for a dropped measuring chain. The others waited two days on the same dune, by which time it was a different place. His bowl is still kept at Hualcay.
 
-**What the neighbours say.** At Thumbprint a woman told Venn that nobody goes in further than they can hear the pool frogs. He took this for timidity and drew the limit of native knowledge very small. The frogs can be heard only on a still night.
+**What the neighbours say.** At Hualcay a woman told Venn that nobody goes in further than they can hear the pool frogs. He took this for timidity and drew the limit of native knowledge very small. The frogs can be heard only on a still night.
 
 **Somebody who tried to stay.** Hobb, a salt seller, pitched by a well two weeks in, meaning to charge travellers for it. He lasted one summer. No traveller came. The well, when the Idrins looked for it, was under a hill the height of a steeple.
 
-**The way in.** From Thumbprint, after the autumn winds, travelling by starlight and lying still through noon. Trust no mark on the ground. The Idrins steer by one low star and argue about which one it is.
+**The way in.** From Hualcay, after the autumn winds, travelling by starlight and lying still through noon. Trust no mark on the ground. The Idrins steer by one low star and argue about which one it is.
 
 **What to take.** Twice the water you think generous, a cloth for the mouth, and camels that have been there before. Venn wishes he had left the brass drafting table, which took a whole camel and was used once, to sit at.
 
@@ -7054,7 +7054,7 @@ Sand sea. Ostrey's sand sea. The dunes run for a thousand miles and the wells ar
 ## The Kiln
 Clay desert. Baked clay and gravel in the middle of Tarrow.
 
-**What it is called.** Carters call it the Kiln and will not say more while loading. At Brimwell, where men already dig sulphur for a living, they call it the Hot Part. Marguerite Pell calls it the Griddle, and fried on it.
+**What it is called.** Carters call it the Kiln and will not say more while loading. At Afdallo, where men already dig sulphur for a living, they call it the Hot Part. Marguerite Pell calls it the Griddle, and fried on it.
 
 **Who saw it first.** Corvin Hale, who came out of it on foot, alone, from a party of seven that was not under his command. He says so in the first line, again in the fourth, and once more before describing the desert at all.
 
@@ -7074,11 +7074,11 @@ Clay desert. Baked clay and gravel in the middle of Tarrow.
 
 **Did not come back.** Mull, Hale's mule driver, set off at noon against advice to find a pool he could plainly see, shining, half a mile ahead. The others watched him walk towards it until he wavered and was gone. Hale lists him second, after the mules.
 
-**What the neighbours say.** The diggers at Brimwell told Pell to soak her wheels every dawn. With what, she asked, and left laughing. They meant the sour yellow water from their own pits, which no one could drink and which would have served.
+**What the neighbours say.** The diggers at Afdallo told Pell to soak her wheels every dawn. With what, she asked, and left laughing. They meant the sour yellow water from their own pits, which no one could drink and which would have served.
 
 **Somebody who tried to stay.** One potter walked in, reasoning that the clay was free and the kiln already lit. Pell found his wheel, a row of good bowls and no potter. She took two bowls and left a coin, which is presumably still there.
 
-**The way in.** South from Brimwell in the cool season, marching from dusk until the stones begin to show their colour. Then stop, whatever is in sight. A rag tied to a stick at each halt helps the next day's sleeper find the last.
+**The way in.** South from Afdallo in the cool season, marching from dusk until the stones begin to show their colour. Then stop, whatever is in sight. A rag tied to a stick at each halt helps the next day's sleeper find the last.
 
 **What to take.** Felt soles two fingers thick, water in skins, pegs to tighten every joint each evening, onions. Hale wishes he had left the iron cooking stove, a choice made by his employer, since the ground did the work for nothing.
 
@@ -7092,7 +7092,7 @@ Clay desert. Baked clay and gravel in the middle of Tarrow.
 ## The Redlands
 Stone desert. Bare red stone behind Averne's southern mountains, which keep the rain off it.
 
-**What it is called.** Rosecut, the city cut into a cliff nearby, calls it the Back Yard. The Idrins call it the Washboard after its ridges. Venn has named thirty gorges there after his patrons, and some gorges have received two.
+**What it is called.** Reqmah, the city cut into a cliff nearby, calls it the Back Yard. The Idrins call it the Washboard after its ridges. Venn has named thirty gorges there after his patrons, and some gorges have received two.
 
 **Who saw it first.** Sister Auda walked over Averne's southern mountains and found on the far side that the green stopped as at a doorstep. Her eyes were failing even then. She knew the place was red, she says, by how warm it looked.
 
@@ -7108,15 +7108,15 @@ Stone desert. Bare red stone behind Averne's southern mountains, which keep the 
 
 **Seen alive.** Small frogs in a stone basin holding the last of some water, heard by Auda before she found them. She put her hand in and counted seven. She waited until evening to drink, so as to disturb them only once.
 
-**Brought home.** A chart in nine sheets, with the gorges beautifully shaded. It hangs in a merchants' hall at Kelproof. Two buyers who followed it came back to complain, and were told by Venn that they had held it wrongly.
+**Brought home.** A chart in nine sheets, with the gorges beautifully shaded. It hangs in a merchants' hall at Tangsund. Two buyers who followed it came back to complain, and were told by Venn that they had held it wrongly.
 
 **Did not come back.** Dessa, a water carrier with Sefu's party, was washing her hair in a slot when the flood came. Sefu shouted from above. They found the comb a mile down, and nothing else, and he will not camp in a gorge.
 
-**What the neighbours say.** At Ribtown, where houses are built of ship timbers and whale bones, they asked Venn whether he had seen clouds on the mountains before going in. He thought it idle talk about weather. It was the flood warning.
+**What the neighbours say.** At Walbeen, where houses are built of ship timbers and whale bones, they asked Venn whether he had seen clouds on the mountains before going in. He thought it idle talk about weather. It was the flood warning.
 
-**Somebody who tried to stay.** One hermit from Mudspire took a cave high in a gorge wall and lived two years on what he brought and caught. He left when his rope rotted, the long way, by jumping into the next flood on a goatskin.
+**Somebody who tried to stay.** One hermit from Hadruma took a cave high in a gorge wall and lived two years on what he brought and caught. He left when his rope rotted, the long way, by jumping into the next flood on a goatskin.
 
-**The way in.** Through Rosecut, where guides can be hired by the week. Walk the tops of the ridges where the ground permits, and go down only for water. Never sleep on smooth sand with sticks caught in the rocks overhead.
+**The way in.** Through Reqmah, where guides can be hired by the week. Walk the tops of the ridges where the ground permits, and go down only for water. Never sleep on smooth sand with sticks caught in the rocks overhead.
 
 **What to take.** Long rope, chalk to mark each turning, and boots nailed at the toe. Venn took four pounds of candles to work by at night. He says they were the wisest thing he packed, and will not explain.
 
@@ -7130,7 +7130,7 @@ Stone desert. Bare red stone behind Averne's southern mountains, which keep the 
 ## The Standing Miles
 Highest mountain. The highest ground anywhere: 25,900 feet, with ice on top and jungle at the bottom.
 
-**What it is called.** Porters from Rootspan call it Grandmother and lower their voices out of manners. Doctor Amarant calls it Mount Perseverance. Venn's chart gives its height as 25,900 feet, the one figure of his that others have not yet disputed.
+**What it is called.** Porters from Nongrai call it Grandmother and lower their voices out of manners. Doctor Amarant calls it Mount Perseverance. Venn's chart gives its height as 25,900 feet, the one figure of his that others have not yet disputed.
 
 **Who saw it first.** Captain Quoyle saw a white point from her masthead, far inland, and logged it as a cloud. It was in the same place nine days later. She writes that she had never known a cloud to hold its position so well.
 
@@ -7146,15 +7146,15 @@ Highest mountain. The highest ground anywhere: 25,900 feet, with ice on top and 
 
 **Seen alive.** Hale saw a spotted cat on the ice, looking at him. Amarant saw its droppings and says it was a small one. She also records geese passing overhead, higher than the camp, honking, while she lay unable to lift a spoon.
 
-**Brought home.** Seeds of the purple cushion flower, sewn into Amarant's hem. Sown at Rootspan, at Cupwater and in a pot by her own bed, not one came up. She keeps the pot, and waters it on the anniversary of the climb.
+**Brought home.** Seeds of the purple cushion flower, sewn into Amarant's hem. Sown at Nongrai, at Aogara and in a pot by her own bed, not one came up. She keeps the pot, and waters it on the anniversary of the climb.
 
 **Did not come back.** Joss Fennick, Amarant's plant boy, stayed behind to tie his boot on the descent from the ice. Cloud came over. He was eighteen, and good at pressing leaves. She has named a small white flower for him.
 
-**What the neighbours say.** Old porters at Rootspan told the Doctor to climb high and sleep low, and to take a week about it. She put this down as a wish to be paid for more days, and offered them a bonus for speed.
+**What the neighbours say.** Old porters at Nongrai told the Doctor to climb high and sleep low, and to take a week about it. She put this down as a wish to be paid for more days, and offered them a bonus for speed.
 
 **Somebody who tried to stay.** A company of lowland farmers cleared ground on the moor, admiring the cool air and the lack of insects. Their barley came up and never ripened. They were down before the second year, leaving stone walls that still stand.
 
-**The way in.** Up from the Rootspan side through the jungle, then by the eastern ridge. Gain a little height each day and go back down to sleep. Turn round at the first headache that will not lift, whatever the Doctor says.
+**The way in.** Up from the Nongrai side through the jungle, then by the eastern ridge. Gain a little height each day and go back down to sleep. Turn round at the first headache that will not lift, whatever the Doctor says.
 
 **What to take.** Wool, a second pair of boots a size too large, dried ginger, porters who have been before. Amarant regrets the forty pounds of pressing paper. Hale regrets the flag, which he had to carry, and which had her initials.
 
@@ -7168,13 +7168,13 @@ Highest mountain. The highest ground anywhere: 25,900 feet, with ice on top and 
 ## The Seam
 Mountain knot. Where Karrem ran into Ostrey. Four of the ten highest peaks in the world stand here.
 
-**What it is called.** Highposts people, who live on stone pillars to the near side of it, call it the Crowd. Venn calls it the Venn Knot. Sister Auda calls the whole of it That Lot, having walked round it for most of a year.
+**What it is called.** Pengsha people, who live on stone pillars to the near side of it, call it the Crowd. Venn calls it the Venn Knot. Sister Auda calls the whole of it That Lot, having walked round it for most of a year.
 
 **Who saw it first.** Corvin Hale saw the heart of it from a ridge, the only survivor of a climbing party to get so high, and reports a green valley with water. He had one look before the cloud shut. Nobody has had a second.
 
 **In their own words.** "Day 31. Seven thousand steps to the head of the pass. Snow to the thigh. Pass shut. Day 32. Back. Day 40. Tried the gap to the north. It ends in a wall of ice with stones coming off it every few breaths. I counted them because I could not see them. Day 41. Back. Day 55. Sat below a cliff and smelled cut grass on the wind, or wet mint. There was nothing green within a week of me. I stayed until dark in case it came again." (Sister Auda)
 
-**The farthest anybody got.** Venn claims the central col, fixed by the angle of three peaks, though two of his angles add up to more than a circle. Auda will claim only the foot of an ice fall, sixty-three days and some steps from Highposts.
+**The farthest anybody got.** Venn claims the central col, fixed by the angle of three peaks, though two of his angles add up to more than a circle. Auda will claim only the foot of an ice fall, sixty-three days and some steps from Pengsha.
 
 **Why they turned back.** Hale gives rockfall, which killed his companions through their own choice of camp. A goatherd who guided him down says that the gentleman had stopped behind a boulder to finish the party's cheese, which is why the rocks missed him.
 
@@ -7184,21 +7184,21 @@ Mountain knot. Where Karrem ran into Ostrey. Four of the ten highest peaks in th
 
 **Seen alive.** A large brown bear, met by Auda on a ledge too narrow to pass. She sat down and counted aloud. At about nine hundred the bear went back the way it came. She noted that it was well fed, for a country without grass.
 
-**Brought home.** One green leaf, broad as a palm, which Auda picked out of the foot of a glacier. It is pressed in her step book at the Perches. She can no longer see it, and asks visitors to tell her whether it is still green.
+**Brought home.** One green leaf, broad as a palm, which Auda picked out of the foot of a glacier. It is pressed in her step book at Stylonas. She can no longer see it, and asks visitors to tell her whether it is still green.
 
 **Did not come back.** Lin and Orro, mapmaker's assistants, roped together, went into cloud on a glacier to look for Venn's theodolite. The rope was found lying neatly at the lip of a crack. Venn's account mentions the instrument first.
 
-**What the neighbours say.** At Whitestairs, a town of hot baths, an old attendant told Auda that the warm water came from a garden in the mountains, and that leaves arrived in the pipes. She heard a pretty tale. She has since asked to go back.
+**What the neighbours say.** At Akbasar, a town of hot baths, an old attendant told Auda that the warm water came from a garden in the mountains, and that leaves arrived in the pipes. She heard a pretty tale. She has since asked to go back.
 
 **Somebody who tried to stay.** Herders, one family of them, drove forty goats up a side valley one dry summer. A rockfall closed it behind them. They came out three years later over a bridge of ice that had since formed, with sixty goats, and complained of the noise in town.
 
-**The way in.** Start from Highposts after the spring slides, with a goatherd. Cross snow before the sun reaches it. Where the guide will not camp, do not camp, and ask why afterwards. No pass is to be relied on for the return.
+**The way in.** Start from Pengsha after the spring slides, with a goatherd. Cross snow before the sun reaches it. Where the guide will not camp, do not camp, and ask why afterwards. No pass is to be relied on for the return.
 
 **What to take.** Iron points for the boots, rope, smoked goat, and more patience than food. Hale wishes he had left his late companion's folding ladder, which he carried for nineteen days and burned. Auda took only a stick and wishes for another.
 
 **A claim in doubt.** Venn's central col has been taken apart by Auda, who had the three peaks read to her in order. From any one spot, she says, you cannot see the third. You see the second one twice, in different light.
 
-**What is thought to lie in the middle.** Auda believes in the valley, on the strength of a smell and a leaf. Venn believes in it on the strength of sales. The goatherds of Highposts say there are several, and that the one with water is taken.
+**What is thought to lie in the middle.** Auda believes in the valley, on the strength of a smell and a leaf. Venn believes in it on the strength of sales. The goatherds of Pengsha say there are several, and that the one with water is taken.
 
 **Not on any map.** The middle of the Knot is white paper on every chart but Venn's. Hale, asked to sketch what he saw, drew one green thumbprint and then refused to say which way up it went.
 
@@ -7222,11 +7222,11 @@ Frozen shore. Ostrey's frozen north shore. Nobody lives there on purpose.
 
 **Seen alive.** White foxes that stole candle ends, seen by all hands. A bear, seen by Hale, who shut the hut door with the cook still outside. Seals lying by holes in the ice, which the cook, having survived, learned to take.
 
-**Brought home.** Scrimshaw, fox skins and a journal of the sun's return. Also the ship's bell, cracked by frost, which hangs in a chandler's at Cupwater and gives a flat note. Quoyle will cross the street rather than hear it.
+**Brought home.** Scrimshaw, fox skins and a journal of the sun's return. Also the ship's bell, cracked by frost, which hangs in a chandler's at Aogara and gives a flat note. Quoyle will cross the street rather than hear it.
 
 **Did not come back.** Peter Ames, ship's boy, fell ill in the dark with sore gums and great tiredness, and died on day 133. They could not dig. He lies under stones above the hut, and Quoyle's chart marks the spot exactly.
 
-**What the neighbours say.** From the Lamp, where a pit burns day and night, a man told Quoyle to eat the seal's liver raw or lose her teeth. She took it for a joke on a stranger, and boiled everything thoroughly.
+**What the neighbours say.** From Darghaz, where a pit burns day and night, a man told Quoyle to eat the seal's liver raw or lose her teeth. She took it for a joke on a stranger, and boiled everything thoroughly.
 
 **Somebody who tried to stay.** A sealer stayed on in the hut when the ship left, preferring it to his debts. Hunters passing two winters later found the stove warm and his mittens drying. They did not wait. Nobody has reported him since.
 
@@ -7244,7 +7244,7 @@ Frozen shore. Ostrey's frozen north shore. Nobody lives there on purpose.
 ## The Ladder
 Ridges over jungle. Ridge behind ridge along the top of Morvane. The road over takes nine days.
 
-**What it is called.** Muleteers call it the Ladder and count rungs to stay awake. At Skysteps, the mountain cut into fields, it is the Bad Stairs. Oddy, who hoped to charge a toll, registered it as Oddy's Gallery.
+**What it is called.** Muleteers call it the Ladder and count rungs to stay awake. At Payawan, the mountain cut into fields, it is the Bad Stairs. Oddy, who hoped to charge a toll, registered it as Oddy's Gallery.
 
 **Who saw it first.** Traders had long gone over by the single road in nine days. The first to report what lies to either side was Sefu Idrin, who climbed a tree on the third ridge and came down saying there was no end to it.
 
@@ -7260,11 +7260,11 @@ Ridges over jungle. Ridge behind ridge along the top of Morvane. The road over t
 
 **Seen alive.** Long-armed apes, heard every dawn and seen twice by Sefu, crossing a gap by the treetops in a quarter of the time the party took below. Nalo noted that they used the same boughs each time, worn smooth.
 
-**Brought home.** A bundle of roof slates, or what Oddy took for slates, split from a ridge top and stamped all over with the shapes of shells. He could not sell them. A schoolmaster in Kelproof has them under his bed.
+**Brought home.** A bundle of roof slates, or what Oddy took for slates, split from a ridge top and stamped all over with the shapes of shells. He could not sell them. A schoolmaster in Tangsund has them under his bed.
 
 **Did not come back.** Kesh, a porter lad hired by the Idrins, was sleeping apart under a fine big overhang when the hill came down in the night. Brother and sister dug until noon. It is the one page on which they do not argue.
 
-**What the neighbours say.** At Rootspan, where bridges are grown from living roots, a man said to go where the old trees are and nowhere else. Sefu took him to mean for the shade. He meant ground that had not slid in a lifetime.
+**What the neighbours say.** At Nongrai, where bridges are grown from living roots, a man said to go where the old trees are and nowhere else. Sefu took him to mean for the shade. He meant ground that had not slid in a lifetime.
 
 **Somebody who tried to stay.** Venn's chainman built a house on a saddle of the fourth ridge, with a garden. In the second wet season he woke to find the house intact and the garden gone two hundred feet down, still growing beans.
 
@@ -7282,7 +7282,7 @@ Ridges over jungle. Ridge behind ridge along the top of Morvane. The road over t
 ## The Greenroof
 Jungle interior. The biggest jungle in the world. From above it is one unbroken roof of leaves.
 
-**What it is called.** Captain Quoyle named it the Greenroof from a headland, having seen nothing else of it. People at the Knives, a stone forest on its border, call it Indoors. Doctor Amarant calls its fever Amarant's Ague and is proud.
+**What it is called.** Captain Quoyle named it the Greenroof from a headland, having seen nothing else of it. People at Tsingavo, a stone forest on its border, call it Indoors. Doctor Amarant calls its fever Amarant's Ague and is proud.
 
 **Who saw it first.** Nobody can claim it, since it may be seen from two days off. The first to go under the leaves and publish was Jory Tamsin, whose book was out before anyone had noticed that he was away.
 
@@ -7298,19 +7298,19 @@ Jungle interior. The biggest jungle in the world. From above it is one unbroken 
 
 **Seen alive.** Pink river fish with long snouts, swimming between trunks and sighing, seen by Amarant. Hale saw a snake as long as the boat. Yaro saw it too, and says it was as long as half the boat and asleep.
 
-**Brought home.** Bark that eases the ague, scraped and boiled, shown to Amarant by Yaro's aunt. It is now sold in Cupwater under the Doctor's name at a shilling a twist, and it works. The aunt has not been told the price.
+**Brought home.** Bark that eases the ague, scraped and boiled, shown to Amarant by Yaro's aunt. It is now sold in Aogara under the Doctor's name at a shilling a twist, and it works. The aunt has not been told the price.
 
 **Did not come back.** Davit, a boatman, went over the side to free a fouled line in brown water and did not come up. They called until dark. His pole was afterwards stuck upright where he went down, with his hat on it.
 
-**What the neighbours say.** A woman at the Knives warned Hale that nobody goes in while the frogs are loud, for the water is coming and there is no finding the way out. He wrote that the natives fear frogs.
+**What the neighbours say.** A woman at Tsingavo warned Hale that nobody goes in while the frogs are loud, for the water is coming and there is no finding the way out. He wrote that the natives fear frogs.
 
-**Somebody who tried to stay.** Thirty settlers from the Smoke felled a clearing in the dry season to plant roots, and built good houses on the ground. The water came up to the eaves. Most left on their own roof beams, and the trees have closed over.
+**Somebody who tried to stay.** Thirty settlers from Tunyasa felled a clearing in the dry season to plant roots, and built good houses on the ground. The water came up to the eaves. Most left on their own roof beams, and the trees have closed over.
 
-**The way in.** By canoe from the Knives as the flood begins to fall, with a guide born at the edge. Go no further than the guide's own family has gone. Cut marks on both sides of a trunk, and note the month.
+**The way in.** By canoe from Tsingavo as the flood begins to fall, with a guide born at the edge. Go no further than the guide's own family has gone. Cut marks on both sides of a trunk, and note the month.
 
 **What to take.** Fine netting, dry tinder sealed in a gourd, the fever bark, and a hat with a brim. Amarant took a sun dial to fix her position and wishes she had left it, as there was never once any sun to fix it by.
 
-**A claim in doubt.** Tamsin's carpet of blossom has been gone into by Amarant. His description matches, word for word, a picture painted on a screen in a lodging house at Cupwater, including the two blue birds facing each other.
+**A claim in doubt.** Tamsin's carpet of blossom has been gone into by Amarant. His description matches, word for word, a picture painted on a screen in a lodging house at Aogara, including the two blue birds facing each other.
 
 **What is thought to lie in the middle.** Yaro says higher ground with people on it, who have heard of the explorers and prefer not. Amarant believes in the parent tree of all fevers. Tamsin says a palace, and that he was well received there.
 
@@ -7320,7 +7320,7 @@ Jungle interior. The biggest jungle in the world. From above it is one unbroken 
 ## Hesk Deep
 River jungle. Jungle from coast to coast, with only the rivers for roads.
 
-**What it is called.** Traders call it Hesk Deep, after a river they can only find the mouth of. At Skywell it is the Roof Cellar, being far below them in every sense. Bram Oddy calls it the Timber Concession, though nobody has conceded anything.
+**What it is called.** Traders call it Hesk Deep, after a river they can only find the mouth of. At Baorani it is the Roof Cellar, being far below them in every sense. Bram Oddy calls it the Timber Concession, though nobody has conceded anything.
 
 **Who saw it first.** Bram Oddy, who coasted round the whole of it looking for a road, any road. He reports green to the waterline, three broad rivermouths and a smell of rotting fruit that reached the ship a day before the land did.
 
@@ -7340,7 +7340,7 @@ River jungle. Jungle from coast to coast, with only the rivers for roads.
 
 **Did not come back.** Yusa, a paddler hired at the mouth, took the small canoe up a side arm to shoot fish for supper. The others called until dark. The canoe was found eight days later, dry inside, tied up with an unfamiliar knot.
 
-**What the neighbours say.** At Parrot Wall they told Oddy that the river goes in to drink and comes out again. He took this for a nursery saying and laughed politely. They send their own boats only when the water is low, and he went in flood.
+**What the neighbours say.** At Colpamayo they told Oddy that the river goes in to drink and comes out again. He took this for a nursery saying and laughed politely. They send their own boats only when the water is low, and he went in flood.
 
 **Somebody who tried to stay.** Old Fennick, a salt seller, raised a hut on tall posts beside the second fork and lasted two rainy seasons. He left because the river had moved, and his hut then stood in deep forest, a mile from any water.
 
@@ -7358,7 +7358,7 @@ River jungle. Jungle from coast to coast, with only the rivers for roads.
 ## The Sour Fens
 Drowned forest. Warm black water and drowned trees. Boats go in with a guide or not at all.
 
-**What it is called.** Sailors call them the Sour Fens for the taste the air leaves on the teeth. At Backmask they are the Grandmother's Bath, and are spoken of politely. Marguerite Pell calls them the soup, and has complained of the seasoning.
+**What it is called.** Sailors call them the Sour Fens for the taste the air leaves on the teeth. At Baghkhal they are the Grandmother's Bath, and are spoken of politely. Marguerite Pell calls them the soup, and has complained of the seasoning.
 
 **Who saw it first.** Corvin Hale, as he tells it, from the bow of the first boat of a party of thirty. Others had certainly seen the dead trees from the hills before, but Hale was the one who came home and printed a pamphlet.
 
@@ -7374,15 +7374,15 @@ Drowned forest. Warm black water and drowned trees. Boats go in with a guide or 
 
 **Seen alive.** Turtles as wide as a cartwheel, white herons, and leeches, which Pell counted on her own ankles up to twenty-six. Amarant also saw a fish climb a root and stay there breathing for as long as it took to eat breakfast.
 
-**Brought home.** A stoppered jar of marsh air, filled by Doctor Amarant to prove her theory. It stands on a shelf in Kelproof. She has offered to open it before any learned body, and so far every learned body has declined.
+**Brought home.** A stoppered jar of marsh air, filled by Doctor Amarant to prove her theory. It stands on a shelf in Tangsund. She has offered to open it before any learned body, and so far every learned body has declined.
 
-**Did not come back.** Dob Ashlin, lamp boy, fifteen years old. On the eighth night he climbed down to fill the kettle. The others found him at dawn, sitting against a root as if dozing. He could not be woken, having died. They buried him at Backmask.
+**Did not come back.** Dob Ashlin, lamp boy, fifteen years old. On the eighth night he climbed down to fill the kettle. The others found him at dawn, sitting against a root as if dozing. He could not be woken, having died. They buried him at Baghkhal.
 
-**What the neighbours say.** At Backmask, where all go masked, they told Hale that in the Fens one must cover the face and sleep high. He assumed they were inviting him to join their religion, declined with great tact, and slept low in the boat.
+**What the neighbours say.** At Baghkhal, where all go masked, they told Hale that in the Fens one must cover the face and sleep high. He assumed they were inviting him to join their religion, declined with great tact, and slept low in the boat.
 
 **Somebody who tried to stay.** Pell's cousin by marriage, a Mrs. Oriel, had a floating house built of empty casks and moored it among the trees to cure her rheumatism. She stayed five weeks. The rheumatism, she reported, was the only thing that did not suffer.
 
-**The way in.** Go from Backmask with a guide, or stay home. Enter in the windy month, take the channels where the water moves at all, and tie yourself at the height of your own raised arm before the light goes.
+**The way in.** Go from Baghkhal with a guide, or stay home. Enter in the windy month, take the channels where the water moves at all, and tie yourself at the height of your own raised arm before the light goes.
 
 **What to take.** Broad straps, a lamp with a long hook, and ginger for the stomach. Pell regrets her feather mattress, which drank the Fens steadily for a week and at last required four men to heave it over the side.
 
@@ -7396,7 +7396,7 @@ Drowned forest. Warm black water and drowned trees. Boats go in with a guide or 
 ## Nobody's Wood
 Cold rain forest, inland Quill. The wet forest in the middle of Quill. Every party that has gone in has come out on the side it started from.
 
-**What it is called.** Venn prints it as Great Central Forest. At the Rings, where the Idrins were born, it is the Wet. Everyone else says Nobody's Wood, and the walkers of Longsong say nothing, having no verse that goes there.
+**What it is called.** Venn prints it as Great Central Forest. At Tirassa, where the Idrins were born, it is the Wet. Everyone else says Nobody's Wood, and the walkers of Yirrakurra say nothing, having no verse that goes there.
 
 **Who saw it first.** Sister Auda, who came to its eastern side on her way to somewhere else. She says that she smelled it first, like a cellar full of pears, and that what she took for a range of hills turned out to be treetops.
 
@@ -7412,11 +7412,11 @@ Cold rain forest, inland Quill. The wet forest in the middle of Quill. Every par
 
 **Seen alive.** Red squirrels that never come down, slugs as long as a boot, and a pale frog. Nalo found the slot of a small deer on a mossy trunk, very fresh, going confidently west where no person could follow.
 
-**Brought home.** One cone, as long as a forearm, taken by Auda and given to her house on the Perches. It opened in the dry air there and shed seeds over the chapel floor. Three are growing in pots, very slowly.
+**Brought home.** One cone, as long as a forearm, taken by Auda and given to her house on Stylonas. It opened in the dry air there and shed seeds over the chapel floor. Three are growing in pots, very slowly.
 
 **Did not come back.** Jemmy Crake went back the following spring by himself to recover Venn's brass instruments, for which a reward was posted. His blaze marks run four days inward, neat and regular. The instruments are still listed as missing.
 
-**What the neighbours say.** At Longsong, where people find their way by singing it, they told Auda that the Wet has no song because nobody finished one. She understood them to mean that it was dull. A walker there had lost two uncles who went in to finish it.
+**What the neighbours say.** At Yirrakurra, where people find their way by singing it, they told Auda that the Wet has no song because nobody finished one. She understood them to mean that it was dull. A walker there had lost two uncles who went in to finish it.
 
 **Somebody who tried to stay.** A charcoal burner named Holt and his wife built on a trunk at the eastern edge. Nothing would burn well enough to make charcoal. They left after a year with their bedding green and a child who could climb anything.
 
@@ -7434,7 +7434,7 @@ Cold rain forest, inland Quill. The wet forest in the middle of Quill. Every par
 ## The Quiet Sea
 Windless middle of the great ocean. The greatest stretch of open water anywhere. A ridge runs up the middle of its floor, where new sea bed is made.
 
-**What it is called.** Seamen call it the Quiet Sea, or the Parlour when an officer is out of hearing. At Breathhold, where they live on the open water, the word for it means the place where one eats one's own boat.
+**What it is called.** Seamen call it the Quiet Sea, or the Parlour when an officer is out of hearing. At Lautama, where they live on the open water, the word for it means the place where one eats one's own boat.
 
 **Who saw it first.** No first sighter is known, since there is nothing to sight. Captain Hesper Quoyle records entering it at a quarter past four on a Wednesday, when the wake stopped, and leaving it thirty-three days later by the same side.
 
@@ -7444,27 +7444,27 @@ Windless middle of the great ocean. The greatest stretch of open water anywhere.
 
 **Why they turned back.** Quoyle writes down the state of the casks, with their number, as her reason. Corvin Hale, who was aboard as a passenger, blames a delegation of the crew, a belaying pin and a very long conversation through the door of the captain's cabin.
 
-**Why nobody lives there.** Corvin Hale says the sea there is the hub of the world, and a hub does not stir, so nothing arrives. A Breathhold diver told Quoyle that fish keep to edges, and people must keep to fish.
+**Why nobody lives there.** Corvin Hale says the sea there is the hub of the world, and a hub does not stir, so nothing arrives. A Lautama diver told Quoyle that fish keep to edges, and people must keep to fish.
 
 **Where the accounts differ.** Where the island lies. Three charts give it three places, seven hundred miles apart, each with a notch in the hill. Venn says there are three islands. Quoyle says there is one, and two bad clocks. Hale says it follows ships.
 
 **Seen alive.** Purple snails hanging under rafts of their own froth, a shark that stayed beneath the rudder for twelve days, and by night, Hale reports, lights far down like a town. Quoyle saw the snails and the shark.
 
-**Brought home.** A lump of black stone, light as bread, picked floating off the water by Quoyle's boatswain. It is used in Cupwater to scour her front step. She has been offered money for it and refused.
+**Brought home.** A lump of black stone, light as bread, picked floating off the water by Quoyle's boatswain. It is used in Aogara to scour her front step. She has been offered money for it and refused.
 
 **Did not come back.** Ezra Lunn, sailmaker, who swam off on a hot afternoon to cool himself. The ship had no way on her and he was twenty yards off. The others looked down to coil a line, and afterward there was only flat water.
 
-**What the neighbours say.** At the Sea's Well they told Quoyle that far out the floor is splitting and making itself new, and warms the soles of whales. She asked politely how anyone had measured the whales, wrote nothing further and made sail.
+**What the neighbours say.** At Belisque they told Quoyle that far out the floor is splitting and making itself new, and warms the soles of whales. She asked politely how anyone had measured the whales, wrote nothing further and made sail.
 
 **Somebody who tried to stay.** Hale's former employer, a widow called Sabine Ostrey, anchored three hulks together as a victualling station for becalmed ships. She waited fifteen months. One ship came, needing nothing, and she went home aboard it.
 
-**The way in.** Go in at the turn of the year, when squalls run farthest south, carrying water for ninety days. Breathhold pilots will take you to the edge of their own grounds and there get politely into their boats.
+**The way in.** Go in at the turn of the year, when squalls run farthest south, carrying water for ninety days. Lautama pilots will take you to the edge of their own grounds and there get politely into their boats.
 
-**What to take.** Long oars, awning cloth and every cask that will not weep. Quoyle wishes she had left the harpsichord consigned to Hoop, which took the room of eight casks and went badly out of tune.
+**What to take.** Long oars, awning cloth and every cask that will not weep. Quoyle wishes she had left the harpsichord consigned to Motulani, which took the room of eight casks and went badly out of tune.
 
 **A claim in doubt.** Venn's straight track across the middle. Quoyle remarks that it is ruled through the whole calm in nine days, that no wind has ever been so obliging, and that the ink crosses his dinner stain instead of lying under it.
 
-**What is thought to lie in the middle.** An island with sweet water, say the men who saw it. Hale expects a whirlpool, very slow. A grandmother at Breathhold says there is a long chain of mountains under the keel, and that one of them sometimes comes up.
+**What is thought to lie in the middle.** An island with sweet water, say the men who saw it. Hale expects a whirlpool, very slow. A grandmother at Lautama says there is a long chain of mountains under the keel, and that one of them sometimes comes up.
 
 **Not on any map.** Ground between the three islands. Quoyle has pricked all three positions, drawn a small ring round each, and written beside them "seen". She will not say which she saw herself, since two officers of hers saw the others.
 
@@ -7482,21 +7482,21 @@ Ocean. The ocean between Tarrow and Averne. No ship is known to have crossed it 
 
 **Why they turned back.** Bram Oddy, who had chartered the voyage, writes that he left it at Halfway Isle on account of an aunt's illness. His clerk says that Oddy had just priced the spoiled cargo and that he has no aunt.
 
-**Why nobody lives there.** Quoyle holds that the wind is born over hot land and dies of old age at sea. A Rootspan pilot named Temsa says the winds turn in a great wheel, and foreigners insist on sailing through the axle.
+**Why nobody lives there.** Quoyle holds that the wind is born over hot land and dies of old age at sea. A Nongrai pilot named Temsa says the winds turn in a great wheel, and foreigners insist on sailing through the axle.
 
 **Where the accounts differ.** Whether the weed stays put. Quoyle has it in one bank that can be sailed round to the south. Oddy's clerk has it moving. Tamsin walked on it for a morning and says that it bore him well.
 
 **Seen alive.** Flying fish that came aboard at night and were fried, a turtle wearing a garden of barnacles, and eels in the weed no longer than a finger, clear as glass, which Quoyle entered in the log as noodles, living.
 
-**Brought home.** Some two hundred stoppered bottles of weed, shipped by Oddy to be sold as a cure for stiff joints. They burst in the Kelproof warehouse in the first warm week. The building is still let cheaply.
+**Brought home.** Some two hundred stoppered bottles of weed, shipped by Oddy to be sold as a cure for stiff joints. They burst in the Tangsund warehouse in the first warm week. The building is still let cheaply.
 
 **Did not come back.** Tam Ruddock, ship's boy, was in the small boat cutting weed from the rudder when a fog came down. Quoyle rang the bell for a day and a night. She still enters his wage in the book each quarter.
 
-**What the neighbours say.** At Twice-an-Island they told Quoyle to wait for the second tide of autumn before going west. She took it to concern their own sandbar. They meant the season when their drift floats begin arriving from the far shore, early and fast.
+**What the neighbours say.** At Grevelin they told Quoyle to wait for the second tide of autumn before going west. She took it to concern their own sandbar. They meant the season when their drift floats begin arriving from the far shore, early and fast.
 
 **Somebody who tried to stay.** One Gorse, a water seller, anchored a raft on the weed bank to supply passing ships. He had to fetch his stock from Halfway Isle himself, seventeen days each way, and was seldom at home when customers called.
 
-**The way in.** Out of Rootspan in early autumn, south of the captain's chart, and do not follow the last master's line, which he drew from memory in harbour. Keep a man aloft for weed and another to quarrel with him.
+**The way in.** Out of Nongrai in early autumn, south of the captain's chart, and do not follow the last master's line, which he drew from memory in harbour. Keep a man aloft for weed and another to quarrel with him.
 
 **What to take.** Grapnels and long knives for the weed, dried peas, and a second rudder. Quoyle wishes she had left the last captain's chart, all eight sheets, because she steered by it for twenty-six days out of courtesy.
 
@@ -7510,11 +7510,11 @@ Ocean. The ocean between Tarrow and Averne. No ship is known to have crossed it 
 ## The Hem
 Southern ocean. The cold water that runs right round the south of the world, below every land.
 
-**What it is called.** Sailors call it the Hem, because it goes all round the bottom of the world and keeps the rest from fraying. In the Lostwater delta it is the Loud Side. Marguerite Pell calls it that damned washtub.
+**What it is called.** Sailors call it the Hem, because it goes all round the bottom of the world and keeps the rest from fraying. In the Maunkavo delta it is the Loud Side. Marguerite Pell calls it that damned washtub.
 
 **Who saw it first.** Captain Hesper Quoyle was blown into it with a cargo of dried figs while trying to reach somewhere warm. She gives the wind, the hour and the state of the figs, and calls her course a deliberate exploration.
 
-**In their own words.** "Day 12. Seas coming from the west without a break. Stood at the mizzen top, sixty feet by the line, and looked up at the crest astern. Day 13. Again. Two hands to the helm, lashed. Day 15. Snow sideways. The great bird still with us; it has not moved its wings since breakfast. Day 16. Ice to leeward, taller than the church at Cupwater, with a cave in it. Day 20. Mrs. Pell asks to be carried on deck. I refused. She was on deck." (Captain Quoyle)
+**In their own words.** "Day 12. Seas coming from the west without a break. Stood at the mizzen top, sixty feet by the line, and looked up at the crest astern. Day 13. Again. Two hands to the helm, lashed. Day 15. Snow sideways. The great bird still with us; it has not moved its wings since breakfast. Day 16. Ice to leeward, taller than the church at Aogara, with a cave in it. Day 20. Mrs. Pell asks to be carried on deck. I refused. She was on deck." (Captain Quoyle)
 
 **The farthest anybody got.** Quoyle ran east for thirty-four days and made, by her log, four thousand miles, which she believes is less than half way round. Hale claims a full circuit and measures it by meeting the same notched iceberg twice.
 
@@ -7530,11 +7530,11 @@ Southern ocean. The cold water that runs right round the south of the world, bel
 
 **Did not come back.** Young Peter Sallow, topman, went from the yard in a squall on the seventeenth night. They threw him a hatch cover and a line. The ship could not be turned for an hour. Quoyle wrote to his mother herself.
 
-**What the neighbours say.** At Lostwater they told Hale that the birds sleep on the Hem and that men should learn from them, going with the wind and never against it. He took them to be describing the birds, and tried to beat westward.
+**What the neighbours say.** At Maunkavo they told Hale that the birds sleep on the Hem and that men should learn from them, going with the wind and never against it. He took them to be describing the birds, and tried to beat westward.
 
 **Somebody who tried to stay.** A sealer called Brannock wintered on a floe with a hut of barrel staves, meaning to be carried right round and arrive home rich in skins. He was picked up in spring, a long way east, with no skins and no door.
 
-**The way in.** South from Fatwood until the sea turns the colour of slate, then turn east and let it take you. Leave in midsummer. Anyone wishing to go west along the Hem is advised by Quoyle to go north first.
+**The way in.** South from Renalavo until the sea turns the colour of slate, then turn east and let it take you. Leave in midsummer. Anyone wishing to go west along the Hem is advised by Quoyle to go north first.
 
 **What to take.** Wool next to the skin, double lashings and soup in a pot with a lid. Pell wishes they had left her carrying poles, which broke loose in a sea and laid out the mate, who has not forgiven her.
 
@@ -7548,7 +7548,7 @@ Southern ocean. The cold water that runs right round the south of the world, bel
 ## The Bottom
 Whatever is at the south of the world. The south of the world. There is ice in the way, and no two accounts of what is behind it.
 
-**What it is called.** Sealers call it the Bottom and laugh. Longsong calls it the Last Door, in a verse that is never sung indoors. Venn calls it Terra Venniana, a second land bearing his name, and sells it in two colours.
+**What it is called.** Sealers call it the Bottom and laugh. Yirrakurra calls it the Last Door, in a verse that is never sung indoors. Venn calls it Terra Venniana, a second land bearing his name, and sells it in two colours.
 
 **Who saw it first.** Captain Quoyle reports a white glare low in the south from the Hem, which sealers call ice blink. She will say there is ice. Jory Tamsin had by then described the country behind it in three taverns.
 
@@ -7564,19 +7564,19 @@ Whatever is at the south of the world. The south of the world. There is ice in t
 
 **Seen alive.** Fat grey seals, asleep, that did not trouble to move, and upright black birds in thousands, seen by Hale's whole party. Tamsin adds a white fox of great size, which bowed to him.
 
-**Brought home.** A round grey stone from Hale's landing, held by a Fatwood innkeeper against an unpaid bill. Quoyle has weighed it and says it is like any other stone. Hale says that this is exactly what makes it valuable.
+**Brought home.** A round grey stone from Hale's landing, held by a Renalavo innkeeper against an unpaid bill. Quoyle has weighed it and says it is like any other stone. Hale says that this is exactly what makes it valuable.
 
 **Did not come back.** Sim Annett went out on the second summer's voyage to find the rock again. He stepped onto a floe to fix an anchor and the lane widened. They watched him standing there, his hat in his hand, until the fog closed.
 
-**What the neighbours say.** At Fatwood they told Venn that the ice walks. He drew this as a range of moving hills, with shading. They were trying to explain that a camp pitched on it at night would be somewhere else by breakfast.
+**What the neighbours say.** At Renalavo they told Venn that the ice walks. He drew this as a range of moving hills, with shading. They were trying to explain that a camp pitched on it at night would be somewhere else by breakfast.
 
 **Somebody who tried to stay.** Mother Crail's two sons laid up their sloop in a cove of the pack to take seals the year round. The cove closed. The sloop was found three years afterward, far to the east, crushed flat, with the kettle still hung.
 
-**The way in.** From Lostwater with a strong small ship, in the last month of summer, when the pack has had longest to rot. Never follow a lane you cannot see the end of, and leave two men aboard with authority to shout.
+**The way in.** From Maunkavo with a strong small ship, in the last month of summer, when the pack has had longest to rot. Never follow a lane you cannot see the end of, and leave two men aboard with authority to shout.
 
 **What to take.** Ice saws, hauling straps, snow spectacles and a boat with iron along the keel. Hale's party wish they had left his sea chest, which held four coats, a flag and a chair, and was hauled by the others.
 
-**A claim in doubt.** Tamsin's green valleys, with hot streams. Quoyle notes that he has twice placed them due south and once north of the pack, and that the sheep he brought back as proof bears a Fatwood ear mark.
+**A claim in doubt.** Tamsin's green valleys, with hot streams. Quoyle notes that he has twice placed them due south and once north of the pack, and that the sheep he brought back as proof bears a Renalavo ear mark.
 
 **What is thought to lie in the middle.** Venn has a city there, unoccupied, awaiting tenants. Tamsin has his valleys. Sister Auda, who has not been, says she would expect the middle of a very cold place to be colder, and sees no reason to draw it.
 
@@ -7586,7 +7586,7 @@ Whatever is at the south of the world. The south of the world. There is ice in t
 ## Smoke Island
 Fire mountain in the open sea. The top of a fire mountain that starts on the sea floor. There is a cloud on it most days.
 
-**What it is called.** Seamen call it Smoke Island. To Hoop it is the Stove, and they judge the coming weather by it. Doctor Amarant has named it after herself, and then, on the other side, after her late teacher.
+**What it is called.** Seamen call it Smoke Island. To Motulani it is the Stove, and they judge the coming weather by it. Doctor Amarant has named it after herself, and then, on the other side, after her late teacher.
 
 **Who saw it first.** Quoyle had it first from a great way off, as a single cloud that would not move with the others. She noted the cloud for two days before the mountain appeared under it, and charged the owners for the detour.
 
@@ -7602,21 +7602,21 @@ Fire mountain in the open sea. The top of a fire mountain that starts on the sea
 
 **Seen alive.** Wild pigs, green lizards, and crabs that come down from the woods all together once a year to wet their eggs. Pell ate them for a week. She notes that the pigs had all moved to the beach and would not go back inland.
 
-**Brought home.** Three sacks of the black soil, for Oddy, who grew a marrow in it at Kelproof that won a prize. He has since sold the same three sacks, by the spoonful, something over two thousand times.
+**Brought home.** Three sacks of the black soil, for Oddy, who grew a marrow in it at Tangsund that won a prize. He has since sold the same three sacks, by the spoonful, something over two thousand times.
 
 **Did not come back.** Nan Tovey, Pell's second chair carrier, walked up one still morning to gather eggs in a hollow below the west ridge. She was found there dead, sitting peacefully beside her basket. The other carrier, going to her, turned dizzy and barely got back.
 
-**What the neighbours say.** At Hoop they told Oddy that the Stove is a good neighbour from where they stand. He heard an invitation to settle nearer. They send boats for sulphur between meals and are gone again the same day.
+**What the neighbours say.** At Motulani they told Oddy that the Stove is a good neighbour from where they stand. He heard an invitation to settle nearer. They send boats for sulphur between meals and are gone again the same day.
 
 **Somebody who tried to stay.** A family called Ambler held a farm on the east side for eleven months, the longest anyone has managed. They left with full sacks and healthy children. Mrs. Ambler said only that she could not get the washing clean.
 
-**The way in.** Come from Hoop with the wind behind you and lie off the north beach, where the surf is least. Do not anchor, for there is no bottom until you are nearly on it. Sleep high on the windward side.
+**The way in.** Come from Motulani with the wind behind you and lie off the north beach, where the surf is least. Do not anchor, for there is no bottom until you are nearly on it. Sleep high on the windward side.
 
 **What to take.** Stout boots with spare soles, since cinders eat a pair in four days, and cloth to tie over the mouth. Pell wishes she had left her white linen, all nine pieces, now the colour of a mouse.
 
 **A claim in doubt.** Amarant's statement that the noise was regular. Pell took the times down on the lid of a biscuit tin: twice on the first evening, seven times on the tenth, and by the last week too often to count.
 
-**What is thought to lie in the middle.** Liquid iron fills a lake there, according to Amarant. Oddy expects gold, and is willing to sell shares in it. The Skywell boatman who took them off said there is a fire that sleeps lightly, and would not look up.
+**What is thought to lie in the middle.** Liquid iron fills a lake there, according to Amarant. Oddy expects gold, and is willing to sell shares in it. The Baorani boatman who took them off said there is a fire that sleeps lightly, and would not look up.
 
 **Not on any map.** The crater itself. Venn has drawn it as a neat round cup, seen from above. Quoyle has sailed round the island eight times, never once found the top clear, and leaves her chart with a little cloud on it.
 
@@ -7624,7 +7624,7 @@ Fire mountain in the open sea. The top of a fire mountain that starts on the sea
 ## Halfway Isle
 Lone island. The only fresh water in the middle of the Long Water.
 
-**What it is called.** Crews call it Halfway, though it is rather nearer one shore than the other, and which shore depends on the chart. At Highhang it is the Green Liar. Oddy's prospectus calls it Port Oddy.
+**What it is called.** Crews call it Halfway, though it is rather nearer one shore than the other, and which shore depends on the chart. At Minaskeg it is the Green Liar. Oddy's prospectus calls it Port Oddy.
 
 **Who saw it first.** Credit goes, in Quoyle's log, to an earlier master whose name she has mislaid, along with his longitude. She does record that he marked it "sweet water" and, in smaller writing added later, "if you can get it".
 
@@ -7640,15 +7640,15 @@ Lone island. The only fresh water in the middle of the Long Water.
 
 **Seen alive.** Goats, about sixty, all descended from a pair and a kid left by some crew as a larder. They have eaten every bush to the height of a goat on its hind legs. Grey seabirds nest where goats cannot climb.
 
-**Brought home.** One young goat, taken aboard by Pell to replace her hat, now lives in her front room at Cupwater, where it has eaten a chart by Venn and, she reports, was unwell afterward.
+**Brought home.** One young goat, taken aboard by Pell to replace her hat, now lives in her front room at Aogara, where it has eaten a chart by Venn and, she reports, was unwell afterward.
 
 **Did not come back.** Hob Wennick swam in with the line on Quoyle's third call. The surf put him on the rocks. They buried him on the hill under stones, there being no soil deep enough, and the goats stand on the cairn.
 
-**What the neighbours say.** At Highhang they told Oddy that the isle has a back door. He searched for a cave. Their fishers land on the lee side during the three still days after an autumn gale, and tell nobody who sounds like a buyer.
+**What the neighbours say.** At Minaskeg they told Oddy that the isle has a back door. He searched for a cave. Their fishers land on the lee side during the three still days after an autumn gale, and tell nobody who sounds like a buyer.
 
 **Somebody who tried to stay.** A crewman named Ferris asked to be left, being tired of people. He had a sailcloth tent, seed peas and a tinder box. The goats had the peas and then the tent. He left by the next ship, very talkative.
 
-**The way in.** Stand on and off to leeward and wait for the trade to drop. Float the casks in on a long line rather than take the boat through. Highhang pilots know the day, and charge a keg of nails for it.
+**The way in.** Stand on and off to leeward and wait for the trade to drop. Float the casks in on a long line rather than take the boat through. Minaskeg pilots know the day, and charge a keg of nails for it.
 
 **What to take.** Spare casks, plenty of line, and a fire of your own carried in the hold. Pell wishes she had left her good hat. Oddy wishes he had left the boundary posts, which floated away from him one by one.
 

@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, carry, config, lives, looks, owners, prompts, rules, shop, sim, social, table, vectors, view
+from . import actions, callings, carry, config, lives, looks, owners, prompts, rules, shop, sim, social, table, vectors, view
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError
@@ -31,6 +31,8 @@ class Director:
             raise TurnError("There is somebody living this life already.")
         if where not in [s["id"] for s in lives.starts(w)] or pronouns not in ("she/her", "he/him", "they/them"):
             raise TurnError(lives.how_to(w))
+        if trade != "any" and trade not in callings.here(w, where):  # before a place is made ready for nothing
+            raise TurnError(lives.how_to(w))
         w.begin()
         try:
             if where == "new":
@@ -52,7 +54,7 @@ class Director:
         if w.get("dead"):
             who = lives.parse(w, text)
             if not who:
-                raise TurnError(lives.how_to(w))
+                raise TurnError(lives.how_to(w, text))
             return await self.new_life(who["name"], who["pronouns"], who["trade"], who["where"], emit)
         w.begin()
         try:

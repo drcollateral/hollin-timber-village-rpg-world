@@ -5,7 +5,7 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 """
 import json
 
-from . import carry, craft, harm, lives, llm, looks, manifest, rules, sim, wild
+from . import callings, carry, craft, harm, lives, llm, looks, manifest, rules, sim, wild
 
 TABS = [("things", "Belongings"), ("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
 
@@ -18,7 +18,7 @@ def state(w):
     me, now, p, we = w.me, w.minute, w.place(w.here), w.get("weather")
     npcs = w.present(awake=False)
     return dict(
-        begun=w.get("begun"), dead=dict(how=w.get("dead"), life=lives.past(w)[-1] if lives.past(w) else None, trades=list(lives.TRADES), starts=lives.starts(w)) if w.get("dead") else None, turn=w.turn, calls=llm.calls(w),
+        begun=w.get("begun"), dead=dict(how=w.get("dead"), life=lives.past(w)[-1] if lives.past(w) else None, starts=[{**s, "trades": callings.here(w, s["id"])} for s in lives.starts(w)]) if w.get("dead") else None, turn=w.turn, calls=llm.calls(w),
         when=rules.stamp(w, now), rest_day=rules.is_rest(now), light=rules.light(w, now), weather=cap(rules.weather_words(w, now, we)),
         place=dict(name=cap(p["name"]), indoor=bool(p["indoor"])),
         me=dict(name=me["name"], look=dict(age=me["age"], text=me["look"], today=looks.today(w)) if me.get("look") else None, coin=rules.money(me["coin"]), body=manifest.body_words(me) + carry.words(w) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),

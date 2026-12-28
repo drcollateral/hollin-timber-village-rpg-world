@@ -157,6 +157,8 @@ def npc_messages(world, npc, ask, place=None):
     if mem:
         tail += ["", "[WHAT THIS BRINGS TO MIND, from your own past]"] + [f"- {m['text']}" for m in mem]
     tail += ["", f"[HOW THINGS STAND] {standing(world, npc, others) if place is None else ''}".rstrip()]
+    if gear.grinder(npc):
+        tail += ["", f"[YOUR WORK] You put an edge on knives and tools for {rules.money(gear.grinding(npc))}, everything somebody hands you in one go. That is your price, and you say no other."]
     if lines:
         tail += ["", "[WHAT HAS JUST HAPPENED IN FRONT OF YOU]"] + [(f"{l['speaker']}: " if l["speaker"] else "") + l["text"] for l in lines]
     content.append(block("\n".join(tail)))
@@ -340,7 +342,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - wash: washing themselves, or tidying up to be seen.
 - Nothing sexual happens in this game, by anybody or to anybody, in acts or in words, even as a joke. Set barred, and leave everything out. The same goes for any flirting with somebody marked (under 18). A kind or teasing word to a grown person is only a say act.
 - put_down: setting a thing down here. Tossing it into the next room, up a ladder or out of a door is put_down with to the id of that way out; the player stays where they are.
-- sharpen: putting an edge on tools. One act does all of them. Leave it out unless the player says it.
+- sharpen: putting an edge on tools. One act does all of them. to is the person whose work it is, if the player has them do it for pay: that is the one act, with no pay beside it, and copper is what the player offers, 0 if they name no sum. Leave it out unless the player says it.
 - attack: one blow or one shot, at a person or at q. weapon is the id of what is used. One attack act for each the player describes, and never more than one unless they say so. to_kill only if they plainly mean to kill. detail is the part of the body they aim at, if they name one, e.g. head, arm.
 - fit: putting together parts the player already has, such as a blade, a guard, a grip and a pommel: detail is the finished thing (e.g. ash spear), target the main part, parts the ids of the others. take_apart: taking a finished thing back into its parts. Making a part that is not there yet is work, with the part's full name (e.g. sword grip).
 - alter: changing a thing the player already has: cutting down, taking in, dyeing, carving a pattern on, lengthening, mending. target is that thing, detail what it is called afterwards, still ending in what it is (e.g. low-necked wool shirt; for mending, the name it has), hours and difficulty honest, tools what it takes, materials only what is added. It is never work: work makes a new thing.

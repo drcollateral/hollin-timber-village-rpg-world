@@ -234,15 +234,16 @@ def cook(w, it, c):
 # ------------------------------------------------------------ plants
 def gather(w, a, c):
     from .actions import into_hands, make_item
-    p = _wild(w)
-    if not p:
+    p = w.place(w.here)
+    settled = p["kind"] in ("village", "town")  # what grows round about is trodden out here: only what is written down for this very place
+    if p["indoor"] or settled and not w.val("SELECT 1 FROM plants WHERE area=?", p["id"]):
         c.fact("Nothing grows here that is worth picking.")
         return
     c.pass_time(max(30, min(a.minutes or 45, 240)))
     if c.seen.cut:
         return
     m, near = rules.date(w, w.minute)[0] + 1, w.near(30, p["id"])
-    here = [x for x in w.all("SELECT * FROM plants") if set(J(x["tags"])) & set(p["tags"]) and (not J(x["months"]) or m in J(x["months"])) and (not x["area"] or x["area"] in near)]
+    here = [x for x in w.all("SELECT * FROM plants") if set(J(x["tags"])) & set(p["tags"]) and (not J(x["months"]) or m in J(x["months"])) and (x["area"] == p["id"] if settled else not x["area"] or x["area"] in near)]
     want = [x for x in here if a.detail and set(gear.words(a.detail)) & set(gear.words(x["name"] if x["known"] else x["looks"]))]
     if a.detail and not want and any(set(gear.words(a.detail)) & set(gear.words(x["name"])) for x in w.all("SELECT * FROM plants WHERE known=1")):
         c.fact(f"You find no {a.detail} here.")

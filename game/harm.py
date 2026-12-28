@@ -5,6 +5,7 @@ bites, decide the depth of the wound: 1 a graze, 2 a wound, 3 deep, 4 mortal unl
 import json
 
 from . import gear, rules, sim, social, vectors
+from .db import asleep
 
 DEPTH = ("", "a graze", "a wound", "a deep wound", "a terrible wound", "a killing wound")
 BRUISE = ("", "a knock", "a bad bruise", "something cracked", "something broken inside", "a killing blow")
@@ -196,7 +197,7 @@ def in_hand(w, who):
 
 def guard(w, who):
     n = w.npc(who) if who != "player" else None
-    if (n and (n["doing"] or "").startswith(("asleep", "in bed", "dozing", "lying senseless"))) or (who == "player" and w.get("asleep")):
+    if (n and asleep(n)) or (who == "player" and w.get("asleep")):
         return None
     return skill(w, who) // 2 + gear.q(w, in_hand(w, who), "guard", 2) - penalty(w, who)
 

@@ -1,6 +1,7 @@
 """SQLite storage. All hidden truth lives here and is read only by the engine."""
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -189,5 +190,10 @@ def in_hollin(p):
     return p["kind"] == "village" and abs(p["x"]) < .5 and abs(p["y"]) < .5
 
 
+# Day plans are written in plain words, and there is more than one way to say that somebody sleeps. Not a sleeping child, or the sleeping loft, or cloth being napped.
+SLEEP = re.compile(r"((still|fast|sound|half|lightly) )*(asleep|sleeping(?! (loft|quarters|room|child|baby|dog))|sleeps|dozing|dozes|in bed|abed|snoring|nodding off|napping(?! (cloth|wool|flint))|(having|taking) (a |an )?(\w+ )?(nap|doze|sleep))\b"
+                   r"|(lying|sitting|slumped|sprawled|stretched|curled|flat|propped|leaning)\b[^,;]*\b(asleep|dozing|snoring)\b|lying senseless|dead\b")
+
+
 def asleep(npc):
-    return (npc["doing"] or "").startswith(("asleep", "in bed", "dozing", "lying senseless", "dead"))
+    return bool(SLEEP.match((npc["doing"] or "").lower()))

@@ -175,8 +175,7 @@ def do_say(w, a, c):
     if who:
         c.addressed.append(who["id"])
         if asleep(who):
-            w.x("UPDATE npcs SET doing='just woken, and not pleased', held_until=? WHERE id=?", w.minute + 30, who["id"])
-            c.fact(f"{sim.label(who)} was asleep and wakes.")
+            c.fact(f"{sim.label(who)} was asleep and wakes." if sim.wake(w, who) else f"{sim.label(who)} does not stir.")
     quiet = [who["id"]] if a.quiet and who else None
     c.line(f"\"{text}\"" + (f" (to {who['name']})" if who else ""), me, "speech", quiet)
     c.pass_time(max(1, len(text) // 400 + 1))
@@ -627,7 +626,7 @@ def do_buy(w, a, c):
             deputy = {"berta": "joss", "edda": "rafe", "hetty": "colm", "isa": "pip", "hew": "nan", "nan": "hew"}.get(p["seller"])
             d = w.npc(deputy) if deputy else None
             if not d or d["place"] != w.here or asleep(d):
-                c.fact(f"{sim.label(seller)} is not here to sell it to you.")
+                c.fact(f"{sim.label(seller)} is asleep." if seller["place"] == w.here else f"{sim.label(seller)} is not here to sell it to you.")
                 return
         if looks.wronged(w, seller["id"]):
             c.fact(f"{sim.label(seller)} will not have you sold to.")

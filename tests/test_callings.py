@@ -75,9 +75,16 @@ def test_everything_in_the_list_can_be_begun_with(dead):
 
 def test_a_place_of_the_encyclopedia_has_its_own_trades(dead):
     name, jobs = next(iter(callings.book()["local"].items()))
-    dead.x("UPDATE places SET name=? WHERE id='zz'", name)
+    dead.x("UPDATE places SET name=? WHERE id='zz'", "the " + name.lower())
     got = callings.here(dead, "zz")
     assert {j["name"] for j in jobs} <= set(got) and callings.land(dead, "zz") == set(callings.book()["land"][name])
+
+
+def test_quillamar_has_the_jobs_the_player_asked_for(dead):
+    dead.x("UPDATE places SET name='Quillamar' WHERE id='zz'")
+    assert {"log caravan hand", "far logger", "ox driver", "caravan scout"} <= set(callings.here(dead, "zz"))
+    begin(dead, "ox driver")
+    assert dead.get("trade") == "ox driver" and carry.burden(dead) == 0
 
 
 def test_words_that_end_in_a_listed_trade_are_that_trade():

@@ -96,11 +96,17 @@ def plain(trade, known=(frozenset(), frozenset())):
     return t if re.fullmatch(r"[a-z][a-z -]{2,38}", t) and len(words) <= 4 and not NO_TRADE.search(t) else ""
 
 
+def of_book(what, p):
+    """What the list has under this place's own name, however it is written, or None."""
+    bare = lambda t: re.sub(r"^the\s+", "", t.strip().lower())
+    return next((v for k, v in book()[what].items() if bare(k) == bare(p["name"])), None)
+
+
 def land(w, where):
     """The letters of the country a place lies in."""
     p = w.place("yard" if where == "hollin" else where)
-    if p["name"] in book()["land"]:
-        return set(book()["land"][p["name"]])
+    if of_book("land", p):
+        return set(of_book("land", p))
     tags = {t for x in w.near(4, p["id"]) for t in w.place(x)["tags"]} | set(p["tags"])
     return {c for t in tags for c in LAND.get(t, "")} | ({"p"} if p["kind"] == "town" else set())  # people pass through a town
 
@@ -111,7 +117,7 @@ def own(w, where):
         return []
     rows = w.all("SELECT trade FROM npcs WHERE age>=16 AND doing<>'dead' AND " + ("is_local=1" if where == "hollin" else "home=?"), *(() if where == "hollin" else (where,)))
     known = names(w)
-    found = {plain(r["trade"], known) for r in rows} | {j["name"] for j in book()["local"].get(w.place("yard" if where == "hollin" else where)["name"], [])}
+    found = {plain(r["trade"], known) for r in rows} | {j["name"] for j in of_book("local", w.place("yard" if where == "hollin" else where)) or []}
     return sorted(found - set(TRADES) - {""})
 
 

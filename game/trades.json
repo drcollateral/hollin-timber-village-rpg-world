@@ -157,7 +157,11 @@
 {"name":"raft log hauler","skills":{"labour":3,"timber":1,"footing":2},"kit":[{"name":"hauling rope","kind":"tool","tags":[],"qty":1}],"knows":""},
 {"name":"rope harp stroker","skills":{"notice":3,"woodwork":1,"footing":1,"labour":1},"kit":[{"name":"waxed glove","kind":"tool","tags":["cut"],"qty":1}],"knows":""},
 {"name":"debt chore watcher","skills":{"notice":3,"labour":2,"woodwork":1},"kit":[{"name":"tally cord","kind":"tool","tags":[],"qty":1}],"knows":""},
-{"name":"fox skin poacher","skills":{"woodcraft":2,"shooting":2,"notice":1,"footing":1},"kit":[{"name":"wire snare","kind":"tool","tags":[],"qty":1}],"knows":"beasts"}
+{"name":"fox skin poacher","skills":{"woodcraft":2,"shooting":2,"notice":1,"footing":1},"kit":[{"name":"wire snare","kind":"tool","tags":[],"qty":1}],"knows":"beasts"},
+{"name":"log caravan hand","skills":{"labour":2,"footing":2,"woodcraft":1,"fighting":1},"kit":[{"name":"ox goad","kind":"tool","tags":[],"qty":1},{"name":"fathom of rope","kind":"material","tags":["rope"],"qty":1}],"knows":""},
+{"name":"far logger","skills":{"timber":3,"labour":1,"footing":1,"woodcraft":1},"kit":[{"name":"felling axe","kind":"tool","tags":["cut"],"qty":1},{"name":"hauling rope","kind":"tool","tags":[],"qty":1}],"knows":""},
+{"name":"ox driver","skills":{"woodcraft":2,"labour":2,"footing":1,"healing":1},"kit":[{"name":"ox goad","kind":"tool","tags":[],"qty":1},{"name":"rawhide ox boots","kind":"tool","tags":[],"qty":1}],"knows":""},
+{"name":"caravan scout","skills":{"notice":2,"footing":2,"woodcraft":1,"shooting":1},"kit":[{"name":"water gourd","kind":"container","tags":[],"qty":1},{"name":"walking pole","kind":"tool","tags":[],"qty":1}],"knows":""}
 ],
 "Tezerat":[
 {"name":"ring bank gatherer","skills":{"healing":2,"woodcraft":2,"notice":2},"kit":[{"name":"gathering bag","kind":"container","tags":[],"qty":1},{"name":"water gourd","kind":"container","tags":[],"qty":1}],"knows":"plants"},

@@ -5,18 +5,16 @@
 
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, dull edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: part full. tinderbox: plain quality, sound; plucked flamingo (x2); bundle of pink feathers (x2).
-- **In the pockets**: mirror board: poor quality, sound.
-- **The load**: easily carried. Purse: 2 silver 88 copper.
-- **Left at Quillamar**: raw flamingo (x2), last seen 11th of Nutting, 7:06 pm; flamingo skin, last seen 11th of Nutting, 7:06 pm; raw flamingo (x2), last seen 11th of Nutting, 7:06 pm; flamingo skin, last seen 11th of Nutting, 7:06 pm.
-- **Left at your house**: basket of dung cakes, last seen 11th of Nutting, 5:05 pm.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; pair of flamingo feet; flamingo bill.
+- **The load**: easily carried. Purse: 3 silver 18 copper.
+- **Left at your house**: basket of dung cakes, last seen 11th of Nutting, 8:13 pm; mirror board, last seen 11th of Nutting, 8:13 pm; bundle of pink feathers (x2), last seen 11th of Nutting, 8:13 pm; raw flamingo (x2), last seen 11th of Nutting, 8:13 pm; set of flamingo bones, last seen 11th of Nutting, 8:13 pm; flamingo bill, last seen 11th of Nutting, 8:13 pm; lump of flamingo fat, last seen 11th of Nutting, 8:13 pm.
 
 ## People
 
 - **Benat Urrutz**: 19, raft freer. A long-armed young man, white to the knees, carries a pick over one shoulder and a flat cake in his other hand.
 - **Casilda Umbert**: 37, rope splicer. A quick, thin woman sits astride the rope between two rafts, working strands apart with a wooden spike.
 - **Domitila Huanca**: 34, ox driver, who drives the log carts and looks after the oxen's feet and rawhide boots. A broad freckled woman in a leather apron, with rawhide laces looped round her neck and an awl stuck in her hat band.
-- **Fermin Achard**: 52, cake baker. A heavy man with floured forearms turns flat cakes on a slab of salt with his fingers. Fermin Achard, the baker, was at a meal in his bakehouse.; He asked Juna if he could spare him an hour, saying he had not half the dung cakes he wanted under cover and would dearly like to keep the slab hot right through the wet.; He said he gets his quinoa from Salt Gate and pays for it in salt, whatever the carrier tells him it comes to.; He asked Juna to stand the dung cakes lying outside along the wall on edge under the cover, up off the ground, with a finger's room between so the air gets through, and to set any that feel damp apart at the open side so they don't spoil the dry ones.; He said rain on a plank roof sends him off to sleep every rest day.; He said flamingo is a good bird, dark and rich, and that he would give it a low slab and most of a morning, skin down first so it sits in its own fat.
+- **Fermin Achard**: 52, cake baker. A heavy man with floured forearms turns flat cakes on a slab of salt with his fingers. Fermin Achard, the baker, was at a meal in his bakehouse.; He asked Juna if he could spare him an hour, saying he had not half the dung cakes he wanted under cover and would dearly like to keep the slab hot right through the wet.; He said he gets his quinoa from Salt Gate and pays for it in salt, whatever the carrier tells him it comes to.; He asked Juna to stand the dung cakes lying outside along the wall on edge under the cover, up off the ground, with a finger's room between so the air gets through, and to set any that feel damp apart at the open side so they don't spoil the dry ones.; He said rain on a plank roof sends him off to sleep every rest day.; He said flamingo is a good bird, dark and rich, and that he would give it a low slab and most of a morning, skin down first so it sits in its own fat.; He said I may have the bird's bill and feet now, the bones when he has eaten it if I come by tomorrow evening, and whatever fat is left in the pan along with the bones.
 - **Heriberto Quilca**: 43, far logger, who goes with the caravan, chooses the trees in the forest, fells them and cuts them to raft length. A tall stooping man with thick forearms, bark stains on his sleeves and a cloth wrapped round the head of his axe. He said he has watched men stand on a floating trunk down in the forest while the water took them off round the bend.
 - **Ilario Penhale**: 34, maker of llama foot rafts. A neat, stiff-backed man kneels by a llama, holding its foot up and tying a small square frame under it.
 - **Jacinto Belaunde**: 19, caravan hand, who loads and ropes the logs, gathers firewood and walks beside the carts. A wiry youth with peeling cheeks, a coil of bark rope over one shoulder and boots worn through at both heels.
@@ -41,7 +39,7 @@
 - **Fuel house**: A dry plank-roofed house two minutes through the rain, with one side stacked to the roof with packed dry green cushions and courses of flat dung cakes, baskets, pack ropes and a fuel mattock, and two sleeping mats on the clear side.
 - **Flamingos**: A flamingo stood on one leg in the shallow water with its head hanging upside down and its bill just under the surface, moving its head side to side while the rest of it stayed still.; While feeding, a flamingo sometimes lifted its head and stood tall on one leg, showing the side of its face, and at other times only paused with its bill under or set down its folded leg without a splash and drew up the other.; From flat on the water about three paces off, I saw a flamingo raise its head and listen, standing on one red-pink, knobbed leg, with a small yellow eye, a heavy crooked black-tipped bill and drops falling from the bill.; A flamingo that took off burst up with black and deep red showing on its opened wings, ran beating across the shallows, then rose east into the breeze with its neck stretched ahead and legs trailing until it was out of sight.; In the drizzle, a flamingo asleep on one leg, its neck laid back and bill tucked among its feathers, looked the same grey as the weather, and I took it for nothing until I was about seventeen paces off.; I took two flamingos by hand on the flats, one asleep at 9:45 am and one wide awake at 2:09 pm, each seized by the leg and killed by breaking its neck.; At 12:37 pm, after fifty minutes of creeping to within three paces, my fingers touched a flamingo's leg and slipped off, and it flew away unhurt.
 - **Mirror board**: Ten minutes of drawing myself face down on the board by my fingertips through shallow water, stopping when the flamingo's head swung my way, brought me from seventy paces to about forty-two without it noticing.; When I drove off from the board to grab a flamingo's leg, the board shot back over the wet salt, a splinter snagged my sleeve, and my fingers slid off the wet shin.
-- **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.
+- **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.; By lamplight, several rafts had the salt crust broken away along one side and still left hard against the logs on the other three.
 
 ## Prices
 
@@ -49,7 +47,7 @@
 - **Quinoa flat cake**: 6 copper.
 - **Quinoa flat cake**: Juna paid 6 copper for one quinoa flat cake at the Achard bakehouse.
 - **Stacking dung cakes**: Fermin offered Juna six copper and another cake hot off the slab for an hour stacking his dung cakes dry under the cover.; Fermin paid Juna 6 copper and gave him a cake for stacking his dung cakes.
-- **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.
+- **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.; Fermin Achard paid 30 copper for a plucked and gutted flamingo with its skin whole.
 - **Dung cakes**: Juna paid twelve copper, the full price, for one basket of Sabela Ormaechea's dung cakes, leaving the coins on the boards in the fuel house.
 
 ## Timber

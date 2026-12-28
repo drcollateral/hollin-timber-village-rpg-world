@@ -1,6 +1,7 @@
 """SQLite storage. All hidden truth lives here and is read only by the engine."""
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -51,8 +52,6 @@ CREATE TABLE IF NOT EXISTS packet_rows(packet INT, tab TEXT, row_id INT);
 class World:
     """Thin helper around one SQLite connection."""
 
-    grown_only = False  # true during a turn that nobody under age may have any part in (looks.py)
-
     def __init__(self, path):
         self.con = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.con.row_factory = sqlite3.Row
@@ -70,10 +69,10 @@ class World:
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
         if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
-            from . import carry, coins, parts, shop
+            from . import carry, coins, looks, parts, shop
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or bags or not self.get("makers") or shop.old(self) or parts.old(self):
+            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or looks.old(self):
                 self.begin()
                 try:
                     if money:
@@ -87,6 +86,8 @@ class World:
                         shop.upgrade(self)
                     if parts.old(self):
                         parts.upgrade(self)
+                    if looks.old(self):
+                        looks.leave_out(self)
                     self.commit()
                 except BaseException:
                     self.rollback()
@@ -94,10 +95,12 @@ class World:
 
     def makers(self):
         """Settle once how good each maker in the world is, and what they still have by them that is worth keeping."""
-        from . import build, craft
+        from . import build, callings, craft
         if not self.get("makers"):
             self.set("makers", build.load_seed()["makers"])
             craft.years_past(self)
+        if self.get("neighbours") is None:
+            callings.known_at_home(self)
 
     def upgrade(self):
         """Bring a world up to the present rules without changing anything that has happened in it."""
@@ -189,5 +192,10 @@ def in_hollin(p):
     return p["kind"] == "village" and abs(p["x"]) < .5 and abs(p["y"]) < .5
 
 
+# Day plans are written in plain words, and there is more than one way to say that somebody sleeps. Not a sleeping child, or the sleeping loft, or cloth being napped.
+SLEEP = re.compile(r"((still|fast|sound|half|lightly) )*(asleep|sleeping(?! (loft|quarters|room|child|baby|dog))|sleeps|dozing|dozes|in bed|abed|snoring|nodding off|napping(?! (cloth|wool|flint))|(having|taking) (a |an )?(\w+ )?(nap|doze|sleep))\b"
+                   r"|(lying|sitting|slumped|sprawled|stretched|curled|flat|propped|leaning)\b[^,;]*\b(asleep|dozing|snoring)\b|lying senseless|dead\b")
+
+
 def asleep(npc):
-    return (npc["doing"] or "").startswith(("asleep", "in bed", "dozing", "lying senseless", "dead"))
+    return bool(SLEEP.match((npc["doing"] or "").lower()))

@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import carry, gear, harm, jobs, looks, rules, sim, wild
+from . import carry, gear, harm, jobs, looks, rules, sim, wares, wild
 from .db import asleep
 
 
@@ -99,7 +99,7 @@ def referee_view(world):
     J = json.loads
     L = ["[SCENE MANIFEST]", scene(world), "", "[PEOPLE HERE]"]
     for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
-        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if looks.grown(n) else ' (under 18)'}{' (has just asked the player to bed; saying yes to that is advance ask, to them)' if looks.offered(world, n) else ''}")
+        L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if (n['age'] or 0) >= 18 else ' (under 18)'}")
     L.append("\n[THINGS WITHIN REACH]")
     half = world.get("altering", {})
     begun = lambda i: f" (half altered into: {half[str(i['id'])]['to']}; alter goes on with it)" if str(i["id"]) in half else ""
@@ -117,7 +117,7 @@ def referee_view(world):
     L.append("\n[OTHER PLACES THE PLAYER KNOWS]")
     L.append("; ".join(f"{p['id']} = {p['name']}" for p in world.all("SELECT id,name FROM places WHERE known=1 AND id<>?", here)))
     L.append("\n[FOR SALE HERE]")
-    for p in world.all("SELECT * FROM prices WHERE place=? AND stock>0", here):
+    for p in (r for r in wares.at(world, here) if r["stock"] > 0):
         L.append(f"p:{p['id']} = {p['name']}, {rules.money(p['copper'])}")
     for o in world.all("SELECT o.* FROM offers o JOIN npcs n ON n.id=o.npc_id WHERE o.open=1 AND n.place=?", here):
         L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['copper'])}")

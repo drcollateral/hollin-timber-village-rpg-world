@@ -16,7 +16,7 @@ function ended(d) { // the life just finished, and the way into the next
   story.querySelector(".life")?.remove();
   const n = put(el("div", "life")), b = el("button", "", "Somebody new"), fill = (s, rows) => $(s).replaceChildren(...rows.map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; }));
   n.append(el("h2", "", d.life.name), el("p", "", d.life.account), el("small", "", d.life.stats.join(". ") + "."), b);
-  $("#lost").textContent = d.life.name; fill("#trade2", d.trades.map(t => [t, t])); fill("#where2", d.starts.map(s => [s.id, s.name]));
+  $("#lost").textContent = d.life.name; fill("#where2", d.starts.map(s => [s.id, s.name])); $("#where2").onchange = () => fill("#trade2", [["any", "pick for me"], ...d.starts.find(s => s.id === $("#where2").value).trades.map(t => [t, t])]); $("#where2").onchange();
   b.onclick = () => $("#again").showModal(); n.scrollIntoView({ block: "start" });
 }
 function setBusy(b, why) {
@@ -26,10 +26,9 @@ function setBusy(b, why) {
 }
 
 const on = {
-  hello(m) { almanac = m.almanac; table = m.table; drawLog(m.log); draw(m.state); if (m.trouble) put(el("div", "notice", "Before you can play: " + m.trouble)); setBusy(m.busy); if (!m.state.begun) $("#start").showModal(); else askLook(); if (m.state.dead?.life) ended(m.state.dead); },
+  hello(m) { almanac = m.almanac; table = m.table; drawLog(m.log); draw(m.state); if (m.trouble) put(el("div", "notice", "Before you can play: " + m.trouble)); setBusy(m.busy); if (!m.state.begun) $("#start").showModal(); if (m.state.dead?.life) ended(m.state.dead); },
   epitaph_start(m) { quiet(); const d = put(el("div", "life")); d.append(el("h2", "", m.name)); live = el("p", "wait"); d.append(live); },
-  fresh(m) { drawLog(m.log); lookNext = true; },
-  look_no(m) { $("#lookno").textContent = m.text; $("#lookno").hidden = false; if (!$("#look").open) $("#look").showModal(); },
+  fresh(m) { drawLog(m.log); },
   begin_turn(m) { story.querySelector(".empty")?.remove(); put(el("div", "you", m.text)); setBusy(true); story.scrollTop = story.scrollHeight; },
   narration_start() { quiet(); live = put(el("div", "narration wait")); },
   voice_start(m) { quiet(); const v = put(voice(m.name)); live = v.lastChild; live.classList.add("wait"); },
@@ -44,11 +43,9 @@ const on = {
   open() { setBusy(false); if (state.dead?.life) return ended(state.dead); say.focus(); },
   unsaid() { setBusy(false); },
   void(m) { const typed = [...story.querySelectorAll(".you")].pop()?.textContent; live = null; drawLog(m.log); put(el("div", "notice", m.text)); setBusy(false); if (state.dead?.life) return ended(state.dead); if (typed && !say.value) say.value = typed; },
-  state(m) { almanac = m.almanac || almanac; draw(m.state); if (lookNext && m.state.begun) { lookNext = false; askLook(); } },
+  state(m) { almanac = m.almanac || almanac; draw(m.state); },
   table(m) { table = m; if (state) draw(state); },
 };
-let lookNext = false;
-const askLook = () => { if (!state.me.look && !state.dead && !$("#look").open) { $("#lookno").hidden = true; $("#look").showModal(); } };
 const quiet = () => document.querySelectorAll(".waiting").forEach(e => e.remove());
 
 function list(title, rows) {
@@ -57,7 +54,6 @@ function list(title, rows) {
   for (const [a, b, pct] of rows) { const li = el("li", "", a); if (b) { li.append(" "); li.append(el("span", "", b)); } if (pct != null) { const o = el("div", "bar"), i = el("i"); i.style.width = pct + "%"; o.append(i); li.append(o); } ul.append(li); }
   return [el("h3", "", title), ul];
 }
-const lookButton = () => { const b = el("button", "", "Say how you look"); b.onclick = askLook; return b; };
 const span = m => m < 60 ? `${m} min` : `${(m / 60).toFixed(1).replace(".0", "")} h`;
 function draw(s) {
   state = s;
@@ -69,7 +65,7 @@ function draw(s) {
     ...list("On you", [...s.belt.map(x => [x, "belt"]), ...s.back.map(x => [x, "back"]), ...s.bag.map(x => [x, "bag"]), ...s.worn.map(x => [x, "worn"])]),
     ...list("Purse", [[s.me.coin], ...(s.me.owed ? [[s.me.owed, "owed by the shop"]] : [])]),
     ...list("You are", s.me.body.map(b => [b])),
-    ...(s.me.look ? list("You look", [[s.me.look.text, `about ${s.me.look.age}`], [s.me.look.today.join(", ")]]) : s.begun && !s.dead ? [lookButton()] : []),
+    ...list("You look", [[s.me.today.join(", ")]]),
     ...list("Skills", s.skills.map(k => [k.name[0].toUpperCase() + k.name.slice(1), `${k.level}, ${k.word}`, k.done])),
     ...list("Things here", s.here.map(x => [x])),
     ...list("Ways out", s.ways.map(w => [w.name, span(w.minutes)])),
@@ -128,8 +124,7 @@ document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.close
 document.querySelectorAll("[data-scale]").forEach(b => b.onclick = () => { scale = b.dataset.scale; drawMap(); });
 document.addEventListener("click", e => { if (!e.target.closest("#scene")) $("#scene").classList.remove("open"); });
 $("#start").addEventListener("cancel", e => e.preventDefault());
-$("#start form").onsubmit = () => { ws.send(JSON.stringify({ type: "begin", name: $("#name").value, pronouns: $("#pron").value })); lookNext = true; say.focus(); };
-$("#look form").onsubmit = () => ws.send(JSON.stringify({ type: "look", age: $("#age").value, text: $("#looktext").value }));
+$("#start form").onsubmit = () => { ws.send(JSON.stringify({ type: "begin", name: $("#name").value, pronouns: $("#pron").value })); say.focus(); };
 $("#again form").onsubmit = () => { busy = true; ws.send(JSON.stringify({ type: "new_life", name: $("#name2").value, pronouns: $("#pron2").value, trade: $("#trade2").value, where: $("#where2").value })); };
 const grow = () => { say.style.height = "auto"; say.style.height = say.scrollHeight + 2 + "px"; };
 say.oninput = grow;

@@ -1,7 +1,7 @@
 """The web of trust, debts and talk, as a directed graph."""
 import networkx as nx
 
-from . import looks, rules, vectors
+from . import rules, vectors
 from .db import asleep
 
 
@@ -42,7 +42,7 @@ def add_fact(world, text, sens, holders, about=()):
 def gossip_hour(world):
     """People awake in the same place may pass on what they know. Touchier things need more trust."""
     g = graph(world, True)
-    rooms, grown_facts = {}, set(world.get("grown_facts", []))
+    rooms = {}
     for n in world.all("SELECT * FROM npcs WHERE is_local=1"):
         if not asleep(n) and n["place"]:
             rooms.setdefault(n["place"], []).append(n)
@@ -60,8 +60,6 @@ def gossip_hour(world):
                     continue
                 for f in held:
                     if f["sens"] * 1.5 > t or t < -1 or b["id"] in (f["about"] or "").split(","):
-                        continue
-                    if f["id"] in grown_facts and not looks.grown(b):
                         continue
                     if world.val("SELECT 1 FROM fact_holders WHERE fact_id=? AND npc_id=?", f["id"], b["id"]):
                         continue

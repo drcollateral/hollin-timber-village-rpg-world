@@ -5,7 +5,7 @@ import json
 import random
 import re
 
-from . import callings, carry, craft, gear, manifest, rules
+from . import callings, carry, craft, feats, gear, manifest, rules
 
 METAL = {"blade", "blades", "head", "guard", "pommel", "iron"}   # smith's work, unless the thing itself is a wooden one
 WOODEN = {"mallet", "broom", "ladder", "stool", "box", "yoke", "bow"}
@@ -197,6 +197,7 @@ def fit(w, thing, ids, label, careful, c):
     c.fact(f"You fit the {thing} together. The fitting is {craft.TIERS[t]} work, and the whole of it {craft.TIERS[whole]}. If it does not suit you, it can be taken apart and fitted again.")
     c.line(f"{w.me['name']} fits a {thing} together. Anyone can see it is {craft.TIERS[whole]} work.")
     craft.bench_hours(w, spent, rec["dc"], c, r)
+    feats.saw(w, c, "fitted", r, tier=t, whole=whole, parts=len(chosen), known=bool(rec["known"]))
     craft.study(w, rec, spent * (1.5 if guide else .5), c)
     craft.renown(w, it["name"], whole)
 

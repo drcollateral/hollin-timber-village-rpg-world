@@ -12,7 +12,8 @@ SKILL = "fieldcraft"
 @pytest.fixture(autouse=True)
 def comes_off(monkeypatch):
     """Every try comes off, and not by much."""
-    from game import rules
+    from game import feats, rules
+    monkeypatch.setattr(feats, "_list", lambda: [])  # what a feat pays comes on top
     monkeypatch.setattr(rules, "roll", lambda w, stream, bonus, dc: dict(dice=[5, 5], bonus=bonus, total=dc + 2, dc=dc, margin=2, ok=True))
 
 

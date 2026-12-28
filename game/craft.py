@@ -99,6 +99,9 @@ def stuff_of(items):
 def choose_wood(w, jid, careful, c, stuff="wood"):
     r = c.roll("wood", "timber", 12, f"Choosing the {stuff}", 2 if careful else 0)
     luck = 1 if r["margin"] >= 3 else -1 if r["margin"] <= -5 else 0
+    if stuff == "wood" and luck > 0:
+        from . import feats
+        feats.saw(w, c, "chose", r, careful=bool(careful))
     p = _pieces(w)
     p[str(jid)] = dict(wood=luck, hours=0, edges=0, light=0, clear=0, care=0, **({} if stuff == "wood" else {"stuff": stuff}))
     w.set("pieces", p)
@@ -185,6 +188,8 @@ def finish(w, j, rec, went, c):
         c.rolls[:] = [x.replace("choice wood", f"choice {stuff}") for x in c.rolls]
     w.set("pieces", p)
     study(w, rec, need(rec) * (1 if natural == 20 else .1), c)
+    from . import feats
+    feats.saw(w, c, "finished", r, tier=t, hours=j["hours"], parts=max(1, len(parts)), known=bool(rec["known"]), right=len(good), choice="wood" in good)
     return t
 
 

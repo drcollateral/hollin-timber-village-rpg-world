@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, carry, craft, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, carry, craft, feats, gear, harm, jobs, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -247,7 +247,7 @@ def do_go(w, a, c):
         return
     if not _get_away(w, c):
         return
-    me, start, before = w.me, w.here, c.minutes
+    me, start, before, first = w.me, w.here, c.minutes, not w.place(dest)["visited"]
     for here, there in zip(path, path[1:]):
         minutes = g[here][there]["weight"]
         a_, b_ = w.place(here), w.place(there)
@@ -282,6 +282,7 @@ def do_go(w, a, c):
     here = w.place(w.here)
     wild.outskirts(w)
     c.arrived = True
+    feats.saw(w, c, "walked", minutes=c.minutes - before, new=first)
     c.fact(f"You came from {w.place(start)['name']} to {here['name']}, {_minutes(c.minutes - before)}.")
     c.line(f"{w.me['name']} comes in." if here["indoor"] else f"{w.me['name']} comes along.")
     for n in w.present():
@@ -301,6 +302,8 @@ def _get_away(w, c):
     if not n or n["place"] != w.here or asleep(n) or w.turn - f["turn"] > 1:
         return True
     r = c.roll("flee", "footing", 11 + harm.skill(w, n["id"]) // 2, f"Getting away from {sim.label(n)}")
+    if r["ok"] and not f.get("began"):
+        feats.saw(w, c, "got_away", r, foe_skill=harm.skill(w, n["id"]), foe_armed=bool(harm.in_hand(w, n["id"])))
     if not r["ok"]:
         for s in harm.strike(w, n["id"], "player", harm.in_hand(w, n["id"]), f.get("kill", False), c):
             c.fact(s)
@@ -324,6 +327,8 @@ def _details(w, c, extra):
             seen.append(key)
             found += 1
             c.fact("On looking closely: " + d["text"])
+            if total - max(0, extra - 3) >= d["dc"]:  # not when it was an easy try at something else that turned it up
+                feats.saw(w, c, "noticed", dc=d["dc"], skill=d["skill"])
             break  # one thing at a time
     w.set("details_seen", seen)
     return found
@@ -365,6 +370,7 @@ def do_search(w, a, c):
         if r.randint(1, 10) + r.randint(1, 10) + w.me["skills"]["fieldcraft"] + 3 >= l["hidden_dc"]:
             w.x("UPDATE links SET known=1 WHERE id=?", l["id"])
             c.fact(f"You find a way you had not known: {l['label_ab'] if l['a'] == w.here else l['label_ba']}.")
+            feats.saw(w, c, "way_found", dc=l["hidden_dc"])
             found += 1
     if w.place(w.here)["indoor"]:
         for i in w.all("SELECT * FROM items WHERE holder_type='place' AND holder_id=? AND hidden=1", w.here)[:6]:
@@ -735,6 +741,7 @@ def do_work(w, a, c):
         r = c.roll("shopwork", "woodwork", 10, "The shop's work")
         craft.dull(w, done / 60)
         craft.bench_hours(w, done / 60, 10, c, r)
+        feats.saw(w, c, "shopwork", r, hours=done / 60)
         w.set("wages_due", round(w.get("wages_due", 0) + 40 * done / 480, 2))
         c.fact(f"You do {done / 60:.1f} hours of ordinary shop work at the bench. It goes {'very well' if r['margin'] >= 5 else 'well enough' if r['ok'] else 'badly, with a piece spoiled and done again'}.")
         return
@@ -1134,7 +1141,9 @@ def deed(w, npc, r, c=None):
             return "", "They are not within your reach."
         it = w.one("SELECT * FROM items WHERE id=? AND holder_type='npc' AND holder_id=? AND qty>0", int(r.deed_ref[1:]) if r.deed_ref[1:].isdigit() else -1, npc["id"]) or harm.in_hand(w, npc["id"])
         if to_player:
-            w.set("foe", dict(npc=npc["id"], turn=w.turn, kill=r.deed == "strike_to_kill"))
+            was = w.get("foe") or {}
+            began = was.get("began", False) if was.get("npc") == npc["id"] else w.get("struck") == f"{rules.day(w.minute)}:player:{npc['id']}"
+            w.set("foe", dict(npc=npc["id"], turn=w.turn, kill=r.deed == "strike_to_kill", began=began))  # began: it was the player who started it
         said = harm.strike(w, npc["id"], "player" if to_player else other["id"], it, r.deed == "strike_to_kill", c)
         return " ".join(said), "You have just done this: " + " ".join(said)
     if r.deed == "tend_wound":

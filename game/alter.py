@@ -3,7 +3,7 @@ with its history. Nothing here ever makes a second one. Making something new use
 import json
 import re
 
-from . import craft, gear, manifest, parts, rules
+from . import craft, feats, gear, manifest, parts, rules
 
 CLOTH = {"wool", "linen", "canvas", "hemp", "cloth"}
 NEVER = {"food", "drink", "remedy", "carcass", "animal", "coin"}
@@ -135,6 +135,8 @@ def alter(w, it, a, c):
         cond = min(100, it["cond"] + 25 + 5 * max(0, r["margin"])) if p["mend"] else it["cond"]
         w.set("made", {**w.get("made", {}), p["to"]: w.get("made", {}).get(p["to"], 0) + 1})
     label = _become(w, it, name, old, new, cond)
+    if name == p["to"]:
+        feats.saw(w, c, "altered", r, tier=t, mend=bool(p["mend"]), worn=it["cond"], hours=p["hours"])
     if name != p["to"]:
         c.fact(f"It goes wrong. The {it['name']} is spoiled by it: it is {craft.TIERS[new]} work now, and nothing like what you meant.")
         c.line(f"{w.me['name']} spoils the {it['name']}, trying to alter it.")

@@ -31,7 +31,7 @@ def hidden_text(w):
 
 
 def assert_clean(w, payload, hidden, allowed=""):
-    public = w.val("SELECT group_concat(hollin_common_knowledge, ' | ') FROM lore WHERE discovered_by_player=1")
+    public = w.val("SELECT group_concat(hollin_common_knowledge, ' | ') FROM lore WHERE discovered_by_player=1") or ""
     seen = shingles(payload) - shingles(allowed) - shingles(public)
     leaks = [k for k, t in hidden.items() if shingles(t) & seen]
     if leaks:

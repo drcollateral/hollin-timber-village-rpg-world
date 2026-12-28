@@ -5,6 +5,7 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 """
 import json
 
+from . import almanac as book
 from . import callings, carry, craft, harm, lives, llm, looks, manifest, rules, sim, wild
 
 TABS = [("things", "Belongings"), ("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
@@ -77,4 +78,4 @@ def log(w, limit=400):
 
 
 def almanac(w):
-    return w.get("almanac")
+    return book.read(w)

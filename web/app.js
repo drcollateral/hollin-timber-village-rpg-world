@@ -44,7 +44,7 @@ const on = {
   open() { setBusy(false); if (state.dead?.life) return ended(state.dead); say.focus(); },
   unsaid() { setBusy(false); },
   void(m) { const typed = [...story.querySelectorAll(".you")].pop()?.textContent; live = null; drawLog(m.log); put(el("div", "notice", m.text)); setBusy(false); if (state.dead?.life) return ended(state.dead); if (typed && !say.value) say.value = typed; },
-  state(m) { draw(m.state); if (lookNext && m.state.begun) { lookNext = false; askLook(); } },
+  state(m) { almanac = m.almanac || almanac; draw(m.state); if (lookNext && m.state.begun) { lookNext = false; askLook(); } },
   table(m) { table = m; if (state) draw(state); },
 };
 let lookNext = false;

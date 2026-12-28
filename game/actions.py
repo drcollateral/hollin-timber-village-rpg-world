@@ -25,12 +25,12 @@ class Ctx:
     def fact(self, s):
         self.facts.append(s)
 
-    def roll(self, stream, skill, dc, what, extra=0, verdict=True):
+    def roll(self, stream, skill, dc, what, extra=0, verdict=True, spent=0):
         me = self.w.me
         bonus = me["skills"].get(skill, 0) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
         r = rules.roll(self.w, stream, bonus, dc)
         self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
-        craft.tried(self.w, skill, dc, self)
+        craft.tried(self.w, skill, dc, self, spent)
         return r
 
     def line(self, text, speaker="", kind="act", quiet_to=None):

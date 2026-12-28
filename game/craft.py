@@ -13,7 +13,7 @@ MASTERWORK, PERFECT = 7, 8
 WAGE = (.5, .8, 1, 1.1, 1.2, 1.25, 1.3, 1.4, 1.4)  # what the shop allows you for a piece made from its own stock
 SKILLED, EXPERT, MASTER, PRACTISED, TOP = 5, 7, 8, 5, 10
 NEED = (10, 15, 25, 40, 60, 90, 130, 180, 240, 300)  # hours of practice from each level to the next
-POINT, DAILY = 4, 3                          # other skills: hours one honest try is worth, and tries that count in a day
+POINT, DAILY = 4, 3                          # other skills: hours one honest try is worth, and tries that count in a day. Hunting also counts by the hour
 EDGED = {"carve", "chisel", "cut", "gouge", "plane", "saw", "shape"}
 RIGHT = dict(wood="choice wood", edges="keen edges", light="daylight", clear="rested, fed and warm", care="unhurried", practised="a piece you know well")
 
@@ -37,12 +37,26 @@ def practise(w, skill, hours, c):
     w.set("player", me)
 
 
-def tried(w, skill, dc, c):
-    """A real try at something teaches a little, a few times a day. Things too easy for you teach nothing."""
+def worth(minutes, tries_left):
+    """What a stretch of hunting teaches, as (hours, whether it uses up a try): one of the day's tries, or the time it really took, whichever is more. Never both."""
+    hours = minutes / 60
+    return (POINT, True) if tries_left > 0 and hours < POINT else (hours, False)
+
+
+def tried(w, skill, dc, c, spent=0):
+    """A real try at something teaches a little, a few times a day. Things too easy for you teach nothing.
+    Where the time is what teaches, as in hunting, spent is the minutes it took, and those count when the day's tries are used up, as hours at the bench do."""
     today, log = rules.day(w.minute), w.get("tried", {})
     if log.get("day") != today:
         log = {"day": today}
-    if skill == "woodwork" or dc < 6 + w.me["skills"].get(skill, 0) or log.get(skill, 0) >= DAILY:
+    level = w.me["skills"].get(skill, 0)
+    easy, left = dc < 6 + level, DAILY - log.get(skill, 0)
+    if spent and skill != "woodwork":
+        hours, once = worth(spent, 0 if easy else left)
+        if not once:
+            practise(w, skill, hours * (1.25 if dc >= level + 9 else .5 if easy else 1), c)
+            return
+    if skill == "woodwork" or easy or left <= 0:
         return
     log[skill] = log.get(skill, 0) + 1
     w.set("tried", log)

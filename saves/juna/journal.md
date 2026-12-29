@@ -90,7 +90,8 @@
 - **Digging out logs**: Quiteria Dorn offered twenty copper to take a pick to her two sunk logs, paid when they are free.; Quiteria Dorn paid me the 20 copper for freeing her two sunk logs.
 - **Digging Quiteria's sunk logs**: Quiteria Dorn offers twenty copper when her two sunk logs are dug free.
 - **Flamingo feet for glue**: Quiteria Dorn said that if the feet are sweet and I leave her all six, I will have a little pot of glue, about an egg cup full, and she keeps the rest for her goggles.
-- **Work on the flat**: Ruperto Sagarra offered 6 copper for about four hours of carrying cut blocks home under cover, paid when they are in.; Candelaria Vilca offered 5 copper for about four hours of mending square rims with wet salt, paid when done.; Maite Lerin offered 4 copper for about three hours of splitting apart the set stack at the cutting ground, and Pascual Rocha had 4 copper work for about three hours of stacking cut blocks.
+- **Work on the flat**: Ruperto Sagarra offered 6 copper for about four hours of carrying cut blocks home under cover, paid when they are in.; Candelaria Vilca offered 5 copper for about four hours of mending square rims with wet salt, paid when done.; Maite Lerin offered 4 copper for about three hours of splitting apart the set stack at the cutting ground, and Pascual Rocha had 4 copper work for about three hours of stacking cut blocks.; Candelaria Vilca offered a bag of fine white square salt for about six hours of mending square rims and packing again any that leak.
+- **A block for work**: Ruperto Sagarra said a block is fifteen copper, and offered one stamped block and no coin for about ten hours: carrying home and stacking the cut blocks, and the next cut after.; Maite Lerin offered a block of her own cutting and no coin if I split the whole set stack and carry her day's cut in.
 
 ## Timber
 

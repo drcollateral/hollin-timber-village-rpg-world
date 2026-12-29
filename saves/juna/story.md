@@ -815,3 +815,15 @@ Ruperto Sagarra: "Help. There's cut blocks lying out that want carrying home und
 Maite Lerin: "And when he's done with you, Juna, there's that set stack at the cutting ground wants splitting apart, about three hours, and four copper from me when it's done. I want it split and shared out before there's water on the flat, and never you mind whose is how many, we'll get to that!"
 
 Candelaria Vilca: "Such a lot of brave offers, Juna. I have rims still open, four hours of packing them with wet salt, and five copper to you when they are done." She smiles a little and draws the wide rake along the rim.
+
+## Turn 78, 11:54 am
+
+**I say to all of them: "If one of you can get me a block, I'll do your job."**
+
+The long saw rasps through the salt and stops, and you hear the wet slap of Candelaria Vilca packing a rim. A patch of cloud slides off the sun, and the white plates turn hard and bright all the way to the block stacks.
+
+Ruperto Sagarra: "A block's fifteen copper, Juna, and my job was six, so don't think you're having it for four hours. Ten. This lot carried home under cover and stacked, and the next cut after it, and when they're all in you get one stamped block and no coin. Sarrac gets his tenth for nothing; you can work for yours."
+
+He drags the long saw back through the cut and does not look up from the line.
+
+Maite Lerin: "Ten hours for Ruperto's! Well, mine's a block too, Juna, one of my own cutting and not one out of that stuck heap. You split the whole set stack and carry my day's cut in after, and it's yours, with no coin on top. Only come before the water does, eh?"

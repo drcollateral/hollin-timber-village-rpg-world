@@ -805,3 +805,13 @@ You give Quiteria Dorn all three pairs of feet. It is a minute out to Quillamar,
 You crouch to see how much water lies here, and you manage it cleanly. None is standing. The ground is damp, no more. A few spotted sandgrouse go over, fast and straight.
 
 Looking closely, you learn the voice of the crust. Struck hard, sound salt gives back a short high knock. Thin salt gives a dull note that seems to come from beside your foot. On the way stakes, each rag hangs on the side where the ground is safe.
+
+## Turn 77, 11:49 am
+
+**I walk over to the cutting line and call out to them all: "Y'all need some help out here?"**
+
+Ruperto Sagarra: "Help. There's cut blocks lying out that want carrying home under cover, about four hours of it, and it's six copper when they're in and not before." He leans on the long saw. "Sand under 'em, cloud over 'em, and nobody's paid me for a one."
+
+Maite Lerin: "And when he's done with you, Juna, there's that set stack at the cutting ground wants splitting apart, about three hours, and four copper from me when it's done. I want it split and shared out before there's water on the flat, and never you mind whose is how many, we'll get to that!"
+
+Candelaria Vilca: "Such a lot of brave offers, Juna. I have rims still open, four hours of packing them with wet salt, and five copper to you when they are done." She smiles a little and draws the wide rake along the rim.

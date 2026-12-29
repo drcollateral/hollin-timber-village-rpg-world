@@ -52,6 +52,7 @@
 - **Ximena Apaza**: 24, ground tester, who sounds the crust and stakes the safe ways. A young woman with a long iron-shod pole and a bundle of short stakes on her back walks with her eyes on the ground.
 - **Flamingo fat for lamps**: Veronka Salas said it will burn but is soft and will not last a night the way llama fat does, and that raw it would spit and stink the house out.
 - **Making flamingo fat fit for a lamp**: Veronka Salas said to cut it small, melt it slow, strain it through a cloth till there is no skin in it and use a thin wick, and that she would sooner stir it in with llama fat to stiffen it.
+- **A lamp for bird fat**: Veronka Salas said she cannot shape a new sort of lamp out of clay, and to ask Nazario when he is next over from the kiln for one that is small and deep, closed in at the top, with a narrow spout that holds a thin wick upright, and not a wide open one.
 
 ## Places
 
@@ -100,6 +101,7 @@
 - **Jar of sweet water**: You paid Oyelle Sabban 2 copper for a jar of sweet water, with the jar lent and to come back.
 - **Wool cap**: Saturnina Poma said she could sell you one, usually 45 copper.
 - **Filled fat lamp**: Veronka Salas said a lamp is 25 copper, filled with llama fat.
+- **Thin wicks**: Veronka Salas said she will twist you thin wicks and would sooner have fat for them than copper, and named one lump of flamingo fat for six.
 
 ## Timber
 

@@ -5,7 +5,7 @@ import json
 import random
 import re
 
-from . import callings, carry, craft, crafts, feats, gear, manifest, rules
+from . import callings, carry, craft, crafts, feats, fires, gear, manifest, rules
 
 METAL = {"blade", "blades", "head", "guard", "pommel", "iron"}   # smith's work, unless the thing itself is a wooden one
 WOODEN = {"mallet", "broom", "ladder", "stool", "box", "yoke", "bow"}
@@ -162,7 +162,7 @@ def fit(w, thing, ids, label, careful, c):
     if wrong:
         c.fact(wrong)
         return
-    if rules.light(w, w.minute) == "dark" and not any("light" in json.loads(i["tags"] or "[]") for i in manifest.carried(w) + manifest.items_at(w, w.here)):
+    if fires.light(w) == 0:
         c.fact("It is too dark to fit anything without a light.")
         return
     rec = recipe(w, thing)

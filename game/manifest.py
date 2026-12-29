@@ -7,7 +7,7 @@ from .db import asleep
 
 def qty(it):
     n = it["qty"]
-    return it["name"] if n == 1 else f"{it['name']} (x{n:g})"
+    return (it["name"] if n == 1 else f"{it['name']} (x{n:g})") + (" (lit)" if '"burning"' in (it.get("tags") or "") else "")
 
 
 def items_at(world, place):

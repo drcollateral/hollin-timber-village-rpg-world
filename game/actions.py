@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, crafts, crowd, feats, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, crafts, crowd, feats, fires, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -133,7 +133,7 @@ def owner_name(w, it):
 SEEING = ("look", "search", "gesture", "wait")  # these are done even when they change nothing
 
 
-HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack"}
+HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack", "kindle"}
 
 
 def _brought(w, ref, c):
@@ -784,9 +784,11 @@ def do_work(w, a, c):
     if lack:
         c.fact(f"You cannot go on with the {j['name']} here: nothing to {', '.join(lack)} with.")
         return
-    if rules.light(w, w.minute) == "dark" and "light" not in reach_tags(w):
+    glow = fires.light(w)
+    if glow == 0:
         c.fact("It is too dark to work without a light.")
         return
+    minutes = min(minutes, max(5, glow)) if glow else minutes  # no longer than the fire lasts
     rec = w.one("SELECT * FROM recipes WHERE id=?", j["recipe"])
     guide = None if rec["known"] else craft.teacher(w, rec)
     if guide:  # they stay by you while they are showing you
@@ -911,6 +913,9 @@ def _start(w, a, c):
         return None
     if stock:
         picked.insert(0, (stock, 1))
+    if fires.light(w) == 0:  # before anything is cut into
+        c.fact("It is too dark to work without a light.")
+        return None
     craft.keep(w, rec)
     if a.skill in crafts.ALL and rec["id"] not in w.get("crafts", {}):
         w.set("crafts", {**w.get("crafts", {}), rec["id"]: a.skill})  # looked at only if what it is made of does not tell
@@ -922,6 +927,7 @@ def _start(w, a, c):
             c.fact(f"You take off the {i['name']} and cut into it.")
     jid = w.x("INSERT INTO projects(name,recipe,hours,dc,tools,output,material,place,owner) VALUES(?,?,?,?,?,?,?,?,?)", name, rec["id"], rec["hours"], rec["dc"], rec["tools"], rec["output"],
               next((t for t in J(rec["materials"]) if t in gear.WOODS), next(iter(J(rec["materials"])), "")), w.here, owner).lastrowid
+    w.set("stock_of", {**w.get("stock_of", {}), str(jid): [[i["id"], u] for i, u in picked]})
     for i, _ in picked:  # what each part was like goes into the whole
         key = "heads" if {"head", "axehead"} & set(J(i["tags"])) else "shafts" if str(i["id"]) in w.get("gear", {}) else None
         if key:
@@ -951,7 +957,15 @@ def do_fit(w, a, c):
     parts.fit(w, thing, ids, a.detail, a.careful, c)
 
 
+def do_kindle(w, a, c):
+    fires.kindle(w, a, c)
+
+
 def do_take_apart(w, a, c):
+    j = w.one("SELECT * FROM projects WHERE id=? AND status='open'", int(a.target[1:])) if re.fullmatch(r"j\d+", a.target) else None
+    if j:
+        fires.drop(w, j, c)
+        return
     it = item(w, a.target)
     if not it:
         c.fact("There is no such thing within reach.")

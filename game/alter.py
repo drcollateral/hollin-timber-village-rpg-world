@@ -3,7 +3,7 @@ with its history. Nothing here ever makes a second one. Making something new use
 import json
 import re
 
-from . import craft, crafts, feats, gear, manifest, parts, rules
+from . import craft, crafts, feats, fires, gear, manifest, parts, rules
 
 CLOTH = {"wool", "linen", "canvas", "hemp", "cloth"}
 NEVER = {"food", "drink", "remedy", "carcass", "animal", "coin"}
@@ -92,7 +92,8 @@ def alter(w, it, a, c):
     if lack:
         c.fact(f"You cannot alter the {it['name']} here: nothing to {', '.join(lack)} with.")
         return
-    if rules.light(w, w.minute) == "dark" and "light" not in reach_tags(w):
+    glow = fires.light(w)
+    if glow == 0:
         c.fact("It is too dark to work without a light.")
         return
     if not going:
@@ -111,7 +112,7 @@ def alter(w, it, a, c):
     good = [k for k in ("edges", "light", "clear") if before[k]] + (["care"] if a.careful else []) + (["practised"] if w.get("made", {}).get(p["to"], 0) >= craft.PRACTISED else [])
     pace, start = 1.25 if a.careful else 1, c.minutes
     left = max(5, round((p["hours"] - p["done"]) * 60 * pace))
-    c.pass_time(min(left, 600, max(5, a.minutes) if a.minutes else 600), "work")
+    c.pass_time(min(left, 600, max(5, a.minutes) if a.minutes else 600, max(5, glow or 600)), "work")
     spent = c.minutes - start
     craft.dull(w, spent / 60 if p["tools"] and crafts.of_item(it) in crafts.CUTS else 0)
     if spent < left:

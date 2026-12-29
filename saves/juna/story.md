@@ -1073,3 +1073,11 @@ Heat comes off the low stove against the front of your coat, and cooler air slip
 Quiteria Dorn: "No, Juna, I won't do that one. You did well on your board, but a thin slot is no beginner's cut, and I still split one blank in three myself. The wood is dear, and I'd expect you to spoil more of it than forty copper pays for. My finished pair is still eighty, and you can try it on before you make up your mind. And you never told me if you've had supper, so have a cake, there's nothing to pay for that."
 
 She turns the slab a little so that the heat reaches the paler cakes.
+
+## Turn 105, 6:42 pm
+
+**I say to Quiteria: "Can you put a pair on me and see if they fit well?" I stand still while she tries them on me.**
+
+Quiteria Dorn: Quiteria Dorn sets a finished pair on Juna's face and turns him toward the stove light to look along the edges. She takes them off, shaves a little from inside the nose with her knife, and tries them on him again.
+
+"They sit close all the way round and the slots are right for your eyes, but they were rubbing on the nose, so I've taken a little off there and now they sit well. Tie the cord at the back of your head, above your ears, just tight enough that they don't slip when you look down. When you've been out in them, wipe the salt off with a dry cloth, and if they get wet let them dry slowly, away from the fire, or the wood will split at the slot. They're eighty copper, and they stay mine until they're paid for. Turn your head about and look down at your boots, Juna. Does the wood still rub you anywhere, and do you want them?"

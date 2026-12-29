@@ -741,3 +741,13 @@ By 1:38 am you have put 1.9 hours into it. The bone is fighting you, and about a
 You lie down on the sleeping mat along the wall, and sleep takes you through what is left of the night.
 
 You wake at 8:30 am to daylight in the small plank house. The morning is cold, with patchy cloud and a steady breeze. Somewhere outside, unseen, a high thin scream goes over fast, a pack of common swifts.
+
+## Turn 71, 8:30 am
+
+**I open the door and look outside for a pick, hoping Quiteria left one for me.**
+
+You open the door and step out into Quillamar. The morning is cold, the sky patched with cloud, and the breeze comes steadily over white salt that runs flat to the edge of sight. You look along the outside of your door and about you, and there is a crust pick here.
+
+The town is at work. Picks knock under the logs, and Benat Urrutz swings one under the edge of somebody's raft. Saturnina Poma counts salt blocks beside the cart track, Oyelle Sabban fills jars one by one at the seep, and Casilda Umbert walks the rows, feeling the ropes. Gaspar Mendia's mallet drives wool into floor seams. In the lee of a house Isidro Valcarce teaches knots to a row of children, and Ulises Paredes is setting out for the ridges with the llamas.
+
+Along the last row, when you look closely, the salt beside one raft gives back a hollow sound and trembles a little under your heel.

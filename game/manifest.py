@@ -92,6 +92,8 @@ def scene(world, viewer="player"):
     v = world.npc(viewer) if viewer != "player" else None
     if v:
         L += looks.seen(world, v)
+        from . import promises
+        L += promises.lines(world, v)
         if water.mood(world, v):
             L.append(water.mood(world, v))
     for n in world.present(awake=False):
@@ -150,7 +152,12 @@ def referee_view(world):
         if gear.grinder(n) and not asleep(n):
             L.append(f"n{world.val('SELECT rowid FROM npcs WHERE id=?', n['id'])} puts an edge on whatever they are handed, all of it for {rules.money(gear.grinding(n))}: sharpen with to that id")
     for o in world.all("SELECT o.* FROM offers o JOIN npcs n ON n.id=o.npc_id WHERE o.open=1 AND n.place=?", here):
-        L.append(f"o{o['id']} = {o['label']}, offered at {rules.money(o['copper'])}")
+        terms = f"offered at {rules.money(o['copper'])}" if o["copper"] else "collect with buy, nothing to pay"
+        L.append(f"o{o['id']} = {o['label']}, {terms}")
+    for o in world.get("orders", []):
+        if "pickup" in o:
+            L.append(f"Pending pickup from {sim.label(world.npc(o['npc']))}: {o['thing']}, "
+                     f"agreed for {rules.stamp(world, o['ready'])}. Wait for an open offer before collecting.")
     L.append("\n[WORK]" + ("\nshop = a stretch of ordinary shop work for Odrun Pask, only in the woodshop" if world.get("shop_hand", True) else ""))
     L += jobs.view(world)
     L += [f"j{j['id']} = unfinished {j['name']}, {j['done']:g} of {j['hours']:g} hours, at {world.place(j['place'])['name']}" for j in world.all("SELECT * FROM projects WHERE status='open'")]

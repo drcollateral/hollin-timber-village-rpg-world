@@ -1,6 +1,6 @@
 # Quillamar and the Salt Flat: Notes of a Factor from Salt Gate
 
-Kept during eleven days in late Nutting, as the dry wind held and the first dark clouds began building behind the eastern ridge. I came up from Salt Gate to weigh salt blocks for my employer's house, ask after the price of feathers and glassmakers' liquor, and learn whether the toll lease below is likely to drive trade off this road. Every figure below is either what I measured or paid myself, or what a named hand told me. Where I could not go or did not see a thing with my own eyes, I say so.
+Kept during eleven days in the first half of Nutting, as the dry wind held and the first dark clouds began building behind the eastern ridge. I came up from Salt Gate to weigh salt blocks for my employer's house, ask after the price of feathers and glassmakers' liquor, and learn whether the toll lease below is likely to drive trade off this road. Every figure below is either what I measured or paid myself, or what a named hand told me. Where I could not go or did not see a thing with my own eyes, I say so.
 
 All money is reckoned at 100 copper to 1 silver and 100 silver to 1 gold.
 

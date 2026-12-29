@@ -765,3 +765,13 @@ You go back into your house, pull on the leather boots and the wool coat, and co
 At the Dorn raft next door you set to work on the salt under Quiteria Dorn's first sunk log. The pick knocks, and the hard white crust breaks away in lumps over damp ground. You work along the wood, stroke after stroke, until the salt lets go and the first log comes free.
 
 You shift to the second and start again, your knock joining the other picks under the rows. Chip by chip the crust gives, and the second log comes off too. Both of them are free.
+
+## Turn 73, 10:37 am
+
+**I step into the Dorn house with the pick and tell Quiteria: "Both your logs are free, Quiteria. Thanks for leaving the pick out."**
+
+You push the loose door and step in out of the breeze, the pick still in your right hand. It takes about a minute to come from next door. Sorted wood and goggle blanks lie by the entrance, and the benches stand round a low stove.
+
+Quiteria Dorn is by the door, sorting wood. She taps each piece, and the small dry knock of it sounds close in the plank house.
+
+Quiteria Dorn: "Both of them, and the sun not halfway up! Twenty I said, Juna, so there's your twenty, and stop wrinkling, it's all there. I fetched Benat's crust pick to your door myself, further than these knees have cared to go since the dry began, and I'd say it was well spent. He had my coin in the spring and dug one side, so he'll be hearing from me."

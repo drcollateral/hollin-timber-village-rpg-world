@@ -7,7 +7,7 @@
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
-- **The load**: easily carried. Purse: 2 silver 92 copper.
+- **The load**: easily carried. Purse: 3 silver 12 copper.
 - **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 8:30 am; bundle of pink feathers (x3), last seen 13th of Nutting, 8:30 am; salted raw flamingo (x2), last seen 13th of Nutting, 8:30 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 8:30 am; mirror board, last seen 13th of Nutting, 8:30 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am.
 
 ## People
@@ -39,7 +39,7 @@
 - **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
 - **Pascual Rocha**: 23, salt cutter. A lanky young man with a short saw over his shoulder and goggles tied on with blue wool.
 - **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
-- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.
+- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.; She said she fetched Benat's crust pick to my door herself, further than her knees have cared to go since the dry began.
 - **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
 - **Ruperto Sagarra**: 55, head of a sawing gang that cuts salt blocks. A lean man with cracked lips and a wet rag tied round his neck leans on the handle of a long saw.
 - **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
@@ -85,7 +85,7 @@
 - **Learning the knife**: Quiteria Dorn said that for ten copper I can sit by her with my own knife and she will show me how to go with the wood.; Juna paid Quiteria Dorn 10 copper to sit by her and put the board's front edge right with his own knife.
 - **Black feathers**: Nuria Castell offered three copper for the small bunch of black feathers and said I could keep them if that was not worth parting with them.
 - **Flamingo feet**: Quiteria Dorn said she would give a copper a foot if I bring them by and they are not stinking.
-- **Digging out logs**: Quiteria Dorn offered twenty copper to take a pick to her two sunk logs, paid when they are free.
+- **Digging out logs**: Quiteria Dorn offered twenty copper to take a pick to her two sunk logs, paid when they are free.; Quiteria Dorn paid me the 20 copper for freeing her two sunk logs.
 - **Digging Quiteria's sunk logs**: Quiteria Dorn offers twenty copper when her two sunk logs are dug free.
 
 ## Timber
@@ -106,6 +106,7 @@
 - **Flamingos**: Fermin said flamingos are taken lying down once the flat is wet.
 - **Black feathers**: Nuria Castell said it is the pink that sells and she does not get much asking for black.
 - **Making bone darts**: Scraping with my belt knife by the stove, the darts from one poor leg splint and the good leg splint came off, while those from the other poor splint, the sliver of lower leg bone and the thin forewing bone went wrong.
+- **Benat Urrutz**: Quiteria Dorn said he had her coin in the spring and dug one side, so he will be hearing from her.
 
 ## Encyclopedia
 

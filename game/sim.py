@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import carry, craft, crowd, harm, land, life, looks, owners, people, rules, social, vectors, wares
+from . import carry, craft, crowd, fires, harm, land, life, looks, owners, people, rules, social, vectors, wares
 from .db import asleep, in_hollin
 
 STEP = 10  # minutes
@@ -397,6 +397,7 @@ def _step(world, minutes, seen, activity, resting):
         world.set("taken", {k: v - 1 for k, v in world.get("taken", {}).items() if v > 1})
         if rules.day(new) % 7 == 0 or not world.get("base"):
             week(world)
+    fires.burn(world, seen, not world.get("asleep", False) and activity != "sleep")
     tick_hazards(world, minutes)
     move_people(world, seen)
     harm.find_bodies(world)

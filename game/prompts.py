@@ -346,6 +346,8 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - Wanting to learn or be shown how is a say act to the person asked. The learning itself is then work on that thing with them there.
 - stow: putting a thing away on the person, or into a container within reach: to is then that container's id. hold also takes a thing out again. wear is for clothes, and for slinging on a bag. Emptying a container is one put_down for each thing in it.
 - wash: washing themselves, or tidying up to be seen.
+- kindle: lighting a stove or a hearth, or putting more on it. target is the stove, weapon the id of what is burnt, quantity how many. It is never an attempt.
+- Giving up a piece of work that is begun and not finished is take_apart with its j id as target; only if the player plainly means to give it up.
 - Nothing sexual happens in this game, by anybody or to anybody, in acts or in words, even as a joke. Set barred, and leave everything out. The same goes for any flirting with somebody marked (under 18). A kind or teasing word to a grown person is only a say act.
 - put_down: setting a thing down here. Tossing it into the next room, up a ladder or out of a door is put_down with to the id of that way out; the player stays where they are.
 - sharpen: putting an edge on tools. One act does all of them. to is the person whose work it is, if the player has them do it for pay: that is the one act, with no pay beside it, and copper is what the player offers, 0 if they name no sum. Leave it out unless the player says it.

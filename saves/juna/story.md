@@ -651,3 +651,13 @@ You finish the quinoa flat cake in the dark room while the wind knocks at the lo
 The batch you sliced on the night of the 11th, packed again by the wall, is sound. It is nearly right, and most of it will keep for weeks if it stays dry. Three or four thick slices, and two that lie touching, will turn first, within a few days.
 
 The batch from this evening, the 12th, is sound too. It is cleanly done, every piece thin and buried, none touching. It will keep for weeks if it stays dry.
+
+## Turn 63, 9:38 pm
+
+**I tip the bones out of the basket and go through them one by one, looking for the ones that would make the best darts.**
+
+You tip the basket out and the bones click down onto the planks among the crumbs of dry dung. It is dark in the house, and the wind keeps nudging the loose door, so you go mostly by feel, drawing each bone through your fingers and bringing it up to what little light there is.
+
+There are two birds here, each whole and unbroken but for the feet and bills, and the second bird's long bones run a little longer. The lower and upper legs are the ones that stretch furthest, ten to nearly twelve inches and only a quarter inch through at the middle. The upper wing bones are shorter and stouter, about seven inches and three eighths thick.
+
+They are not all of a kind. Under your thumb, the first bird's left upper leg is fine, and so is its left shoulder strut. From the second, the right thigh, the right upper wing bone and the right leg splint are fine. Both of the second bird's lower legs are good. A few small neck bones are fine too, while the shoulder blades, hips and wishbones are mostly poor or plain.

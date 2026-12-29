@@ -921,3 +921,15 @@ Ilario Penhale's hands go on with the fitting and tying, while close by Casilda 
 Ilario Penhale: "Evening, Juna. This one is being fair so far. I will do Oyelle's llama, all four, tomorrow morning, at my usual price, if she lets the beast make up its mind without talk. I know of no jar and no pot for sale, and Nazario comes when he comes, every ten days or so. What I hope for is every llama I have promised shod before the flat floods, and nobody standing round laughing while I do it."
 
 He goes on tying the frame under the llama's foot.
+
+## Turn 89, 5:04 pm
+
+**I walk over to the Salas lamp house and go in to see Veronka. I hold out my two lumps of flamingo fat for her to look at and say: "Evening, Veronka. I sat up last night scraping bone darts by the light of a dung cake, and I never want to do that again. I'd like one of your lamps. Before that though, tell me honestly, what do you make of this fat? Is flamingo any good in a lamp?"**
+
+You walk the minute from the rows to the Salas lamp house and go in out of the breeze. The room is low and dim after the daylight, and it smells of hot fat. A rendering pot sits on the small stove. Twists of wick hang from a cord, and filled lamps stand in rows on a plank, with a lip along its edge to stop them sliding.
+
+Veronka Salas is twisting wicks, rolling the strands against her knee. The jar of water is still in your right hand. You bring the two lumps of flamingo fat out of the canvas bag and show them to her, first one and then the other.
+
+Veronka Salas: "By a dung cake! You'd see more with your eyes shut, Juna, and I'd not have sat there in that for any number of darts, I'd have been banging on somebody's door. Well, it's what I told you yesterday, it'll burn, but it's soft, and it won't last you a night the way llama does. And not raw like that, it'd spit and stink the house out. You want it cut small and melted slow, and strained through a cloth till there's no skin in it, and then a thin wick, because a fat one drinks it up before you've got your darts out. I'd sooner stir it in with llama to stiffen it, only they've put the slaughter off twice now and Evaristo shouts at me if I so much as ask. A lamp's twenty-five copper, filled, and that's llama in it, not bird. Do you get that much off every one of them, or was this a big one, and is that the light going already?"
+
+Veronka Salas pinches one of the lumps, rubs the grease between finger and thumb and sniffs at it, with the half-twisted wick still lying across her knee.

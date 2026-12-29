@@ -35,7 +35,7 @@ def acquainted(w, a, b):
 
 class Director:
     def __init__(self, world, llm, box=None):
-        self.w, self.llm, self.box, self.leading = world, llm, box, None
+        self.w, self.llm, self.box, self.leading, self.written = world, llm, box, None, None  # written: whom to tell when the world has something new to take in
 
     def table_talk(self):
         """Take in whatever the round table has made ready since last time. Only ever adds to places nobody has found."""
@@ -61,6 +61,8 @@ class Director:
             finally:
                 copy.con.close()
                 self.leading = None
+            if self.written:
+                await self.written()
         self.leading = asyncio.create_task(go(table.copy_of(self.w)))
 
     async def new_life(self, name, pronouns, trade, where, emit):

@@ -3,6 +3,7 @@
 
 ## Belongings
 
+- **In hand**: stamped salt block.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
@@ -31,7 +32,7 @@
 - **Isidro Valcarce**: 36, teacher of the children. A thin stooping man with a loop of knotted cord on each wrist and chalky salt on his cuffs.
 - **Jacinto Belaunde**: 19, caravan hand, who loads and ropes the logs, gathers firewood and walks beside the carts. A wiry youth with peeling cheeks, a coil of bark rope over one shoulder and boots worn through at both heels.
 - **Leocadia Arrieta**: 56, caravan leader, who takes the log carts to the forest, settles the price with the forest people and decides whose raft gets each log. A small upright woman with a white plait, a tally stick pushed through her belt and salt cracks across her knuckles.
-- **Maite Lerin**: 38, salt cutter. A broad woman with rag wound round both wrists and a marking iron hung from her belt on a cord. She agreed to give me half of her lunch of dry quinoa cake, a bit of hard cheese and water when I asked, and said the stack should be done after, before the water comes.
+- **Maite Lerin**: 38, salt cutter. A broad woman with rag wound round both wrists and a marking iron hung from her belt on a cord. She agreed to give me half of her lunch of dry quinoa cake, a bit of hard cheese and water when I asked, and said the stack should be done after, before the water comes.; She paid me a stamped salt block for splitting the set stack and carrying in her cut, and said she now has nine households to face about whose blocks are whose.
 - **Matias Etxarri**: 35, sawyer on a salt cutting gang. A square-shouldered man with salt in his eyebrows holds something very small up to the light between finger and thumb.
 - **Melchor Copa**: 62, rope reel turner by day, and reckoner of Skim. An old man with a crooked nose sits with his back to the stove and a pole across his knees.
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.

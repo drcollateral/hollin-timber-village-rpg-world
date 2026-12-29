@@ -263,38 +263,6 @@ Rotating river kingship. A league of river kingdoms under a High Chief who serve
 **What its subjects call it.** River people call it the Paddle. Those off the rivers call it the Canoes, since that is how it arrives. Baorani says Our Governors, without irony, after three hundred years. Colpamayo calls every envoy Uncle and serves him the same fish whatever he has come to demand.
 
 
-## The Cousinry
-Web of kin obligations. No chief, treasury or border: the Double Canoe peoples are held together by remembered debts of pigs, pots, brides and rescue. Reciters on one small island keep the count. A canoe from Motulani or Kalapahoe with a good claim cannot be refused food, however inconvenient.
-
-**Who holds it now.** Nobody, and saying otherwise gives offence. The senior Reciter, Mother Teha, about seventy, chews ginger and holds some nine thousand names. Two pupils compete to follow her: Manu of Motulani, thirty-one, who is exact, and Liko of Geriosa, twenty-four, who has lately begun writing things down.
-
-**How it came to be.** Voyages planned over six hundred years each left with a promise: the new island would feed the old one's canoes, and the old would take back the new one's orphans. First Landing, a rock with one spring, became the place to compare promises. Meetings fall every eighth year.
-
-**What it rules, and what it only claims.** Nothing is ruled. Claims run wherever a descendant lives: Motulani, Lautama, Matupai, Geriosa, Aogara and Kalapahoe. A man of Aogara may claim a sleeping mat at Matupai, two thousand miles off, if he can name the shared grandmother and the pig that travelled with her.
-
-**The great families.** Lineages are called canoes and ranked by sailing order, which everyone disputes by one place. Marriage should cross two canoes, so reciters are consulted before courting and occasionally after, with painful results. The Motulani navigator lines carry great weight and marry carefully. Divers marry whom they like.
-
-**How orders travel.** News goes with whoever sails: a short chant for births, a longer one for claims, a knotted cord for counted goods. Lautama fleets, always moving, carry most of it and are fed for the service. A claim can take five years to arrive and loses nothing of its force.
-
-**What it takes.** Food, mats and labour on demand, a pig at each eighth year meeting and, hardest, people. An island short of hands may ask for a young couple. Geriosa sent twelve after its pits filled with ash. Two did not wish to go, and went, weeping, because the grandmother was named.
-
-**What it gives.** Nobody on these islands starves alone. After a storm, canoes arrive with taro before anyone asks, and an orphan has a choice of households. Kawirang's sulphur carriers, taking no part, have watched a flattened village rebuilt in one season by people who had never seen it before.
-
-**The army and the ships.** No fleet, only voyaging canoes and an agreement that no cousin's canoe is attacked at sea. In 1071 a Port galley seized two Motulani canoes as vagrants. For seven years no island sold the Ports water or pitch. The canoes came back with an apology, engraved, which is used as a tray.
-
-**Money and debt.** Debts never lapse and are never quite settled, since a balanced count would end the relation. Coin does not enter it. Port traders at Kalapahoe who tried to buy off a claim with silver were thanked warmly, and are now recorded as cousins owing hospitality for three generations.
-
-**The court on an ordinary day.** Mother Teha sits under a thatch roof while two households argue whether a pig given in the year of the red moon was a gift or a loan. Liko checks her marks. Teha recites instead, naming the pig. Both households accept it and go to lunch together.
-
-**Its worst deed.** Around 800 the Cousinry struck the Lono canoe from the count after its men took water by force in a drought. No island would receive them. Forty-seven people went out again with what they had. Nothing further is recited, and every meeting leaves a silence of that length.
-
-**Its quarrel with a neighbour.** Trouble lies with the Seven Ports, who want First Landing as a watering station and have drawn up a lease with a space for the owner's mark. No owner exists. A factor in Portmain proposes that Manu sign as chief. Manu, to the general alarm, has not said no.
-
-**Who will come next.** Young people ask whether a promise made by the dead binds someone who would like to keep their own pigs. Liko's written count could let a single household hold the record and, in time, the authority. Teha has allowed the writing to continue and has not allowed herself to be read to.
-
-**What its subjects call it.** Islanders say the Count or simply Family. A tired host says the Relatives Are Here. Seven Ports charts mark it as a native league with no known head, and Kawirang people, fire folk not cousins to anybody, call it the reason Matupai never has anything left in the store.
-
-
 ## The March of Cazal
 Hill pass margravate. A dry upland lordship holding the southern passes of Averne and the cisterns along them. Its margraves do homage to the crown in wording so hedged that lawyers admire it. They tax the road, shelter refugees when it pays, and marry into both Averne and Karrem.
 
@@ -325,6 +293,38 @@ Hill pass margravate. A dry upland lordship holding the southern passes of Avern
 **Who will come next.** Amaury comes of age in five years if he reaches it. Berengar is patient, popular with the forts and unmarried daughters aside has no heir of the male line. The crown favours whichever Cazal promises the passes, and has made each the same promise in return.
 
 **What its subjects call it.** Hill people say the Lamp on the Tower, or just the Tower. Lowland carriers call it the Jar Toll. Karrem merchants say the Widow, having had two previous widows to deal with. In the chancery at Orrance it is filed under loyal subjects, with a query.
+
+
+## The Cousinry
+Web of kin obligations. No chief, treasury or border: the Double Canoe peoples are held together by remembered debts of pigs, pots, brides and rescue. Reciters on one small island keep the count. A canoe from Motulani or Kalapahoe with a good claim cannot be refused food, however inconvenient.
+
+**Who holds it now.** Nobody, and saying otherwise gives offence. The senior Reciter, Mother Teha, about seventy, chews ginger and holds some nine thousand names. Two pupils compete to follow her: Manu of Motulani, thirty-one, who is exact, and Liko of Geriosa, twenty-four, who has lately begun writing things down.
+
+**How it came to be.** Voyages planned over six hundred years each left with a promise: the new island would feed the old one's canoes, and the old would take back the new one's orphans. First Landing, a rock with one spring, became the place to compare promises. Meetings fall every eighth year.
+
+**What it rules, and what it only claims.** Nothing is ruled. Claims run wherever a descendant lives: Motulani, Lautama, Matupai, Geriosa, Aogara and Kalapahoe. A man of Aogara may claim a sleeping mat at Matupai, two thousand miles off, if he can name the shared grandmother and the pig that travelled with her.
+
+**The great families.** Lineages are called canoes and ranked by sailing order, which everyone disputes by one place. Marriage should cross two canoes, so reciters are consulted before courting and occasionally after, with painful results. The Motulani navigator lines carry great weight and marry carefully. Divers marry whom they like.
+
+**How orders travel.** News goes with whoever sails: a short chant for births, a longer one for claims, a knotted cord for counted goods. Lautama fleets, always moving, carry most of it and are fed for the service. A claim can take five years to arrive and loses nothing of its force.
+
+**What it takes.** Food, mats and labour on demand, a pig at each eighth year meeting and, hardest, people. An island short of hands may ask for a young couple. Geriosa sent twelve after its pits filled with ash. Two did not wish to go, and went, weeping, because the grandmother was named.
+
+**What it gives.** Nobody on these islands starves alone. After a storm, canoes arrive with taro before anyone asks, and an orphan has a choice of households. Kawirang's sulphur carriers, taking no part, have watched a flattened village rebuilt in one season by people who had never seen it before.
+
+**The army and the ships.** No fleet, only voyaging canoes and an agreement that no cousin's canoe is attacked at sea. In 1071 a Port galley seized two Motulani canoes as vagrants. For seven years no island sold the Ports water or pitch. The canoes came back with an apology, engraved, which is used as a tray.
+
+**Money and debt.** Debts never lapse and are never quite settled, since a balanced count would end the relation. Coin does not enter it. Port traders at Kalapahoe who tried to buy off a claim with silver were thanked warmly, and are now recorded as cousins owing hospitality for three generations.
+
+**The court on an ordinary day.** Mother Teha sits under a thatch roof while two households argue whether a pig given in the year of the red moon was a gift or a loan. Liko checks her marks. Teha recites instead, naming the pig. Both households accept it and go to lunch together.
+
+**Its worst deed.** Around 800 the Cousinry struck the Lono canoe from the count after its men took water by force in a drought. No island would receive them. Forty-seven people went out again with what they had. Nothing further is recited, and every meeting leaves a silence of that length.
+
+**Its quarrel with a neighbour.** Trouble lies with the Seven Ports, who want First Landing as a watering station and have drawn up a lease with a space for the owner's mark. No owner exists. A factor in Portmain proposes that Manu sign as chief. Manu, to the general alarm, has not said no.
+
+**Who will come next.** Young people ask whether a promise made by the dead binds someone who would like to keep their own pigs. Liko's written count could let a single household hold the record and, in time, the authority. Teha has allowed the writing to continue and has not allowed herself to be read to.
+
+**What its subjects call it.** Islanders say the Count or simply Family. A tired host says the Relatives Are Here. Seven Ports charts mark it as a native league with no known head, and Kawirang people, fire folk not cousins to anybody, call it the reason Matupai never has anything left in the store.
 
 
 ## The Lamp Church
@@ -696,73 +696,73 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 
 ## Quillamar
-Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kingdom. In the dry months they sit on hard white salt. Then the rain comes, a hand's depth of water turns the whole flat into a mirror, and the town floats on the sky. Children learn the ropes before they learn to walk.
+Raft town. Two hundred tied log rafts sit mid-pan on a forty-mile highland salt flat, resting on hard dry crust in winter and floating on shallow rainwater in the wet months. Eleven hundred Level cut salt blocks, scoop mineral glass-flux brine, harvest crimson flamingo plumes from red-algae lagoons, and haul replacement logs seven weeks from eastern woods under Sarrac's watchful tax surveyors.
 
 **Their own map, "Where the Floor Holds".** Raft masters sounded and paced the flat through forty dry seasons, then stitched it. Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark. It marks no shade anywhere, because the Level have stopped expecting any.
 
-**Who lives here.** The rains came early behind the herds. In 231 their forebears had driven flocks across the dry flat to find new grass, and the animals could not cross back for five months, and half died. Those who stayed built rafts of hauled timber. About eleven hundred now call themselves the Level, and a row of horn cores still marks where the first camp stood.
+**Who lives here.** Early rains trapped migrating herders on the flat in 231, cutting off dry ground for five months until half the flocks died. Survivors hauled eastern timber onto the crust and built tied rafts. Roughly eleven hundred Level now work the pan, with horn cores still marking the first camp.
 
-**How they use the land.** Salt is floor, street, cupboard and money. In the dry months they saw it into blocks. In the wet they flood squares of it on purpose, to grow clean new salt over whatever has been spilled.
+**How they use the land.** Forty miles of level salt crust fill a dried highland basin, inches thick at the margins and twenty feet deep mid-pan. In the dry months crews saw standard salt bricks; during the rains, shallow runoff floods the flat and grows clean white crust over worked squares.
 
-**Their houses.** Each family has one raft of nine logs with a plank house on top, roped to its neighbours. A log lasts about eighty years here, because nothing rots in salt, and then it goes soft from the middle. The first rafts are nearly all replaced by now, one log at a time. Doors are hung loose, or they jam when the town lifts.
+**Their houses.** Each household lives in a plank cabin atop a nine-log timber raft roped to neighbouring rafts. Salt blocks fungal rot, yet crystallizing brine splits wood fibers from within after seventy years, forcing constant log replacement one beam at a time. Doors hang loose so frames never jam when water lifts the town.
 
-**Everyday food.** Flat quinoa cakes baked on a hot salt slab, goat's cheese, and dried llama so well salted already that nobody has ever put a salt cellar on a table.
+**Everyday food.** Flat quinoa cakes baked on heated salt slabs, goat cheese, dried llama meat, stewed rock hare and tea hauled up from Salt Gate form daily fare. Because preserved meat carries heavy cure already, households keep freshwater skins guarded beside every hearth and set no salt bowl at table.
 
-**The great dish.** Lifting stew, eaten the night the rafts float. Every raft puts in one thing without telling the others. The pot is passed from raft to raft on a plank, and whoever spills it cooks next year.
+**The great dish.** When the first heavy rains lift the tied rafts off the crust, neighbouring households pool dried llama, root greens, quinoa and pepper into one shared kettle passed raft to raft across timber planks. Every family contributes from its winter store before wet-season poling begins.
 
-**How they hunt.** Flamingos can't tell sky from floor in the wet months. Hunters lie flat on mirror-wet boards, pull themselves along by the fingertips, and take one bird each by the leg. Standing up scares every bird for ten miles.
+**How they hunt.** Plume hunters work the red-algae rim lagoons in breeding months, gathering shed crimson feathers near mud nesting cones or laying dawn slip-nooses and soft bolas in shallow feeding channels so deep-pink flight plumes stay clear of blood. Island parties also snare rock hares among the cactus ledges.
 
-**Their weapons.** A salt lance: a pole with a cone of rock salt at the tip, which breaks off in the wound and hurts like nothing else. It is useless in rain. So they also carry the raft pole, which isn't.
+**Their weapons.** Guards on the eastern log caravan and salt trains carry long ash raft poles shod with iron spikes, heavy rawhide slings and short copper or iron belt knives. On open flat ground, mounted raiders are met with braced pole lines and volleyed sling stones.
 
-**What is only found here.** Mirror brine, scooped from under the crust, where it lies as clear and heavy as oil. Glassmakers and dyers pay silver for it. One bucket keeps a side of beef sweet for three years.
+**What is only found here.** Beneath the halite crust sits dense blue-green mirror brine rich in soda ash, borax and potash. Glassmakers buy casks of it as kiln flux, dyers use it as mineral mordant, and curers pack beef in it for three-year voyages. Deep-pink flamingo plumes from the red lagoons bring gold per handful.
 
-**Buying and selling.** Salt goes out in blocks stamped with a raft's mark. Rope, tea, firewood and new logs come in. A buyer licks the block and names a price. If he licks twice, the price goes up. The logs are fetched by the town's own caravan: oxen in rawhide boots haul them on long two-wheeled carts from the forest below the eastern edge, some three weeks out and four weeks back. The loggers who go with it cut the trees themselves and pay the forest people in salt.
+**Buying and selling.** Stamped salt blocks, casks of mirror brine and graded crimson plumes move out through Salt Gate and Hualcay; flour, tea, firewood, iron and fresh timber come in. Quillamar sends its own ox caravan in rawhide boots three weeks down the eastern slope for logs, paying forest cutters in salt.
 
-**What they make best.** Rope. A Level rope is laid from llama wool and soaked in brine, so that it tightens as it dries. The best ropemaker, Osk, can say which raft a scrap came from by the smell.
+**What they make best.** Brine-soaked llama-wool rope is the Level's prized manufacture, laid tight so drying salt locks every strand against slip and wear. Master ropemakers like Osk grade fibre strength by pull and smell alone, since one parted mooring during a wet-season gale can send a whole raft row adrift.
 
-**Clothes.** Dark goggles of slotted wood, or the glare takes your eyes by thirty. Wide hats, brown wool, and salt-white boots that started out some other colour.
+**Clothes.** Slotted wooden glare goggles prevent salt blindness before thirty on the unshaded white crust. Workers wear wide-brimmed felt hats, heavy brown wool coats against freezing plateau nights, rawhide wraps over cracked ankles and thick tallow-greased boots that turn chalk white within a week of dry hauling.
 
-**Getting about.** Sail carts in the dry season, thirty miles in an afternoon. In the wet they pole flat boats across water you could stand up in. Strangers always steer for the horizon, and there isn't one.
+**Getting about.** Sail carts run thirty miles in a dry afternoon across the flat crust, while rawhide-shod ox trains haul slow timber and salt freight. During the flooded months crews pole flat barges across ankle-deep brine. Drivers steer strictly by fixed rim peaks and staked sighting poles, never by bare horizon.
 
-**Their animals.** Llamas, which carry, give wool and complain. In the wet each one wears four little rafts on its feet, and takes about a week every year to forgive it.
+**Their animals.** Llamas pack salt blocks across dry flats and yield coarse rope wool, then move off the caustic brine onto freshwater peat marshes along the rim when rains flood the pan. Shod oxen in rawhide boots pull the heavy two-wheeled timber carts seven weeks out and back from eastern woods.
 
-**In the wild.** The salt fox, white in summer and blue-grey in winter. It licks the ropes. Forty families each believe that it belongs to them, and it has never corrected anybody.
+**In the wild.** Shallow red-algae edge lagoons swarm with brine shrimp that tint three highland flamingo species crimson-pink. Rocky volcanic islands hold colonies of rock hares, while freshwater rim marshes feed wild vicunas and stone-nesting coots. Highland pumas, mountain cats, highland foxes and wide-winged condors patrol the rim and salt margins.
 
-**A plant to know.** Giant cactus, on the one rock island in the flat. It grows a finger's width a year. Doors and cradles are made from the dead ones, and the wood is full of holes, like lace.
+**A plant to know.** Columnar giant cacti on the volcanic rock islands grow half an inch a year; dead trunks yield light, perforated timber for cabin doors and cradles. Along freshwater rim springs, slow-growing resinous cushion plants burn hot like coal when dung runs short, while dry steppe scrub supplies kindling.
 
-**A cure.** Bad lungs are cured by sleeping a month in a hut of salt blocks. This works. Broken hearts are treated the same way, which works about as well as anything.
+**A cure.** Dry salt huts cut from clean blocks ease chronic lung coughs after a month of rest inside. Cracked skin and slow-healing brine ulcers on hands and feet are washed in scarce fresh spring water and sealed with llama tallow; unchecked salt-rot cripples careless cutters within two seasons.
 
-**Who decides.** The Knot, three people chosen each year by drawing rope ends, sets the cutting grounds and the price of blocks. Rafts without a salt mark, mostly newcomers, draw no rope. The Hegemony of Sarrac takes one block in ten and in return leaves the town where it is. Its new surveyor has begun counting children, and the Level remember what Sarrac does after counting.
+**Who decides.** Three Knot wardens chosen yearly by drawing rope ends set salt-cutting plots, water rations and block prices; unmarked newcomer rafts hold no draw. The Hegemony of Sarrac takes one salt block in ten and controls the Salt Gate toll road. Its surveyor has begun counting children, signalling future resettlement.
 
-**An odd law.** A quarrel between two rafts ends in a shared chore: both households saw, haul and stack one raftload of salt together before either is heard again. This spring the widow Anza and her neighbour Pio did it over a cut mooring. The load was stacked and the matter closed. Anza's sons say Pio cut the rope, carried less, and should simply have paid.
+**An odd law.** Disputes between two rafts require a shared chore: both households must saw, haul and stack one full raftload of salt together before wardens hear the claim. This spring widow Anza and neighbour Pio stacked a load over a cut mooring, though Anza's sons insist Pio shirked and owed silver.
 
-**Saying hello.** They say "Still here?" and you answer "Still tied." Answering "yes" makes people check your ropes.
+**Saying hello.** Caravans arriving across the pan are asked for crust and water news first: "Dry to the Gate?" or "Where are the eyes?" Giving a careless report that sends the next team into a soft sink or dry rim spring ruins a driver's credit across every raft.
 
-**A saying.** "He'd drown in the mirror." Said of a person so taken with himself that he could come to harm in two inches of water.
+**A saying.** "Drown in two inches" describes a proud factor or official who ignores local warnings and ruins himself over a small obstacle, like a driver who tips a laden salt cart in shallow flooded brine.
 
-**What they believe.** There are two towns, one the right way up and one below it, and in the wet season you see your other self at your feet. Be civil. They have to live with what you do.
+**What they believe.** Most Level households keep a quiet Still Church room on one moored raft, while merchants dealing down through Salt Gate sometimes pay Lamp Church dues. On the flat itself, survival rests on dry rope, sound logs, rim water rights and keeping clear of Sarrac tally books.
 
-**Never done.** Nobody spits on the floor in the wet months, or points down. It would be rude in both directions.
+**Never done.** Nobody dumps camp waste, ash or animal dung into the freshwater rim springs, and nobody disturbs flamingo mud-cones in the red lagoons during nesting weeks. Fouling a spring sickens the whole dry-season haul, and flushing breeding flocks ruins the next year's crimson plume harvest.
 
-**A tall tale.** Old Marrit lost her best kettle through a hole in the salt. Next wet season she saw the other Marrit, underneath, drinking tea. She shouted until her voice went. In the morning the kettle was back on its hook, scrubbed clean, with a note inside in backwards writing. Her grandson held it to a mirror. It said: LID STICKS. She has never fixed the lid, so as not to seem ungrateful.
+**A tall tale.** During the dry year before the last Sarrac audit, a sharp Salt Gate buyer bought forty stacked blocks from an unmarked outer raft at half price without checking the salt weight or crust seam. Trying to dodge the Gate toll after dusk, he drove his three overloaded carts straight across an unmarked warm brine eye near the southwest rim. Two wagons dropped axle-deep before the oxen broke trace, and the brine dissolved half his cheap blocks before dawn. He walked into Salt Gate white to the waist and paid double for dry tea.
 
-**Music.** The rope harp: one long wet cord stretched between two rafts and stroked with a waxed glove. It is really played by the town, since every raft that shifts changes the note. The Level hold that this is the only honest tuning, and say so whenever a fiddler from Duulang is within earshot.
+**Music.** Long brine-soaked wool cords stretched between moored rafts form the rope harp, stroked with a waxed glove as wind and shifting timber alter the pitch. Level players insist that moving timber sets the only honest tuning, a long-standing quarrel with their Duulang cousins who kept the bronze tuning peg.
 
-**A game.** Skim. Two teams slide a block of salt across the wet flat with poles, and there are no edges to the field. A game ends when somebody can't see the town any more. Whoever can still see it wins.
+**A game.** Skim matches two teams sliding dressed salt bricks across flooded shallow crust with raft poles along an open marked course. Points go to the stone pushed farthest past the sighting stake without cracking on a ridge, settling evening wagers in dried meat and tea.
 
-**Growing up.** Children wear a cord to the raft until they can tie the nine knots behind their backs. Then they cut the cord themselves. It is the one time in their lives that they are allowed to cut a rope.
+**Growing up.** Children wear a short waist tether on the rafts until they can tie nine working mooring knots behind their backs, then cut their own cord. Older youths haul freshwater skins from rim springs, scrape salt off boots and tend rim llama herds before joining cutting crews or timber caravans.
 
-**Weddings.** Two rafts are untied from their families, poled together at noon and roped side by side. The couple must tie the last knot with one hand each. Guests are not allowed to give advice, and do.
+**Weddings.** Newly married couples untie two small rafts from their parent rows at noon during the wet weeks, pole them side by side and lash them with fresh brine-soaked wool rope. Each partner finishes the final binding knot one-handed before witnesses record the new raft mark for cutting rights.
 
-**The dead.** The dead are laid in the salt at the far edge, in their boots, and don't change. People visit on the anniversary, bring news, and mention it if the boots need mending.
+**The dead.** Dead workers are laid in dry salt trenches along the far western margin fully booted and wrapped in brown wool, where dry crust preserves bodies without decay. Families haul stone markers from the volcanic outcrops and check the mounds after heavy wet seasons so runoff does not expose them.
 
-**The year.** Two seasons, Down and Up. The year turns on the night the rafts lift. There is a groan, then every lamp in town swings at once, and people come out in their nightshirts to shake hands.
+**The year.** Two working seasons govern the pan: Down, when dry crust carries sail carts, ox trains and salt saws, and Up, when shallow rainwater lifts the tied rafts and turns traffic to poled barges. The year turns on the night the first flood water floats every timber frame together.
 
-**What will kill you.** The eyes of the salt: round holes where warm water has eaten the crust thin. They look exactly like the rest. A cart and four people went into one in the year of the late rain.
+**What will kill you.** Brine eyes where subterranean springs dissolve hidden vertical shafts beneath thin salt crust swallow carts and oxen without warning. Beyond the pan, un-goggled glare blinds workers, freezing night winds kill stalled carters lacking water, and highland pumas stalk livestock along the rim marshes and timber road.
 
-**The neighbours.** Duulang were Level until a quarrel over whether the rope harp should be tuned to the rafts or the dunes. They left with a third of the herds and have not returned the bronze tuning peg. Hualcay sends caravans for salt. Flour and tea come from Salt Gate, a market town to the southeast, where the tollkeeper's daughter has married two Level men in turn.
+**The neighbours.** Duulang herders split from Quillamar over harp tuning and still hold the bronze peg, though cousins trade cheese and wool. Hualcay caravans buy stamped salt regularly. Flour and tea pass through Sarrac-tolled Salt Gate southeast, where a capital contractor plans to outbid the local tollkeeper and squeeze Level trade.
 
-**Nobody knows why.** Each year, when the water goes, a line of single footprints is found leading in from the west to the middle of the town. They are pressed in from below.
+**Nobody knows why.** Along the dry western rim, buried terraces of fossilized white coral-like algae rings encircle every volcanic island forty feet above the salt floor, marking a vanished inland sea older than any calendar. No clerk in Sarrac or the House of Reckoning agrees on where all that water went.
 
 
 ## Tezerat

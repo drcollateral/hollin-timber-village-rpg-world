@@ -11,6 +11,7 @@ The wider world, with Hollin somewhere in it. **Nothing in `game/` reads this fo
 | `board/site/` | The cork board: every people's own map, pinned where they live. |
 | `globe/` | The planet the maps are cut from, and the scripts that made it. |
 | `book/canon.md` | One history for the whole world. Anything new has to agree with it. |
+| `book/ecology/` | Detailed regional ecology and basin reference write-ups. |
 
 ## To open them
 

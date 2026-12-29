@@ -623,3 +623,13 @@ Quiteria Dorn: She turns a cake over on the salt slab and laughs.
 On the bench Casilda Umbert's fingers stay wrapped round her tea, and beside her Nuria Castell works the grease into one fingertip after another. A cake hisses faintly on the salt slab, and the low light off the stove just reaches the pale goggle blanks stacked by the entrance.
 
 Quiteria Dorn: "Keep them, then, Juna, and may they be good company. Off to your bed, you've done a sound evening's work. Only sleep on my two sunk logs, the ones Benat's left, for it's twenty copper to you when they're dug free, and I can't swing a pick." She slides a hot cake to the edge of the slab.
+
+## Turn 60, 9:15 pm
+
+**I say to Quiteria: "If you leave a pick outside my door I'll get it done for you, friend. Have a good night." Then I leave, cross to the Achard bakehouse, and ask Fermin for the things he kept for me: the bones, whatever fat is left in the pan, and the leg tendons.**
+
+You step out of the Dorn house into the dark, the strong wind pushing at your coat and the long mirror board catching it in your left hand. The bunch of black feathers stirs in your right. A minute takes you to Quillamar, and another brings you to the Achard bakehouse.
+
+Inside, the low plank walls shut off the wind, and the air is warm and smells of quinoa. The meal sacks sit up on their blocks away from the wet. By the broad slab of the stove, Fermin Achard is mixing meal and water for the morning.
+
+Fermin Achard: He wipes the meal from his fingers. "Juna, I'm so very sorry, I told you this evening and I haven't cooked the bird. It's still whole, so there are no bones and no fat in the pan yet, and the leg strings are still in the legs. If you'd be good enough to come by tomorrow evening, I'll see it's done and everything put by for you."

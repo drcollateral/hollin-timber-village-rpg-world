@@ -1081,3 +1081,11 @@ She turns the slab a little so that the heat reaches the paler cakes.
 Quiteria Dorn: Quiteria Dorn sets a finished pair on Juna's face and turns him toward the stove light to look along the edges. She takes them off, shaves a little from inside the nose with her knife, and tries them on him again.
 
 "They sit close all the way round and the slots are right for your eyes, but they were rubbing on the nose, so I've taken a little off there and now they sit well. Tie the cord at the back of your head, above your ears, just tight enough that they don't slip when you look down. When you've been out in them, wipe the salt off with a dry cloth, and if they get wet let them dry slowly, away from the fire, or the wood will split at the slot. They're eighty copper, and they stay mine until they're paid for. Turn your head about and look down at your boots, Juna. Does the wood still rub you anywhere, and do you want them?"
+
+## Turn 106, 6:45 pm
+
+**I buy the slotted goggles from Quiteria for 80 copper. Then I say to her: "Nothing rubs, I'll take them. And can I have a cake, Quitty?"**
+
+You pay eighty copper for the slotted goggles, and that leaves you two silver and thirty. The dead cactus wood sits light in your left hand, the cord hanging from it and the thin slots running along the grain. The salt slab is still ticking under the quinoa cakes, and their toasted smell comes to you over the warmth of the low stove.
+
+Quiteria Dorn: "Of course you can, Juna, and it's a hot one. So you do eat, I was starting to wonder! Sit and have it here while it's warm."

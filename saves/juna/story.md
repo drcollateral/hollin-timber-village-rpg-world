@@ -1055,3 +1055,11 @@ Inside it is warm, and it smells of toasted quinoa and hot salt. Sorted wood and
 Quiteria Dorn: "Never owned a pair, and you out on that salt for your living? That's plain foolish, Juna, and I'd have told you so years ago if you'd asked me. Look at the slot first. It should be thin and run along the grain, because a wide one lets the glare in and a crooked one soon splits. Then see how they sit: the wood has to lie close all the way round and snug over the nose, or the light comes in at the edges and you may as well not bother. Mine are dead cactus wood, so they're light enough to wear all day, and I pare the slots so fine that one in three splits on me and goes in the stove. I ask ninety copper, but you had both my logs loose in two hours, so you can have a pair for eighty. Try them on here before you pay, so I can shave the nose if it rubs. Your glue goes on the stove in the morning and it needs most of the day, so don't hurry home from Chakiri for it. Which way will you be facing in the morning, into the sun or away from it?"
 
 Quiteria Dorn nods toward the goggle blanks by the entrance.
+
+## Turn 103, 6:36 pm
+
+**I say to Quiteria: "Away from it. Chakiri's west, so the sun's behind me going in the morning and behind me again coming home. And there's no water standing out there at the moment, it's all dry white salt."**
+
+Quiteria Dorn: "Then you don't need a pair for this walk, Juna, though you'd be more comfortable in one. With the sun behind you it won't shine straight in your eyes, but dry white salt throws the light up from below, whichever way you face. I think you'd get there and back without goggles, and your eyes would be sore by the evening. Where you'd really get the good of them is your work, all those days out on the flat. They're still eighty if you want them, and you can try a pair on now and see how they feel before you decide. Have you had any supper, or will you eat a cake while you think about it?"
+
+She scrapes a few burnt crumbs off the salt slab.

@@ -696,7 +696,7 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 
 ## Quillamar
-Raft town. Two hundred log rafts, roped together eight miles out on a salt flat. In the dry months they sit on hard white crust while the town saws salt and hunts flamingos on polished boards. Then the rain comes, a hand's depth of water turns the whole flat into a mirror, and every house lifts and floats.
+Raft town. Two hundred log rafts lie roped together eight miles out on a salt flat. In the dry months the Level saw blocks from the hard white crust. After the first rain, flamingo catchers slide out on polished boards over a film of water. A hand's depth is enough to lift the whole town.
 
 **Their own map, "Where the Floor Holds".** Raft masters sounded and paced the flat through forty dry seasons, then stitched it. Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark. It marks no shade anywhere, because the Level have stopped expecting any.
 
@@ -740,7 +740,7 @@ Raft town. Two hundred log rafts, roped together eight miles out on a salt flat.
 
 **A saying.** One carter spent the better part of an hour boasting of his credit at Salt Gate, and then went away without his gloves. "He'd drown in two inches," said the woman who picked them up. She hung them on a nail by the door for him.
 
-**What they believe.** On the way back from the Still meeting room my landlady told me there was another Quillamar under ours. When the water lay quite still she could see her mother there. "I used to have to turn my head a little," she said. "I can see her full face now."
+**What they believe.** On the walkway one evening my landlady told me there was another Quillamar under ours. When the water lay quite still she could see her mother there. "I used to have to turn my head a little," she said. "I can see her full face now."
 
 **Never done.** Nobody walks among the mud nests while the birds are sitting. Even the children sent out for loose feathers leave a wide belt of them lying where the colony begins. By the end of the season the wind has banked them up like a drift of snow.
 

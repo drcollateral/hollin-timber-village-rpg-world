@@ -941,3 +941,15 @@ Veronka Salas pinches one of the lumps, rubs the grease between finger and thumb
 Veronka Salas: "Never runs out! It'll run out the first week you catch nothing, Juna, and then you'll be back at your dung cake. No, I can't make you one, I can do the fat and the wick and the filling, but shaping a new sort of lamp out of clay is past me. You'd do better asking Nazario when he's next over from the kiln, and tell him small and deep, with the top closed in so it doesn't slop when it's all gone to oil, and a narrow spout that pinches a thin wick upright. Not a wide open one, that's for llama, bird fat would be over the side and all down your table. Wicks I'll twist you, thin ones, and I'd sooner have fat for them than copper with the slaughter where it is, say one of those lumps for six, and don't pull that face, there's wool to pay for. How many birds is lots, though? Because two lumps isn't lots, and I've heard people talk about lots before."
 
 Veronka Salas rolls the last of the wick tight along her knee and bites off a loose end of wool.
+
+## Turn 91, 5:13 pm
+
+**I say to Veronka: "When I run out of these wicks, I'll tell you how many birds I've caught from now." I give Veronka both lumps of flamingo fat for wicks. Then I say to her: "Could I borrow a lamp until I can track down Nazario? And if you see him before I do, would you try to find me?"**
+
+You hand the two lumps of flamingo fat across to Veronka Salas, one after the other, and she has them both in her right hand. Your fingers are left greasy from the fat, and the canvas bag hangs lighter, with only the tinderbox in it now.
+
+The strands for the wick lie across her knee. From outside, under the eaves, comes the quick rush of swifts going in at a crack without slowing.
+
+Veronka Salas: "So I've to wait till the wicks are gone before I hear if lots is lots, and I'll be counting too, Juna, because I know how long a wick lasts. Twelve, that is, six for each lump, and they're the thin ones, so don't go putting two in together to make it brighter. Yes, you can borrow a lamp, a filled one, till you've found Nazario, but it's a loan, and I want it back whole and wiped out, with no bird fat put in it. If I see him first I'll tell him you're after him and which door is yours, but I'll not go up and down the rows looking for you, not with this pot on the stove. And will you bring me the fat off your next birds before you show it to anybody else? I'd give you wicks for it, same as today, because I can't get a straight answer out of anyone about the slaughter."
+
+She leans over and looks into the rendering pot.

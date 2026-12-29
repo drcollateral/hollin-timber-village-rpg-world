@@ -35,7 +35,7 @@
 - **Matias Etxarri**: 35, sawyer on a salt cutting gang. A square-shouldered man with salt in his eyebrows holds something very small up to the light between finger and thumb.
 - **Melchor Copa**: 62, rope reel turner by day, and reckoner of Skim. An old man with a crooked nose sits with his back to the stove and a pole across his knees.
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
-- **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
+- **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.; She said she has no jar to sell, needs the ones on her llama for lending, and does not know of a spare anywhere.; She said she will fill your jar every day, and that it may be dusk before she reaches the end of your row.
 - **Pascual Rocha**: 23, salt cutter. A lanky young man with a short saw over his shoulder and goggles tied on with blue wool.
 - **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
 - **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.; She said she fetched Benat's crust pick to my door herself, further than her knees have cared to go since the dry began.; She said she has no glue to spare today, boiling takes most of a day on the stove, and to come for it tomorrow evening.; I gave her all three pairs of flamingo feet and said I would come by tomorrow evening for the glue.
@@ -76,7 +76,7 @@
 ## Prices
 
 - **Basket of dung cakes**: 12 copper.
-- **Quinoa flat cake**: 2 copper.
+- **Quinoa flat cake**: 4 copper.
 - **Quinoa flat cake**: Juna paid 6 copper for one quinoa flat cake at the Achard bakehouse.
 - **Stacking dung cakes**: Fermin offered Juna six copper and another cake hot off the slab for an hour stacking his dung cakes dry under the cover.; Fermin paid Juna 6 copper and gave him a cake for stacking his dung cakes.
 - **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.; Fermin Achard paid 30 copper for a plucked and gutted flamingo with its skin whole.
@@ -92,6 +92,7 @@
 - **Flamingo feet for glue**: Quiteria Dorn said that if the feet are sweet and I leave her all six, I will have a little pot of glue, about an egg cup full, and she keeps the rest for her goggles.
 - **Work on the flat**: Ruperto Sagarra offered 6 copper for about four hours of carrying cut blocks home under cover, paid when they are in.; Candelaria Vilca offered 5 copper for about four hours of mending square rims with wet salt, paid when done.; Maite Lerin offered 4 copper for about three hours of splitting apart the set stack at the cutting ground, and Pascual Rocha had 4 copper work for about three hours of stacking cut blocks.; Candelaria Vilca offered a bag of fine white square salt for about six hours of mending square rims and packing again any that leak.
 - **A block for work**: Ruperto Sagarra said a block is fifteen copper, and offered one stamped block and no coin for about ten hours: carrying home and stacking the cut blocks, and the next cut after.; Maite Lerin offered a block of her own cutting and no coin if I split the whole set stack and carry her day's cut in.
+- **Water delivered**: Oyelle Sabban named two copper the jar to fill yours every day.
 
 ## Timber
 
@@ -112,6 +113,7 @@
 - **Black feathers**: Nuria Castell said it is the pink that sells and she does not get much asking for black.
 - **Making bone darts**: Scraping with my belt knife by the stove, the darts from one poor leg splint and the good leg splint came off, while those from the other poor splint, the sliver of lower leg bone and the thin forewing bone went wrong.
 - **Benat Urrutz**: Quiteria Dorn said he had her coin in the spring and dug one side, so he will be hearing from her.
+- **Nazario**: Oyelle Sabban said he walks over every ten days or so while it is dry, but she does not know which day he is next due.
 
 ## Encyclopedia
 

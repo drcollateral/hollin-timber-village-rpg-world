@@ -1021,3 +1021,9 @@ Hardly any air comes in from the lane, and the sling cords hang straight down fr
 Oyelle Sabban: "You can't have the llama, Juna, she'll have new rafts on her feet and a round to walk. But that's my jar in your hand, and I'll lend it to you for tomorrow. Hold her rope for the hour, not a word to her, and when Ilario's done I'll pay you the ten copper and fill that jar to the top for nothing. The water's on top of the ten, not instead of it. I can't let you keep the jar, I need every one I've got for lending, so I'd want it back tomorrow evening. Will you do it for that?"
 
 Oyelle Sabban picks a chipped coin out of the pile and puts it to one side.
+
+## Turn 99, 6:22 pm
+
+**I say to Oyelle: "Five copper is fine, and the full jar for the road. I'll do it. I'll be there in the morning."**
+
+Oyelle Sabban: "Five! I said ten, Juna, and I'd have paid it, but I won't argue, because I've still got Ilario to pay. So it's five copper for about an hour of holding her rope and not talking to her, and I'll pay you once the last raft is on. Then I'll fill that jar to the top for your walk, and you bring it back to me in the evening. Come here to my door at about eight. Ilario only told you morning, he never gave an hour, so we may have to wait for him a bit."

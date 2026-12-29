@@ -1,6 +1,6 @@
 # Juna of Quillamar
 
-A game in progress, saved after turn 70.
+A game in progress, saved after turn 75.
 
 Juna is one of two flamingo catchers in **Quillamar**, a town of two hundred log rafts roped together on a salt flat. In the dry season the rafts sit on hard white salt. When the rains come, a hand's depth of water turns the flat into a mirror and the whole town floats. The game was built around a village called Hollin, but Quillamar is on the same planet, a long way off, and Juna has never been to Hollin.
 
@@ -8,14 +8,14 @@ Juna is one of two flamingo catchers in **Quillamar**, a town of two hundred log
 
 | | |
 |---|---|
-| When | 13th of Nutting, 8:30 am |
-| Where | Your house, Quillamar |
-| Weather | Cold, patchy cloud, a steady breeze, daylight |
-| Money | 2 silver 92 copper |
+| When | 13th of Nutting, 10:54 am |
+| Where | The Dorn house, Quillamar |
+| Weather | Cool, patchy cloud, a steady breeze, daylight |
+| Money | 3 silver 12 copper |
 | State | could eat |
-| Carrying | belt knife; tinderbox; lump of flamingo fat; lump of flamingo fat; canvas bag |
-| Here | wool coat; leather boots; mirror board; sleeping mat; small stove; basket of dung cakes; bundle of pink feathers (x3); salted raw flamingo (x2); salted raw flamingo, 12th of Nutting (x2); small bunch of black flamingo feathers; bone dart; bone dart |
-| Skills | handiness 0 (7%); woodwork 0 (44%); bonework 0 (28%); fieldcraft 4 (91%); labour 1 (13%); notice 1 (0%); footing 2 (96%); shooting 1 (0%) |
+| Carrying | pair of flamingo feet in right hand; pair of flamingo feet in left hand; belt knife; tinderbox; lump of flamingo fat; pair of flamingo feet; lump of flamingo fat; canvas bag; wool coat; leather boots |
+| Here | length of lace wood; lying board |
+| Skills | handiness 0 (7%); woodwork 0 (44%); bonework 0 (28%); fieldcraft 4 (91%); labour 1 (67%); notice 1 (0%); footing 2 (96%); shooting 1 (0%) |
 
 ## What is in this folder
 

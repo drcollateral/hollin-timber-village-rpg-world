@@ -741,3 +741,55 @@ By 1:38 am you have put 1.9 hours into it. The bone is fighting you, and about a
 You lie down on the sleeping mat along the wall, and sleep takes you through what is left of the night.
 
 You wake at 8:30 am to daylight in the small plank house. The morning is cold, with patchy cloud and a steady breeze. Somewhere outside, unseen, a high thin scream goes over fast, a pack of common swifts.
+
+## Turn 71, 8:30 am
+
+**I open the door and look outside for a pick, hoping Quiteria left one for me.**
+
+You open the door and step out into Quillamar. The morning is cold, the sky patched with cloud, and the breeze comes steadily over white salt that runs flat to the edge of sight. You look along the outside of your door and about you, and there is a crust pick here.
+
+The town is at work. Picks knock under the logs, and Benat Urrutz swings one under the edge of somebody's raft. Saturnina Poma counts salt blocks beside the cart track, Oyelle Sabban fills jars one by one at the seep, and Casilda Umbert walks the rows, feeling the ropes. Gaspar Mendia's mallet drives wool into floor seams. In the lee of a house Isidro Valcarce teaches knots to a row of children, and Ulises Paredes is setting out for the ridges with the llamas.
+
+Along the last row, when you look closely, the salt beside one raft gives back a hollow sound and trembles a little under your heel.
+
+## Turn 72, 8:34 am
+
+**I go back in, pull on my boots and coat, take the crust pick, and go round to the Dorn raft next door to dig salt from under the two sunk logs, first one and then the other, until both are free.**
+
+*(Digging the salt from under the first of quiteria dorn's sunk logs: labour, 9+4+1 = 14 against 11: done)*
+
+*(Digging the salt from under the second of quiteria dorn's sunk logs: labour, 9+3+1 = 13 against 11: done)*
+
+You go back into your house, pull on the leather boots and the wool coat, and come out again into Quillamar with the breeze cool and steady on your face. You take up the crust pick.
+
+At the Dorn raft next door you set to work on the salt under Quiteria Dorn's first sunk log. The pick knocks, and the hard white crust breaks away in lumps over damp ground. You work along the wood, stroke after stroke, until the salt lets go and the first log comes free.
+
+You shift to the second and start again, your knock joining the other picks under the rows. Chip by chip the crust gives, and the second log comes off too. Both of them are free.
+
+## Turn 73, 10:37 am
+
+**I step into the Dorn house with the pick and tell Quiteria: "Both your logs are free, Quiteria. Thanks for leaving the pick out."**
+
+You push the loose door and step in out of the breeze, the pick still in your right hand. It takes about a minute to come from next door. Sorted wood and goggle blanks lie by the entrance, and the benches stand round a low stove.
+
+Quiteria Dorn is by the door, sorting wood. She taps each piece, and the small dry knock of it sounds close in the plank house.
+
+Quiteria Dorn: "Both of them, and the sun not halfway up! Twenty I said, Juna, so there's your twenty, and stop wrinkling, it's all there. I fetched Benat's crust pick to your door myself, further than these knees have cared to go since the dry began, and I'd say it was well spent. He had my coin in the spring and dug one side, so he'll be hearing from me."
+
+## Turn 74, 10:41 am
+
+**I nod goodbye, walk home, and leave the pick just inside my door.**
+
+You nod goodbye to Quiteria Dorn and step out into Quillamar, where the breeze comes cool across the rows. It is about a minute's walk, then another to your own door on the last raft of its row.
+
+The loose door gives under your hand. You set the crust pick down just inside it, on the long clear stretch of floor, and the wood takes its weight with a short knock.
+
+## Turn 75, 10:45 am
+
+**I pick up my three pairs of flamingo feet, go back round to the Dorn house and hold them out to Quiteria: "Quiteria, I forgot these. Would you trade me some glue for them?"**
+
+You gather up your three pairs of flamingo feet and step out into Quillamar, where the breeze is cool and steady. A minute to the lane, another round to the Dorn raft, and you push the loose door.
+
+Quiteria Dorn is still by the entrance among the sorted wood and goggle blanks, tapping each piece as she goes. You hold out a pair of the feet for her to see.
+
+Quiteria Dorn: "Glue, is it? Put them under my nose first, Juna, for they're two days off the bird and it's me that sits over the pot." She laughs. "If they're sweet, leave me all six and I'll boil them, and you'll have a little pot of it, about an egg cup full, and the rest stays with me for my goggles. I've none to spare you today, it's most of a day on the stove, so come for it tomorrow evening."

@@ -5,10 +5,10 @@
 
 - **In hand**: mirror board: plain quality, sound; small bunch of black flamingo feathers.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
-- **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
-- **The load**: easily carried. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 9:42 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 9:42 pm; salted raw flamingo (x2), last seen 12th of Nutting, 9:42 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 9:42 pm.
+- **Worn**: canvas bag: plain quality, sound.
+- **In the canvas bag**: nearly full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat; left leg splint bone of a flamingo: poor quality, sound.
+- **The load**: carrying a good deal. Purse: 2 silver 92 copper.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 9:54 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 9:54 pm; salted raw flamingo (x2), last seen 12th of Nutting, 9:54 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 9:54 pm; wool coat, last seen 12th of Nutting, 9:54 pm; leather boots, last seen 12th of Nutting, 9:54 pm.
 
 ## People
 
@@ -32,10 +32,12 @@
 - **Isidro Valcarce**: 36, teacher of the children. A thin stooping man with a loop of knotted cord on each wrist and chalky salt on his cuffs.
 - **Jacinto Belaunde**: 19, caravan hand, who loads and ropes the logs, gathers firewood and walks beside the carts. A wiry youth with peeling cheeks, a coil of bark rope over one shoulder and boots worn through at both heels.
 - **Leocadia Arrieta**: 56, caravan leader, who takes the log carts to the forest, settles the price with the forest people and decides whose raft gets each log. A small upright woman with a white plait, a tally stick pushed through her belt and salt cracks across her knuckles.
+- **Maite Lerin**: 38, salt cutter. A broad woman with rag wound round both wrists and a marking iron hung from her belt on a cord.
 - **Matias Etxarri**: 35, sawyer on a salt cutting gang. A square-shouldered man with salt in his eyebrows holds something very small up to the light between finger and thumb.
 - **Melchor Copa**: 62, rope reel turner by day, and reckoner of Skim. An old man with a crooked nose sits with his back to the stove and a pole across his knees.
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
 - **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
+- **Pascual Rocha**: 23, salt cutter. A lanky young man with a short saw over his shoulder and goggles tied on with blue wool.
 - **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
 - **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.
 - **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
@@ -62,7 +64,7 @@
 - **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.; By lamplight, several rafts had the salt crust broken away along one side and still left hard against the logs on the other three.; By 8:23 pm many of the two hundred houses had let their stoves go out for the night to save fuel, and only some still showed a thread of smoke or a line of light under the door.; At 5:35 am on the 12th of Nutting the Achard bakehouse was lit, most other chimney pipes stood bare, and no smoke showed yet at the Ticona smithy or the Salas lamp house.
 - **Fuel**: Nothing that burns grows out here and it all comes in by llama or off the backs of llamas, with dung cakes stacked under covers against the wet and guarded like food.
 - **Lying board**: The underside has a long raised splinter, one that would hiss and catch on water.
-- **Flamingo bones**: In my two sets, the longest bones are the lower and upper legs, ten to nearly twelve inches and a quarter inch through; the first bird's left upper leg and left shoulder strut are fine, the second's right thigh, right upper wing bone and right leg splint are fine, and both its lower legs are good.
+- **Flamingo bones**: In my two sets, the longest bones are the lower and upper legs, ten to nearly twelve inches and a quarter inch through; the first bird's left upper leg and left shoulder strut are fine, the second's right thigh, right upper wing bone and right leg splint are fine, and both its lower legs are good.; Of the four I took out for darts, the first bird's right leg splint is good, its left lower leg bone is plain and ten inches by a quarter inch, and both left leg splints are poor.
 
 ## Feats
 

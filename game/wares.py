@@ -152,8 +152,9 @@ def _settled(w, seller, name, place, copper, fact):
 
 def hour(w):
     """A seller comes back, and finds coin where goods had been. They know whose only if they have been told."""
-    from . import promises
+    from . import agreements, promises
     promises.hour(w)
+    agreements.hour(w)
     rows, wait = w.get("coin_left", []), []
     for x in rows:
         n = w.npc(x["npc"])

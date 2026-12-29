@@ -3470,7 +3470,7 @@ Winter market. When the lake freezes a yard thick, a town of nine hundred moves 
 
 **In the wild.** Where a booth had just been moved the ice was clear of snow, and I lay on my coat with my hands round my eyes. Green sponges covered the rocks. Towards evening a cloud of small shrimp rose out of the dark, then the clear fish after the shrimp, and a seal after the fish.
 
-**A plant to know.** Low pine grows flat along the north bluffs, and bears fatten on its nuts. When the crop fails some bears stay awake all winter and follow the wood roads. The cutters go out in fours or stay at home. Firewood that costs six copper a bundle goes to twenty, and people burn peat from the south bank.
+**A plant to know.** Low pine grows flat along the north bluffs, and bears fatten on its nuts. When the crop fails some bears stay awake all winter and follow the wood roads. The cutters go out in fours or stay home. A six copper bundle of firewood goes to twenty, and people burn peat instead.
 
 **A cure.** Several of the older divers turned the same ear towards me whenever I spoke. One had been deaf on the other side since a descent at the Pits. He now tends the line for his sister and keeps the crew's accounts.
 

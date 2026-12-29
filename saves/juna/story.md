@@ -961,3 +961,17 @@ She leans over and looks into the rendering pot.
 Veronka Salas: "No, I've no water jar to sell you, Juna. The only jar in here has fat in it, so ask Nazario for one when you see him about the lamp. But there is a thing you could do for me, since you say so. Would you go to Evaristo Cusi and ask him what day they'll kill the llamas, and whether I can have fat from it? I ask him politely and he shouts at me that there is none, and he might talk to you. I've nothing to give you for it but my thanks, so say no if you'd rather not."
 
 She lays the finished wick on her knee and starts twisting another.
+
+## Turn 93, 5:21 pm
+
+**I leave the lamp house and walk to the Achard bakehouse. If Fermin is still napping I let him sleep and sit quietly until he is up at six. Then I say to him: "Evening, Fermin. So how did the bird turn out?"**
+
+You leave the lamp house and walk the lane through Quillamar, a minute out and a minute more to the Achard bakehouse. The air is cool and clear, with hardly a breath of wind left in it.
+
+Inside it is warm and smells of quinoa. The meal sacks sit up on their blocks, clear of the wet, and the stove with its broad salt slab fills the middle of the plank floor. You sit down quietly, the water jar in your right hand, and stay there while thirty-seven minutes go by.
+
+It is just past six now, and still daylight. Fermin Achard is mixing meal and water for the morning, and the wet meal drags and slaps as he turns it.
+
+Fermin Achard: "Evening, Juna. It's cooked and eaten this time, and your bones, the leg tendons and the pan fat are all ready, so they're yours to take tonight. I did it this afternoon on the low slab, skin down, and the skin came up crisp and a bit salty from the block. The breast was lovely, dark and soft, with a taste of the flat about it. The legs I got wrong, I'm sorry to say, because the slab only heats from below and they were still tough by the bone when the breast was done. Next time I'd take the legs off and start them a good hour sooner. I would like another, yes, though not this week, it's a lot of bird for one man. Do you think you'll have more soon, or are they still scarce out there?"
+
+He works a dry lump of meal loose from the side of the mix and presses it flat with his thumb.

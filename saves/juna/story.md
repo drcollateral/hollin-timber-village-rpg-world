@@ -733,3 +733,11 @@ You draw in close to the stove, turn the bone to what light there is and score r
 Then something goes wrong. A split runs into the bone, and half of what you have done has to be done again. You go back and scrape it down afresh, stroke by stroke, finding the way for yourself. You are nowhere near knowing how this is properly made.
 
 By 1:38 am you have put 1.9 hours into it. The bone is fighting you, and about an hour of work remains on your flamingo leg bone before both ends are open. You can hardly keep your eyes open. The blade stops, and the line you were following swims before you.
+
+## Turn 70, 1:38 am
+
+**I give up on the bone for now, set it down safe with my knife, lie down on the mat and go to sleep, meaning to get up at 8:30 am.**
+
+You lie down on the sleeping mat along the wall, and sleep takes you through what is left of the night.
+
+You wake at 8:30 am to daylight in the small plank house. The morning is cold, with patchy cloud and a steady breeze. Somewhere outside, unseen, a high thin scream goes over fast, a pack of common swifts.

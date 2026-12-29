@@ -309,3 +309,22 @@ def test_what_cannot_be_written_does_not_hold_up_the_rest(town, box):
     for _ in range(2):
         box.add("tt", "g0", "dropped", "RANKS")
     assert leaders.due(town, box) == ("tt", "g1")
+
+
+def test_what_is_written_is_there_before_the_next_turn(bare, box, llm):
+    from fastapi.testclient import TestClient
+    from game.server import create_app
+    bare.set("begun", True)
+    llm.packets = dict(MakeupPacket=[copy.deepcopy(MAKEUP)], RanksPacket=[copy.deepcopy(OFFICERS)])
+    with TestClient(create_app(bare, llm, saves=False, box=box)) as c, c.websocket_connect("/ws", headers={"origin": "http://localhost"}) as ws:
+        ws.receive_json()
+        ws.send_json(dict(type="act", text="say Morning."))
+        while ws.receive_json()["type"] != "open":
+            pass
+        states = []
+        while len(states) < 3:  # the turn's own, then one for each thing written, with no other turn between
+            m = ws.receive_json()
+            assert m["type"] in ("state", "open")
+            states += [m["state"]] if m["type"] == "state" else []
+    assert not any("porters" in p["name"] for p in states[0]["present"]) and any("porters" in p["name"] for p in states[-1]["present"])
+    assert bare.val("SELECT 1 FROM npcs WHERE name='Ysolt Brannock'") and llm.packets == dict(MakeupPacket=[], RanksPacket=[])

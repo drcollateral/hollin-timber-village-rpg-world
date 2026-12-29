@@ -42,6 +42,14 @@ def create_app(world, llm, saves=True, trouble=None, box=None, writer=None):
         async with lock:  # never in the middle of a turn
             return table.copy_of(world)
 
+    async def written():
+        """People of the town the player is in have been written: they are there now, not only after the next turn."""
+        async with lock:
+            director.table_talk()
+            director.lead()
+            await emit("state", state=view.state(world), almanac=view.almanac(world))
+    director.written = written
+
     async def tell(what, wait=0, why=""):
         """What the page says about the Round Table: that it is writing or resting, and how much there is. Never what."""
         text = "writing now" if what == "writing" else f"resting until {time.strftime('%H:%M' if wait < 72000 else '%a %H:%M', time.localtime(time.time() + wait))}, {why}"

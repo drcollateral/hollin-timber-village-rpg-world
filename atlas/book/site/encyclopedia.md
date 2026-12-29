@@ -740,7 +740,7 @@ Raft town. Two hundred log rafts, roped together eight miles out on a salt flat.
 
 **A saying.** One carter spent the better part of an hour boasting of his credit at Salt Gate, and then went away without his gloves. "He'd drown in two inches," said the woman who picked them up. She hung them on a nail by the door for him.
 
-**What they believe.** On the way back from the Still meeting room my landlady told me there was another Quillamar under ours. When the water lay quite still she could see her mother there. "I used to have to turn my head a little," she said. "I can see her full face now."
+**What they believe.** On the walkway one evening my landlady told me there was another Quillamar under ours. When the water lay quite still she could see her mother there. "I used to have to turn my head a little," she said. "I can see her full face now."
 
 **Never done.** Nobody walks among the mud nests while the birds are sitting. Even the children sent out for loose feathers leave a wide belt of them lying where the colony begins. By the end of the season the wind has banked them up like a drift of snow.
 
@@ -3470,7 +3470,7 @@ Winter market. When the lake freezes a yard thick, a town of nine hundred moves 
 
 **In the wild.** Where a booth had just been moved the ice was clear of snow, and I lay on my coat with my hands round my eyes. Green sponges covered the rocks. Towards evening a cloud of small shrimp rose out of the dark, then the clear fish after the shrimp, and a seal after the fish.
 
-**A plant to know.** Low pine grows flat along the north bluffs, and bears fatten on its nuts. In a year when the crop fails some of them do not sleep. The woodcutters will not go out alone, and a bundle of firewood that cost six copper at First Peg costs twenty by the middle of the season.
+**A plant to know.** Low pine grows flat along the north bluffs, and bears fatten on its nuts. When the crop fails some bears stay awake all winter and follow the wood roads. The cutters go out in fours or stay at home. Firewood that costs six copper a bundle goes to twenty, and people burn peat from the south bank.
 
 **A cure.** Several of the older divers turned the same ear towards me whenever I spoke. One had been deaf on the other side since a descent at the Pits. He now tends the line for his sister and keeps the crew's accounts.
 

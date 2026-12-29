@@ -661,3 +661,13 @@ You tip the basket out and the bones click down onto the planks among the crumbs
 There are two birds here, each whole and unbroken but for the feet and bills, and the second bird's long bones run a little longer. The lower and upper legs are the ones that stretch furthest, ten to nearly twelve inches and only a quarter inch through at the middle. The upper wing bones are shorter and stouter, about seven inches and three eighths thick.
 
 They are not all of a kind. Under your thumb, the first bird's left upper leg is fine, and so is its left shoulder strut. From the second, the right thigh, the right upper wing bone and the right leg splint are fine. Both of the second bird's lower legs are good. A few small neck bones are fine too, while the shoulder blades, hips and wishbones are mostly poor or plain.
+
+## Turn 64, 9:42 pm
+
+**I brush off my coat and bang my boots clean by the door, light the stove with a dung cake for light, and hang my coat and set my boots by it to dry. Then I pick four bones out of the sets to make darts from: both leg splints and the left lower leg bone from the first set, and the left leg splint from the second set.**
+
+*(Lighting the small stove with one dung cake and the tinderbox: labour, 2+9-1 = 10 against 8: done)*
+
+By the door you brush down the wool coat and bang your boots clean, the knocks loud on the planks. The tinderbox and one dung cake are enough. The spark takes, the cake begins to glow and hiss faintly, and a low orange light spreads across the one room. You put down the coat and the leather boots by the stove to dry.
+
+Now you can see the bones. You take the left leg splint from the first bird, small and flat and poor, then the right one, just as small but good. The left lower leg bone follows, ten inches long, a quarter inch across at the middle, plain, and light as a dry reed between your fingers. Last comes the left leg splint from the second bird, small, flat and poor. Outside, the strong wind goes on knocking the loose door.

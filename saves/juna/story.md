@@ -911,3 +911,13 @@ She draws the thread through the boot and pulls it snug.
 Oyelle Sabban: "Now that's a kind thing to say, Juna, you think on it as long as you like. All I'm after is Ilario tying four good floats on my girl while the flat's still dry, so if you catch him at a loose end, send him my way, and I've nothing to give you for the errand but thanks, and he gets his price from me same as from anybody, and that puts me in mind of the day she trod on his cord, but I've jars waiting down the row."
 
 She hitches the llama along toward the next raft.
+
+## Turn 88, 5:00 pm
+
+**I walk over to Ilario Penhale, who is tying foot rafts on a llama here in Quillamar, and say: "Evening, Ilario, how's it going, are they all being good for you? Oyelle's hoping you can get four good floats on her llama while the flat's still dry, she'll pay your price, could you see her soon? And I'm after a water jar and a cooking pot to buy for myself, do you know anybody with one to sell, or when Nazario is next due? I've big plans these days. I'm making a blowpipe out of a flamingo's leg bone, I'm learning to ride my board across the water standing up, and one day I'll have a whole coat of the pinkest flamingos. What about you, what are you hoping for?" Then I let him talk.**
+
+Ilario Penhale's hands go on with the fitting and tying, while close by Casilda Umbert splices a worn place in a rope. A dry, scratchy chatter of many sand martins comes from somewhere out of sight, and the steady breeze is cool under the patchy cloud.
+
+Ilario Penhale: "Evening, Juna. This one is being fair so far. I will do Oyelle's llama, all four, tomorrow morning, at my usual price, if she lets the beast make up its mind without talk. I know of no jar and no pot for sale, and Nazario comes when he comes, every ten days or so. What I hope for is every llama I have promised shod before the flat floods, and nobody standing round laughing while I do it."
+
+He goes on tying the frame under the llama's foot.

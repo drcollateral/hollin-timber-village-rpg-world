@@ -59,7 +59,9 @@ def move_people(world, seen):
     now, here = world.minute, world.here
     awake_player = not world.get("asleep", False)
     level, hurt = _worst_level(world), world.get("hurt", {})
-    for n in world.all("SELECT * FROM npcs WHERE is_local=1 OR id NOT GLOB 'k[0-9]*' OR variants<>'[]' OR home=? OR place=? ORDER BY id", here, here):
+    town, here_ = json.dumps(sorted(world.near(1))), f" {here} "  # everybody of the town the player is in goes about their own day, wherever in it they live and work
+    for n in world.all("""SELECT * FROM npcs WHERE is_local=1 OR id NOT GLOB 'k[0-9]*' OR variants<>'[]' OR home IN (SELECT value FROM json_each(?)) OR place=?
+                          OR instr(sched,?)>0 OR instr(rest_sched,?)>0 ORDER BY id""", town, here, here_, here_):
         if n["held_until"] > now:
             continue
         place, doing, tool = scheduled(n, now)

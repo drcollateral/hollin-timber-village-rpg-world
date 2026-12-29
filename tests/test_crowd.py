@@ -328,3 +328,16 @@ def test_what_is_written_is_there_before_the_next_turn(bare, box, llm):
             states += [m["state"]] if m["type"] == "state" else []
     assert not any("porters" in p["name"] for p in states[0]["present"]) and any("porters" in p["name"] for p in states[-1]["present"])
     assert bare.val("SELECT 1 FROM npcs WHERE name='Ysolt Brannock'") and llm.packets == dict(MakeupPacket=[], RanksPacket=[])
+
+
+def test_people_go_to_work_in_another_part_of_town_than_the_player_is_in(bare):
+    base = bare.npc("odrun")
+    for i, home, work in (("k9_1", "tv", "tu"), ("k9_2", "shop", "tt")):  # one lives and works out of the player's sight; one walks in from miles off
+        n = {**base, "id": i, "name": f"Tam Orrel {i}", "home": home, "place": home, "doing": "asleep", "is_local": 0, "roles": "[]", "variants": "[]", "held_until": 0,
+             "sched": f"6 {home} up; 8 {work} at work; 18 {home} at home; 22 {home} asleep", "rest_sched": f"6 {home} up; 8 {work} at work; 18 {home} at home; 22 {home} asleep"}
+        bare.x(f"INSERT INTO npcs({','.join(n)}) VALUES({','.join('?' * len(n))})", *n.values())
+    at(bare, 1, 7)
+    sim.jump(bare, 120)
+    assert [bare.npc(i)["place"] for i in ("k9_1", "k9_2")] == ["tu", "tt"]
+    sim.jump(bare, 600)
+    assert [bare.npc(i)["place"] for i in ("k9_1", "k9_2")] == ["tv", "shop"]

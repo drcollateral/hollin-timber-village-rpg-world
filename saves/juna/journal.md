@@ -3,10 +3,9 @@
 
 ## Belongings
 
-- **In hand**: pair of flamingo feet: plain quality, sound; pair of flamingo feet: poor quality, sound.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: nearly full. tinderbox: plain quality, sound; lump of flamingo fat; pair of flamingo feet: plain quality, sound; lump of flamingo fat.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 3 silver 12 copper.
 - **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 10:45 am; bundle of pink feathers (x3), last seen 13th of Nutting, 10:45 am; salted raw flamingo (x2), last seen 13th of Nutting, 10:45 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 10:45 am; mirror board, last seen 13th of Nutting, 10:45 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 10:45 am; bone dart, last seen 13th of Nutting, 10:45 am; bone dart, last seen 13th of Nutting, 10:45 am; crust pick, last seen 13th of Nutting, 10:45 am.
 
@@ -39,7 +38,7 @@
 - **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
 - **Pascual Rocha**: 23, salt cutter. A lanky young man with a short saw over his shoulder and goggles tied on with blue wool.
 - **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
-- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.; She said she fetched Benat's crust pick to my door herself, further than her knees have cared to go since the dry began.; She said she has no glue to spare today, boiling takes most of a day on the stove, and to come for it tomorrow evening.
+- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.; She said she fetched Benat's crust pick to my door herself, further than her knees have cared to go since the dry began.; She said she has no glue to spare today, boiling takes most of a day on the stove, and to come for it tomorrow evening.; I gave her all three pairs of flamingo feet and said I would come by tomorrow evening for the glue.
 - **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
 - **Ruperto Sagarra**: 55, head of a sawing gang that cuts salt blocks. A lean man with cracked lips and a wet rag tied round his neck leans on the handle of a long saw.
 - **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
@@ -66,6 +65,9 @@
 - **Lying board**: The underside has a long raised splinter, one that would hiss and catch on water.
 - **Flamingo bones**: In my two sets, the longest bones are the lower and upper legs, ten to nearly twelve inches and a quarter inch through; the first bird's left upper leg and left shoulder strut are fine, the second's right thigh, right upper wing bone and right leg splint are fine, and both its lower legs are good.; Of the four I took out for darts, the first bird's right leg splint is good, its left lower leg bone is plain and ten inches by a quarter inch, and both left leg splints are poor.
 - **Digging out logs**: I dug the salt from under both of Quiteria Dorn's sunk logs with a crust pick, and both came free.
+- **The salt flat**: On the 13th of Nutting there was no standing water on the flat, only damp ground.
+- **Reading the crust**: Struck hard, sound crust gave a short high knock and thin crust a dull note that seemed to come from beside my foot.
+- **Way stakes**: The rag on each stake hangs on the side where the ground is safe.
 
 ## Feats
 
@@ -111,6 +113,8 @@
 
 ## Encyclopedia
 
+- **Way stakes**: custom. Stakes are driven into the salt to show where the crust will carry a cart. White bands mean the road. Red rag means keep away from that side.
+- **Way stakes**: custom. Short stakes with a rag tied on show ground that has been sounded this season. The rag hangs on the safe side. They are taken in when the water comes and set again when it goes.
 - **The seep**: place. Sweet water comes out of the foot of the cactus rock by drops and a thread and gathers in a small worn basin. The sweet water sold in Quillamar in the dry months is carried from there. It has never stopped, but it slows.
 - **Quinoa**: plant. A hardy seed crop that will grow on stony high ground. The seed is beaten from the heads, toasted to take off the bitterness and ground.
 - **Brine finger**: plant. Some fat jointed green stems standing in wet salt, which snap cleanly and drip, good to eat.

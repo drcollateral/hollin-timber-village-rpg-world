@@ -39,5 +39,6 @@ GLIMPSE_EVERY = int(_e("HOLLIN_GLIMPSE_EVERY", "2"))    # after this many turns 
 OFFSCREEN_PAIRS = int(_e("HOLLIN_OFFSCREEN_PAIRS", "2"))  # private conversations simulated per long gap
 OFFSCREEN_LINES = int(_e("HOLLIN_OFFSCREEN_LINES", "4"))
 TABLE = _e("HOLLIN_TABLE", "on").lower() != "off"        # the Round Table writes all the time the game is open
+LEADERS = _e("HOLLIN_LEADERS", "on").lower() != "off"    # those who lead a town's guards, porters and the like are written the first time the player is there
 TABLE_KEEP = min(95, max(0, int(_e("HOLLIN_TABLE_KEEP", "30")))) / 100  # the share of the plan it never touches, so that there is always some left to play with
 TRANSCRIPT_CHARS = int(_e("HOLLIN_TRANSCRIPT_CHARS", "500000"))  # verbatim history kept in a villager's context; older scenes are recalled word for word when they matter

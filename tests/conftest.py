@@ -62,7 +62,7 @@ class FakeClaude:
                             kw[f] = [x for x in kw[f].split(",") if x]
                     acts.append(act(bits[0], pos[0] if pos else "", **kw))
             return schemas.Ruling(acts=acts, aside="")
-        if schema in (table.PlacePacket, table.NaturePacket, table.NewPlacePacket, table.NewNaturePacket):
+        if schema in (table.PlacePacket, table.NaturePacket, table.NewPlacePacket, table.NewNaturePacket, table.leaders.RanksPacket):
             return schema(**self.packets[schema.__name__].pop(0))
         if schema is table.Objection:
             return schema(**self.objection)

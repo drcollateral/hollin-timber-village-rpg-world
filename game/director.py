@@ -2,10 +2,10 @@
 import asyncio
 import re
 
-from . import actions, callings, carry, config, jobs, life, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
+from . import actions, callings, carry, config, crowd, jobs, leaders, life, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
 from .actions import record
 from .db import asleep, in_hollin
-from .llm import Declined, TurnError
+from .llm import Declined, TurnError, PLAN
 from .schemas import Chronicle, Reaction, Ruling
 
 
@@ -35,7 +35,7 @@ def acquainted(w, a, b):
 
 class Director:
     def __init__(self, world, llm, box=None):
-        self.w, self.llm, self.box = world, llm, box
+        self.w, self.llm, self.box, self.leading = world, llm, box, None
 
     def table_talk(self):
         """Take in whatever the round table has made ready since last time. Only ever adds to places nobody has found."""
@@ -47,6 +47,21 @@ class Director:
             except BaseException:
                 self.w.rollback()
                 raise
+
+    def lead(self):
+        """While the player reads, whoever leads the groups of the town they are in is written, a group at a time, once. It waits if the plan is nearly used up."""
+        if not self.box or self.leading or not config.LEADERS or any(used >= .9 for used, _ in PLAN.values()) or not (due := leaders.due(self.w, self.box)):
+            return
+
+        async def go(copy):
+            try:
+                await table.sit(copy, self.llm, self.box, *due)
+            except Exception as e:  # the game goes on without them
+                self.box.say(f"leaders not written: {type(e).__name__}")
+            finally:
+                copy.con.close()
+                self.leading = None
+        self.leading = asyncio.create_task(go(table.copy_of(self.w)))
 
     async def new_life(self, name, pronouns, trade, where, emit):
         """Somebody new, after a death. All or nothing, like a turn."""
@@ -85,6 +100,7 @@ class Director:
             committed = await self._turn(text.strip()[:4000], emit)
             self.llm.drain(w)
             w.commit() if committed else w.rollback()
+            self.lead()
             return committed
         except BaseException:
             w.rollback()
@@ -97,6 +113,7 @@ class Director:
         shop.fetch(w)
         wild.outskirts(w)
         life.arrive(w)
+        crowd.arrive(w)
         try:
             ruling = await self.llm.ask(Ruling, config.REFEREE_MODEL, *prompts.referee_messages(w, text), effort=config.REFEREE_EFFORT)
         except Declined:
@@ -122,6 +139,8 @@ class Director:
             lacking = lacking or c.missing
             if c.seen.cut or c.stuck:  # what they meant to do there cannot be done here
                 break
+        if c.happened and any(a.verb == "attack" for a in ruling.acts):
+            crowd.alarm(w, c)
         if not c.seen.cut:
             jobs.settle(w, c)
         for r in c.rolls:
@@ -134,7 +153,7 @@ class Director:
             return False
         owners.recognise(w)
         visible = [f"{w.me['name']} (typed): {text}"]
-        folk = [] if c.seen.dead or c.seen.cut == "rescued" else w.present()
+        folk = [] if c.seen.dead or c.seen.cut == "rescued" else crowd.heed(w, w.present(), c)
         react = asyncio.create_task(self._react(folk, c.addressed)) if folk else None
         try:
             if c.facts or c.seen.lines or not folk:

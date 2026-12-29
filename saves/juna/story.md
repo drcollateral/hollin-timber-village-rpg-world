@@ -751,3 +751,17 @@ You open the door and step out into Quillamar. The morning is cold, the sky patc
 The town is at work. Picks knock under the logs, and Benat Urrutz swings one under the edge of somebody's raft. Saturnina Poma counts salt blocks beside the cart track, Oyelle Sabban fills jars one by one at the seep, and Casilda Umbert walks the rows, feeling the ropes. Gaspar Mendia's mallet drives wool into floor seams. In the lee of a house Isidro Valcarce teaches knots to a row of children, and Ulises Paredes is setting out for the ridges with the llamas.
 
 Along the last row, when you look closely, the salt beside one raft gives back a hollow sound and trembles a little under your heel.
+
+## Turn 72, 8:34 am
+
+**I go back in, pull on my boots and coat, take the crust pick, and go round to the Dorn raft next door to dig salt from under the two sunk logs, first one and then the other, until both are free.**
+
+*(Digging the salt from under the first of quiteria dorn's sunk logs: labour, 9+4+1 = 14 against 11: done)*
+
+*(Digging the salt from under the second of quiteria dorn's sunk logs: labour, 9+3+1 = 13 against 11: done)*
+
+You go back into your house, pull on the leather boots and the wool coat, and come out again into Quillamar with the breeze cool and steady on your face. You take up the crust pick.
+
+At the Dorn raft next door you set to work on the salt under Quiteria Dorn's first sunk log. The pick knocks, and the hard white crust breaks away in lumps over damp ground. You work along the wood, stroke after stroke, until the salt lets go and the first log comes free.
+
+You shift to the second and start again, your knock joining the other picks under the rows. Chip by chip the crust gives, and the second log comes off too. Both of them are free.

@@ -1003,3 +1003,11 @@ She drops the lid of the salt box shut and leans one hand on it.
 The daylight comes in low at the door and lies across the swept floor as far as the foot of the jar rack. Oyelle Sabban is at the salt box with the coins, and they scrape on the wood as she counts. The half-full water jar is cool and heavy in your right hand.
 
 Oyelle Sabban: "A hug every morning, Juna! You can have that from my girl, she'll lean on you for nothing and very likely stand on your foot. But three it is, and it'll be the same for everybody from tomorrow: three copper a jar while it's dry, one after heavy rain, and never more than five, however dry it gets. I'll fill your jar every day at that. Now, will you hold her rope tomorrow morning while Ilario ties the rafts on, yes or no? It's five copper when it's done, for about an hour, and you mustn't talk to her."
+
+## Turn 97, 6:16 pm
+
+**I say to Oyelle: "Ahhh, I need to be convinced. I had plans to walk to Chakiri tomorrow."**
+
+Oyelle Sabban: "Chakiri, tomorrow! Then I'll make it ten copper, not five, and you'd have it as soon as the last raft is on. It's one hour of holding her rope and saying nothing to her, and you could set off for Chakiri after that. If she isn't shod before the flat floods, she can't walk the round, and I can't carry thirty jars a day on my own back. I'd hold her myself, but I know I'd start talking, and then she'd sit down on Ilario. You got him to come, Juna, and you stood there and let me finish a story, so I think you've the patience for her. What is it you want in Chakiri, does it have to be first thing?"
+
+She takes a sling cord down off its peg and runs it through her fingers, feeling for worn places.

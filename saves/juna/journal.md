@@ -3,11 +3,12 @@
 
 ## Belongings
 
+- **In hand**: bone dart: plain quality, sound; left upper leg bone of a flamingo: fine quality, sound.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound.
-- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat; bone dart: plain quality, sound.
 - **The load**: easily carried. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 11:37 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 11:37 pm; salted raw flamingo (x2), last seen 12th of Nutting, 11:37 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 11:37 pm; wool coat, last seen 12th of Nutting, 11:37 pm; leather boots, last seen 12th of Nutting, 11:37 pm; mirror board, last seen 12th of Nutting, 11:37 pm; small bunch of black flamingo feathers, last seen 12th of Nutting, 11:37 pm.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 11:41 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 11:41 pm; salted raw flamingo (x2), last seen 12th of Nutting, 11:41 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 11:41 pm; wool coat, last seen 12th of Nutting, 11:41 pm; leather boots, last seen 12th of Nutting, 11:41 pm; mirror board, last seen 12th of Nutting, 11:41 pm; small bunch of black flamingo feathers, last seen 12th of Nutting, 11:41 pm.
 
 ## People
 
@@ -72,7 +73,7 @@
 ## Prices
 
 - **Basket of dung cakes**: 12 copper.
-- **Quinoa flat cake**: 6 copper.
+- **Quinoa flat cake**: 2 copper.
 - **Quinoa flat cake**: Juna paid 6 copper for one quinoa flat cake at the Achard bakehouse.
 - **Stacking dung cakes**: Fermin offered Juna six copper and another cake hot off the slab for an hour stacking his dung cakes dry under the cover.; Fermin paid Juna 6 copper and gave him a cake for stacking his dung cakes.
 - **Flamingo**: Fermin Achard said he would gladly give thirty copper, for his own table, for a bird brought to him plucked clean and gutted, skin whole, the same day it is taken.; Fermin Achard paid 30 copper for a plucked and gutted flamingo with its skin whole.
@@ -92,10 +93,11 @@
 - **Riding the board**: Your feet found their places, one just ahead of the middle and one well back but short of the tail, and the plank carried you upright, in time until it stopped of its own accord.
 - **Your footing**: Your back foot lands late when you are tired, you bend at the waist more than the knees, your head goes out past your toes, and when you outrun the board it shoots out behind you.
 - **Carving the mirror board**: A dull belt knife skidded on the board's top, ran off along the grain, lifted splinters and gouged deep where pushed hard.
-- **Flamingo bones**: In the bird cut up on the 12th of Nutting, the right upper wing bone, a thigh bone and one leg splint were very fine, straight and even, both long lower leg bones were good, the left upper wing bone and one thick forewing bone were poor, thin and pitted, and none was flawless.
+- **Flamingo bones**: In the bird cut up on the 12th of Nutting, the right upper wing bone, a thigh bone and one leg splint were very fine, straight and even, both long lower leg bones were good, the left upper wing bone and one thick forewing bone were poor, thin and pitted, and none was flawless.; The first set's left upper leg bone is eleven and a quarter inches long, a quarter inch thick, straight and fine, with a closed knuckle at each end.
 - **Salt-softened wood**: Quiteria Dorn said the soft fur wants scraping back till the knife bites hard wood, and where it has gone too deep she would let a piece in flush, the same shape as before.
 - **Working the board's edge**: With Quiteria Dorn beside me, where the knife tried to dig I turned the board about and cut the other way, and the shavings came long and whole.
 - **Letting in a piece**: Where the grey went too deep it was cut out square, and a thin fitted piece was set in with warm hide glue, pegged and pared level.
+- **Bone darts**: My bone darts slide loosely along the open hollow of the split lower leg bone, with a little room all round.
 
 ## Hearsay
 

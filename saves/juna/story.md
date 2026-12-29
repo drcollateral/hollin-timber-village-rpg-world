@@ -1063,3 +1063,13 @@ Quiteria Dorn nods toward the goggle blanks by the entrance.
 Quiteria Dorn: "Then you don't need a pair for this walk, Juna, though you'd be more comfortable in one. With the sun behind you it won't shine straight in your eyes, but dry white salt throws the light up from below, whichever way you face. I think you'd get there and back without goggles, and your eyes would be sore by the evening. Where you'd really get the good of them is your work, all those days out on the flat. They're still eighty if you want them, and you can try a pair on now and see how they feel before you decide. Have you had any supper, or will you eat a cake while you think about it?"
 
 She scrapes a few burnt crumbs off the salt slab.
+
+## Turn 104, 6:39 pm
+
+**I say to Quiteria: "How about forty, and you just walk me through making them myself, with your parts?"**
+
+Heat comes off the low stove against the front of your coat, and cooler air slips in round the edges of the loose plank door. Quiteria Dorn turns a cake on the salt slab, and a little steam comes up from the pale side of it. Casilda Umbert drinks her tea, and the half light has almost gone from the benches along the far wall.
+
+Quiteria Dorn: "No, Juna, I won't do that one. You did well on your board, but a thin slot is no beginner's cut, and I still split one blank in three myself. The wood is dear, and I'd expect you to spoil more of it than forty copper pays for. My finished pair is still eighty, and you can try it on before you make up your mind. And you never told me if you've had supper, so have a cake, there's nothing to pay for that."
+
+She turns the slab a little so that the heat reaches the paler cakes.

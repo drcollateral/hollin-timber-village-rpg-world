@@ -8,7 +8,7 @@
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 9:38 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 9:38 pm; salted raw flamingo (x2), last seen 12th of Nutting, 9:38 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 9:38 pm.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 9:42 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 9:42 pm; salted raw flamingo (x2), last seen 12th of Nutting, 9:42 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 9:42 pm.
 
 ## People
 
@@ -62,6 +62,7 @@
 - **Quillamar**: The water cupped up from between the rafts is salt and stings in small cuts.; By lamplight, several rafts had the salt crust broken away along one side and still left hard against the logs on the other three.; By 8:23 pm many of the two hundred houses had let their stoves go out for the night to save fuel, and only some still showed a thread of smoke or a line of light under the door.; At 5:35 am on the 12th of Nutting the Achard bakehouse was lit, most other chimney pipes stood bare, and no smoke showed yet at the Ticona smithy or the Salas lamp house.
 - **Fuel**: Nothing that burns grows out here and it all comes in by llama or off the backs of llamas, with dung cakes stacked under covers against the wet and guarded like food.
 - **Lying board**: The underside has a long raised splinter, one that would hiss and catch on water.
+- **Flamingo bones**: In my two sets, the longest bones are the lower and upper legs, ten to nearly twelve inches and a quarter inch through; the first bird's left upper leg and left shoulder strut are fine, the second's right thigh, right upper wing bone and right leg splint are fine, and both its lower legs are good.
 
 ## Feats
 

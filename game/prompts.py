@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, crowd, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
 from .llm import block
 
 J = json.loads
@@ -70,6 +70,9 @@ def persona_block(world, npc):
         area = world.all("SELECT text FROM area_lore WHERE place_id=? ORDER BY id", npc["home"])
         if area:
             L += ["", "[WHAT EVERYBODY WHERE YOU LIVE KNOWS]"] + [f"- {a['text']}" for a in area]
+        own = crowd.lines(world, npc)
+        if own:
+            L += ["", "[THOSE YOU BELONG WITH]"] + [f"- {a}" for a in own]
         for x in world.get("lives", []):
             if npc["id"] in x.get("neighbours", []):
                 L.append(f"- {x['name']}: a neighbour of yours for years, and now dead or gone. You remember what you saw of them.")

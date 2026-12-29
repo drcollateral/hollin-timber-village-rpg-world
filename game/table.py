@@ -357,8 +357,36 @@ def _texts(x):
             yield from _texts(v)
 
 
+def check_people(w, p, d, visitors):
+    """What must hold of anybody, and of what they sell and what befalls them, wherever they are."""
+    bad, names = set(), {n.split()[0].lower() for n in names_near(w, p)}
+    mine = [x["name"].split()[0].lower() for x in d["people"] if x["name"].split()]
+    if len(mine) < len(d["people"]):
+        bad.add("NAME_TAKEN")
+    if len(set(mine)) < len(mine) or set(mine) & names or any(len(m) < 3 or m in COMMON for m in mine):
+        bad.add("NAME_TAKEN")
+    if any(w.val("SELECT 1 FROM npcs WHERE lower(name)=lower(?)", x["name"]) for x in d["people"]):
+        bad.add("NAME_TAKEN")
+    if any(not 8 <= x["age"] <= 95 or not 0 <= x["purse"] <= 6000 for x in d["people"]):
+        bad.add("PERSON_NUMBERS")
+    full = {x["name"].lower() for x in d["people"]}
+    if any(g["seller"].lower() not in full or not 5 <= g["copper"] <= 6000 or not 1 <= g["stock"] <= 60 for g in d["goods"]):
+        bad.add("GOODS")
+    if any(h["who"] and (not {x.lower() for x in h["who"]} <= full or not h["remembered"]) or not 5 <= h["from_hour"] < h["to_hour"] <= 22 for h in d["happenings"]):
+        bad.add("HAPPENING")
+    if any(not 8 <= x["dc"] <= 20 for x in d["details"]):
+        bad.add("DETAIL_DC")
+    if sum(x["passes_hollin"] for x in d["people"]) > visitors:
+        bad.add("VISITORS")
+    if any(n["name"].split()[0].lower() in x["epithet"].lower() for n in d["people"] for x in d["people"]):
+        bad.add("NAME_SHOWS")
+    return bad
+
+
 def check(w, pid, kind, d):
     """Reason codes for everything wrong with a packet. Empty means it may go in."""
+    if kind not in ("place", "nature"):
+        return (makeup if kind == "makeup" else leaders).check(w, pid, d)
     bad = set()
     all_text = " ".join(_texts(d)).lower()
     if BANNED.search(all_text):
@@ -383,28 +411,10 @@ def check(w, pid, kind, d):
     if len(d["known_here"]) < 3:
         bad.add("TOO_LITTLE")
     if kind == "place":
-        names = {n.split()[0].lower() for n in names_near(w, p)}
-        mine = [x["name"].split()[0].lower() for x in d["people"] if x["name"].split()]
         have = w.val("SELECT COUNT(*) FROM npcs WHERE home=? OR place=?", pid, pid)
-        if len(mine) < max(2, 3 - have) or len(d["things"]) < 3 or len(d["details"]) < 2 or len(d["happenings"]) < 3 or len(d["goods"]) < 1:
+        if len(d["people"]) < max(2, 3 - have) or len(d["things"]) < 3 or len(d["details"]) < 2 or len(d["happenings"]) < 3 or len(d["goods"]) < 1:
             bad.add("TOO_LITTLE")
-        if len(set(mine)) < len(mine) or set(mine) & names or any(len(m) < 3 or m in COMMON for m in mine):
-            bad.add("NAME_TAKEN")
-        if any(w.val("SELECT 1 FROM npcs WHERE lower(name)=lower(?)", x["name"]) for x in d["people"]):
-            bad.add("NAME_TAKEN")
-        if any(not 8 <= x["age"] <= 95 or not 0 <= x["purse"] <= 6000 for x in d["people"]):
-            bad.add("PERSON_NUMBERS")
-        full = {x["name"].lower() for x in d["people"]}
-        if any(g["seller"].lower() not in full or not 5 <= g["copper"] <= 6000 or not 1 <= g["stock"] <= 60 for g in d["goods"]):
-            bad.add("GOODS")
-        if any(h["who"] and (not {x.lower() for x in h["who"]} <= full or not h["remembered"]) or not 5 <= h["from_hour"] < h["to_hour"] <= 22 for h in d["happenings"]):
-            bad.add("HAPPENING")
-        if any(not 8 <= x["dc"] <= 20 for x in d["details"]):
-            bad.add("DETAIL_DC")
-        if sum(x["passes_hollin"] for x in d["people"]) > 1:
-            bad.add("VISITORS")
-        if any(n["name"].split()[0].lower() in x["epithet"].lower() for n in d["people"] for x in d["people"]):
-            bad.add("NAME_SHOWS")
+        bad |= check_people(w, p, d, 1)
         shown = [x["name"] for x in d["people"] + d["things"] + d["goods"]] + [x["text"] for x in d["details"] + d["happenings"]] + [p["name"] if p else ""]
     else:
         if len(d["plants"]) < 3 or len(d["beasts"]) < 1:
@@ -441,21 +451,27 @@ def _shares(a, pool):
 async def sit(w, llm, box, pid, kind, new=None):
     """Write, check, doubt, mend once. Never more than five calls."""
     schema, seat = (NewPlacePacket if new else PlacePacket, CHRONICLER) if kind == "place" else (NewNaturePacket if new else NaturePacket, NATURALIST)
-    given, faults, d = brief(w, pid, kind, new), [], None
+    ranks = kind not in ("place", "nature")
+    by = makeup if kind == "makeup" else leaders
+    if ranks:
+        schema, seat = by.PACKET, by.SEAT
+    given, faults, d = by.brief(w, pid, kind) if ranks else brief(w, pid, kind, new), [], None
     notes = box.advice()
     if notes:
         given += "\n\n[STANDING NOTES FROM THE OVERSEER, who has read everything written so far]\n" + "\n".join(f"- {t}" for _, t in notes)
     for _ in range(2):
-        ask = given if d is None else f"{given}\n\n[YOUR DRAFT]\n{D({k: v for k, v in d.items() if k != 'new'})}\n\n[WHAT IS WRONG WITH IT]\n" + "\n".join(f"- {f}" for f in faults) + "\n\nWrite the whole packet again with these mended and the rest kept."
+        ask = given if d is None else f"{given}\n\n[YOUR DRAFT]\n{D({k: v for k, v in d.items() if k not in ("new", "group")})}\n\n[WHAT IS WRONG WITH IT]\n" + "\n".join(f"- {f}" for f in faults) + "\n\nWrite the whole packet again with these mended and the rest kept."
         try:
             d = (await llm.ask(schema, config.NPC_MODEL, [block(seat, True)], [{"role": "user", "content": ask}], effort="medium")).model_dump()
         except Declined:
             return box.add(pid, kind, "dropped", "DECLINED"), "DECLINED"
         if new:
             d["new"] = new
+        if ranks:
+            d["group"] = kind
         codes = check(w, pid, kind, d)
         if codes:
-            faults = [WHY.get(c, c) for c in codes]
+            faults = [by.WHY.get(c) or WHY.get(c, c) for c in codes]
             why = codes[0]
             continue
         try:
@@ -554,7 +570,7 @@ async def expand(w, llm, box, n, say=print):
 
 def size(box, i):
     d = next(p for p in box.ready() if p["id"] == i)["body"]
-    return ("a new place, " if d.get("new") else "") + ", ".join(f"{len(d[k])} {k}" for k in ("people", "goods", "things", "happenings", "beasts", "plants", "encyclopedia") if d.get(k))
+    return ("a new place, " if d.get("new") else "") + ", ".join(f"{len(d[k])} {k}" for k in ("rooms", "people", "goods", "things", "happenings", "sorts", "caravans", "beasts", "plants", "encyclopedia") if d.get(k))
 
 
 # ------------------------------------------------------------ into the world
@@ -573,7 +589,7 @@ def apply_ready(w, box):
         try:
             if p["body"].get("new"):
                 _ground(w, p["id"], p["body"]["new"], p["body"]["lie"])
-            (_place if p["kind"] == "place" else _nature)(w, p["id"], p["place"], p["body"])
+            dict(place=_place, nature=_nature, makeup=makeup.put).get(p["kind"], leaders.put)(w, p["id"], p["place"], p["body"])
             w.x("RELEASE packet")
             n += 1
         except Exception:
@@ -611,16 +627,33 @@ def _nature(w, k, pid, d):
     _common(w, k, pid, d)
 
 
+def clean(s):
+    return re.sub(r"[;{}\n]", ",", s).strip(" .,")[:120] or "about their own business"
+
+
 def _place(w, k, pid, d):
+    def day(x):
+        return f"6 {pid} up and about; 8 {pid} {clean(x['morning'])}; 12 {pid} at a meal; 13 {pid} {clean(x['afternoon'])}; 18 {pid} {clean(x['evening'])}; 22 {pid} asleep"
+
+    ids = put_people(w, k, d, lambda x: pid, day)
+    put_things(w, k, d, ids, pid, lambda x: pid)
+    old = J(w.val("SELECT details FROM places WHERE id=?", pid))
+    w.set("packet_details", {**w.get("packet_details", {}), str(k): old})
+    w.x("UPDATE places SET details=? WHERE id=?", D(old + [dict(text=x["text"], skill=x["skill"], dc=x["dc"], lore=None) for x in d["details"]]), pid)
+    put_happenings(w, k, d, ids, lambda h: pid)
+    _common(w, k, pid, d)
+
+
+def put_people(w, k, d, home, day):
+    """{name: id} of the people of a packet, once they are in the world. home(person): where they live; day(person): how they spend it."""
     ids = {x["name"].lower(): f"k{k}{slug(x['name'].split()[0])}" for x in d["people"]}
     base, skilled = w.get("base", {}), w.get("skilled", {})
     for i, x in enumerate(d["people"]):
         nid = ids[x["name"].lower()]
-        clean = lambda s: re.sub(r"[;{}\n]", ",", s).strip(" .,")[:120] or "about their own business"
-        day = f"6 {pid} up and about; 8 {pid} {clean(x['morning'])}; 12 {pid} at a meal; 13 {pid} {clean(x['afternoon'])}; 18 {pid} {clean(x['evening'])}; 22 {pid} asleep"
-        visit = [dict(cond=dict(mod=28, days=[(k * 5 + 3) % 28]), sched=f"6 {pid} setting out; 11 alehouse resting from the road; 14 yard asking after trade; 16 {pid} walking home; 22 {pid} asleep")] if x["passes_hollin"] and _visitors(w) < 6 else []
-        _add(w, k, "npcs", dict(id=nid, name=x["name"], age=x["age"], pronouns=x["pronouns"], trade=x["trade"], roles="[]", home=pid, look=x["look"], epithet=x["epithet"], persona=x["persona"], voice=x["voice"], wants=x["wants"], private=D(x["private"]),
-                                bounds=x["bounds"], sched=day, rest_sched=day, variants=D(visit), talk=5, is_local=0, coin=x["purse"], known_name=0, knows_player=0, place=pid, doing="about their own business"))
+        at, sched = home(x), day(x)
+        visit = [dict(cond=dict(mod=28, days=[(k * 5 + 3) % 28]), sched=f"6 {at} setting out; 11 alehouse resting from the road; 14 yard asking after trade; 16 {at} walking home; 22 {at} asleep")] if x["passes_hollin"] and _visitors(w) < 6 else []
+        _add(w, k, "npcs", dict(id=nid, name=x["name"], age=x["age"], pronouns=x["pronouns"], trade=x["trade"], roles="[]", home=at, look=x["look"], epithet=x["epithet"], persona=x["persona"], voice=x["voice"], wants=x["wants"], private=D(x["private"]),
+                                bounds=x["bounds"], sched=sched, rest_sched=sched, variants=D(visit), talk=5, is_local=0, coin=x["purse"], known_name=0, knows_player=0, place=at, doing="about their own business"))
         for m in x["memories"]:
             _add(w, k, "memories", dict(npc_id=nid, minute=0, kind="past", text=m))
         for t in x["thinks_of"]:
@@ -631,31 +664,42 @@ def _place(w, k, pid, d):
             skilled[nid] = x["can_teach"].strip()
         base.setdefault("coin", {})[nid] = x["purse"]
         if parts.smith(dict(id=nid, age=x["age"], trade=x["trade"], roles="")):
-            for g in parts.shelf(dict(id=nid, home=pid)):
+            for g in parts.shelf(dict(id=nid, home=at)):
                 _add(w, k, "prices", g)
                 base.setdefault("stock", {})[g["id"]] = g["stock"]
+    w.set("skilled", skilled)
+    w.set("base", base)
+    return ids
+
+
+def put_things(w, k, d, ids, shop, where):
+    """What is sold, all in one place, and what lies about, each where it belongs."""
+    base = w.get("base", {})
     for i, g in enumerate(d["goods"]):
         tags = {"food": ["food"], "drink": ["drink"], "remedy": ["salve"]}.get(g["kind"], [])
-        _add(w, k, "prices", dict(id=f"k{k}g{i}", name=g["name"].lower(), kind=g["kind"], copper=g["copper"], place=pid, seller=ids[g["seller"].lower()], stock=g["stock"], tags=D(tags), known=0, material=""))
+        _add(w, k, "prices", dict(id=f"k{k}g{i}", name=g["name"].lower(), kind=g["kind"], copper=g["copper"], place=shop, seller=ids[g["seller"].lower()], stock=g["stock"], tags=D(tags), known=0, material=""))
         base.setdefault("stock", {})[f"k{k}g{i}"] = g["stock"]
     woods = {t for t in ("ash", "larch", "alder", "sycamore", "pear", "elder", "hazel", "oak", "birch", "yew")}
     for x in d["things"]:
         tags = [t for t in woods if t in (x["material"] + " " + x["name"]).lower()] if x["kind"] == "material" else []
-        _add(w, k, "items", dict(name=x["name"].lower(), kind=x["kind"], tags=D(tags), holder_type="place", holder_id=pid, slot="", owner="", material=x["material"], notes=x["note"], hidden=int(x["hidden"])))
-    old = J(w.val("SELECT details FROM places WHERE id=?", pid))
-    w.set("packet_details", {**w.get("packet_details", {}), str(k): old})
-    w.x("UPDATE places SET details=? WHERE id=?", D(old + [dict(text=x["text"], skill=x["skill"], dc=x["dc"], lore=None) for x in d["details"]]), pid)
+        _add(w, k, "items", dict(name=x["name"].lower(), kind=x["kind"], tags=D(tags), holder_type="place", holder_id=where(x), slot="", owner="", material=x["material"], notes=x["note"], hidden=int(x["hidden"])))
+    w.set("base", base)
+
+
+def put_happenings(w, k, d, ids, where):
     for i, h in enumerate(d["happenings"]):
-        spec = dict(id=f"k{k}e{i}", weight=2, place=pid, text=h["text"], memories={ids[x.lower()]: h["remembered"] for x in h["who"]}, fact=None, hours=[h["from_hour"], h["to_hour"]], effect=None, months=[], day=None, at=None, gap=6, area=pid)
+        spec = dict(id=f"k{k}e{i}", weight=2, place=where(h), text=h["text"], memories={ids[x.lower()]: h["remembered"] for x in h["who"]}, fact=None, hours=[h["from_hour"], h["to_hour"]], effect=None, months=[], day=None, at=None, gap=6, area=where(h))
         _add(w, k, "events", dict(id=spec["id"], spec=D(spec)))
-    _common(w, k, pid, d)
-    w.set("skilled", skilled)
-    if base:
-        w.set("base", base)
 
 
 def _visitors(w):
     return sum(n["variants"] != "[]" for n in w.all("SELECT variants FROM npcs WHERE is_local=0 AND id GLOB 'k[0-9]*'"))
+
+
+def _heard_of(w, row):
+    """Whether the player has met this person, or been told of them."""
+    n = w.one("SELECT name FROM npcs WHERE rowid=?", row)
+    return bool(n and w.val("SELECT 1 FROM lines WHERE visible=1 AND (speaker=? OR text LIKE ?) LIMIT 1", n["name"], f"%{n['name']}%"))
 
 
 def undo(w, box, k):
@@ -665,9 +709,13 @@ def undo(w, box, k):
         return "no such packet"
     p = w.place(row[0])
     rows = w.all("SELECT tab,row_id FROM packet_rows WHERE packet=?", k)
-    if rows and (p["known"] or p["visited"]):
+    rooms = [w.one("SELECT known,visited FROM places WHERE rowid=?", r["row_id"]) for r in rows if r["tab"] == "places"]
+    inner = box.con.execute("SELECT kind FROM packets WHERE id=?", (k,)).fetchone()[0] not in ("place", "nature")
+    if rows and (any(_heard_of(w, r["row_id"]) for r in rows if r["tab"] == "npcs") if inner else p["known"] or p["visited"]):
         return "its place has been found, so it stays"
-    if any(r["tab"] == "places" for r in rows):  # whatever was built on from here goes first
+    if inner and any(t.get("packet") == k and t["ranks"] for t in w.get("towns", {}).values()):
+        return "its groups have people leading them, so it stays"
+    if rooms and not inner:  # whatever was built on from here goes first
         for other in w.all("SELECT DISTINCT r.packet FROM packet_rows r JOIN links l ON r.tab='links' AND l.id=r.row_id WHERE r.packet<>? AND (l.a=? OR l.b=?)", k, p["id"], p["id"]):
             if undo(w, box, other["packet"]) != "off":
                 return "a place beyond it has been found, so it stays"
@@ -684,6 +732,8 @@ def undo(w, box, k):
         w.x("UPDATE places SET details=? WHERE id=?", old, p["id"])
         w.set("packet_details", was)
     w.set("skilled", {n: v for n, v in w.get("skilled", {}).items() if n not in ids})
+    if inner:
+        crowd.taken_out(w, k, ids)
     box.set(k, "off")
     return "off"
 
@@ -714,3 +764,6 @@ async def make_ready(w, llm, box):
     if lived:
         return lived[0]
     raise TurnError("The round table could not make a new place just now. Try again, or begin somewhere already known.")
+
+
+from . import crowd, leaders, makeup  # noqa: E402  it builds on what is above

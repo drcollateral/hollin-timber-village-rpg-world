@@ -6,7 +6,7 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 import json
 
 from . import almanac as book
-from . import callings, carry, craft, feats, harm, lives, llm, looks, manifest, rules, sim, wild
+from . import callings, carry, craft, crowd, feats, harm, lives, llm, looks, manifest, rules, sim, wild
 
 TABS = [("things", "Belongings"), ("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
 
@@ -25,7 +25,7 @@ def state(w):
         me=dict(name=me["name"], today=looks.today(w), coin=rules.money(me["coin"]), body=manifest.body_words(me) + carry.words(w) + harm.words(w), owed=rules.money(round(w.get("wages_due", 0))) if w.get("wages_due", 0) >= 1 else ""),
         hands=[dict(where=i["slot"], name=manifest.qty(i)) for i in manifest.carried(w) if "hand" in i["slot"]],
         belt=[manifest.qty(i) for i in manifest.carried(w, "belt")], back=[manifest.qty(i) for i in manifest.carried(w, "back")], worn=[manifest.qty(i) for i in manifest.carried(w, "worn")], bag=[manifest.qty(i) for i in manifest.carried(w, "pack")],
-        present=[dict(name=sim.label(n), doing=n["doing"]) for n in npcs],
+        present=[dict(name=sim.label(n), doing=n["doing"]) for n in npcs] + [dict(name=cap(n), doing=does) for n, does in crowd.words(w)],
         here=[said for _, said in manifest.lying(w, w.here)] + ([f"{wild.quarry(w)['name']}, about {wild.quarry(w)['paces']} paces off"] if wild.quarry(w) else []),
         ways=[dict(name=e["name"], minutes=e["minutes"]) for e in manifest.exits(w)],
         work=[dict(name=j["name"], done=round(100 * j["done"] / j["hours"]), left=round(j["hours"] - j["done"], 1)) for j in w.all("SELECT name,done,hours FROM projects WHERE status='open'")],

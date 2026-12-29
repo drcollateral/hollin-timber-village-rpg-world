@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, crafts, feats, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, crafts, crowd, feats, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
 from .db import asleep
 
 J = json.loads
@@ -69,7 +69,7 @@ def person(w, ref):
         if ref and not n:  # "the baker", said before the player had walked in
             its = [x for x in w.all("SELECT * FROM npcs WHERE place=?", w.here) if x["trade"] and x["trade"].lower() == ref.lower().removeprefix("the ")]
             n = its[0] if len(its) == 1 else None
-    return n if n and n["place"] == w.here else None
+    return n if n and n["place"] == w.here else crowd.person(w, ref)
 
 
 def item(w, ref):

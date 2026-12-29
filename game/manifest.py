@@ -1,7 +1,7 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import carry, gear, harm, jobs, land, life, looks, rules, sim, wares, wild
+from . import carry, crowd, gear, harm, jobs, land, life, looks, rules, sim, wares, wild
 from .db import asleep
 
 
@@ -95,6 +95,9 @@ def scene(world, viewer="player"):
         its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
         hurt = harm.words(world, n["id"])
         L.append(f"{who}: {n['doing']}. Has: {', '.join(its) or 'nothing in hand'}.{' Hurt: ' + ', '.join(hurt) + '.' if hurt else ''}")
+    many = crowd.words(world)
+    if many:
+        L.append(f"Others about, each at their own business: {'; '.join(f'{n}, {does}' for n, does in many)}.")
     here = lying(world, p["id"], v is None)
     if here:
         L.append("Things here: " + "; ".join(said + (f" [{world.npc(i['owner'])['name']}'s]" if i["owner"] and world.npc(i["owner"]) and (v or world.npc(i["owner"])["known_name"]) else "") for i, said in here) + ".")
@@ -108,6 +111,8 @@ def referee_view(world):
     L = ["[SCENE MANIFEST]", scene(world), "", "[PEOPLE HERE]"]
     for n in world.all("SELECT rowid AS rid,* FROM npcs WHERE place=? ORDER BY id", here):
         L.append(f"n{n['rid']} = {sim.label(n)}{' (asleep)' if asleep(n) else ''}{'' if (n['age'] or 0) >= 18 else ' (under 18)'}")
+    if crowd.refs(world):
+        L += ["[OTHERS ABOUT, any of whom can be spoken to or dealt with by id. Any one of the sort will do if the player does not say which]"] + crowd.refs(world)
     L.append("\n[THINGS WITHIN REACH]")
     half = world.get("altering", {})
     begun = lambda i: f" (half altered into: {half[str(i['id'])]['to']}; alter goes on with it)" if str(i["id"]) in half else ""

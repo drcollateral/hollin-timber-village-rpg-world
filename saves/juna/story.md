@@ -827,3 +827,9 @@ Ruperto Sagarra: "A block's fifteen copper, Juna, and my job was six, so don't t
 He drags the long saw back through the cut and does not look up from the line.
 
 Maite Lerin: "Ten hours for Ruperto's! Well, mine's a block too, Juna, one of my own cutting and not one out of that stuck heap. You split the whole set stack and carry my day's cut in after, and it's yours, with no coin on top. Only come before the water does, eh?"
+
+## Turn 79, 11:58 am
+
+**I say to Maite: "Okay Maite, will you get me lunch? Then it's a deal."**
+
+Maite Lerin: "Lunch on top, is it? Yes, go on then. It's only dry quinoa cake, a bit of hard cheese and water, but you can have half of mine. Sit and get it down you, and then that stack, eh, before the water comes."

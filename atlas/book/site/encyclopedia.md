@@ -3438,73 +3438,73 @@ Town on tall legs. The tide here climbs fifty feet. Houses stand on legs, boats 
 
 
 ## Olkhara
-Winter market. When the lake freezes, clear as a window, a market moves out onto it for ten weeks. The ice sings all night as it shifts. When it stops singing, everybody packs.
+Winter market. When the lake freezes a yard thick, a town of nine hundred moves out onto it for ten weeks. Rye goes north past its doors and iron comes south, a hundred and more sledges a day each way. In hard frost the ice rings for miles. In summer the same houses stand in a hayfield.
 
 **Their own map, "Ten Weeks on the Window".** Sledders measured with counted runners every winter for sixty years. Fine lines show the ice's thickness across the whole lake, gathered from ten thousand holes. The lake in summer is drawn as if it hardly counts.
 
-**Who lives here.** Painted rates still show on the roofless toll house on the north bank. It was the Tarrow landlords'. In 961 the drove road flooded for good, and the landlords, needing wool and salt meat moved in winter, hired lakeshore families to haul across the ice at so much a sledge. Selling followed hauling. Nine hundred stallholders, sledders and hangers-on now call themselves Tenweekers.
+**Who lives here.** Summer is the time to see the houses of Olkhara, standing in a field behind the north landing with hay stacked under the canvas. Some nine hundred people winter in them out on the ice. For the rest of the year they are tenants, netters, woodcutters and smiths on one bank or the other.
 
-**How they use the land.** Black ice a yard thick serves as road, square and larder. Stalls are pegged with bone stakes, blocks are cut for windbreaks, and each long crack is marked with fir branches so nobody drives into it.
+**How they use the land.** Water took the old drove road in 961. Round the lake by either shore is now close on two hundred miles of cliff and bog. Across the waist it is forty. A loaded pony makes twenty in the short daylight, and the town stands where the pony has to stop.
 
-**Their houses.** Booths are bright cloth and felt stretched on birch poles and set on sled runners, so the whole street can move when a crack opens. Lying abed, you can watch fish pass under your pillow.
+**Their houses.** We came in late and found a bed in a stall that sold harness by day. There were pine boughs under the boards and a double thickness of felt on the windward side. In the night a crack opened beneath us. I slept through the hitching up and woke in another street.
 
-**Everyday food.** Shaved frozen whitefish dipped in salt and crushed juniper, rye dumplings, and tea with a lump of butter in it. Fish is served so hard that it is planed, like wood.
+**Everyday food.** For the price of a bunk I had rye bread, cabbage boiled with salt meat and as much buttered tea as I wanted. The drivers carried their own bowls. In the morning the woman of the house packed the cold meat between two slices of bread for the road.
 
-**The great dish.** Window soup: clear broth of perch and wild onion, poured into a bowl hollowed from ice and eaten fast. The cook drops in a hot stone at the last moment to make it shout.
+**The great dish.** When the Pits send up a big sturgeon the belly is cut on the sledge and sold by the strip. By dusk a dozen booths have it simmering with barley and wild onion. Somebody always carries a covered pot to the smith, who cannot leave his fire.
 
-**How they hunt.** Seals keep breathing holes under the snow crust. A listener lies on a hide with a wooden ear trumpet to the ice, hears one coming up, and drops a barbed spear straight down the hole.
+**How they hunt.** Two days I lay on a hide beside a seal hunter, watching a snowdrift that looked to me like any other. She had a wooden cup to the ice and could hear breathing. When she drove the spear down, the roof of the den fell in and we were both wet to the elbow.
 
-**Their weapons.** Bone or iron skates, and a pike of four yards with a crossbar. A line of skaters can stop a horse troop dead. Off the ice they must sit down and unlace, which enemies notice.
+**Their weapons.** Convoy guards go on skates and carry a pike four yards long, with a crossbar behind the head so that a wolf cannot come up the shaft. A line of them can turn horsemen. On land they have to sit down and unlace before they are any use at all.
 
-**What is only found here.** Clear oil, called lake glass, is pressed from a tiny see-through fish that is almost all fat. It burns white, never freezes in the lamp, and is sold only during the ten weeks.
+**What is only found here.** On the north shore I saw baskets of little clear fish cast up after a gale. A woman warmed a handful in a pan and poured off enough oil to light the room that evening. Seals grow fat on the same fish, and seal oil supplies the greater part of what goes to market.
 
-**Buying and selling.** Oil, sealskin and dried fish go out. Grain, iron and lamp wick arrive by sledge. Buyer and seller each set a coin spinning on the ice, and whichever falls first must name a price.
+**Buying and selling.** Rye goes north and iron comes south. The northern kingdoms have mines and short summers. The Tarrow landlords have grain, no metal and a great many debts. On the busiest day I counted a hundred and sixty-eight loaded sledges one way and a hundred and fifty-one the other.
 
-**What they make best.** Blades. The best smiths grind a blade with a hollow so exact that it holds on wet ice and dry, and a buyer tests it by shaving the frost off his own eyebrow.
+**What they make best.** A good smith can put a new shoe on a sledge without unloading it. Two men raise one side by driving wedges under the crosspieces. The smith lies on a hide beneath the load. His apprentice keeps a hand on the forward wedge while he works.
 
-**Clothes.** Sealskin boots, two coats with the fur of one turned inward, and a tall fox hat with earflaps that tie on top. Faces are smeared with fat, so everyone looks freshly polished.
+**Clothes.** Each bunk has a peg for a fur coat and a place on the rail above the stove for boot liners. By the second week I could tell how many sledges had come in after dark by the rows of wet felt hanging there at breakfast.
 
-**Getting about.** Skates for people, sledges for goods, both fast. Newcomers walk in small careful steps, staring down at half a mile of dark water, and are overtaken by grandmothers carrying cabbages.
+**Getting about.** Fir branches set in auger holes mark the two lanes. At a fresh crack the marker pulls up the last six on either side before she goes to look for a way round. The gap she leaves is wide enough to stop a driver in falling snow.
 
-**Their animals.** Dogs in pairs pull the light sledges, furs mostly. Shaggy ponies with spiked shoes take the heavy ones, and each wears a collar rope long enough to haul it out again, and is given warm mash at night before its driver eats anything.
+**Their animals.** I paid extra to have my pony put in a stall against the inside wall. By morning a white growth of frost had closed over the heads of all the nails on the outer one. The boy who slept above the stalls had been up twice to break the trough ice.
 
-**In the wild.** Small round seals, the only ones for a thousand miles that have never seen salt water. They pop up in stallholders' water holes, look over the merchandise, and leave.
+**In the wild.** Where a booth had just been moved the ice was clear of snow, and I lay on my coat with my hands round my eyes. Green sponges covered the rocks. Towards evening a cloud of small shrimp rose out of the dark, then the clear fish after the shrimp, and a seal after the fish.
 
-**A plant to know.** Creeping pine lies flat on the shore under winter snow. Its nuts are pressed for cooking oil, and its springy boughs are spread on the ice as floors for the booths.
+**A plant to know.** Low pine grows flat along the north bluffs, and bears fatten on its nuts. When the crop fails some bears stay awake all winter and follow the wood roads. The cutters go out in fours or stay home. A six copper bundle of firewood goes to twenty, and people burn peat instead.
 
-**A cure.** Frostbitten fingers are warmed in water no hotter than a baby's bath, never rubbed with snow. This saves most fingers. Rubbing with snow, popular among visitors, saves hardly any.
+**A cure.** Several of the older divers turned the same ear towards me whenever I spoke. One had been deaf on the other side since a descent at the Pits. He now tends the line for his sister and keeps the crew's accounts.
 
-**Who decides.** A different trade runs the market each week, and hired sledge boys, who do much of the work, run none. The Tarrow Estates own both banks and take a penny a runner and a tenth of the oil. Stallholders pay and hide what they can. This winter two landlords both claim the south bank, and each has sent a man to collect.
+**Who decides.** Neither bank may tax the ice. The king who holds the north shore and the landlords who hold the south have each let it be known that a toll house out there would mean war. Five trades pay for the lane markers. The hired drivers use the lanes and have no vote.
 
-**An odd law.** Five stallholders are drawn by lot each week from tokens in a boot. In the last market a fishwife accused an oil seller of watering lake glass. Her lamp spat before the jury; they fined him his stock and banned him a week. He says the oil froze and thawed in her own booth. Two jurors, who sell fish, are thought by some to have been easy to persuade.
+**An odd law.** To hear a case, five merchants are chosen by drawing names from a boot. A man who refuses their award may find every stable shut against him before nightfall. Once his team is ashore, the creditor must start again in an estate court or a king's.
 
-**Saying hello.** "Is it singing?" they ask, even at noon. Answer "It sang for me." A person who says he slept too well to hear anything is quietly watched near the thin places.
+**Saying hello.** "How's the hand, Joss?" the woman at the stove called as we came in. The driver ahead of me pulled off his mitten and opened and closed his fingers for her. She had kept him a place on the warm side.
 
-**A saying.** "Thick as May ice." Unkind: May ice looks solid from the bank and will not bear a hen. Used of confident people with nothing behind the confidence.
+**A saying.** "Thick as May ice" was written in pencil beside a name in the stable book. The entry was for seven nights' fodder on a promise to pay at the south landing. It was three winters old.
 
-**What they believe.** Lake and sky are two lids on the same pot, and the living are the thing cooking. Groaning ice is the lake settling its lid, which it does for comfort, mostly at night.
+**What they believe.** Many of the south-bank families belong to the Still Church at Tanner's Staithe. The names of those away on the crossing are read there each week. A mother I knew kept her son's name on the list a whole winter after the search for him had ended.
 
-**Never done.** Nobody will look down into the water and say a person's name. Fishermen will change an entire conversation, mid-word, on finding themselves over a clear patch.
+**Never done.** Hemp may lie coiled across the busiest part of the landing and people will walk round it all day. While a diver is down, only the tender touches the line. One small pull is enough to bring the men at the winch to their feet.
 
-**A tall tale.** A miser named Gorm dropped a silver piece that froze halfway down the ice. Unwilling to leave it, he stayed when the market packed, sitting on the spot with a candle. Spring came. The ice broke up, and his slab sailed off round the lake all summer with him on it, guarding his coin. It froze back in place next winter, and he charged people to see him.
+**A tall tale.** Tarma went down three times for a factor's strongbox. On the third descent she got a rope round it and the ponies drew it up. The lock had pulled away with a piece of the lid. Inside were river stones, each sewn into a little bag of the sort the banks use for silver. By then the factor had gone south to claim his loss. Tarma was awarded his two ponies. When I met her she was still trying to recover the wages of the four men who had cut the hole.
 
-**Music.** Ice song has its partner in the throat fiddle, one horsehair string over a sealskin box. Players sit at a crack at night and answer each boom and twang, trying to have the last note.
+**Music.** One driver brought out a little fiddle with a single horsehair string. He played very softly. In hard frost the ice rings and booms for miles, and in the rests between the verses we could hear it running away from us like a cart crossing a long wooden bridge.
 
-**A game.** Pot sliding: each side pushes a lidded iron pot of hot dumplings toward a mark forty paces off. Nearest pot wins the dumplings of both, so losers are hungry and accurate next time.
+**A game.** After the last feeding the stable hands sweep a strip of ice forty paces long. Each side slides an iron pot towards a pin. The cook of the losing side has to make dumplings for both crews the following evening.
 
-**Growing up.** By seven a child can haul herself out of a water hole with two bone awls worn round her neck. The lesson is taught at the shallow edge, with blankets and much hot tea.
+**Growing up.** Children mind geese and smaller children for most of the year. Before one is allowed on the ice, an adult takes them to a shallow cut by the bank. They go in wearing their winter clothes, with a rope under the arms, and learn to drag themselves out with a bone awl in each hand.
 
-**Weddings.** Couples marry in the last week. Holding one pike between them, they skate from shore to shore of the market while stallholders throw dried peas under their feet. Arriving upright is enough.
+**Weddings.** There were seven weddings in the week the freight companies paid out. One couple came from opposite shores. After the meal they walked the length of the southbound line asking each driver in turn how much room he had for a bedstead.
 
-**The dead.** Winter dead wait, decently wrapped, in an ice house on the bank until the ground thaws. Their stall stays pitched and shuttered for the season, and neighbours sell its stock for the family.
+**The dead.** The dead lie wrapped in sailcloth in a timber house on the north bank until the ground softens. A shelf just inside the door holds their small belongings. The keeper writes down the names of the people who come for them and the village each has come from.
 
-**The year.** Weeks are numbered from First Peg to Last, and the other forty-two are called the Meanwhile. The great night is when the singing is loudest, and nobody is supposed to sleep.
+**The year.** First Peg is the day the first laden sledge reaches the middle, and Last Peg the day the south landing goes soft. That is ten weeks. The other forty-two hold the sowing, the peat, the nets, the rye harvest and the felling, and people date their children's birthdays by those.
 
-**What will kill you.** Steam holes, where warm springs rise and leave a skin of ice under fresh snow. A sledge breaks through without warning, and cold takes the strength from a swimmer's arms within minutes.
+**What will kill you.** Thaw water runs out under the ice at the foot of the ramp. A driver coming off a yard of sound ice may lose his team in the last twenty feet. In the closing days I saw men walking the loads ashore a sack at a time.
 
-**The neighbours.** The Dapple of Okalune, south, sell salve and buy oil, and argue about the exchange. The Brimfolk of Nunaqul, northwest, sledge in hides and take needles. Rye and cabbages come from Tanner's Staithe, a village south down the drove road whose landlord takes so much grain that in a bad year the market eats before the growers do.
+**The neighbours.** Okalune sends salve for frostbite and takes lamp oil. Hides come down from Nunaqul. At Tanner's Staithe, where we loaded our rye, two bailiffs had nailed up different tables of fees on opposite sides of the landing. North of the lake people ask first what the harvest was like in Tarrow.
 
-**Nobody knows why.** Every year, in the same spot, a ring a mile across appears dark on the ice. It can only be seen from the hills. Nobody pitches inside it, though nothing has happened there.
+**Nobody knows why.** From the granite heights I could see a dark ring on the lake, perhaps three miles across. The spotters had marked its thin outer edge with red cloth. Down on the ice all I saw of it was a rag on a stick and, an hour later, another one.
 
 
 ## Baghkhal

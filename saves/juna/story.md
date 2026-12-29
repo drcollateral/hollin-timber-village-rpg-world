@@ -615,3 +615,11 @@ Quiteria Dorn: "There, that's come out well. You stopped pushing at it and let t
 Quiteria Dorn: She turns a cake over on the salt slab and laughs.
 
 "Stop wrinkling, Juna, I've boiled worse than feet. Bring them by and I'll give you a copper a foot, so long as they're not stinking, for it's me that has to sit over the pot. And while you've still got legs that go, would you take a pick to my two sunk logs? Benat's only dug the one side, and there's twenty copper in it for you when they're free."
+
+## Turn 59, 9:12 pm
+
+**I say to Quiteria: "It's past my bedtime, Quit, and for 1 copper I'll just keep em for myself."**
+
+On the bench Casilda Umbert's fingers stay wrapped round her tea, and beside her Nuria Castell works the grease into one fingertip after another. A cake hisses faintly on the salt slab, and the low light off the stove just reaches the pale goggle blanks stacked by the entrance.
+
+Quiteria Dorn: "Keep them, then, Juna, and may they be good company. Off to your bed, you've done a sound evening's work. Only sleep on my two sunk logs, the ones Benat's left, for it's twenty copper to you when they're dug free, and I can't swing a pick." She slides a hot cake to the edge of the slab.

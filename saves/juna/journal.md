@@ -50,6 +50,8 @@
 - **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight. She said bird fat is soft, burns quick and runs, so she would not put it in a lamp that has to last a night, but it would do for a short one.
 - **Wenceslao Ticona**: 57, smith who makes and mends picks, salt saws and knives. A short bald man with a white moustache turns a half made pick this way and that, frowning at its shape. He asked to see what the salt had done to the underside of the board and said its edge would not be right, whoever shaped it.; He said he has no old pick to lend, and that what is on his bench is other people's, waiting on him.; He said to bring the board in and he would turn it over and look.
 - **Ximena Apaza**: 24, ground tester, who sounds the crust and stakes the safe ways. A young woman with a long iron-shod pole and a bundle of short stakes on her back walks with her eyes on the ground.
+- **Flamingo fat for lamps**: Veronka Salas said it will burn but is soft and will not last a night the way llama fat does, and that raw it would spit and stink the house out.
+- **Making flamingo fat fit for a lamp**: Veronka Salas said to cut it small, melt it slow, strain it through a cloth till there is no skin in it and use a thin wick, and that she would sooner stir it in with llama fat to stiffen it.
 
 ## Places
 
@@ -97,6 +99,7 @@
 - **Water delivered**: Oyelle Sabban named two copper the jar to fill yours every day.
 - **Jar of sweet water**: You paid Oyelle Sabban 2 copper for a jar of sweet water, with the jar lent and to come back.
 - **Wool cap**: Saturnina Poma said she could sell you one, usually 45 copper.
+- **Filled fat lamp**: Veronka Salas said a lamp is 25 copper, filled with llama fat.
 
 ## Timber
 
@@ -118,9 +121,12 @@
 - **Making bone darts**: Scraping with my belt knife by the stove, the darts from one poor leg splint and the good leg splint came off, while those from the other poor splint, the sliver of lower leg bone and the thin forewing bone went wrong.
 - **Benat Urrutz**: Quiteria Dorn said he had her coin in the spring and dug one side, so he will be hearing from her.
 - **Nazario**: Oyelle Sabban said he walks over every ten days or so while it is dry, but she does not know which day he is next due.
+- **The slaughter**: Veronka Salas said it has been put off twice now, and that Evaristo shouts at her if she so much as asks.
 
 ## Encyclopedia
 
+- **Fat lamp**: custom. Llama fat is rendered and burned in a clay dish with a twisted wool wick. It gives a small steady light for night work.
+- **The slaughter**: custom. Once a year the old and lame llamas are killed over a few days. The meat is salted and dried, the fat goes for lamps and the hides for boots and straps. The Knot names the day.
 - **Way stakes**: custom. Stakes are driven into the salt to show where the crust will carry a cart. White bands mean the road. Red rag means keep away from that side.
 - **Way stakes**: custom. Short stakes with a rag tied on show ground that has been sounded this season. The rag hangs on the safe side. They are taken in when the water comes and set again when it goes.
 - **The seep**: place. Sweet water comes out of the foot of the cactus rock by drops and a thread and gathers in a small worn basin. The sweet water sold in Quillamar in the dry months is carried from there. It has never stopped, but it slows.

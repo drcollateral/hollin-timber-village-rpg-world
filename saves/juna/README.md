@@ -1,6 +1,6 @@
 # Juna of Quillamar
 
-A game in progress, saved after turn 88.
+A game in progress, saved after turn 89.
 
 Juna is one of two flamingo catchers in **Quillamar**, a town of two hundred log rafts roped together on a salt flat. In the dry season the rafts sit on hard white salt. When the rains come, a hand's depth of water turns the flat into a mirror and the whole town floats. The game was built around a village called Hollin, but Quillamar is on the same planet, a long way off, and Juna has never been to Hollin.
 
@@ -8,13 +8,13 @@ Juna is one of two flamingo catchers in **Quillamar**, a town of two hundred log
 
 | | |
 |---|---|
-| When | 13th of Nutting, 5:04 pm |
-| Where | Quillamar, Quillamar |
+| When | 13th of Nutting, 5:10 pm |
+| Where | The Salas lamp house, Quillamar |
 | Weather | Cool, patchy cloud, a steady breeze, daylight |
 | Money | 3 silver 10 copper |
 | State | tired |
 | Carrying | water jar (half full of fresh water) in right hand; belt knife; tinderbox; lump of flamingo fat; lump of flamingo fat; canvas bag; wool coat; leather boots |
-| Here | drying wall; spare cart axle; two-wheeled log cart; levelling stick; meat lines; the two salt huts; meal loft door; fire clapper; the knot rail; boots waiting to go out |
+| Here | fat jar; clay lamp |
 | Skills | handiness 0 (7%); woodwork 0 (44%); bonework 0 (28%); fieldcraft 4 (91%); labour 1 (87%); notice 1 (27%); footing 2 (96%); shooting 1 (0%) |
 
 ## What is in this folder

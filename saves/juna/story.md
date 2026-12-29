@@ -933,3 +933,11 @@ Veronka Salas is twisting wicks, rolling the strands against her knee. The jar o
 Veronka Salas: "By a dung cake! You'd see more with your eyes shut, Juna, and I'd not have sat there in that for any number of darts, I'd have been banging on somebody's door. Well, it's what I told you yesterday, it'll burn, but it's soft, and it won't last you a night the way llama does. And not raw like that, it'd spit and stink the house out. You want it cut small and melted slow, and strained through a cloth till there's no skin in it, and then a thin wick, because a fat one drinks it up before you've got your darts out. I'd sooner stir it in with llama to stiffen it, only they've put the slaughter off twice now and Evaristo shouts at me if I so much as ask. A lamp's twenty-five copper, filled, and that's llama in it, not bird. Do you get that much off every one of them, or was this a big one, and is that the light going already?"
 
 Veronka Salas pinches one of the lumps, rubs the grease between finger and thumb and sniffs at it, with the half-twisted wick still lying across her knee.
+
+## Turn 90, 5:10 pm
+
+**I say to Veronka: "If I bring this fat as my fuel, could you make me a lamp built more for bird fat? I'm going to have lots of bird fat running through my place, and it'd be nice to have light that never runs out. Provided you'll sell me my wicks."**
+
+Veronka Salas: "Never runs out! It'll run out the first week you catch nothing, Juna, and then you'll be back at your dung cake. No, I can't make you one, I can do the fat and the wick and the filling, but shaping a new sort of lamp out of clay is past me. You'd do better asking Nazario when he's next over from the kiln, and tell him small and deep, with the top closed in so it doesn't slop when it's all gone to oil, and a narrow spout that pinches a thin wick upright. Not a wide open one, that's for llama, bird fat would be over the side and all down your table. Wicks I'll twist you, thin ones, and I'd sooner have fat for them than copper with the slaughter where it is, say one of those lumps for six, and don't pull that face, there's wool to pay for. How many birds is lots, though? Because two lumps isn't lots, and I've heard people talk about lots before."
+
+Veronka Salas rolls the last of the wick tight along her knee and bites off a loose end of wool.

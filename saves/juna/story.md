@@ -1011,3 +1011,13 @@ Oyelle Sabban: "A hug every morning, Juna! You can have that from my girl, she'l
 Oyelle Sabban: "Chakiri, tomorrow! Then I'll make it ten copper, not five, and you'd have it as soon as the last raft is on. It's one hour of holding her rope and saying nothing to her, and you could set off for Chakiri after that. If she isn't shod before the flat floods, she can't walk the round, and I can't carry thirty jars a day on my own back. I'd hold her myself, but I know I'd start talking, and then she'd sit down on Ilario. You got him to come, Juna, and you stood there and let me finish a story, so I think you've the patience for her. What is it you want in Chakiri, does it have to be first thing?"
 
 She takes a sling cord down off its peg and runs it through her fingers, feeling for worn places.
+
+## Turn 98, 6:19 pm
+
+**I say to Oyelle, bargaining: "I mean, there's more you could offer me than copper, Oyelle. You've got water, jars and a llama. I've six hours of walking to do tomorrow and nothing to carry a drink in."**
+
+Hardly any air comes in from the lane, and the sling cords hang straight down from their peg. Oyelle Sabban is still counting by the door, and grains of salt from the box stick to the coins and drop off again onto the swept floor.
+
+Oyelle Sabban: "You can't have the llama, Juna, she'll have new rafts on her feet and a round to walk. But that's my jar in your hand, and I'll lend it to you for tomorrow. Hold her rope for the hour, not a word to her, and when Ilario's done I'll pay you the ten copper and fill that jar to the top for nothing. The water's on top of the ten, not instead of it. I can't let you keep the jar, I need every one I've got for lending, so I'd want it back tomorrow evening. Will you do it for that?"
+
+Oyelle Sabban picks a chipped coin out of the pile and puts it to one side.

@@ -17,3 +17,5 @@ GitHub `main` is the game. Every change starts from the newest `main`, goes on i
 6. Run every file in `tests/` before pushing: `python -m pytest -q`, with the Python in `.venv`. The files can run side by side.
 
 The game can be played without the browser: `chat.py` talks to the running game from a command line and prints only what the player may see.
+
+For a civilization in the atlas, start with [the civilization workflow](atlas/book/CIVILIZATION_WORKFLOW.md). The [progress table](atlas/book/CIVILIZATION_PROGRESS.md) tracks editorial work separately from tested game behaviour.

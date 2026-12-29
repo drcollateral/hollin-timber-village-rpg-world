@@ -987,3 +987,11 @@ The Sabban house is one small room, swept clean. Empty jars stand in a rack, and
 Oyelle Sabban: "All four, and tomorrow! Oh, that's good, Juna, thank you. I caught a bit of him saying it from down the row, but I didn't dare believe it till now. But me, not talk? I talk to that llama all day long, and the last time she stopped to listen to me she sat down and I lost four jars. Would you come and hold her rope while Ilario ties the rafts on? It's about an hour, and I'd give you five copper when it's done, and I'll stand well off where she can't hear me. Or do you think I could keep quiet for a whole hour?"
 
 She has stopped counting, and the last few coins lie loose on top of the salt box.
+
+## Turn 95, 6:09 pm
+
+**I say to Oyelle: "Can I pitch you something about your prices, Quelle? Two copper is cheap for what you walk. What if the price went with the weather? One or two copper a jar after heavy rain. Three or four in ordinary times. Five to seven when it's been dry a long while, and eight to twelve if there's a real shortage. Anybody who doesn't like it can still walk to the seep and fetch their own for free. What do you think?"**
+
+Oyelle Sabban: "You've really worked that out, Juna! Three when it's dry I could say to people's faces, I think, and I sell about thirty jars a day, so that would be thirty copper more. But some at the far end have stopped buying already because I come so late, and I don't want to lose the rest. And twelve, no, I couldn't ask that. The ones who'd have to pay it are the old ones who can't walk to the seep, and I'd be standing at the door looking at them. Would you still buy a jar from me every day at three, even if I don't get to you till dusk? And you haven't said about the rope tomorrow."
+
+She drops the lid of the salt box shut and leans one hand on it.

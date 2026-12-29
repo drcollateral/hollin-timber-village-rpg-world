@@ -72,18 +72,24 @@ def can_make(w, npc, thing):
 
 def take_order(w, npc, thing, copper, best=False):
     """best: they have agreed to put everything they have into this one piece, and to begin again as often as they can bear to."""
+    if re.match(r"promise\b", thing.strip(), re.I):
+        from . import promises
+        return promises.agree(w, npc, thing.strip(), copper)
     thing = " ".join(re.sub(r"[^a-z' -]", "", thing.lower()).split())[:40]
     level = can_make(w, npc, thing) if thing else None
     if level is None or not 0 < copper <= 24000:
         return "", "That is not something you can make for them. Say so."
     days = (14 if best else 2) + rules.rng(w, "order", npc["id"], w.minute).randint(0, 14 if best else 4)
-    w.set("orders", [o for o in w.get("orders", []) if not (best and o["npc"] == npc["id"] and o["thing"] == thing)] + [dict(npc=npc["id"], thing=thing, copper=copper, ready=w.minute + days * 1440, level=level, best=best, days=days)])
+    w.set("orders", [o for o in w.get("orders", []) if not (best and "pickup" not in o and o["npc"] == npc["id"] and o["thing"] == thing)] + [dict(npc=npc["id"], thing=thing, copper=copper, ready=w.minute + days * 1440, level=level, best=best, days=days)])
     return f"{npc['name'] if npc['known_name'] else 'The ' + npc['epithet'].split(' ', 1)[-1]} will make you a {thing} for {rules.money(copper)}{', the best that is in them' if best else ''}, ready in about {days} days.", f"You have agreed to make a {thing} for {rules.money(copper)}, ready in about {days} days, to be paid when it is handed over."
 
 
 def finish_orders(w):
     left = []
     for o in w.get("orders", []):
+        if "pickup" in o:
+            left.append(o)
+            continue
         n = w.npc(o["npc"])
         if n["doing"] == "dead":
             continue

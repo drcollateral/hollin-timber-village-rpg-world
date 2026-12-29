@@ -847,3 +847,9 @@ Then the set stack. The blocks have to be parted one from another, gritty and ha
 By a little after four, under a clear sky, the stack is split and the cut is in. It is done well enough. Maite Lerin pays you one stamped salt block, square and heavy in your right hand.
 
 Maite Lerin: "There it is, the whole stuck heap in bits and my own cut in, and that's your block well got, Juna! Now I've nine households to face about whose is which, and I'd sooner saw till dark than do it. Are your flamingo about yet, or was that all finger on the ground this morning?"
+
+## Turn 81, 4:16 pm
+
+**I say to Maite: "None today unfortunately. Thanks for filling up my day, it was enjoyable, I always appreciate messing with the other trades. This salt will go to good use, gotta preserve the birds. Take care Maite, come by after 8 pm when my stove is on and we can chat."**
+
+Maite Lerin: "Maybe, Juna, and that's the honest of it. I've nine households to get round about that stack, my wrists are done with sawing and I'm up early for more. If I'm still on my feet after eight I'll come and sit by your stove a bit, but don't keep it burning on my account."

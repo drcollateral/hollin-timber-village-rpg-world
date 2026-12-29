@@ -709,3 +709,15 @@ You lay each bone dart in turn in the open hollow of the split lower leg bone. E
 You set the two darts down and sit by the stove with your knife and the fine leg bone, meaning to open it into a flamingo leg bone with both ends clear. No one has shown you how, so you are guessing.
 
 The stove gives nothing now, neither glow nor warmth. You can feel the knuckle at one end under your thumb and the cool edge of the blade, but you cannot see where one meets the other. It is too dark to work without a light.
+
+## Turn 68, 11:43 pm
+
+**I light a fresh dung cake in the stove so I can see. Then, very slowly and carefully, I score round and round the first knuckle of the leg bone with my knife until it comes away, and then I do the same to the other end.**
+
+*(Light the stove with a fresh dung cake: labour, 8+2-2 = 8 against 8: done)*
+
+*(Labour is now 1: you are a beginner)*
+
+The fresh dung cake takes in the stove and begins to hiss softly, giving off its dry, grassy smoke. You settle close with your knife and the fine leg bone to open it into a flamingo leg bone clear at both ends, guessing at the way of it, since no one has ever shown you.
+
+The glow stays low and small. It shows the mouth of the stove and little more, and on the bone the edge of the blade is lost in shadow wherever you turn it. It is still too dark to work without a proper light.

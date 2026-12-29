@@ -37,7 +37,7 @@
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
 - **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
 - **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
-- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.
+- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.
 - **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
 - **Ruperto Sagarra**: 55, head of a sawing gang that cuts salt blocks. A lean man with cracked lips and a wet rag tied round his neck leans on the handle of a long saw.
 - **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
@@ -82,6 +82,7 @@
 - **Black feathers**: Nuria Castell offered three copper for the small bunch of black feathers and said I could keep them if that was not worth parting with them.
 - **Flamingo feet**: Quiteria Dorn said she would give a copper a foot if I bring them by and they are not stinking.
 - **Digging out logs**: Quiteria Dorn offered twenty copper to take a pick to her two sunk logs, paid when they are free.
+- **Digging Quiteria's sunk logs**: Quiteria Dorn offers twenty copper when her two sunk logs are dug free.
 
 ## Timber
 

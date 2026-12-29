@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, crafts, crowd, feats, fires, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, water, wild
+from . import alter, bodies, carry, craft, crafts, crowd, feats, fires, gear, harm, jobs, life, manifest, names, owners, parts, people, regard, rules, sim, social, vectors, wares, water, wild
 from .db import asleep
 
 J = json.loads
@@ -134,7 +134,7 @@ def owner_name(w, it):
 SEEING = ("look", "search", "gesture", "wait")  # these are done even when they change nothing
 
 
-HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack", "kindle", "drink", "fill", "pour", "catch_rain"}
+HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack", "kindle", "ask_favour", "drink", "fill", "pour", "catch_rain"}
 
 
 def _brought(w, ref, c):
@@ -366,7 +366,7 @@ def do_look(w, a, c):
     who = person(w, a.target)
     if who:
         hurt = harm.words(w, who["id"])
-        c.fact(f"{sim.label(who)}: {who['look']} At the moment: {who['doing']}." + (f" Hurt: {', '.join(hurt)}." if hurt else ""))
+        c.fact(f"{sim.label(who)}: {who['look']} At the moment: {who['doing']}. {regard.seems(w, who)}".rstrip() + (f" Hurt: {', '.join(hurt)}." if hurt else ""))
         c.pass_time(1)
         return
     c.fact("You look the place over.")
@@ -558,6 +558,7 @@ def do_give(w, a, c):
         w.x("UPDATE items SET owner=? WHERE inside=? AND owner='player'", who["id"], iid)
         c.fact("What was in it goes with it.")
     c.addressed.append(who["id"])
+    regard.given(w, who, {**it, "id": iid}, it["owner"] == who["id"])
     c.fact(f"{sim.label(who)} now has the {it['name']}.")
     c.line(f"{w.me['name']} hands {who['name']} the {it['name']}.")
     c.pass_time(1)
@@ -590,6 +591,7 @@ def do_pay(w, a, c):
     w.set("player", me)
     w.x("UPDATE npcs SET coin=coin+? WHERE id=?", a.copper, who["id"])
     c.addressed.append(who["id"])
+    regard.paid(w, who["id"], a.copper)
     c.fact(f"You pay {sim.label(who)} {rules.money(a.copper)}. You have {rules.money(me['coin'])} left.")
     c.line(f"{w.me['name']} pays {who['name']} {rules.money(a.copper)}.")
     c.pass_time(1)
@@ -704,6 +706,7 @@ def do_buy(w, a, c):
     w.set("player", me)
     w.x("UPDATE npcs SET coin=coin+? WHERE id=?", cost, seller["id"])
     c.addressed.append(seller["id"])
+    regard.grow(w, seller["id"], "trade")
     c.fact(f"You buy {label} for {rules.money(cost)}. You have {rules.money(me['coin'])} left.")
     c.line(f"{w.me['name']} buys {label} for {rules.money(cost)}.")
     c.pass_time(2)
@@ -766,6 +769,7 @@ def do_eat(w, a, c):
     w.set("player", me)
     w.x("UPDATE items SET qty=qty-1 WHERE id=?", it["id"])
     wild.eat_effect(w, it, c)
+    regard.ate(w, c)
     c.fact(f"You finish the {it['name']}.")
     c.pass_time(10 if "food" in tags else 5)
 
@@ -991,6 +995,10 @@ def do_fit(w, a, c):
 
 def do_kindle(w, a, c):
     fires.kindle(w, a, c)
+
+
+def do_ask_favour(w, a, c):
+    regard.ask(w, a, c)
 
 
 def do_take_apart(w, a, c):
@@ -1375,6 +1383,7 @@ def deed(w, npc, r, c=None):
             w.set("player", me)
             w.x("UPDATE npcs SET coin=coin-? WHERE id=?", price, npc["id"])
             w.set("for_sale", None)
+            regard.grow(w, npc["id"], "trade")
             return f"{name} takes the {it['name']} and pays you {rules.money(price)}.", f"You have bought the {it['name']} for {rules.money(price)}."
     if r.deed == "teach" and to_player:
         rec = w.one("SELECT * FROM recipes WHERE id=? AND known=0", r.deed_ref.removeprefix("r:"))

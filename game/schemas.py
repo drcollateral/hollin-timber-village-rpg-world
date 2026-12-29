@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
                "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture",
-               "attack", "hunt", "catch", "gather", "butcher", "cook", "tend", "coat", "wash", "kindle", "drink", "fill", "pour", "catch_rain", "fit", "take_apart", "alter"]
+               "attack", "hunt", "catch", "gather", "butcher", "cook", "tend", "coat", "wash", "kindle", "ask_favour", "drink", "fill", "pour", "catch_rain", "fit", "take_apart", "alter"]
 
 
 class Act(BaseModel):
@@ -29,6 +29,7 @@ class Act(BaseModel):
     to_kill: bool = Field(default=False, description="for attack on a person: true only if the player plainly means to kill")
     way: str = Field(default="", description="for hunt and catch: only if the player describes a particular way of doing it that they have worked out themselves, more than plain walking, waiting, sneaking or following: two to four plain words for it, the same words as in WAYS OF THEIR OWN if it is one of those. Otherwise empty")
     way_helps: int = Field(default=0, description="for way: how much it would truly help with this animal on this ground, by plain sense: -2 it would drive it off, 0 no difference, 2 a great deal")
+    where: str = Field(default="", description="for ask_favour: id of the place the thing is to be left at, if one is meant; otherwise empty")
     outward: str = Field(description="what an onlooker would see, third person, no thoughts or motives, one short sentence; empty for say")
 
 
@@ -73,7 +74,8 @@ class Reaction(BaseModel):
     job: Job | None = Field(default=None, description="only for offer_work; otherwise null")
     own: str = Field(default="", description="what is on your own mind that you might bring up or ask of whoever is here, one sentence; empty if nothing")
     pressing: bool = Field(default=False, description="true only if what is in 'own' cannot wait an hour without somebody coming to harm or something being lost for good. Almost always false")
-    regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. Almost always 0")
+    regard: int = Field(description="-1, 0 or 1: did this just now make you trust the player less, the same, or more. 1 for a real kindness, honest dealing that cost them something, good work or a kept word; -1 for meanness, a lie, a slight or a broken word; 0 for anything ordinary")
+    favour: Literal["none", "yes", "no"] = Field(default="none", description="only if you have just been asked a favour: yes if you will do it, no if you will not, none if you leave it open or do not answer")
 
 
 class Note(BaseModel):

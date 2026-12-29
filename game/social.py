@@ -25,11 +25,18 @@ def trust(g, a, b):
     return 0
 
 
+def feeling(world, a, b):
+    """What one feels about another: what is written, or what years in one place would have made of it."""
+    from . import regard
+    t = world.val("SELECT trust FROM relations WHERE a=? AND b=?", a, b)
+    return regard.at_first(world, a, b) if t is None else t
+
+
 def shift(world, a, b, d):
     if world.val("SELECT 1 FROM relations WHERE a=? AND b=?", a, b):
         world.x("UPDATE relations SET trust=MAX(-5,MIN(5,trust+?)) WHERE a=? AND b=?", d, a, b)
     else:
-        world.x("INSERT INTO relations VALUES(?,?,?,0,'')", a, b, d)
+        world.x("INSERT INTO relations VALUES(?,?,?,0,'')", a, b, max(-5, min(5, feeling(world, a, b) + d)))
 
 
 def add_fact(world, text, sens, holders, about=()):

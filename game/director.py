@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, callings, carry, config, crowd, jobs, leaders, life, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, water, wild
+from . import actions, callings, carry, config, crowd, jobs, leaders, life, lives, owners, prompts, regard, rules, shop, sim, social, table, vectors, view, water, wild
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError, PLAN
@@ -146,6 +146,8 @@ class Director:
             crowd.alarm(w, c)
         if not c.seen.cut:
             jobs.settle(w, c)
+        if c.happened and c.seen.cut not in ("dead", "rescued"):
+            regard.tell(w, c)
         for r in c.rolls:
             record(w, r, "", "roll", 1, witnesses=[])
             await emit("roll", text=r)
@@ -178,6 +180,7 @@ class Director:
                 await self._offscreen(start, w.minute)
             self._names_and_places(visible)
             carry.notice(w)
+            regard.answered(w, {})  # nobody was in a state to answer
             await emit("state", state=view.state(w))
             await emit("open")
             await self._chronicle(visible, [sim.label(n) for n in folk])
@@ -227,6 +230,7 @@ class Director:
     async def _scene(self, reactions, folk, emit, visible, c):
         w, by_id, spoken = self.w, {n["id"]: n for n in folk}, []
         addressed = list(c.addressed)
+        regard.answered(w, {k: r for k, r in reactions.items() if r is not None})
         for round_ in range(max(1, config.ROUNDS)):
             queue = []
             for nid, r in reactions.items():
@@ -235,7 +239,7 @@ class Director:
                 n = by_id[nid]
                 w.x("INSERT INTO inner_life(npc_id,turn,minute,text) VALUES(?,?,?,?)", nid, w.turn, w.minute, r.thought)
                 if round_ == 0 and r.regard and (c.spoke or c.did):
-                    social.shift(w, nid, "player", .5 * max(-1, min(1, r.regard)))
+                    regard.grow(w, nid, "felt", max(-1, min(1, r.regard)))
                 talks = r.stance in ("speak", "interrupt") and (nid in addressed or r.urge >= 5)
                 if talks:
                     queue.append((r.urge + (6 if nid in addressed else 0) + (3 if r.stance == "interrupt" else 0) + by_id[nid]["talk"] / 10, nid))
@@ -277,6 +281,7 @@ class Director:
                 break
             addressed = [n["id"] for n in named]
             reactions = await self._react([w.npc(n) for n in addressed], addressed)
+        regard.talked(w, c, spoken)
         for s in [s for s in c.seen.lines if s.endswith((" leaves.", " comes in.", " comes along."))]:
             if not any(s in v for v in visible) and not c.facts:
                 await self._deed_line(None, s, emit, visible)
@@ -306,6 +311,7 @@ class Director:
             await emit("replace", text=out)
         await emit("end")
         record(w, out, n["name"], "voice", 0)
+        regard.asked_player(w, n["id"], reaction, out)
         # the player's copy carries the name the player knows
         record(w, out, sim.label(n), "voice_seen", 1, witnesses=[])
         visible.append(f"{sim.label(n)}: {out}")

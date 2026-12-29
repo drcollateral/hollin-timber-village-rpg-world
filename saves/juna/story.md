@@ -721,3 +721,15 @@ The stove gives nothing now, neither glow nor warmth. You can feel the knuckle a
 The fresh dung cake takes in the stove and begins to hiss softly, giving off its dry, grassy smoke. You settle close with your knife and the fine leg bone to open it into a flamingo leg bone clear at both ends, guessing at the way of it, since no one has ever shown you.
 
 The glow stays low and small. It shows the mouth of the stove and little more, and on the bone the edge of the blade is lost in shadow wherever you turn it. It is still too dark to work without a proper light.
+
+## Turn 69, 11:45 pm
+
+**I pull in close to the lit stove where I can see, and go on with the leg bone very slowly and carefully, no rush, until both ends are open.**
+
+*(Open-ended flamingo leg bone: bonework, 2+6-2 = 6 against 15: not done)*
+
+You draw in close to the stove, turn the bone to what light there is and score round the knuckle, turn it, score again. The knife makes a small dry rasp, and pale dust gathers along the groove. The wind nudges the loose door, and the night goes on past midnight.
+
+Then something goes wrong. A split runs into the bone, and half of what you have done has to be done again. You go back and scrape it down afresh, stroke by stroke, finding the way for yourself. You are nowhere near knowing how this is properly made.
+
+By 1:38 am you have put 1.9 hours into it. The bone is fighting you, and about an hour of work remains on your flamingo leg bone before both ends are open. You can hardly keep your eyes open. The blade stops, and the line you were following swims before you.

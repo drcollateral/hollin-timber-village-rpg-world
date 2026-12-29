@@ -14039,39 +14039,71 @@
     "knows": ""
    },
    {
-    "name": "glass fish presser",
+    "name": "sturgeon diver",
     "skills": {
-     "fieldcraft": 2,
-     "labour": 1,
-     "cooking": 2,
+     "labour": 2,
+     "footing": 2,
+     "fieldcraft": 1,
      "notice": 1
     },
     "kit": [
      {
-      "name": "dip net",
+      "name": "hemp rope",
       "kind": "tool",
       "tags": [],
       "qty": 1
      },
      {
-      "name": "press cloth",
+      "name": "belt knife",
       "kind": "tool",
-      "tags": [],
+      "tags": [
+       "cut",
+       "carve"
+      ],
       "qty": 1
      }
     ],
     "knows": "beasts"
    },
    {
-    "name": "throat fiddle player",
+    "name": "salvage winch hand",
     "skills": {
-     "notice": 3,
-     "healing": 1,
-     "footing": 2
+     "labour": 3,
+     "footing": 2,
+     "notice": 1
     },
     "kit": [
      {
-      "name": "horsehair fiddle",
+      "name": "hauling rope",
+      "kind": "tool",
+      "tags": [],
+      "qty": 1
+     },
+     {
+      "name": "iron hook",
+      "kind": "tool",
+      "tags": [],
+      "qty": 1
+     }
+    ],
+    "knows": ""
+   },
+   {
+    "name": "eddy spotter",
+    "skills": {
+     "notice": 4,
+     "footing": 1,
+     "fieldcraft": 1
+    },
+    "kit": [
+     {
+      "name": "charcoal stick",
+      "kind": "tool",
+      "tags": [],
+      "qty": 1
+     },
+     {
+      "name": "slate",
       "kind": "tool",
       "tags": [],
       "qty": 1
@@ -14121,40 +14153,23 @@
     "knows": "plants"
    },
    {
-    "name": "water hole teacher",
+    "name": "relay hostler",
     "skills": {
-     "footing": 3,
-     "healing": 2,
-     "notice": 1
+     "labour": 2,
+     "fieldcraft": 1,
+     "footing": 1,
+     "notice": 1,
+     "healing": 1
     },
     "kit": [
      {
-      "name": "bone awls",
-      "kind": "tool",
-      "tags": [
-       "sew"
-      ],
-      "qty": 1
-     },
-     {
-      "name": "blanket",
+      "name": "curry comb",
       "kind": "tool",
       "tags": [],
       "qty": 1
-     }
-    ],
-    "knows": ""
-   },
-   {
-    "name": "oil waterer",
-    "skills": {
-     "notice": 4,
-     "footing": 1,
-     "labour": 1
-    },
-    "kit": [
+     },
      {
-      "name": "oil jug",
+      "name": "halter rope",
       "kind": "tool",
       "tags": [],
       "qty": 1

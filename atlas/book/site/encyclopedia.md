@@ -263,38 +263,6 @@ Rotating river kingship. A league of river kingdoms under a High Chief who serve
 **What its subjects call it.** River people call it the Paddle. Those off the rivers call it the Canoes, since that is how it arrives. Baorani says Our Governors, without irony, after three hundred years. Colpamayo calls every envoy Uncle and serves him the same fish whatever he has come to demand.
 
 
-## The Cousinry
-Web of kin obligations. No chief, treasury or border: the Double Canoe peoples are held together by remembered debts of pigs, pots, brides and rescue. Reciters on one small island keep the count. A canoe from Motulani or Kalapahoe with a good claim cannot be refused food, however inconvenient.
-
-**Who holds it now.** Nobody, and saying otherwise gives offence. The senior Reciter, Mother Teha, about seventy, chews ginger and holds some nine thousand names. Two pupils compete to follow her: Manu of Motulani, thirty-one, who is exact, and Liko of Geriosa, twenty-four, who has lately begun writing things down.
-
-**How it came to be.** Voyages planned over six hundred years each left with a promise: the new island would feed the old one's canoes, and the old would take back the new one's orphans. First Landing, a rock with one spring, became the place to compare promises. Meetings fall every eighth year.
-
-**What it rules, and what it only claims.** Nothing is ruled. Claims run wherever a descendant lives: Motulani, Lautama, Matupai, Geriosa, Aogara and Kalapahoe. A man of Aogara may claim a sleeping mat at Matupai, two thousand miles off, if he can name the shared grandmother and the pig that travelled with her.
-
-**The great families.** Lineages are called canoes and ranked by sailing order, which everyone disputes by one place. Marriage should cross two canoes, so reciters are consulted before courting and occasionally after, with painful results. The Motulani navigator lines carry great weight and marry carefully. Divers marry whom they like.
-
-**How orders travel.** News goes with whoever sails: a short chant for births, a longer one for claims, a knotted cord for counted goods. Lautama fleets, always moving, carry most of it and are fed for the service. A claim can take five years to arrive and loses nothing of its force.
-
-**What it takes.** Food, mats and labour on demand, a pig at each eighth year meeting and, hardest, people. An island short of hands may ask for a young couple. Geriosa sent twelve after its pits filled with ash. Two did not wish to go, and went, weeping, because the grandmother was named.
-
-**What it gives.** Nobody on these islands starves alone. After a storm, canoes arrive with taro before anyone asks, and an orphan has a choice of households. Kawirang's sulphur carriers, taking no part, have watched a flattened village rebuilt in one season by people who had never seen it before.
-
-**The army and the ships.** No fleet, only voyaging canoes and an agreement that no cousin's canoe is attacked at sea. In 1071 a Port galley seized two Motulani canoes as vagrants. For seven years no island sold the Ports water or pitch. The canoes came back with an apology, engraved, which is used as a tray.
-
-**Money and debt.** Debts never lapse and are never quite settled, since a balanced count would end the relation. Coin does not enter it. Port traders at Kalapahoe who tried to buy off a claim with silver were thanked warmly, and are now recorded as cousins owing hospitality for three generations.
-
-**The court on an ordinary day.** Mother Teha sits under a thatch roof while two households argue whether a pig given in the year of the red moon was a gift or a loan. Liko checks her marks. Teha recites instead, naming the pig. Both households accept it and go to lunch together.
-
-**Its worst deed.** Around 800 the Cousinry struck the Lono canoe from the count after its men took water by force in a drought. No island would receive them. Forty-seven people went out again with what they had. Nothing further is recited, and every meeting leaves a silence of that length.
-
-**Its quarrel with a neighbour.** Trouble lies with the Seven Ports, who want First Landing as a watering station and have drawn up a lease with a space for the owner's mark. No owner exists. A factor in Portmain proposes that Manu sign as chief. Manu, to the general alarm, has not said no.
-
-**Who will come next.** Young people ask whether a promise made by the dead binds someone who would like to keep their own pigs. Liko's written count could let a single household hold the record and, in time, the authority. Teha has allowed the writing to continue and has not allowed herself to be read to.
-
-**What its subjects call it.** Islanders say the Count or simply Family. A tired host says the Relatives Are Here. Seven Ports charts mark it as a native league with no known head, and Kawirang people, fire folk not cousins to anybody, call it the reason Matupai never has anything left in the store.
-
-
 ## The March of Cazal
 Hill pass margravate. A dry upland lordship holding the southern passes of Averne and the cisterns along them. Its margraves do homage to the crown in wording so hedged that lawyers admire it. They tax the road, shelter refugees when it pays, and marry into both Averne and Karrem.
 
@@ -325,6 +293,38 @@ Hill pass margravate. A dry upland lordship holding the southern passes of Avern
 **Who will come next.** Amaury comes of age in five years if he reaches it. Berengar is patient, popular with the forts and unmarried daughters aside has no heir of the male line. The crown favours whichever Cazal promises the passes, and has made each the same promise in return.
 
 **What its subjects call it.** Hill people say the Lamp on the Tower, or just the Tower. Lowland carriers call it the Jar Toll. Karrem merchants say the Widow, having had two previous widows to deal with. In the chancery at Orrance it is filed under loyal subjects, with a query.
+
+
+## The Cousinry
+Web of kin obligations. No chief, treasury or border: the Double Canoe peoples are held together by remembered debts of pigs, pots, brides and rescue. Reciters on one small island keep the count. A canoe from Motulani or Kalapahoe with a good claim cannot be refused food, however inconvenient.
+
+**Who holds it now.** Nobody, and saying otherwise gives offence. The senior Reciter, Mother Teha, about seventy, chews ginger and holds some nine thousand names. Two pupils compete to follow her: Manu of Motulani, thirty-one, who is exact, and Liko of Geriosa, twenty-four, who has lately begun writing things down.
+
+**How it came to be.** Voyages planned over six hundred years each left with a promise: the new island would feed the old one's canoes, and the old would take back the new one's orphans. First Landing, a rock with one spring, became the place to compare promises. Meetings fall every eighth year.
+
+**What it rules, and what it only claims.** Nothing is ruled. Claims run wherever a descendant lives: Motulani, Lautama, Matupai, Geriosa, Aogara and Kalapahoe. A man of Aogara may claim a sleeping mat at Matupai, two thousand miles off, if he can name the shared grandmother and the pig that travelled with her.
+
+**The great families.** Lineages are called canoes and ranked by sailing order, which everyone disputes by one place. Marriage should cross two canoes, so reciters are consulted before courting and occasionally after, with painful results. The Motulani navigator lines carry great weight and marry carefully. Divers marry whom they like.
+
+**How orders travel.** News goes with whoever sails: a short chant for births, a longer one for claims, a knotted cord for counted goods. Lautama fleets, always moving, carry most of it and are fed for the service. A claim can take five years to arrive and loses nothing of its force.
+
+**What it takes.** Food, mats and labour on demand, a pig at each eighth year meeting and, hardest, people. An island short of hands may ask for a young couple. Geriosa sent twelve after its pits filled with ash. Two did not wish to go, and went, weeping, because the grandmother was named.
+
+**What it gives.** Nobody on these islands starves alone. After a storm, canoes arrive with taro before anyone asks, and an orphan has a choice of households. Kawirang's sulphur carriers, taking no part, have watched a flattened village rebuilt in one season by people who had never seen it before.
+
+**The army and the ships.** No fleet, only voyaging canoes and an agreement that no cousin's canoe is attacked at sea. In 1071 a Port galley seized two Motulani canoes as vagrants. For seven years no island sold the Ports water or pitch. The canoes came back with an apology, engraved, which is used as a tray.
+
+**Money and debt.** Debts never lapse and are never quite settled, since a balanced count would end the relation. Coin does not enter it. Port traders at Kalapahoe who tried to buy off a claim with silver were thanked warmly, and are now recorded as cousins owing hospitality for three generations.
+
+**The court on an ordinary day.** Mother Teha sits under a thatch roof while two households argue whether a pig given in the year of the red moon was a gift or a loan. Liko checks her marks. Teha recites instead, naming the pig. Both households accept it and go to lunch together.
+
+**Its worst deed.** Around 800 the Cousinry struck the Lono canoe from the count after its men took water by force in a drought. No island would receive them. Forty-seven people went out again with what they had. Nothing further is recited, and every meeting leaves a silence of that length.
+
+**Its quarrel with a neighbour.** Trouble lies with the Seven Ports, who want First Landing as a watering station and have drawn up a lease with a space for the owner's mark. No owner exists. A factor in Portmain proposes that Manu sign as chief. Manu, to the general alarm, has not said no.
+
+**Who will come next.** Young people ask whether a promise made by the dead binds someone who would like to keep their own pigs. Liko's written count could let a single household hold the record and, in time, the authority. Teha has allowed the writing to continue and has not allowed herself to be read to.
+
+**What its subjects call it.** Islanders say the Count or simply Family. A tired host says the Relatives Are Here. Seven Ports charts mark it as a native league with no known head, and Kawirang people, fire folk not cousins to anybody, call it the reason Matupai never has anything left in the store.
 
 
 ## The Lamp Church
@@ -3438,73 +3438,73 @@ Town on tall legs. The tide here climbs fifty feet. Houses stand on legs, boats 
 
 
 ## Olkhara
-Winter market. When the lake freezes, clear as a window, a market moves out onto it for ten weeks. The ice sings all night as it shifts. When it stops singing, everybody packs.
+Winter market. When the crescent lake freezes a yard thick, caravans cut twelve days off the shore road across forty miles of black ice. An unregulated ten-week waystation springs up at the midpoint, serving passing convoys with relay stables, lamp oil, sealskins and winter sturgeon hauled by roped divers.
 
 **Their own map, "Ten Weeks on the Window".** Sledders measured with counted runners every winter for sixty years. Fine lines show the ice's thickness across the whole lake, gathered from ten thousand holes. The lake in summer is drawn as if it hardly counts.
 
-**Who lives here.** Painted rates still show on the roofless toll house on the north bank. It was the Tarrow landlords'. In 961 the drove road flooded for good, and the landlords, needing wool and salt meat moved in winter, hired lakeshore families to haul across the ice at so much a sledge. Selling followed hauling. Nine hundred stallholders, sledders and hangers-on now call themselves Tenweekers.
+**Who lives here.** A roofless customs house still stands on the north bank, built by Tarrow landlords whose charters stop at the waterline. Around nine hundred winter workers, relay hostlers, smiths, sealers and divers pitch Tenweeker booths mid-lake for ten weeks, serving caravans cutting twelve days off the shore road.
 
-**How they use the land.** Black ice a yard thick serves as road, square and larder. Stalls are pegged with bone stakes, blocks are cut for windbreaks, and each long crack is marked with fir branches so nobody drives into it.
+**How they use the land.** Forty miles of frozen crescent lake replace two hundred miles of winter cliff and bog around either tip. Yard-thick black ice bears heavy freight sledges over a central rocky shoal twenty feet down, while deep trenches flank both lanes and warm springs thin scattered patches.
 
-**Their houses.** Booths are bright cloth and felt stretched on birch poles and set on sled runners, so the whole street can move when a crack opens. Lying abed, you can watch fish pass under your pillow.
+**Their houses.** Booths are heavy felt and canvas stretched over birch frames mounted on wooden sled runners, floored with springy creeping pine. Keeping every wall off shore soil avoids Tarrow ground rent, and lets whole streets slide clear when a night pressure crack splits the lane.
 
-**Everyday food.** Shaved frozen whitefish dipped in salt and crushed juniper, rye dumplings, and tea with a lump of butter in it. Fish is served so hard that it is planed, like wood.
+**Everyday food.** Frozen whitefish planed thin with salt and juniper, boiled winter burbot, rye dumplings, salted cabbage from Tanner's Staithe and buttered tea keep drivers moving. Relay kitchens sell hot broth and pony mash round the clock to convoys arriving out of the dark.
 
-**The great dish.** Window soup: clear broth of perch and wild onion, poured into a bowl hollowed from ice and eaten fast. The cook drops in a hot stone at the last moment to make it shout.
+**The great dish.** When a diving crew hauls a big sturgeon onto the glare, stalls buy cuts for a kettle stew of sturgeon belly, wild onion, barley and rendered fat served with rye bread. Surplus roe is washed, lightly salted and packed in waxed kegs for southern buyers.
 
-**How they hunt.** Seals keep breathing holes under the snow crust. A listener lies on a hide with a wooden ear trumpet to the ice, hears one coming up, and drops a barbed spear straight down the hole.
+**How they hunt.** Sealers track snow-drift lairs along pressure ridges with weighted spears, while paid diving crews target giant sturgeon packed in twenty-foot delta wintering pits. Greased divers drop on hemp lifelines for forty seconds to loop tail-nooses or drive toggle-spikes, then pony capstans winch the fish up a sawn ramp.
 
-**Their weapons.** Bone or iron skates, and a pike of four yards with a crossbar. A line of skaters can stop a horse troop dead. Off the ice they must sit down and unlace, which enemies notice.
+**Their weapons.** Caravan guards and sledders carry iron-shod four-yard pikes with crossbars, used on skates to hold lane spacing or turn bandits on clear ice. Divers keep short flat-tipped belt knives strictly for cutting fouled hemp lines underwater. Off the ice, skaters must sit and unlace before fighting.
 
-**What is only found here.** Clear oil, called lake glass, is pressed from a tiny see-through fish that is almost all fat. It burns white, never freezes in the lamp, and is sold only during the ten weeks.
+**What is only found here.** Clear winter lamp oil rendered from freshwater seal blubber and storm-cast oil-fish burns steady and never thickens in frost. Beside it, winter sturgeon yield prized salted roe and dried swim-bladder isinglass bought by southern winemakers and gluemakers, all traded out on the ice without estate duty.
 
-**Buying and selling.** Oil, sealskin and dried fish go out. Grain, iron and lamp wick arrive by sledge. Buyer and seller each set a coin spinning on the ice, and whichever falls first must name a price.
+**Buying and selling.** Convoys cross nonstop with wool, rye, cabbages, bar iron, timber, Nunaqul hides and Okalune frostbite salve. Olkhara sells stabling, fodder, firewood, runner repairs, sealskin, wolverine fur, lamp oil and sturgeon shares tax-free. Public balance beams settle weights, and freight rates climb whenever wind narrows the staked lane.
 
-**What they make best.** Blades. The best smiths grind a blade with a hollow so exact that it holds on wet ice and dry, and a buyer tests it by shaving the frost off his own eyebrow.
+**What they make best.** Hollow-ground iron skates, barbed seal spears and forged iron toggle-hooks are the town's chief ironwork. Smiths like Korsak grind twin skate edges to hold on both wet thaw-film and dry frost; buyers run a thumbnail across the groove and sight down the steel for twist before paying.
 
-**Clothes.** Sealskin boots, two coats with the fur of one turned inward, and a tall fox hat with earflaps that tie on top. Faces are smeared with fat, so everyone looks freshly polished.
+**Clothes.** Double sheepskin or fur coats with the fleece turned inward, greased sealskin boots and thick wool caps trimmed with frost-shedding wolverine guard fur protect drivers from windburn. Divers strip bare under thick seal grease for short plunges, then wrap in dry blankets beside heated water tubs.
 
-**Getting about.** Skates for people, sledges for goods, both fast. Newcomers walk in small careful steps, staring down at half a mile of dark water, and are overtaken by grandmothers carrying cabbages.
+**Getting about.** Loaded pony sledges make twenty miles in short winter daylight, making mid-lake Olkhara a required overnight stage on the forty-mile crossing. Light dog sledges and skaters move far faster. Impatient merchants who cross too early in freeze or too late in thaw lose sledges through thin seams.
 
-**Their animals.** Dogs in pairs pull the light sledges, furs mostly. Shaggy ponies with spiked shoes take the heavy ones, and each wears a collar rope long enough to haul it out again, and is given warm mash at night before its driver eats anything.
+**Their animals.** Spiked-shoe ponies haul heavy iron and grain sledges and wear long collar ropes so crews can drag a fallen horse out of a water break. Paired thick-coated dogs pull light fur sledges and mail. Drivers feed ponies warm mash inside the relay barns before eating themselves.
 
-**In the wild.** Small round seals, the only ones for a thousand miles that have never seen salt water. They pop up in stallholders' water holes, look over the merchandise, and leave.
+**In the wild.** Beneath clear ice, emerald freshwater sponge thickets and scavenging bottom shrimp keep the shoals clean, while nightly shrimp clouds feed solitary oil-fish and plump landlocked seals. Giant sturgeon pack into delta wintering pits beside five-foot predatory taimen, and wolves, wolverines and emerging late-winter brown bears stalk the outer ridges.
 
-**A plant to know.** Creeping pine lies flat on the shore under winter snow. Its nuts are pressed for cooking oil, and its springy boughs are spread on the ice as floors for the booths.
+**A plant to know.** Creeping pine flattens across the north granite bluffs, supplying springy booth flooring, resinous fire-knots and edible nuts; when its nut crop fails, sleepless hungry bears stay active through winter. North-bank birch and spruce provide firewood and crack-marking fir boughs, while south-bank fens supply dried peat blocks for try-pots.
 
-**A cure.** Frostbitten fingers are warmed in water no hotter than a baby's bath, never rubbed with snow. This saves most fingers. Rubbing with snow, popular among visitors, saves hardly any.
+**A cure.** Warm water no hotter than a bath thaws frostbitten fingers and divers hauled out of the holes, saving far more tissue than rubbing snow. Chronic dive pressure bursts eardrums and ruins hands within five winters, and Okalune salve is bought in jars for cracked faces and rope burns.
 
-**Who decides.** A different trade runs the market each week, and hired sledge boys, who do much of the work, run none. The Tarrow Estates own both banks and take a penny a runner and a tenth of the oil. Stallholders pay and hide what they can. This winter two landlords both claim the south bank, and each has sent a man to collect.
+**Who decides.** Because the Tarrow Estates parliament cannot agree on a chairman or claim frozen water, Olkhara operates unregulated and tax-free. A rotating five-trade committee collects voluntary subscriptions for crack-marking and lane width, while hired divers and sledge hands hold no vote. Rival south-bank landlords fight to levy landing dues at the shore ramps.
 
-**An odd law.** Five stallholders are drawn by lot each week from tokens in a boot. In the last market a fishwife accused an oil seller of watering lake glass. Her lamp spat before the jury; they fined him his stock and banned him a week. He says the oil froze and thawed in her own booth. Two jurors, who sell fish, are thought by some to have been easy to persuade.
+**An odd law.** Shore magistrates refuse to enforce ice contracts, so five merchants drawn by lot from a boot judge debts, watered oil and sunken-sledge salvage shares on the spot. Verdicts carry no force on land; defaulters are barred from stables and firewood, or have their sledges held until they settle.
 
-**Saying hello.** "Is it singing?" they ask, even at noon. Answer "It sang for me." A person who says he slept too well to hear anything is quietly watched near the thin places.
+**Saying hello.** Inbound drivers are asked for track conditions first: "Clear to the bank?" or "Where is the drift?" before anyone quotes room or fodder rates. Giving a careless report that sends the next convoy into a fresh pressure seam or a south-bank bailiff delay ruins a driver's credit all season.
 
-**A saying.** "Thick as May ice." Unkind: May ice looks solid from the bank and will not bear a hen. Used of confident people with nothing behind the confidence.
+**A saying.** "Thick as May ice" describes a merchant's promissory note or a boast with nothing solid behind it. May ice looks grey and firm from the bank yet drops a laden pony through at the first step.
 
-**What they believe.** Lake and sky are two lids on the same pot, and the living are the thing cooking. Groaning ice is the lake settling its lid, which it does for comfort, mostly at night.
+**What they believe.** Most winter hands keep no church on the ice, though hired drivers from Tanner's Staithe favour the Still Church's quiet gatherings on shore. On the lake itself, practical fatalism holds: thick ice, dry hemp, sound runners and honest scales keep a crew alive longer than vows.
 
-**Never done.** Nobody will look down into the water and say a person's name. Fishermen will change an entire conversation, mid-word, on finding themselves over a clear patch.
+**Never done.** Nobody cuts a fishing or water hole within fifty paces of a marked caravan lane, and nobody touches a tender's lifeline while a diver is below the sheet. Breaking either rule brings immediate fines or expulsion from the crossing, since a fouled rope or weak lane kills within minutes.
 
-**A tall tale.** A miser named Gorm dropped a silver piece that froze halfway down the ice. Unwilling to leave it, he stayed when the market packed, sitting on the spot with a candle. Spring came. The ice broke up, and his slab sailed off round the lake all summer with him on it, guarding his coin. It froze back in place next winter, and he charged people to see him.
+**A tall tale.** Tarma the diver took half-shares to salvage a south-bank factor's iron box from twenty-five feet down after a runner cracked near the shoal. On her third plunge she tied the winch rope on, signaled twice and surfaced blue-lipped, only for the capstan to haul up a cedar chest packed with river stones. The factor had insured his load against ice loss at Tanner's Staithe and vanished off the reed-bank before dusk. The lot-jury awarded Tarma his two ponies, which still pull her winch sledge.
 
-**Music.** Ice song has its partner in the throat fiddle, one horsehair string over a sealskin box. Players sit at a crack at night and answer each boom and twang, trying to have the last note.
+**Music.** In the bunk-booths after dusk, drovers pass small box-fiddles and squeeze-pipes over buttered tea, singing haulage tallies and ribald songs about Tarrow bailiffs and short-measure millers. Loud choruses carry far across clear ice, letting late sledges steer toward the market lamps when wind blows out the snow.
 
-**A game.** Pot sliding: each side pushes a lidded iron pot of hot dumplings toward a mark forty paces off. Nearest pot wins the dumplings of both, so losers are hungry and accurate next time.
+**A game.** Pot sliding runs down a swept forty-pace lane beside the stables. Two teams push lidded iron pots of hot dumplings toward a scored iron pin; nearest pot wins both dinners and whatever copper is staked on the ice, keeping teamsters warm while ponies rest.
 
-**Growing up.** By seven a child can haul herself out of a water hole with two bone awls worn round her neck. The lesson is taught at the shallow edge, with blankets and much hot tea.
+**Growing up.** By seven, local children learn to haul themselves out of a shallow shore cut using two bone awls worn round the neck. Older youths spend winters tending pony mash, coiling frozen hemp and hauling warm water buckets for diving crews years before anyone lets them tie on a drop-stone.
 
-**Weddings.** Couples marry in the last week. Holding one pike between them, they skate from shore to shore of the market while stallholders throw dried peas under their feet. Arriving upright is enough.
+**Weddings.** Couples from the lake banks often marry in the final week before breakup, when winter wages are paid in cash and no estate bailiff stands by to claim marriage dues. Witnesses sign a plain tally over a shared sturgeon stew before the booths pack for shore.
 
-**The dead.** Winter dead wait, decently wrapped, in an ice house on the bank until the ground thaws. Their stall stays pitched and shuttered for the season, and neighbours sell its stock for the family.
+**The dead.** Divers who lose the hole beneath opaque ice, or drovers caught in a whiteout, are wrapped in oiled canvas and stored in a shuttered timber ice house on the north bank until ground thaws. Bottom scavenging shrimp strip any unrecovered body clean to the bone within days.
 
-**The year.** Weeks are numbered from First Peg to Last, and the other forty-two are called the Meanwhile. The great night is when the singing is loudest, and nobody is supposed to sleep.
+**The year.** Work on the crossing runs ten weeks from First Peg, when the first heavy pony sledge reaches mid-lake safely, to Last Peg, when soft south-bank ramps close. The other forty-two weeks are called the Meanwhile, spent farming, woodcutting, cutting peat and stockpiling timber for the next freeze.
 
-**What will kill you.** Steam holes, where warm springs rise and leave a skin of ice under fresh snow. A sledge breaks through without warning, and cold takes the strength from a swimmer's arms within minutes.
+**What will kill you.** Cold shock, drifting off a lifeline under a solid ceiling of ice and thrashing thousand-pound sturgeon kill a few divers most seasons. For caravans, the worst traps are snow-bridged thermal steam holes, thin dark warm-eddy rings invisible from ice level, and wolves or wolverines hitting straggling sledges after dark.
 
-**The neighbours.** The Dapple of Okalune, south, sell salve and buy oil, and argue about the exchange. The Brimfolk of Nunaqul, northwest, sledge in hides and take needles. Rye and cabbages come from Tanner's Staithe, a village south down the drove road whose landlord takes so much grain that in a bad year the market eats before the growers do.
+**The neighbours.** Dapple traders from Okalune south haul frostbite salve for winter lamp oil; Brimfolk from Nunaqul northwest bring hides for iron and needles. Grain and cabbages arrive from Tanner's Staithe, whose chartered traders and Tarrow bailiffs resent Olkhara draining winter trade while estate stewards quietly buy untaxed oil there.
 
-**Nobody knows why.** Every year, in the same spot, a ring a mile across appears dark on the ice. It can only be seen from the hills. Nobody pitches inside it, though nothing has happened there.
+**Nobody knows why.** Every winter, wide dark rings two to four miles across form on the ice and can only be spotted from the north granite hills. Subsurface warm currents thin their outer rims from below, yet nobody can predict where next winter's rings will settle, so hill-spotters sell fresh crossing charts each week.
 
 
 ## Baghkhal

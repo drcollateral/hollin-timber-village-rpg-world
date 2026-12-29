@@ -607,3 +607,11 @@ In one spot the grey goes down too deep. You cut it out square, shape a thin pie
 By the end it is full dark outside. The stove is warm on one side of you, your eyes are tired and your back is stiff. You draw your fingers along the front of the board and find a clean, square, hard edge. With your eyes shut you can hardly tell where the new piece begins.
 
 Quiteria Dorn: "There, that's come out well. You stopped pushing at it and let the wood tell you which way, and I can't find the join with my thumb. Leave it be now, Juna, before one of us takes it into our head to pare it some more."
+
+## Turn 58, 9:09 pm
+
+**I say to Quiteria: "Yeah Quit, would you want to buy these mingo feet I have back at my house? They make a nice glue."**
+
+Quiteria Dorn: She turns a cake over on the salt slab and laughs.
+
+"Stop wrinkling, Juna, I've boiled worse than feet. Bring them by and I'll give you a copper a foot, so long as they're not stinking, for it's me that has to sit over the pot. And while you've still got legs that go, would you take a pick to my two sunk logs? Benat's only dug the one side, and there's twenty copper in it for you when they're free."

@@ -12,3 +12,11 @@ The villager's private scene lists eligible references. Use the existing take_or
 ## Review
 
 Run `python -m pytest -q tests/test_promises.py` and the full suite. Try a conversation with a villager who carries an item, agree on pickup tomorrow, save, return early and then return on time. Verify the agreed price and that the same item can only be collected once. Test on a copy of the save.
+
+## Shop stock and local trades
+
+A seller can set aside one unit of available non-service stock with `promise p:ID HOURS`. It becomes a physical item in the seller's pack immediately. The player collects that exact item. Water sold by measure follows the separate water system. An absent traveller's unfinished orders pause until that same NPC returns. They cannot work while away. A permanent departure has no automatic replacement or refund.
+
+A goggle carver can take `m:goggles` or `m:glue`, and a maker of llama foot rafts can take `m:rafts`, even without a teaching recipe. These double as examples for extending game/workshops.py. These orders can be placed before materials arrive. Only awake checks with the complete inputs count. The glue rule uses three pairs of feet and assumes the maker has a workshop pot and heat. A knife is required for the two wood jobs. The new hours and difficulties are balance assumptions.
+
+The tests use temporary copies of turn 106 and skip the historical examples if the shipped story advances.

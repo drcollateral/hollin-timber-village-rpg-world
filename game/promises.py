@@ -7,7 +7,7 @@ import json
 import math
 import re
 
-from . import craft, parts, rules
+from . import craft, parts, rules, workshops
 from .db import asleep
 
 
@@ -62,7 +62,7 @@ def _stock(w, who, orders):
 
 
 def agree(w, n, text, price):
-    match = re.fullmatch(r"promise (i[0-9]{1,12}|r:[\w-]+) ([0-9]{1,3})", text)
+    match = re.fullmatch(r"promise (i[0-9]{1,12}|[prm]:[\w-]+) ([0-9]{1,3})", text)
     if asleep(n) or n["doing"] == "gone" or not match or not 0 <= price <= 24000 or not 1 <= int(match[2]) <= 720:
         return "", "No date or terms agreed. Do not promise anything."
     ref, hours = match[1], int(match[2])
@@ -71,23 +71,32 @@ def agree(w, n, text, price):
     goods = _stock(w, who, orders)
     due = (w.minute + 59) // 60 * 60 + hours * 60
     o = dict(npc=who, pickup=ref, copper=price, ready=due, since=w.minute)
-    if ref.startswith("i"):
+    if ref.startswith("p:"):
+        p = workshops.shelf(w, n).get(ref[2:])
+        iid = workshops.set_aside(w, n, p) if p else None
+        if not iid:
+            return "", "You have no such stock to set aside."
+        o.update(thing=p["name"], pickup=f"i{iid}")
+    elif ref.startswith("i"):
         it = next((i for i in goods if f"i{i['id']}" == ref and i["qty"] == 1), None)
         if not it:
             return "", "You cannot promise that item. Do not agree."
         o["thing"] = it["name"]
     else:
-        rec = _recipe(w, n, ref[2:])
-        if not rec or not _pick(rec, goods):
+        local = workshops.trades(n).get(ref[2:]) if ref.startswith("m:") else None
+        rec = _recipe(w, n, ref[2:]) if ref.startswith("r:") else None
+        if not local and (not rec or not _pick(rec, goods)):
             return "", "You lack the means to make that. Do not agree."
         if any(p["npc"] == who and p.get("work", 0) for p in orders):
             return "", "Finish the work you have promised first."
-        work = math.ceil(rec["hours"])
+        work = local[4] if local else math.ceil(rec["hours"])
         if work > hours:
             return "", "That would take longer. No promise was made."
-        o.update(thing=rec["output"], work=work, last=math.ceil(w.minute / 60))
+        o.update(thing=local[1] if local else rec["output"], work=work, last=math.ceil(w.minute / 60))
     w.set("orders", orders + [o])
     terms = f"{o['thing']} from {rules.stamp(w, due)}, " + (f"{rules.money(price)} on collection" if price else "nothing to pay")
+    if ref.startswith("m:") and not workshops.inputs(local, goods):
+        terms += ". Work must wait for supplies or tools and may be late"
     return f"You agree on the {terms}.", f"You promised the {terms}. They must collect it from you in person."
 
 
@@ -102,7 +111,10 @@ def hour(w):
             continue
         who = o["npc"]
         n = w.npc(who)
-        if not n or n["doing"] in ("gone", "dead"):
+        if not n or n["doing"] == "dead":
+            continue
+        if n["doing"] == "gone" or not n["place"]:
+            keep.append(o)
             continue
         if o["pickup"].startswith("i"):
             current = w.one("SELECT owner,qty FROM items WHERE id=?", int(o["pickup"][1:]))
@@ -116,8 +128,11 @@ def hour(w):
             if tick <= o["last"]:
                 continue
             o["last"] = tick
-            rec = _recipe(w, n, o["pickup"][2:])
-            picked = _pick(rec, _stock(w, who, orders)) if rec else None
+            ref = o["pickup"]
+            local = workshops.trades(n).get(ref[2:]) if ref.startswith("m:") else None
+            rec = _recipe(w, n, ref[2:]) if ref.startswith("r:") else None
+            goods = _stock(w, who, orders)
+            picked = workshops.inputs(local, goods) if local else _pick(rec, goods) if rec else None
             if not picked:
                 continue
             o["work"] -= 1
@@ -125,11 +140,14 @@ def hour(w):
                 continue
             for iid, qty in picked.items():
                 w.x("UPDATE items SET qty=qty-? WHERE id=?", qty, iid)
-            rng = rules.rng(w, "promise", who, o["since"], o["pickup"])
-            level = craft.hand(w, n) or 0
-            t, made = craft.others_piece(w, rng, level, o["thing"], rec["dc"])
-            iid = parts.turn_out(w, o["thing"], t, made, n["name"] if n["known_name"] else "a stranger",
-                                 ("npc", who), who, o["copper"])
+            if local:
+                iid = workshops.make(w, n, o, local)
+            else:
+                rng = rules.rng(w, "promise", who, o["since"], o["pickup"])
+                level = craft.hand(w, n) or 0
+                t, made = craft.others_piece(w, rng, level, o["thing"], rec["dc"])
+                iid = parts.turn_out(w, o["thing"], t, made, n["name"] if n["known_name"] else "a stranger",
+                                     ("npc", who), who, o["copper"])
             o["pickup"] = f"i{iid}"
         if w.minute < o["ready"]:
             continue
@@ -155,6 +173,12 @@ def lines(w, n):
         lines.append(f"Already offered for collection: {row['label']} for {rules.money(row['copper'])}. Do not offer it twice.")
     goods = _stock(w, who, orders)
     refs = [f"i{i['id']} = {i['name']}" for i in goods if i["qty"] == 1]
+    refs += [f"p:{pid} = set aside {p['name']}" for pid, p in workshops.shelf(w, n).items()]
+    for key, row in workshops.trades(n).items():
+        needs = ", ".join(f"{v} x {k}" for k, v in row[6].items())
+        tool = " and a carving knife" if row[7] else ""
+        status = "ready to start" if workshops.inputs(row, goods) else "must wait for supplies"
+        refs.append(f"m:{key} = make {row[1]} ({row[4]} hours, needs {needs}{tool}, {status})")
     if any(i["kind"] == "material" for i in goods):
         for rec in w.all("SELECT * FROM recipes ORDER BY id"):
             if _eligible(w, n, rec) and _pick(rec, goods):

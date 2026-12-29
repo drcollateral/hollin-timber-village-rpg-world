@@ -783,3 +783,13 @@ Quiteria Dorn: "Both of them, and the sun not halfway up! Twenty I said, Juna, s
 You nod goodbye to Quiteria Dorn and step out into Quillamar, where the breeze comes cool across the rows. It is about a minute's walk, then another to your own door on the last raft of its row.
 
 The loose door gives under your hand. You set the crust pick down just inside it, on the long clear stretch of floor, and the wood takes its weight with a short knock.
+
+## Turn 75, 10:45 am
+
+**I pick up my three pairs of flamingo feet, go back round to the Dorn house and hold them out to Quiteria: "Quiteria, I forgot these. Would you trade me some glue for them?"**
+
+You gather up your three pairs of flamingo feet and step out into Quillamar, where the breeze is cool and steady. A minute to the lane, another round to the Dorn raft, and you push the loose door.
+
+Quiteria Dorn is still by the entrance among the sorted wood and goggle blanks, tapping each piece as she goes. You hold out a pair of the feet for her to see.
+
+Quiteria Dorn: "Glue, is it? Put them under my nose first, Juna, for they're two days off the bird and it's me that sits over the pot." She laughs. "If they're sweet, leave me all six and I'll boil them, and you'll have a little pot of it, about an egg cup full, and the rest stays with me for my goggles. I've none to spare you today, it's most of a day on the stove, so come for it tomorrow evening."

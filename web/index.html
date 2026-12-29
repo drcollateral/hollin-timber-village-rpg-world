@@ -47,6 +47,15 @@
   <button>Begin</button>
   <button type="button" data-close class="plain">Not yet</button>
 </form></dialog>
+<dialog id="look"><form method="dialog">
+  <h2>How you look</h2>
+  <p>This is settled once and lasts as long as the character does. People who can see you see this, and what the day has done to it.</p>
+  <p id="lookno" class="notice" hidden></p>
+  <label>Age <input id="age" type="number" min="18" max="95" required></label>
+  <label>Look <textarea id="looktext" rows="8" minlength="10" maxlength="900" required placeholder="Height, build, hair, eyes, marks, how they stand and speak"></textarea></label>
+  <button>That is how I look</button>
+  <button type="button" data-close class="plain">Not now</button>
+</form></dialog>
 <script src="/web/app.js"></script>
 </body>
 </html>

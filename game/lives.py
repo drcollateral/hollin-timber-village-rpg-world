@@ -4,7 +4,7 @@ What the old character learned dies with them; what they did does not. People re
 import json
 import re
 
-from . import callings, carry, config, craft, crafts, gear, life, harm, names, parts, rules, sim, social, vectors, wild
+from . import callings, carry, config, craft, crafts, gear, life, harm, looks, names, parts, rules, sim, social, vectors, wild
 from .callings import TRADES
 from .db import in_hollin
 from .llm import Declined, TurnError, block
@@ -187,7 +187,7 @@ def begin(w, name, pronouns, trade, where):
             w.x("UPDATE items SET qty=? WHERE id=?", it[4], i)
     w.set("left", {})
     w.set("opened", [])
-    w.set("scars", [])
+    looks.begin_again(w)
     carry.arrange(w)
     came = f"{name}, {'an' if trade[:1] in tuple('aeiou') else 'a'} {trade}, has lived here for years and knows everybody by name." if settled else f"{name} has come in off the road."
     w.x("INSERT INTO lines(turn,minute,place,speaker,kind,text,visible) VALUES(?,?,?,'','narration',?,1)", w.turn, w.minute, spot,

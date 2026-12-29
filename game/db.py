@@ -53,6 +53,8 @@ CREATE TABLE IF NOT EXISTS packet_rows(packet INT, tab TEXT, row_id INT);
 class World:
     """Thin helper around one SQLite connection."""
 
+    grown_only = False  # true during a turn that nobody under age may have any part in (looks.py)
+
     def __init__(self, path):
         self.con = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.con.row_factory = sqlite3.Row
@@ -70,10 +72,10 @@ class World:
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
         if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
-            from . import bodies, carry, coins, crafts, life, looks, parts, shop, skills, water
+            from . import bodies, carry, coins, crafts, life, parts, shop, skills, water
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or water.old(self) or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or bodies.old(self) or crafts.old(self) or life.old(self) or looks.old(self) or skills.old(self):
+            if money or rows or water.old(self) or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or bodies.old(self) or crafts.old(self) or life.old(self) or skills.old(self):
                 self.begin()
                 try:
                     if skills.old(self):  # first, before anything looks for a skill by name
@@ -97,8 +99,6 @@ class World:
                         bodies.upgrade(self)
                     if life.old(self):
                         life.upgrade(self)
-                    if looks.old(self):
-                        looks.leave_out(self)
                     self.commit()
                 except BaseException:
                     self.rollback()

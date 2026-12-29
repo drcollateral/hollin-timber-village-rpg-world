@@ -386,7 +386,7 @@ def check_people(w, p, d, visitors):
 def check(w, pid, kind, d):
     """Reason codes for everything wrong with a packet. Empty means it may go in."""
     if kind not in ("place", "nature"):
-        return leaders.check(w, pid, d)
+        return (makeup if kind == "makeup" else leaders).check(w, pid, d)
     bad = set()
     all_text = " ".join(_texts(d)).lower()
     if BANNED.search(all_text):
@@ -452,9 +452,10 @@ async def sit(w, llm, box, pid, kind, new=None):
     """Write, check, doubt, mend once. Never more than five calls."""
     schema, seat = (NewPlacePacket if new else PlacePacket, CHRONICLER) if kind == "place" else (NewNaturePacket if new else NaturePacket, NATURALIST)
     ranks = kind not in ("place", "nature")
+    by = makeup if kind == "makeup" else leaders
     if ranks:
-        schema, seat = leaders.RanksPacket, leaders.SEAT
-    given, faults, d = leaders.brief(w, pid, kind) if ranks else brief(w, pid, kind, new), [], None
+        schema, seat = by.PACKET, by.SEAT
+    given, faults, d = by.brief(w, pid, kind) if ranks else brief(w, pid, kind, new), [], None
     notes = box.advice()
     if notes:
         given += "\n\n[STANDING NOTES FROM THE OVERSEER, who has read everything written so far]\n" + "\n".join(f"- {t}" for _, t in notes)
@@ -470,7 +471,7 @@ async def sit(w, llm, box, pid, kind, new=None):
             d["group"] = kind
         codes = check(w, pid, kind, d)
         if codes:
-            faults = [leaders.WHY.get(c) or WHY.get(c, c) for c in codes]
+            faults = [by.WHY.get(c) or WHY.get(c, c) for c in codes]
             why = codes[0]
             continue
         try:
@@ -569,7 +570,7 @@ async def expand(w, llm, box, n, say=print):
 
 def size(box, i):
     d = next(p for p in box.ready() if p["id"] == i)["body"]
-    return ("a new place, " if d.get("new") else "") + ", ".join(f"{len(d[k])} {k}" for k in ("rooms", "people", "goods", "things", "happenings", "beasts", "plants", "encyclopedia") if d.get(k))
+    return ("a new place, " if d.get("new") else "") + ", ".join(f"{len(d[k])} {k}" for k in ("rooms", "people", "goods", "things", "happenings", "sorts", "caravans", "beasts", "plants", "encyclopedia") if d.get(k))
 
 
 # ------------------------------------------------------------ into the world
@@ -588,7 +589,7 @@ def apply_ready(w, box):
         try:
             if p["body"].get("new"):
                 _ground(w, p["id"], p["body"]["new"], p["body"]["lie"])
-            dict(place=_place, nature=_nature).get(p["kind"], leaders.put)(w, p["id"], p["place"], p["body"])
+            dict(place=_place, nature=_nature, makeup=makeup.put).get(p["kind"], leaders.put)(w, p["id"], p["place"], p["body"])
             w.x("RELEASE packet")
             n += 1
         except Exception:
@@ -695,6 +696,12 @@ def _visitors(w):
     return sum(n["variants"] != "[]" for n in w.all("SELECT variants FROM npcs WHERE is_local=0 AND id GLOB 'k[0-9]*'"))
 
 
+def _heard_of(w, row):
+    """Whether the player has met this person, or been told of them."""
+    n = w.one("SELECT name FROM npcs WHERE rowid=?", row)
+    return bool(n and w.val("SELECT 1 FROM lines WHERE visible=1 AND (speaker=? OR text LIKE ?) LIMIT 1", n["name"], f"%{n['name']}%"))
+
+
 def undo(w, box, k):
     """Take a packet out again, but only while nobody has been there."""
     row = box.con.execute("SELECT place FROM packets WHERE id=?", (k,)).fetchone()
@@ -704,8 +711,10 @@ def undo(w, box, k):
     rows = w.all("SELECT tab,row_id FROM packet_rows WHERE packet=?", k)
     rooms = [w.one("SELECT known,visited FROM places WHERE rowid=?", r["row_id"]) for r in rows if r["tab"] == "places"]
     inner = box.con.execute("SELECT kind FROM packets WHERE id=?", (k,)).fetchone()[0] not in ("place", "nature")
-    if rows and (any(w.val("SELECT known_name OR knows_player FROM npcs WHERE rowid=?", r["row_id"]) for r in rows if r["tab"] == "npcs") if inner else p["known"] or p["visited"]):
+    if rows and (any(_heard_of(w, r["row_id"]) for r in rows if r["tab"] == "npcs") if inner else p["known"] or p["visited"]):
         return "its place has been found, so it stays"
+    if inner and any(t.get("packet") == k and t["ranks"] for t in w.get("towns", {}).values()):
+        return "its groups have people leading them, so it stays"
     if rooms and not inner:  # whatever was built on from here goes first
         for other in w.all("SELECT DISTINCT r.packet FROM packet_rows r JOIN links l ON r.tab='links' AND l.id=r.row_id WHERE r.packet<>? AND (l.a=? OR l.b=?)", k, p["id"], p["id"]):
             if undo(w, box, other["packet"]) != "off":
@@ -724,7 +733,7 @@ def undo(w, box, k):
         w.set("packet_details", was)
     w.set("skilled", {n: v for n, v in w.get("skilled", {}).items() if n not in ids})
     if inner:
-        crowd.taken_out(w, k)
+        crowd.taken_out(w, k, ids)
     box.set(k, "off")
     return "off"
 
@@ -757,4 +766,4 @@ async def make_ready(w, llm, box):
     raise TurnError("The round table could not make a new place just now. Try again, or begin somewhere already known.")
 
 
-from . import crowd, leaders  # noqa: E402  it builds on what is above
+from . import crowd, leaders, makeup  # noqa: E402  it builds on what is above

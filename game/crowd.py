@@ -1,31 +1,17 @@
-"""The people a town is full of: guards, porters, hawkers, whoever is passing, and caravans that come and go. Those of one sort are much alike, and keep like hours.
-Each of them is always the same person, with a face and a shift of their own, worked out and not kept. One who is spoken to becomes a person like any other, and stays one.
-Every sort has its first, second and third. Those are written as everybody else of note is written, by the Round Table, once, the first time the player is in the town."""
+"""The people a town is full of: those who go by, those who do the town's own work, and caravans that come and go. Those of one sort are much alike, and keep like hours.
+What sorts a town has is not decided here. It is read out of what is already written of the place, once (makeup.py); until then there are only people going by.
+Each of them is always the same person, with a face and hours of their own, worked out and not kept. One who is spoken to becomes a person like any other, and stays one.
+A sort may have a first, a second and a third, if that is how it runs itself. Those are written as everybody else of note is written (leaders.py)."""
 import json
 import math
 
 from . import rules
 from .db import in_hollin
 
-# one, many, what they are called in a trade; their shifts; what they are seen doing; how they are; how they talk; what they want; how they look
-SORTS = dict(
-    guards=dict(one="guard", many="guards", slots=6, shifts=((6, 14), (14, 22), (22, 6)), rest=True, does=("standing at a post", "walking a slow round", "watching who goes by"),
-        self="You keep watch for pay, and have done it long enough to be bored by it. You stop trouble when it is in front of you and write nothing down. You do as you are told by those over you, and send anything hard up to them.",
-        voice="Short and flat. You ask people their business.", wants="A quiet shift, and to be paid on the day.", looks=("a heavy coat with a strip of cloth sewn round the arm", "a dented iron cap", "a quilted jack gone grey at the elbows")),
-    porters=dict(one="porter", many="porters", slots=5, shifts=((6, 16), (7, 17), (8, 18)), rest=False, does=("carrying a load on a shoulder pad", "waiting to be hired", "stacking bales"),
-        self="You carry things for other people by the load. You know what everything weighs and what everybody pays.", voice="Loud, quick and a little out of breath.", wants="The next load, and not a wet one.", looks=("a leather pad strapped on one shoulder", "a rope belt and bare arms", "a sack worn as a hood")),
-    boatmen=dict(one="boat hand", many="boat hands", slots=5, shifts=((5, 14), (6, 16), (9, 19)), rest=False, does=("coiling line", "bailing", "scraping weed off a hull"),
-        self="You work boats that belong to somebody else. You trust the water more than what people say about it.", voice="Slow, with an eye on the water.", wants="Your share, and a dry bed.", looks=("a tarred smock", "salt-cracked hands", "a knitted cap pulled low")),
-    hawkers=dict(one="hawker", many="hawkers", slots=5, shifts=((7, 15), (9, 17), (11, 20)), rest=True, does=("calling out from behind a tray", "packing up and unpacking again", "arguing over a pitch"),
-        self="You sell small things off a tray to people who had not meant to buy. You hear everything and pass most of it on.", voice="Friendly and fast, and always coming round to the tray.", wants="A better pitch than the one you have.", looks=("a tray on a strap", "a coat with a great many pockets", "a painted hat")),
-    labourers=dict(one="labourer", many="labourers", slots=5, shifts=((6, 15), (7, 17), (7, 18)), rest=False, does=("shovelling", "mending what was mended last week", "sitting on a barrow"),
-        self="You dig, haul and mend, by the day, wherever they send you.", voice="Dry. You grumble without heat.", wants="Steady work close to home.", looks=("mud to the knee", "a patched canvas jacket", "a scarf knotted at the neck")),
-    caravaners=dict(one="caravaner", many="caravaners", slots=6, shifts=((6, 21), (7, 22), (5, 20)), rest=True, does=("seeing to the animals", "sitting among the loads", "mending harness"),
-        self="You walk beside a caravan and sleep under a cart. You have been to a good many places and stayed in none of them, and you will be gone in a day or two.", voice="Easy with strangers, and vague about the road.", wants="To be off before the weather turns.", looks=("boots mended with three sorts of leather", "a long dust-coloured coat", "a wide hat tied on with string")),
-    folk=dict(one="townsperson", many="people going by", slots=9, shifts=((7, 11), (9, 13), (12, 16), (15, 19), (17, 21)), rest=True, does=("going by with a basket", "talking to a neighbour", "waiting for somebody", "looking at the sky"),
-        self="You live here and are on your way somewhere. You are civil for as long as it costs nothing.", voice="Ordinary and a little hurried.", wants="To get your errand done.", looks=("a plain brown coat", "a shawl and stout shoes", "sleeves rolled up")))
-TRADES = ("porters", "boatmen", "hawkers", "labourers")
-LED = ("guards", *TRADES, "caravaners")
+FOLK = dict(one="townsperson", many="people going by", slots=9, shifts=((7, 11), (9, 13), (12, 16), (15, 19), (17, 21)), rest=True, does=("going by with a basket", "talking to a neighbour", "waiting for somebody", "looking at the sky"),
+    self="You live here and are on your way somewhere. You are civil for as long as it costs nothing.", voice="Ordinary and a little hurried.", wants="To get your errand done.", looks=("a plain brown coat", "a shawl and stout shoes", "sleeves rolled up"))
+HOURS = {"by day": ((6, 16), (7, 17), (8, 18)), "early": ((4, 12), (5, 13)), "late": ((12, 21), (14, 23)), "in turns, day and night": ((6, 14), (14, 22), (22, 6))}
+SLOTS = dict(few=2, some=4, many=7)
 TRAITS = ("You are new to it, and careful.", "You have been at it for years.", "You talk more than you should.", "Your feet hurt.", "You have a child at home and speak of it.", "You owe somebody a little money.", "You like a joke.", "You are easily put out.")
 FACES = ("grey-bearded", "freckled", "broad", "thin", "gap-toothed", "red-haired", "bald", "very tall", "short", "sunburnt", "stooping", "sharp-faced", "round-faced", "one-eyed", "limping", "hollow-cheeked")
 FIRST = "Aldith Bram Corra Dunstan Edda Fenn Gerrit Hanne Ivo Jorun Kester Lisbet Maddoc Nessa Orrin Petra Quen Rafe Sunniva Tobin Una Verrick Wilmot Yselle Ansel Berrin Cass Dorrit Emmot Garrick Hild Isolde Joss Kerrin Lorne Mirren Osric Perrin Runa Selwyn Thea Ulf Wenna".split()
@@ -53,13 +39,18 @@ def _found(w):
     if town(w)[0] or not p or p["kind"] not in ("town", "village") or in_hollin(p):
         return
     out = [q for q in (w.place(x) for x in sorted(w.near(1))) if q["kind"] == p["kind"] and not q["indoor"]]
-    if not out:
-        return
-    key = next((q["id"] for q in out if q["id"] == p["id"]), out[0]["id"])
-    r, wet = rules.rng(w, "town", key), any("water" in q["tags"] for q in out)
-    trades = [t for t in TRADES if t != "boatmen" or wet]
-    has = ["guards", *(sorted(r.sample(trades, 2)) if p["kind"] == "town" else [])]
-    w.set("towns", {**w.get("towns", {}), key: dict(has=has, ranks={})})
+    if out:
+        w.set("towns", {**w.get("towns", {}), next((q["id"] for q in out if q["id"] == p["id"]), out[0]["id"]): dict(ranks={})})
+
+
+def at_home(w, key):
+    """Whether this is the town the player has lived in for years."""
+    near = w.near(1, key)
+    return any((n := w.npc(i)) and n["home"] in near for i in w.get("neighbours") or [])
+
+
+def sort_of(t, g):
+    return FOLK if g == "folk" else t["sorts"][g]
 
 
 def sorts(w, p):
@@ -67,33 +58,33 @@ def sorts(w, p):
     key, t = town(w, p["id"])
     if not t or p["indoor"]:
         return []
-    r = rules.rng(w, "sorts", p["id"])
-    out = [s for s in t["has"] if s == "guards" or r.random() < .6]
-    if p["id"] == key and stay(w, key):
-        out.append("caravaners")
-    return out + ["folk"]
+    now = set(inside(w, key, t))
+    return [g for g, s in t.get("sorts", {}).items() if p["id"] in s["where"] and (not s.get("caravan") or g in now)] + ["folk"]
 
 
-def stay(w, key):
-    """The caravan that is in a town now, as (which of its two regular ones, the minute it leaves), or None. They come on some day of every nine or ten, and stop a day or two."""
-    p = w.place(key)
-    turn = rules.day(w.minute) // 9
-    r = rules.rng(w, "caravan", key, turn)
-    if r.random() > (.75 if p["kind"] == "town" else .4):
-        return None
-    comes = (turn * 9 + r.randint(0, 6)) * 1440 + r.randint(9, 15) * 60
-    goes, which = (comes // 1440 + r.randint(1, 2)) * 1440 + 480, r.randint(1, 2)
-    return (which, goes) if comes <= w.minute < goes else None
+def inside(w, key, t):
+    """The caravans that are in a town now. One whose people have days of their own, written already, is in when they are, and no other timetable is made up for it."""
+    out, near = [], w.near(1, key)
+    for g, s in t.get("sorts", {}).items():
+        c = s.get("caravan")
+        if c and not c["every"]:
+            if any(w.val("SELECT place FROM npcs WHERE name=? AND doing<>'dead'", n) in near for n in s["belong"]):
+                out.append(g)
+        elif c:
+            since = w.minute - (c["first"] * 1440 + 540)
+            if since >= 0 and since % (c["every"] * 1440) < c["stays"] * 1440 - 60:
+                out.append(g)
+    return out
 
 
 # ------------------------------------------------------------ who is about
-def _who(w, p, sort, i, which=0):
+def _who(w, p, sort, s, i):
     """Everything about one of them, which is the same whenever it is asked."""
-    r, s = rules.rng(w, "crowd", which or p["id"], sort, i), SORTS[sort]
+    r = rules.rng(w, "crowd", p["id"], sort, i)
     a, b = s["shifts"][i % len(s["shifts"])]
     face, look = FACES[(r.randrange(16) + 5 * i) % 16], r.choice(s["looks"])
-    return dict(id=f"crowd_{p['id']}_{sort}{which or ''}_{i}", ref=f"x{sort}{i}", sort=sort, a=a, b=b, doing=r.choice(s["does"]), face=face, look=look, age=r.randint(18, 60), pronouns=r.choice(("she/her", "he/him", "she/her", "he/him", "they/them")),
-                trait=r.choice(TRAITS), first=r.randrange(len(FIRST)), last=r.randrange(len(LAST)), epithet=f"{'an' if face[0] in 'aeiou' and not face.startswith('one') else 'a'} {face} {s['one']}", coin=r.randint(10, 160), which=which)
+    return dict(id=f"crowd_{p['id']}_{sort}_{i}", ref=f"x{sort}n{i}", sort=sort, a=a, b=b, doing=r.choice(s["does"]), face=face, look=look, age=r.randint(18, 60), pronouns=r.choice(("she/her", "he/him", "she/her", "he/him", "they/them")),
+                trait=r.choice(TRAITS), first=r.randrange(len(FIRST)), last=r.randrange(len(LAST)), epithet=f"{'an' if face[0] in 'aeiou' and not face.startswith('one') else 'a'} {face} {s['one']}", coin=r.randint(10, 160))
 
 
 def about(w, pid=None):
@@ -103,10 +94,9 @@ def about(w, pid=None):
         return []
     t, rest, out = rules.tod(w.minute) / 60, rules.is_rest(w.minute), []
     for sort in sorts(w, p):
-        s = SORTS[sort]
-        which = stay(w, p["id"])[0] if sort == "caravaners" else 0
+        s = sort_of(town(w, p["id"])[1], sort)
         for i in range(s["slots"] if p["kind"] == "town" else (s["slots"] + 2) // 3):
-            x = _who(w, p, sort, i, which)
+            x = _who(w, p, sort, s, i)
             if (x["a"] <= t < x["b"] if x["a"] < x["b"] else t >= x["a"] or t < x["b"]) and (s["rest"] or not rest) and not w.npc(x["id"]):
                 out.append(x)
     return out
@@ -114,9 +104,10 @@ def about(w, pid=None):
 
 def words(w):
     """[(how many of whom, doing what)], for the page and for the scene."""
-    out = {}
+    out, t = {}, town(w)[1]
     for x in about(w):
         out.setdefault(x["sort"], []).append(x)
+    SORTS = {k: sort_of(t, k) for k in out}
     return [(f"{_count(len(v))} {SORTS[k]['one'] if len(v) == 1 and k != 'folk' else SORTS[k]['many']}", " or ".join(sorted({x["doing"] for x in v})[:2])) for k, v in out.items()]
 
 
@@ -125,30 +116,36 @@ def _count(n):
 
 
 def refs(w):
-    return [f"{x['ref']} = {x['epithet']}; {x['look']}" for x in about(w)][:14]
+    here = about(w)
+    seen = "; the player has known them by sight for years" if here and at_home(w, town(w)[0]) else ""
+    return [f"{x['ref']} = {x['epithet']}; {x['look']}{seen}" for x in here][:14]
 
 
 def person(w, ref):
-    """One of them by their id on the page, or by what they are ('guard'), made into a person like any other. None if nobody of the sort is about."""
+    """One of them by their id on the page, or by what they are ('porter'), made into a person like any other. None if nobody of the sort is about."""
     ref = (ref or "").strip().lower().removeprefix("the ").removeprefix("a ")
-    here = about(w) if ref else []
-    x = next((x for x in here if x["ref"] == ref), None) or next((x for x in here if ref in (SORTS[x["sort"]]["one"], SORTS[x["sort"]]["many"], x["epithet"], x["epithet"].split(" ", 1)[1])), None)
+    here, t = about(w) if ref else [], town(w)[1]
+    called = lambda x: (sort_of(t, x["sort"])["one"], sort_of(t, x["sort"])["many"], x["epithet"], x["epithet"].split(" ", 1)[1])
+    x = next((x for x in here if x["ref"] == ref), None) or next((x for x in here if ref in called(x)), None)
     return meet(w, x) if x else None
 
 
 def meet(w, x):
     from . import actions
-    s, here = SORTS[x["sort"]], w.here
+    here, (key, t) = w.here, town(w)
+    s, home = sort_of(t, x["sort"]), at_home(w, key)
     taken = {n["name"].split()[0].lower() for n in w.all("SELECT name FROM npcs")}
     first = next((f for f in FIRST[x["first"]:] + FIRST[:x["first"]] if f.lower() not in taken), FIRST[x["first"]])
     away = "off_" + x["id"]  # wherever they are when they are not here, it is nowhere the player can follow
     sched = "; ".join(f"{h} {where}" for h, where in sorted(((x["a"], f"{here} {x['doing']}"), (x["b"], f"{away} elsewhere"))))
     w.x("INSERT INTO npcs(id,name,age,pronouns,trade,roles,home,look,epithet,persona,voice,wants,private,bounds,sched,rest_sched,variants,talk,is_local,coin,known_name,knows_player,place,doing) "
-        "VALUES(?,?,?,?,?,'[]',?,?,?,?,?,?,'[]',?,?,?,'[]',4,0,?,0,0,?,?)",
-        x["id"], f"{first} {LAST[x['last']]}", x["age"], x["pronouns"], s["one"], here, f"{x['face'].capitalize()}. {x['look'][0].upper() + x['look'][1:]}.", x["epithet"], f"{s['self']} {x['trait']} You owe a stranger nothing.", s["voice"], s["wants"],
-        "You know your own work, the people you do it with, and what everybody hereabouts says. You know no secrets, and nothing of far places but what is said.", sched, sched if s["rest"] else f"0 {away} elsewhere", x["coin"], here, x["doing"])
-    if x["sort"] == "guards":
-        actions.make_item(w, "ash staff", "tool", [], "npc", x["id"], "right hand", "ash", x["id"])
+        "VALUES(?,?,?,?,?,'[]',?,?,?,?,?,?,'[]',?,?,?,'[]',4,0,?,0,?,?,?)",
+        x["id"], f"{first} {LAST[x['last']]}", x["age"], x["pronouns"], s["one"], here, f"{x['face'].capitalize()}. {x['look'][0].upper() + x['look'][1:]}.", x["epithet"], f"{s['self']} {x['trait']}" + ("" if home else " You owe a stranger nothing."), s["voice"], s["wants"],
+        "You know your own work, the people you do it with, and what everybody hereabouts says. You know no secrets, and nothing of far places but what is said.", sched, sched if s["rest"] else f"0 {away} elsewhere", x["coin"], int(home), here, x["doing"])
+    if home and not s.get("caravan"):  # they have passed each other for years
+        w.set("neighbours", [*w.get("neighbours"), x["id"]])
+    if s.get("keeps_order"):
+        actions.make_item(w, "staff", "tool", [], "npc", x["id"], "right hand", "", x["id"])
     return w.npc(x["id"])
 
 
@@ -157,7 +154,7 @@ def is_one(n):
 
 
 def heed(w, folk, c):
-    """Of those present, whoever has any call to answer. A guard the player spoke to an hour ago is a guard at a post again."""
+    """Of those present, whoever has any call to answer. One the player spoke to an hour ago is about their own business again."""
     talk = {k: t for k, t in w.get("talking", {}).items() if w.turn - t <= 2}
     talk.update({n["id"]: w.turn for n in folk if is_one(n) and n["id"] in c.addressed})
     out = [n for n in folk if not is_one(n) or n["id"] in talk]
@@ -171,12 +168,33 @@ def heed(w, folk, c):
 
 
 def alarm(w, c):
-    """Blows in the open bring whichever guard is near."""
-    x = next((x for x in about(w) if x["sort"] == "guards"), None)
-    n = meet(w, x) if x else next((n for n in w.present() if is_one(n) and n["trade"] == "guard" and n["id"] not in c.addressed), None)
+    """Blows in the open bring whoever would come: those who keep order here, if anybody does; else the kin and friends of whoever was struck; else somebody going by."""
+    key, t = town(w)
+    if not t or w.place(w.here)["indoor"]:
+        return
+    keep = [g for g, s in t.get("sorts", {}).items() if s.get("keeps_order")]
+    ones = lambda gs: next((meet(w, x) for x in about(w) if x["sort"] in gs), None) or next((n for n in w.present() if is_one(n) and n["id"].split("_")[-2] in gs and n["id"] not in c.addressed), None)
+    n, how = ones(keep), "comes over, fast."
+    if not n:
+        n, how = _kin(w, c), "comes running."
+    if not n and not [x for x in w.present() if not is_one(x) and x["age"] >= 16 and x["id"] not in c.addressed]:
+        n, how = ones(["folk"]), "comes over to see what it is."
     if n:
         c.addressed.append(n["id"])
-        c.fact(f"{n['epithet'][:1].upper() + n['epithet'][1:]} comes over, fast.")
+        who = n["name"] if n["known_name"] else n["epithet"][:1].upper() + n["epithet"][1:]
+        c.fact(f"{who} {how}")
+
+
+def _kin(w, c):
+    foe = next((n for i in c.addressed if (n := w.npc(i)) and not is_one(n)), None)
+    if not foe:
+        return None
+    last = foe["name"].split()[-1]
+    for n in w.all("SELECT * FROM npcs WHERE home IN (SELECT value FROM json_each(?)) AND id<>? AND place<>? AND age BETWEEN 16 AND 65 AND doing<>'dead' ORDER BY id", json.dumps(sorted(w.near(.3, w.here))), foe["id"], w.here):
+        if n["place"] in w.near(.3, w.here) and not is_one(n) and (n["name"].split()[-1] == last or (w.val("SELECT trust FROM relations WHERE a=? AND b=?", n["id"], foe["id"]) or 0) >= 2):
+            w.x("UPDATE npcs SET place=?,doing='come to see what the trouble is',held_until=? WHERE id=?", w.here, w.minute + 30, n["id"])
+            return w.npc(n["id"])
+    return None
 
 
 # ------------------------------------------------------------ coming and going
@@ -189,39 +207,40 @@ def arrive(w):
 
 
 def _caravans(w, key, t):
-    now = stay(w, key)
-    in_, changed = now[0] if now else 0, False
-    if t.get("in", 0) != in_:
-        for n in w.all("SELECT id FROM npcs WHERE substr(id,1,?)=? AND doing<>'dead'", len(f"crowd_{key}_caravaners"), f"crowd_{key}_caravaners"):
-            here = n["id"].startswith(f"crowd_{key}_caravaners{in_}_")
-            w.x("UPDATE npcs SET place=?,held_until=? WHERE id=?", key if here else GONE, 0 if here else 10 ** 12, n["id"])
-        t["in"], changed = in_, True
-    for which in (1, 2):
-        g = t["ranks"].get(f"caravaners{which}")
-        if not g or g.get("here", True) == (which == in_):
-            continue
-        here = g["here"] = which == in_
-        for nid, days in g["days"].items():
-            w.x("UPDATE prices SET place=? WHERE seller=?", key if here else GONE, nid)
+    now, was = inside(w, key, t), t.get("in", [])
+    if now == was:
+        return
+    for g in {*now, *was}:
+        here = g in now
+        at = t["sorts"][g]["where"][0]
+        for n in w.all("SELECT id FROM npcs WHERE id LIKE 'crowd%' AND doing<>'dead'"):
+            if n["id"].split("_")[-2] == g and n["id"].startswith(f"crowd_{at}_"):
+                w.x("UPDATE npcs SET place=?,held_until=? WHERE id=?", at if here else GONE, 0 if here else 10 ** 12, n["id"])
+        for nid, day in t["ranks"].get(g, {}).get("days", {}).items():  # never those whose days were written before
+            w.x("UPDATE prices SET place=? WHERE seller=?", at if here else GONE, nid)
             if w.npc(nid)["doing"] != "dead":
-                w.x("UPDATE npcs SET sched=?,rest_sched=?,place=?,doing=?,held_until=0 WHERE id=?", *(days if here else [f"0 {GONE} gone"] * 2), key if here else GONE, "seeing to the loads" if here else "gone", nid)
-        changed = True
-    if changed:
-        w.set("towns", {**w.get("towns", {}), key: t})
+                day_ = day if here else f"0 {GONE} gone"
+                w.x("UPDATE npcs SET sched=?,rest_sched=?,place=?,doing=?,held_until=0 WHERE id=?", day_, day_, at if here else GONE, "seeing to the loads" if here else "gone", nid)
+    t["in"] = now
+    w.set("towns", {**w.get("towns", {}), key: t})
 
 
 # ------------------------------------------------------------ those who lead them, once they are written (leaders.py)
 def wanting(w, tried=lambda key, g: False):
-    """The group of this town that still has nobody written to lead it, or None. The guards first, and a caravan only while it is in."""
+    """What is still to be written of this town, as (its key, what), or None: first what sorts it has, then who leads each that has leaders. A caravan only while it is in."""
     key, t = town(w)
     if not t:
         return None
-    now = stay(w, key)
-    return next(((key, g) for g in [*t["has"], *(["caravaners" + str(now[0])] if now else [])] if g not in t["ranks"] and not tried(key, g)), None)
+    if "sorts" not in t:
+        return None if tried(key, "makeup") else (key, "makeup")
+    now = inside(w, key, t)
+    return next(((key, g) for g, s in t["sorts"].items() if s["led"] and g not in t["ranks"] and (not s.get("caravan") or g in now) and not tried(key, g)), None)
 
 
-def taken_out(w, k):
-    w.set("towns", {key: {**t, "ranks": {g: x for g, x in t["ranks"].items() if x["packet"] != k}} for key, t in w.get("towns", {}).items()})
+def taken_out(w, k, gone=()):
+    w.set("towns", {key: {**{a: b for a, b in t.items() if t.get("packet") != k or a not in ("sorts", "packet", "in")}, "ranks": {g: x for g, x in t["ranks"].items() if x["packet"] != k}} for key, t in w.get("towns", {}).items()})
+    if w.get("neighbours"):
+        w.set("neighbours", [n for n in w.get("neighbours") if n not in gone])
 
 
 def lines(w, npc):
@@ -229,15 +248,15 @@ def lines(w, npc):
     key, t = town(w, npc["home"]) if npc["home"] else (None, None)
     if not t:
         return []
-    sort = {s["one"]: k for k, s in SORTS.items()}.get(npc["trade"]) if is_one(npc) else None
-    if sort == "caravaners":
-        sort += npc["id"].split("_caravaners")[1][0]
-    for g, x in t["ranks"].items():
-        rank = next((r for r, n in x["names"].items() if n == npc["name"]), None)
-        if g != sort and not rank:
+    own = npc["id"].split("_")[-2] if is_one(npc) else None
+    for g, s in t.get("sorts", {}).items():
+        x = t["ranks"].get(g)
+        rank = next((r for r, n in x["names"].items() if n == npc["name"]), None) if x else None
+        if g != own and not rank and npc["name"] not in s["belong"]:
             continue
-        L = [f"You belong to {x['title']}. {', '.join(f'{n} is {r}' for r, n in x['names'].items())} there." + (f" You are the {rank}." if rank else ""), f"What you are all after: {x['wants']}", f"And: {x['against']}"]
-        return L + ([f"What is said at the bottom of it: {x['grumble']}"] if not rank else [])
-    if sort in LED or sort and sort[:-1] in LED:
-        return ["There is somebody over you, but you do not say who to a stranger: no name, no title, nothing of what they are like."]
+        if x:
+            L = [f"You belong to {x['title']}. {', '.join(f'{n} is {r}' for r, n in x['names'].items())} there." + (f" You are the {rank}." if rank else ""), f"What you are all after: {x['wants']}", f"And: {x['against']}"]
+            return L + ([f"What is said at the bottom of it: {x['grumble']}"] if not rank else [])
+        if is_one(npc):
+            return ["There is somebody over you, but you do not say who to a stranger: no name, no title, nothing of what they are like."] if s["led"] else [f"Nobody is over you: {s['settles']}"]
     return []

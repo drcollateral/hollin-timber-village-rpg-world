@@ -693,3 +693,11 @@ The first poor leg splint takes the edge well. Thin white curls come away, and t
 Next you split a sliver from the lower leg bone and scrape at it, and that one goes plainly wrong. So does the thin forewing bone, for all your care in turning it to the light.
 
 It is late now, and colder. The wind has eased to a steady breeze at the loose door.
+
+## Turn 66, 11:37 pm
+
+**I take the best bone for a pipe, the left upper leg bone from the first set, and look at both ends. Its ends are closed, so I try my two darts in the open hollow of the split lower leg bone, which is just as thick.**
+
+You draw the left upper leg bone out of the first set. It is eleven and a quarter inches long, a quarter inch thick and straight, fine and smooth under your thumb. Each end is a closed knuckle, and the bone is still uncut.
+
+You lay each bone dart in turn in the open hollow of the split lower leg bone. Each one slides easily along it with a faint dry click, loose, with a little room all round.

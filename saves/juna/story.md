@@ -899,3 +899,15 @@ Standing on the damp ground, you lift the water jar and drink. It is good water,
 Meanwhile you drink the last of the water in the cup, while picks knock under the logs and the light breeze comes down the row.
 
 Oyelle Sabban: "Quelle will quench, Juna, two copper and done, and you drink what you like and let me have my jar back when it's empty, I know where your door is. Now have you seen Ilario, because if he doesn't get to my girl's feet before the rain I'll be carrying these on my own back, and how is your mother, no, you drink first."
+
+## Turn 87, 4:55 pm
+
+**First I say to Oyelle: "I'll think about your dream, Quelle, and I hope to help you with it soon." Then I walk over to Saturnina Poma where she is stitching boots, still in Quillamar, and say to her: "Evening, Saturnina, how's the stitching going? I'm after a water jar and a cooking pot of my own, to buy, not to borrow. Have you got a spare of either you'd sell, or do you know who has? And do you know when Nazario is next due over from Toyomi?"**
+
+Saturnina Poma: "Evening, Juna. Stitching's going tight, as it should. No, I've no spare jar and no spare pot to sell, and I don't know who has one. Nazario walks over every ten days or so while it's dry, but which day he's next due, I don't know. A wool cap I could sell you, usually forty-five copper, if your head's cold while you wait."
+
+She draws the thread through the boot and pulls it snug.
+
+Oyelle Sabban: "Now that's a kind thing to say, Juna, you think on it as long as you like. All I'm after is Ilario tying four good floats on my girl while the flat's still dry, so if you catch him at a loose end, send him my way, and I've nothing to give you for the errand but thanks, and he gets his price from me same as from anybody, and that puts me in mind of the day she trod on his cord, but I've jars waiting down the row."
+
+She hitches the llama along toward the next raft.

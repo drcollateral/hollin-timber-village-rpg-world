@@ -537,7 +537,7 @@ def rules_minutes(n):
 
 def pour(w, a, c):
     """Out of one thing into another, for somebody to drink, or on the ground."""
-    from . import actions, sim, vectors
+    from . import actions, regard, sim, vectors
     it = actions.item(w, a.target)
     it = proper(w, it) if it else None
     if not it or not it.get("litres"):
@@ -564,6 +564,8 @@ def pour(w, a, c):
         c.addressed.append(who["id"])
         c.fact(f"{sim.label(who)} drinks from your {it['name']}{', and pulls a face' if bad else ''}. It is {says(it) or 'empty'} now.")
         c.line(f"{w.me['name']} gives {who['name']} a drink of water.")
+        if not bad:
+            regard.grow(w, who["id"], "water")
         vectors.remember(w, who["id"], f"{w.me['name'] if who['knows_player'] else 'A stranger'} gave you a drink of water{', and it was bad' if bad else ''}.", "event")
     elif to or a.to and not re.search(r"\b(ground|out|away|floor|dirt|earth)\b", a.to.lower()):
         c.fact("That is nothing to pour it into.")
@@ -658,7 +660,8 @@ def offered(w, npc):
 
 def spare(w, npc):
     """A cup or two of their own."""
-    from . import sim
+    from . import regard, sim
+    regard.turn_done(w, npc["id"], 1)
     me, day = w.me, rules.day(w.minute)
     me["thirst"] = max(0, me["thirst"] - PER_LITRE)
     w.set("player", me)

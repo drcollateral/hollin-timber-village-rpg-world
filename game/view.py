@@ -6,7 +6,7 @@ inner_life, memories, facts, planned, events, hazards.rule, or any lore row with
 import json
 
 from . import almanac as book
-from . import callings, carry, craft, crowd, feats, harm, lives, llm, looks, manifest, rules, sim, wild
+from . import callings, carry, craft, crowd, feats, harm, lives, llm, looks, manifest, regard, rules, sim, wild
 
 TABS = [("things", "Belongings"), ("people", "People"), ("places", "Places"), ("craft", "Craft"), ("prices", "Prices"), ("timber", "Timber"), ("hearsay", "Hearsay"), ("known", "Common knowledge"), ("book", "Encyclopedia"), ("before", "Those before")]
 
@@ -35,9 +35,10 @@ def state(w):
 def journal(w):
     out = {k: [] for k, _ in TABS}
     out["things"] = carry.ledger(w)
-    for n in w.all("SELECT name,age,trade,look,epithet FROM npcs WHERE known_name=1 ORDER BY is_local DESC, name"):
+    for n in w.all("SELECT id,name,age,trade,look,epithet FROM npcs WHERE known_name=1 ORDER BY is_local DESC, name"):
         notes = [x["body"] for x in w.all("SELECT body FROM journal WHERE tab='people' AND lower(title)=lower(?) ORDER BY id", n["name"])]
-        out["people"].append(dict(title=n["name"], sub=f"{n['age']}, {n['trade']}", body=n["look"], notes=notes))
+        how = regard.seems(w, w.npc(n["id"]))
+        out["people"].append(dict(title=n["name"], sub=f"{n['age']}, {n['trade']}", body=n["look"], notes=[how, *notes] if how else notes))
     names = {p["title"].lower() for p in out["people"]}
     for tab in ("people", "places", "timber", "hearsay", "prices"):
         grouped = {}

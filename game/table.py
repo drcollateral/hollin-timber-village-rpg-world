@@ -18,7 +18,7 @@ from typing import Literal
 import networkx as nx
 from pydantic import BaseModel, Field
 
-from . import coins, config, llm as claude, parts, rules, sim, skills, vectors
+from . import coins, config, llm as claude, parts, regard, rules, sim, skills, vectors
 from .db import World
 from .llm import Declined, TurnError, block
 
@@ -661,7 +661,7 @@ def put_people(w, k, d, home, day):
         for t in x["thinks_of"]:
             other, _, note = t.partition(":")
             if other.strip().lower() in ids and ids[other.strip().lower()] != nid and not w.val("SELECT 1 FROM relations WHERE a=? AND b=?", nid, ids[other.strip().lower()]):
-                _add(w, k, "relations", dict(a=nid, b=ids[other.strip().lower()], trust=1, debt=0, note=note.strip()))
+                _add(w, k, "relations", dict(a=nid, b=ids[other.strip().lower()], trust=regard.tie(w, nid, ids[other.strip().lower()], note), debt=0, note=note.strip()))
         if x["can_teach"].strip():
             skilled[nid] = x["can_teach"].strip()
         base.setdefault("coin", {})[nid] = x["purse"]

@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, crowd, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, water, wild
+from . import actions, config, craft, crowd, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, regard, rules, sim, social, vectors, water, wild
 from .llm import block
 
 J = json.loads
@@ -100,10 +100,10 @@ def standing(world, npc, others):
     g, me = social.graph(world), world.me
     say = lambda t: TRUST[max(0, min(7, int(round(t)) + 3))]
     L = []
-    t = world.val("SELECT trust FROM relations WHERE a=? AND b='player'", npc["id"]) or 0
+    t = social.feeling(world, npc["id"], "player")
     who = me["name"] if npc["knows_player"] else "the stranger (you do not know their name)"
     L.append(f"{who}: {say(t)}")
-    L += [f"{o['name']}: {say(social.trust(g, npc['id'], o['id']))}" for o in others if o["id"] != npc["id"]]
+    L += [f"{o['name']}: {say(social.trust(g, npc['id'], o['id']) if g.has_edge(npc['id'], o['id']) else social.feeling(world, npc['id'], o['id']) or social.trust(g, npc['id'], o['id']))}" for o in others if o["id"] != npc["id"]]
     return "; ".join(L)
 
 
@@ -222,7 +222,7 @@ def new_to_them(world, npc):
     """Whether the player is still a stranger to this person: no old neighbour, hardly spoken with, and not yet liked."""
     if names.neighbour(world, npc):
         return False
-    return exchanges(world, npc) < FEW and (world.val("SELECT trust FROM relations WHERE a=? AND b='player'", npc["id"]) or 0) < 1
+    return exchanges(world, npc) < FEW and social.feeling(world, npc["id"], "player") < 1
 
 
 def react_ask(world, npc, addressed):
@@ -271,6 +271,7 @@ def react_ask(world, npc, addressed):
     if mine:
         L.append("You have work in hand for them, not finished: " + "; ".join(f"{o['thing']} for {rules.money(o['copper'])}" for o in mine) + ".")
     L += jobs.lines(world, npc)
+    L += regard.lines(world, npc)
     if npc["id"] == "odrun" and not world.get("shop_hand", True):
         L.append("They do not work for you. If they ask for work and you would truly have them, use take_on. You have a living to make and have been let down before.")
     if harm.words(world):
@@ -346,6 +347,7 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - Thoughts, feelings and intentions of the player are private: never put them in 'outward' or in speech.
 - An ordinary easy thing just happens: use the plain verb. Use attempt, with an honest difficulty, only when it could fail and failing would matter. Convincing or deceiving people is never an attempt; the people themselves decide. Where somebody here has agreed or been paid to show them how, or to work at it with them, to is that person's id, and minutes is as long as was agreed.
 - work: use the h id for work somebody has offered them, whatever they call it (the job, the chore, helping out, getting on with it); an existing project id, a recipe id, 'shop' for the woodshop's ordinary work and only when they are in the woodshop or name it, or leave target empty and describe a new thing in detail, hours, materials and tools. 'detail' is only the plain name of the thing, such as stool. materials names everything it is made of, the main one first, and skill is the craft of that main one: woodwork for wood, bonework for bone, horn, antler and shell, leatherwork for hide and skin, needlework for cloth, thread, rope and baskets, clay and stone, metalwork, or cooking for food, fat and salves; the same for alter. Judge hours and difficulty honestly for one competent person who knows how. Labour for somebody that makes nothing and has no h id, such as stacking or carrying, is an attempt with skill labour and the minutes it takes. Never refuse a making because the player has not been taught it: let them try, and the engine will see to how it goes.
+- ask_favour: asking somebody who is here to do something for nothing, or for a little coin, later or while the player is away: to leave, lend, fetch, carry or see to something. It comes after the say act with the words. to is that person, detail what is asked in a few plain words beginning with a verb (leave a pick outside the door), target the thing it is about, by its id if it has one or by its plain name, empty if there is none, where the id of the place it is to be left, difficulty how much trouble it is to them, copper what is offered. Not for buying, for ordering something to be made, for a question, or for what they could do on the spot.
 - Wanting to learn or be shown how is a say act to the person asked. The learning itself is then work on that thing with them there.
 - stow: putting a thing away on the person, or into a container within reach: to is then that container's id. hold also takes a thing out again. wear is for clothes, and for slinging on a bag. Emptying a container is one put_down for each thing in it.
 - wash: washing themselves, or tidying up to be seen.

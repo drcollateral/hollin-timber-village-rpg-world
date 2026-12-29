@@ -5,7 +5,7 @@ A sort may have a first, a second and a third, if that is how it runs itself. Th
 import json
 import math
 
-from . import rules, water
+from . import rules, social, water
 from .db import in_hollin
 
 FOLK = dict(one="townsperson", many="people going by", slots=9, shifts=((7, 11), (9, 13), (12, 16), (15, 19), (17, 21)), rest=True, does=("going by with a basket", "talking to a neighbour", "waiting for somebody", "looking at the sky"),
@@ -192,7 +192,7 @@ def _kin(w, c):
         return None
     last = foe["name"].split()[-1]
     for n in w.all("SELECT * FROM npcs WHERE home IN (SELECT value FROM json_each(?)) AND id<>? AND place<>? AND age BETWEEN 16 AND 65 AND doing<>'dead' ORDER BY id", json.dumps(sorted(w.near(.3, w.here))), foe["id"], w.here):
-        if n["place"] in w.near(.3, w.here) and not is_one(n) and (n["name"].split()[-1] == last or (w.val("SELECT trust FROM relations WHERE a=? AND b=?", n["id"], foe["id"]) or 0) >= 2):
+        if n["place"] in w.near(.3, w.here) and not is_one(n) and (n["name"].split()[-1] == last or social.feeling(w, n["id"], foe["id"]) >= 2):
             w.x("UPDATE npcs SET place=?,doing='come to see what the trouble is',held_until=? WHERE id=?", w.here, w.minute + 30, n["id"])
             return w.npc(n["id"])
     return None

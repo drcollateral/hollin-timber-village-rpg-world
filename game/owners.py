@@ -20,8 +20,9 @@ def watchers(w):
 def took(w, it, got, sly, c):
     """The player has just taken something that is not theirs."""
     from .sim import label
+    from . import regard
     n = counts(w, it)
-    if not n:
+    if not n or regard.lent(w, it):
         return
     eyes, seen = watchers(w), []
     there = any(x["id"] == n["id"] for x in eyes)

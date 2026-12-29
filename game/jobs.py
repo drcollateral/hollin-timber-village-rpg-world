@@ -1,7 +1,7 @@
 """Work somebody offers the player: who, what, how long and for what pay. It is kept from the moment it is offered, done where it was meant to be done, and paid as promised."""
 import re
 
-from . import craft, crafts, feats, gear, rules, sim, social
+from . import craft, crafts, feats, gear, regard, rules, sim, social
 
 LAPSE = 3 * 1440         # an offer nobody has begun on is forgotten after this long
 DC, BADLY = 10, -5       # how hard ordinary hired work is, and by how much it must miss to be plainly badly done
@@ -98,6 +98,8 @@ def do(w, a, j, c):
         return
     c.fact(f"The work for {sim.label(n)} is done: {j['work']}. It is done {'badly' if j['went'] <= BADLY else 'very well' if j['went'] >= 5 else 'well enough'}.")
     social.shift(w, n["id"], "player", -.25 if j["went"] <= BADLY else .5)
+    if j["went"] > BADLY and not j["coin"] and not j["ref"]:  # done for nothing
+        regard.turn_done(w, n["id"], -1)
     if j["skill"] == "labour":
         feats.saw(w, c, "hired", hours=j["hours"], went=j["went"])
 

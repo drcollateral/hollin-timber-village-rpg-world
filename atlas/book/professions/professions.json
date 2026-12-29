@@ -2773,6 +2773,12 @@
       "kind": "tool",
       "tags": [],
       "qty": 1
+     },
+     {
+      "name": "slip noose",
+      "kind": "tool",
+      "tags": [],
+      "qty": 1
      }
     ],
     "knows": "beasts"

@@ -696,73 +696,73 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 
 ## Quillamar
-Raft town. Two hundred log rafts, roped together on a salt flat as wide as a kingdom. In the dry months they sit on hard white salt. Then the rain comes, a hand's depth of water turns the whole flat into a mirror, and the town floats on the sky. Children learn the ropes before they learn to walk.
+Raft town. Two hundred log rafts lie roped together eight miles out on a salt flat. In the dry months the Level saw blocks from the hard white crust. After the first rain, flamingo catchers slide out on polished boards over a film of water. A hand's depth is enough to lift the whole town.
 
 **Their own map, "Where the Floor Holds".** Raft masters sounded and paced the flat through forty dry seasons, then stitched it. Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark. It marks no shade anywhere, because the Level have stopped expecting any.
 
-**Who lives here.** The rains came early behind the herds. In 231 their forebears had driven flocks across the dry flat to find new grass, and the animals could not cross back for five months, and half died. Those who stayed built rafts of hauled timber. About eleven hundred now call themselves the Level, and a row of horn cores still marks where the first camp stood.
+**Who lives here.** Eleven hundred people live on two hundred rafts, eight miles out on the salt. They call themselves the Level. A row of horn cores west of town marks where the rains caught the first herders in 231. Five months passed before they could cross back, and half their animals were dead.
 
-**How they use the land.** Salt is floor, street, cupboard and money. In the dry months they saw it into blocks. In the wet they flood squares of it on purpose, to grow clean new salt over whatever has been spilled.
+**How they use the land.** I brought up a little shore salt in a twist of paper. Beside a shaving from a block at the moorings it looked quite brown. The flat is forty miles across. This far out the crust is clean and deeper than a house is tall, and the good brine lies under it.
 
-**Their houses.** Each family has one raft of nine logs with a plank house on top, roped to its neighbours. A log lasts about eighty years here, because nothing rots in salt, and then it goes soft from the middle. The first rafts are nearly all replaced by now, one log at a time. Doors are hung loose, or they jam when the town lifts.
+**Their houses.** Nine logs carry each house. After seventy years or so the salt splits one along the grain. A sawyer takes up the floor and changes that log while the family goes on living there. Doors are hung loose, because every frame shifts when the town lifts.
 
-**Everyday food.** Flat quinoa cakes baked on a hot salt slab, goat's cheese, and dried llama so well salted already that nobody has ever put a salt cellar on a table.
+**Everyday food.** Breakfast was a quinoa cake off a hot slab of salt, goat cheese and stewed rock hare. The cake cost four copper and a jar of sweet water three. At supper my landlady poured what was left in our cups back into the kettle.
 
-**The great dish.** Lifting stew, eaten the night the rafts float. Every raft puts in one thing without telling the others. The pot is passed from raft to raft on a plank, and whoever spills it cooks next year.
+**The great dish.** My landlady told me that on the night the houses lift a kettle of stew goes down each row. One year a family who had been out with the herds came home that same afternoon, and six more bowls had to be found before anyone could eat.
 
-**How they hunt.** Flamingos can't tell sky from floor in the wet months. Hunters lie flat on mirror-wet boards, pull themselves along by the fingertips, and take one bird each by the leg. Standing up scares every bird for ten miles.
+**How they hunt.** Catchers wait for a night of rain. The wet salt lets a polished board slide, and a catcher lies face down on it and draws herself along by the fingertips until she can take a bird by the leg. At the red lagoons they lay nooses before dawn as well.
 
-**Their weapons.** A salt lance: a pole with a cone of rock salt at the tip, which breaks off in the wound and hurts like nothing else. It is useless in rain. So they also carry the raft pole, which isn't.
+**Their weapons.** Raft poles shod with iron go east with the log caravan, along with slings and belt knives. Where the road narrows the men climb down and walk beside the oxen. Two of the poles I handled still had the crosspieces their owners use for pushing barges in the rains.
 
-**What is only found here.** Mirror brine, scooped from under the crust, where it lies as clear and heavy as oil. Glassmakers and dyers pay silver for it. One bucket keeps a side of beef sweet for three years.
+**What is only found here.** Glassmakers pay well for the brine under the crust, which is heavy and clear and feels like oil between the fingers. When a cutter strikes a full seam, children run for the cooper. One cask keeps beef sweet for three years. I came to price that and stayed to ask about feathers.
 
-**Buying and selling.** Salt goes out in blocks stamped with a raft's mark. Rope, tea, firewood and new logs come in. A buyer licks the block and names a price. If he licks twice, the price goes up. The logs are fetched by the town's own caravan: oxen in rawhide boots haul them on long two-wheeled carts from the forest below the eastern edge, some three weeks out and four weeks back. The loggers who go with it cut the trees themselves and pay the forest people in salt.
+**Buying and selling.** Salt leaves here at fifteen copper a block, stamped with the raft's mark. Flour, tea and iron come up through Salt Gate. Logs of the right length cannot be had on that road at any price, so the town sends its own oxen to the eastern woods, seven weeks there and back.
 
-**What they make best.** Rope. A Level rope is laid from llama wool and soaked in brine, so that it tightens as it dries. The best ropemaker, Osk, can say which raft a scrap came from by the smell.
+**What they make best.** Osk laid two lengths of llama rope across my knees and asked which he had made that morning. They looked much alike. When I bent them, a little shower of salt fell from the older one. He put it aside for a washing line.
 
-**Clothes.** Dark goggles of slotted wood, or the glare takes your eyes by thirty. Wide hats, brown wool, and salt-white boots that started out some other colour.
+**Clothes.** At the goggle carver's I sat by the door while she pared a little wood away where a pair pinched my nose. She asks ninety copper. In a basket under the bench lay the ones that had split at the slot, about one in three.
 
-**Getting about.** Sail carts in the dry season, thirty miles in an afternoon. In the wet they pole flat boats across water you could stand up in. Strangers always steer for the horizon, and there isn't one.
+**Getting about.** Before I left, a driver drew the road to Salt Gate in spilled salt on the table. He wanted to know which side of the red rag I had passed on my way up. His son was taking a loaded cart out that afternoon.
 
-**Their animals.** Llamas, which carry, give wool and complain. In the wet each one wears four little rafts on its feet, and takes about a week every year to forgive it.
+**Their animals.** Llamas carry the salt and the water. When the flat is wet their feet sink at the soft edges, so a man here laces a wooden float under each one, at two silver sixty the set. Until that is done the water carrier cannot promise the far row its jars.
 
-**In the wild.** The salt fox, white in summer and blue-grey in winter. It licks the ropes. Forty families each believe that it belongs to them, and it has never corrected anybody.
+**In the wild.** Red scum grows in the western lagoons. Shrimp eat the scum, and flamingos eat the shrimp and turn pink. They build their mud nests where the pools are too soft for a fox. In a year when the water drops early the foxes walk out, and few chicks are raised.
 
-**A plant to know.** Giant cactus, on the one rock island in the flat. It grows a finger's width a year. Doors and cradles are made from the dead ones, and the wood is full of holes, like lace.
+**A plant to know.** Giant cactus grows half an inch a year on the rock islands. Hares live in the cracks at its foot and a small wild cat lives on the hares. When a cactus dies its flesh falls away and leaves a hollow frame full of openings, which is sawn for doors, cradles and goggles.
 
-**A cure.** Bad lungs are cured by sleeping a month in a hut of salt blocks. This works. Broken hearts are treated the same way, which works about as well as anything.
+**A cure.** A cut at the bend of a finger may open every morning for a month. At the cutting grounds a little sweet water is kept apart for washing such wounds. Even in a dry week a man may ask for it and nobody charges him. Tallow goes on afterwards.
 
-**Who decides.** The Knot, three people chosen each year by drawing rope ends, sets the cutting grounds and the price of blocks. Rafts without a salt mark, mostly newcomers, draw no rope. The Hegemony of Sarrac takes one block in ten and in return leaves the town where it is. Its new surveyor has begun counting children, and the Level remember what Sarrac does after counting.
+**Who decides.** Three wardens, chosen each year by drawing rope ends, allot the cutting plots and set the price of a block. Sarrac takes one block in ten. This year its surveyor wrote down the ages of the children as well, and people here know of villages that were moved after such a count.
 
-**An odd law.** A quarrel between two rafts ends in a shared chore: both households saw, haul and stack one raftload of salt together before either is heard again. This spring the widow Anza and her neighbour Pio did it over a cut mooring. The load was stacked and the matter closed. Anza's sons say Pio cut the rope, carried less, and should simply have paid.
+**An odd law.** Anza and a neighbour fell out over a cut mooring. The wardens made the two houses saw, haul and stack a raftload of salt together before they would hear another word. Her sons showed me how the neighbour had held his end of the saw. Each boy made me take the other end.
 
-**Saying hello.** They say "Still here?" and you answer "Still tied." Answering "yes" makes people check your ropes.
+**Saying hello.** "Come round this side," a woman called, when I had wished her good morning from the next raft. "We've got the floor up." She was sitting in the doorway with her feet on a bare log, passing nails down to her son.
 
-**A saying.** "He'd drown in the mirror." Said of a person so taken with himself that he could come to harm in two inches of water.
+**A saying.** One carter spent the better part of an hour boasting of his credit at Salt Gate, and then went away without his gloves. "He'd drown in two inches," said the woman who picked them up. She hung them on a nail by the door for him.
 
-**What they believe.** There are two towns, one the right way up and one below it, and in the wet season you see your other self at your feet. Be civil. They have to live with what you do.
+**What they believe.** On the walkway one evening my landlady told me there was another Quillamar under ours. When the water lay quite still she could see her mother there. "I used to have to turn my head a little," she said. "I can see her full face now."
 
-**Never done.** Nobody spits on the floor in the wet months, or points down. It would be rude in both directions.
+**Never done.** Nobody walks among the mud nests while the birds are sitting. Even the children sent out for loose feathers leave a wide belt of them lying where the colony begins. By the end of the season the wind has banked them up like a drift of snow.
 
-**A tall tale.** Old Marrit lost her best kettle through a hole in the salt. Next wet season she saw the other Marrit, underneath, drinking tea. She shouted until her voice went. In the morning the kettle was back on its hook, scrubbed clean, with a note inside in backwards writing. Her grandson held it to a mirror. It said: LID STICKS. She has never fixed the lid, so as not to seem ungrateful.
+**A tall tale.** Marrit lost a copper kettle through the crust in the year her eldest went east for timber. That winter she dreamt often of a kitchen below her own, where a woman sat with the kettle on her lap, working at the dent in its side. In the spring a boy brought it up on a sounding line. Marrit knew it by the twist of wire on the handle. Her daughters agree about the wire. One of them still has the kettle, and she let me look for the dent. I could not find it.
 
-**Music.** The rope harp: one long wet cord stretched between two rafts and stroked with a waxed glove. It is really played by the town, since every raft that shifts changes the note. The Level hold that this is the only honest tuning, and say so whenever a fiddler from Duulang is within earshot.
+**Music.** Wet wool cords run from one raft to the next, and the player draws a waxed glove along them. In the middle of a song a man came through with a load of dung cakes. Two of the listeners held the cord up over his head until he had passed.
 
-**A game.** Skim. Two teams slide a block of salt across the wet flat with poles, and there are no edges to the field. A game ends when somebody can't see the town any more. Whoever can still see it wins.
+**A game.** Skim is played on the flooded salt, so I saw it only in a story and a sketch on a wall. Two sides push a dressed block along a course with raft poles, and a broken block loses. The best players run with the pole laid flat against its side to turn it.
 
-**Growing up.** Children wear a cord to the raft until they can tie the nine knots behind their backs. Then they cut the cord themselves. It is the one time in their lives that they are allowed to cut a rope.
+**Growing up.** Until she can tie nine mooring knots behind her back, a small child wears a cord made fast by the door. A girl in our row managed it while I was there. Her father lent her his knife to cut the cord, and she spent the morning going in and out of other people's houses.
 
-**Weddings.** Two rafts are untied from their families, poled together at noon and roped side by side. The couple must tie the last knot with one hand each. Guests are not allowed to give advice, and do.
+**Weddings.** Weddings wait for the water. The two families ease their rafts apart, I was told, and at noon the couple bring theirs into the gap and make fast, each tying the last knot with one hand. Which row to join is settled long before, when both houses reckon what they owe.
 
-**The dead.** The dead are laid in the salt at the far edge, in their boots, and don't change. People visit on the anniversary, bring news, and mention it if the boots need mending.
+**The dead.** Beyond the western cuttings the dead lie in dry salt with their boots on. Each year the families go out to straighten the markers. The man who took me there carried an awl and a length of thread. His father's left boot had come away at the heel.
 
-**The year.** Two seasons, Down and Up. The year turns on the night the rafts lift. There is a groan, then every lamp in town swings at once, and people come out in their nightshirts to shake hands.
+**The year.** The year is divided into Down, when the rafts sit on the salt, and Up, when they float. For two days before the town lifts, the carpenter says, wood knocks under the beds at night. Then at supper the hanging lamps swing towards the wall, and that is the new year.
 
-**What will kill you.** The eyes of the salt: round holes where warm water has eaten the crust thin. They look exactly like the rest. A cart and four people went into one in the year of the late rain.
+**What will kill you.** Fresh water rising from below eats a shaft through the salt and sometimes leaves a skin across the mouth. I put my pole through one with the weight of a hand. A cart wheel stuck out of another. The road stakes carry a red rag on the side to keep away from.
 
-**The neighbours.** Duulang were Level until a quarrel over whether the rope harp should be tuned to the rafts or the dunes. They left with a third of the herds and have not returned the bronze tuning peg. Hualcay sends caravans for salt. Flour and tea come from Salt Gate, a market town to the southeast, where the tollkeeper's daughter has married two Level men in turn.
+**The neighbours.** Chakiri, Toyomi, Huayrani and Iscuma stand along the nearer shore, two and a half to four hours' walk away, and send stone, clay pots and grain. Hualcay's caravans come for salt. The Duulang were once of the Level. Both peoples date their quarrel from the tuning of the rope harp.
 
-**Nobody knows why.** Each year, when the water goes, a line of single footprints is found leading in from the west to the middle of the town. They are pressed in from below.
+**Nobody knows why.** High on the rock islands a band of little white cups runs through the stone. I found it again on the next island, at much the same height. The boatmen reckon that to float a raft up there would take another forty feet of water, and nobody knows where so much would have gone.
 
 
 ## Tezerat

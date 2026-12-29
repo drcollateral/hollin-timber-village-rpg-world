@@ -4,7 +4,7 @@ import re
 
 import networkx as nx
 
-from . import alter, bodies, carry, craft, crafts, crowd, feats, fires, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, wild
+from . import alter, bodies, carry, craft, crafts, crowd, feats, fires, gear, harm, jobs, life, manifest, names, owners, parts, people, rules, sim, social, vectors, wares, water, wild
 from .db import asleep
 
 J = json.loads
@@ -28,7 +28,7 @@ class Ctx:
 
     def roll(self, stream, skill, dc, what, extra=0, verdict=True, spent=0, taught=0):
         me = self.w.me
-        bonus = me["skills"].get(skill, 0) + crafts.helps(self.w, skill) + me.get("fog_mod", 0) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
+        bonus = me["skills"].get(skill, 0) + crafts.helps(self.w, skill) + me.get("fog_mod", 0) - water.blunts(me) - (2 if me["fatigue"] > 85 else 1 if me["fatigue"] > 70 else 0) - (2 if me.get("cold", 0) > 60 else 0) - harm.penalty(self.w, "player") + extra
         r = rules.roll(self.w, stream, bonus, dc)
         self.rolls.append(f"{what}: {skill}, {r['dice'][0]}+{r['dice'][1]}{bonus:+d} = {r['total']} against {dc}" + (f": {'done' if r['ok'] else 'not done'}" if verdict else ""))
         craft.tried(self.w, skill, dc, self, r, spent, taught)
@@ -90,6 +90,7 @@ def move_item(w, it, holder_type, holder_id, slot, n=None, inside=0):
         w.x("UPDATE items SET qty=qty-? WHERE id=?", n, it["id"])
         new = w.x("INSERT INTO items(name,kind,tags,holder_type,holder_id,slot,owner,material,qty,cond,notes,hidden,inside) VALUES(?,?,?,?,?,?,?,?,?,?,?,0,?)",
                   it["name"], it["kind"], it["tags"], holder_type, holder_id, slot, it["owner"], it["material"], n, it["cond"], it["notes"], inside).lastrowid
+        w.x("UPDATE items SET (litres,salt,foul,holds)=(SELECT litres,salt,foul,holds FROM items WHERE id=?) WHERE id=?", it["id"], new)
         gear.copy(w, it["id"], new)
         return new
     w.x("UPDATE items SET holder_type=?,holder_id=?,slot=?,hidden=0,owner=?,inside=? WHERE id=?", holder_type, holder_id, slot, it["owner"], inside, it["id"])
@@ -133,7 +134,7 @@ def owner_name(w, it):
 SEEING = ("look", "search", "gesture", "wait")  # these are done even when they change nothing
 
 
-HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack", "kindle"}
+HANDLING = {"eat", "give", "show", "hold", "stow", "wear", "put_down", "sell", "look", "butcher", "cook", "tend", "coat", "alter", "fit", "take_apart", "attack", "kindle", "drink", "fill", "pour", "catch_rain"}
 
 
 def _brought(w, ref, c):
@@ -263,7 +264,7 @@ def do_go(w, a, c):
         minutes = g[here][there]["weight"]
         a_, b_ = w.place(here), w.place(there)
         outdoors = not (a_["indoor"] and b_["indoor"])
-        slow = 1.0 + (carry.SLOWER[carry.burden(w)] if minutes > 1 else 0)
+        slow = 1.0 + (carry.SLOWER[carry.burden(w)] + water.slow(w.me) if minutes > 1 else 0)
         if minutes > 5 and outdoors:
             slow += {"daylight": 0, "half light": .1, "dark": .45}[rules.light(w, w.minute)]
             we = w.get("weather")
@@ -291,6 +292,7 @@ def do_go(w, a, c):
             c.fact(f"You have stopped at {b_['name']}.")
             break
     here = w.place(w.here)
+    water.slop(w, c.minutes - before)
     wild.outskirts(w)
     life.arrive(w)
     c.arrived = True
@@ -451,8 +453,11 @@ def do_put_down(w, a, c):
         elif carry.size(it) >= carry.LARGE:
             c.fact(f"The {it['name']} is too big to throw there.")
         else:
-            move_item(w, it, "place", way["to"], "", a.quantity if a.quantity >= 1 else None)
-            c.fact(f"You throw the {it['name']}, and it lands out of reach: {way['name']}.")
+            thrown = move_item(w, it, "place", way["to"], "", a.quantity if a.quantity >= 1 else None)
+            spilt = it.get("litres") and water.open_topped(it)
+            if spilt:
+                w.x("UPDATE items SET litres=0,salt=0,foul=0 WHERE id=?", thrown)
+            c.fact(f"You throw the {it['name']}, and it lands out of reach: {way['name']}.{' The water goes everywhere.' if spilt else ''}")
             c.pass_time(1)
         return
     move_item(w, it, "place", w.here, "", a.quantity if a.quantity >= 1 else None)
@@ -683,9 +688,16 @@ def do_buy(w, a, c):
         if me["coin"] < cost:
             c.fact(f"It comes to {rules.money(cost)}. You have {rules.money(me['coin'])}.")
             return
+        no = water.refuses(w, p, n, seller) if water.is_sold(p) else ""
+        if no:
+            c.addressed.append(seller["id"])
+            c.fact(no)
+            return
         w.x("UPDATE prices SET stock=stock-?, known=1 WHERE id=?", n, p["id"])
         label = p["name"] + (f" (x{n})" if n > 1 else "")
-        if p["kind"] != "service":
+        if water.is_sold(p):
+            c.became[a.target] = f"i{water.sold(w, p, n, seller, c)}"
+        elif p["kind"] != "service":
             c.became[a.target] = f"i{_deliver(w, p['name'], p['kind'], J(p['tags']), p['material'], c, n, seller['name'] if p['kind'] == 'part' else '')}"
     me = w.me
     me["coin"] -= cost
@@ -717,8 +729,27 @@ def _to_eat(w, what):
     return (named or [i for i in own if kind and i["kind"] == kind and "raw" not in J(i["tags"])] or [None])[0]
 
 
+def do_drink(w, a, c):
+    water.drink(w, a, c)
+
+
+def do_fill(w, a, c):
+    water.fill(w, a, c)
+
+
+def do_pour(w, a, c):
+    water.pour(w, a, c)
+
+
+def do_catch_rain(w, a, c):
+    water.catch_rain(w, a, c)
+
+
 def do_eat(w, a, c):
     it = item(w, a.target)
+    if it and (water.is_sold(it) or it.get("litres")):
+        water.drink(w, a, c)
+        return
     if not it and _plain(w, a.target):
         it = _to_eat(w, a.target)
         if not it:
@@ -729,6 +760,7 @@ def do_eat(w, a, c):
         return
     tags, me = J(it["tags"]), w.me
     me["hunger"] = max(0, me["hunger"] - (38 if "hot" in tags else 30 if "food" in tags else 5))
+    water.fed(w, me, it)
     if "hot" in tags or "spirit" in tags:
         me["cold"] = max(0, me.get("cold", 0) - 25)
     w.set("player", me)
@@ -1194,6 +1226,9 @@ def do_butcher(w, a, c):
 
 def do_cook(w, a, c):
     it = item(w, a.target) or next((i for i in manifest.carried(w) + manifest.items_at(w, w.here) if "raw" in J(i["tags"])), None)
+    if it and it.get("litres"):
+        water.boil(w, it, c)
+        return
     wild.cook(w, it, c)
 
 
@@ -1253,6 +1288,8 @@ def goods_of(w, npc):
     for t in parts.begun(w)[1]:
         if people.can_make(w, npc, t) is not None:
             out.append((f"fit:{t}", f"the work of fitting the parts they have into a {t}"))
+    if water.offered(w, npc):
+        out.append(("water", "a drink of your own water, for somebody dry"))
     return out
 
 
@@ -1298,6 +1335,8 @@ def deed(w, npc, r, c=None):
     if r.deed == "take_on" and npc["id"] == "odrun" and to_player and not w.get("shop_hand", True):
         w.set("shop_hand", True)
         return f"{name} will have you in the shop.", f"You have taken {me['name']} on as a hand in the shop, at the usual 40 copper a day."
+    if r.deed == "give_item" and r.deed_ref == "water" in allowed:
+        return water.spare(w, npc) if to_player else ("", "")
     if r.deed == "give_item" and r.deed_ref in allowed:
         if to_player:
             got = _hand_over(w, npc, r.deed_ref)

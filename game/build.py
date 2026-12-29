@@ -35,7 +35,7 @@ def _fill(w, s, seed_value):
     w.set("minute", c["start_minute"]); w.set("turn", 0); w.set("place", "loft"); w.set("asleep", False)
     w.set("weather", dict(cloud=1, blow=2, wind=1, rain=0, offset=0, dry_hours=60))
     w.set("almanac", s["almanac"]); w.set("begun", False)
-    w.set("player", dict(name="Clev", pronouns="she/her", coin=c["coin"], hunger=35, fatigue=8, cold=0, exposure=0, stage=-1, fog_mod=0,
+    w.set("player", dict(name="Clev", pronouns="she/her", coin=c["coin"], hunger=35, thirst=15, fatigue=8, cold=0, exposure=0, stage=-1, fog_mod=0,
                          skills=dict(woodwork=2, timber=1, fieldcraft=1, labour=1, notice=1, footing=0)))
     for p in s["places"]:
         w.x("INSERT INTO places VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", p["id"], p["name"], p["kind"], p["x"], p["y"], p["vx"], p["vy"], p["known"],

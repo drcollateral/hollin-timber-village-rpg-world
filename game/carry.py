@@ -70,8 +70,10 @@ def bulk(it, n=None):
 
 
 def weight(it):
-    what = f"{it['name']} {it['material'] or ''}".lower() + (" carcass" if it["kind"] == "carcass" else "")
-    return bulk(it) * (2 if HEAVY.search(what) or it["kind"] == "material" and TIMBERS.search(what) else .5 if LIGHT.search(what) else 1)
+    from . import water
+    full = water.weight(it)
+    what = (f"{it['name']} {it['material'] or ''}".lower().replace("water", "") if water.holds(it) else f"{it['name']} {it['material'] or ''}".lower()) + (" carcass" if it["kind"] == "carcass" else "")
+    return bulk(it) * (2 if HEAVY.search(what) or it["kind"] == "material" and TIMBERS.search(what) else .5 if LIGHT.search(what) else 1) + full
 
 
 # ------------------------------------------------------------ what the player has on them
@@ -114,6 +116,9 @@ def fits(w, it, box, n=None):
         outer = w.one("SELECT * FROM items WHERE id=?", outer["inside"]) if outer["inside"] else None
     if size(it) >= LARGE and space(box) < 40 or size(it) == HUGE:
         return False
+    from . import water
+    if box.get("litres") or it.get("litres") and water.open_topped(it):  # not into water, and not to be spilt
+        return False
     return bulk(it, n) <= left_in(w, box)
 
 
@@ -129,7 +134,8 @@ def room_for(w, it, n=None):
             continue
         if fits(w, it, b, n):
             return b["id"]
-    if size(it) == SMALL and sum(bulk(i) for i in pocket(w)) + bulk(it, n) <= POCKETS:
+    from . import water
+    if size(it) == SMALL and not (it.get("litres") and water.open_topped(it)) and sum(bulk(i) for i in pocket(w)) + bulk(it, n) <= POCKETS:
         return 0
     return None
 
@@ -245,7 +251,8 @@ def fullness(w, b):
 def about(w, it):
     who = w.npc(it["owner"]) if it["owner"] not in ("", "player", None) else None
     from .sim import label
-    return ", ".join(x for x in (craft.grade(w, it), f"belongs to {label(who)}" if who else "") if x)
+    from . import water
+    return ", ".join(x for x in (water.says(it), craft.grade(w, it), f"belongs to {label(who)}" if who else "") if x)
 
 
 def ledger(w):

@@ -6,7 +6,7 @@ their own secrets, and scenes they were physically present for. Nobody else's an
 import json
 import re
 
-from . import actions, config, craft, crowd, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, wild
+from . import actions, config, craft, crowd, gear, harm, jobs, life, looks, manifest, names, owners, parts, people, rules, sim, social, vectors, water, wild
 from .llm import block
 
 J = json.loads
@@ -70,6 +70,9 @@ def persona_block(world, npc):
         area = world.all("SELECT text FROM area_lore WHERE place_id=? ORDER BY id", npc["home"])
         if area:
             L += ["", "[WHAT EVERYBODY WHERE YOU LIVE KNOWS]"] + [f"- {a['text']}" for a in area]
+        its = water.known(world, npc)
+        if its:
+            L += ["", "[WATER WHERE YOU LIVE]"] + [f"- {a}" for a in its]
         own = crowd.lines(world, npc)
         if own:
             L += ["", "[THOSE YOU BELONG WITH]"] + [f"- {a}" for a in own]
@@ -348,6 +351,8 @@ REFEREE = """You are the referee of a grounded text roleplay. The player types f
 - wash: washing themselves, or tidying up to be seen.
 - kindle: lighting a stove or a hearth, or putting more on it. target is the stove, weapon the id of what is burnt, quantity how many. It is never an attempt.
 - Giving up a piece of work that is begun and not finished is take_apart with its j id as target; only if the player plainly means to give it up.
+- drink: water, or anything else to drink. target is the thing drunk from, empty for the water of the place. fill: putting water in a thing they have: target is that thing, to the thing it is poured from, or empty for the water of the place. pour: target is what is poured from, to the thing or the person it goes to, empty for on the ground. Water drunk or poured is never give or eat.
+- catch_rain: only if the player says they set something out for the rain: target is what the water is to end up in, weapon the id of whatever they say it is to run off, if anything; detail 'roof' if they say it runs off a roof.
 - Nothing sexual happens in this game, by anybody or to anybody, in acts or in words, even as a joke. Set barred, and leave everything out. The same goes for any flirting with somebody marked (under 18). A kind or teasing word to a grown person is only a say act.
 - put_down: setting a thing down here. Tossing it into the next room, up a ladder or out of a door is put_down with to the id of that way out; the player stays where they are.
 - sharpen: putting an edge on tools. One act does all of them. to is the person whose work it is, if the player has them do it for pay: that is the one act, with no pay beside it, and copper is what the player offers, 0 if they name no sum. Leave it out unless the player says it.

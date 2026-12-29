@@ -1,13 +1,13 @@
 """Deterministic descriptions of the scene. These strings are the only source of physical fact any model gets."""
 import json
 
-from . import carry, crowd, gear, harm, jobs, land, life, looks, rules, sim, wares, wild
+from . import carry, crowd, gear, harm, jobs, land, life, looks, rules, sim, wares, water, wild
 from .db import asleep
 
 
 def qty(it):
     n = it["qty"]
-    return (it["name"] if n == 1 else f"{it['name']} (x{n:g})") + (" (lit)" if '"burning"' in (it.get("tags") or "") else "")
+    return (it["name"] if n == 1 else f"{it['name']} (x{n:g})") + (" (lit)" if '"burning"' in (it.get("tags") or "") else "") + (f" ({water.says(it)})" if it.get("litres") else "")
 
 
 def items_at(world, place):
@@ -35,7 +35,7 @@ def npc_items(world, nid, visible_only=True):
 
 def body_words(me):
     out = []
-    for key, marks in (("hunger", ((88, "weak with hunger"), (60, "hungry"), (40, "could eat"))), ("fatigue", ((93, "exhausted"), (72, "tired"), (50, "a little tired"))),
+    for key, marks in (("hunger", ((88, "weak with hunger"), (60, "hungry"), (40, "could eat"))), ("thirst", water.WORDS), ("fatigue", ((93, "exhausted"), (72, "tired"), (50, "a little tired"))),
                        ("cold", ((85, "dangerously cold"), (45, "chilled through"), (20, "cold")))):
         for lim, word in marks:
             if me.get(key, 0) >= lim:
@@ -66,6 +66,8 @@ def scene(world, viewer="player"):
          f"Weather: {rules.weather_words(world, now, w)}."]
     if not p["indoor"]:
         L.append(f"Standing water on the ground here: {land.water_words(world, p)}.")
+    if water.scene(world, p):
+        L.append(water.scene(world, p))
     alive = life.about(world, viewer != "player")
     if alive:
         L.append(f"Living things about (true, and there to be noticed; one of them now and then is enough, and none at all is often right): {'; '.join(alive)}.")
@@ -90,6 +92,8 @@ def scene(world, viewer="player"):
     v = world.npc(viewer) if viewer != "player" else None
     if v:
         L += looks.seen(world, v)
+        if water.mood(world, v):
+            L.append(water.mood(world, v))
     for n in world.present(awake=False):
         who = "You" if n["id"] == viewer else (sim.label(n) if v is None else n["name"]) + f" ({n['pronouns']})"
         its = [f"{qty(i)}{' (in ' + i['slot'] + ')' if 'hand' in i['slot'] else ''}" for i in npc_items(world, n["id"])]
@@ -134,6 +138,7 @@ def referee_view(world):
     if me.get("ways"):
         L.append(f"[WAYS OF THEIR OWN] {'; '.join(me['ways'])}")
     L.append(f"\n[WHERE THE PLAYER IS]\n{here} = {world.place(here)['name']}")
+    L.append(f"\n[WATER HERE] {water.view(world)}")
     L.append("\n[WAYS OUT]")
     L += [f"{e['id']} = {e['name']} ({e['kind']}, about {e['minutes']} min)" for e in exits(world)]
     L.append("\n[OTHER PLACES THE PLAYER KNOWS]")

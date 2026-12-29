@@ -696,7 +696,7 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 
 ## Quillamar
-Raft town. Two hundred log rafts, roped together eight miles out on a salt flat. In the dry months they sit on hard white crust while the town saws salt and hunts flamingos on polished boards. Then the rain comes, a hand's depth of water turns the whole flat into a mirror, and every house lifts and floats.
+Raft town. Two hundred log rafts lie roped together eight miles out on a salt flat. In the dry months the Level saw blocks from the hard white crust. After the first rain, flamingo catchers slide out on polished boards over a film of water. A hand's depth is enough to lift the whole town.
 
 **Their own map, "Where the Floor Holds".** Raft masters sounded and paced the flat through forty dry seasons, then stitched it. Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark. It marks no shade anywhere, because the Level have stopped expecting any.
 

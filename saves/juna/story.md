@@ -775,3 +775,11 @@ You push the loose door and step in out of the breeze, the pick still in your ri
 Quiteria Dorn is by the door, sorting wood. She taps each piece, and the small dry knock of it sounds close in the plank house.
 
 Quiteria Dorn: "Both of them, and the sun not halfway up! Twenty I said, Juna, so there's your twenty, and stop wrinkling, it's all there. I fetched Benat's crust pick to your door myself, further than these knees have cared to go since the dry began, and I'd say it was well spent. He had my coin in the spring and dug one side, so he'll be hearing from me."
+
+## Turn 74, 10:41 am
+
+**I nod goodbye, walk home, and leave the pick just inside my door.**
+
+You nod goodbye to Quiteria Dorn and step out into Quillamar, where the breeze comes cool across the rows. It is about a minute's walk, then another to your own door on the last raft of its row.
+
+The loose door gives under your hand. You set the crust pick down just inside it, on the long clear stretch of floor, and the wood takes its weight with a short knock.

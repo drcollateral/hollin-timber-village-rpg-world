@@ -107,7 +107,7 @@
 - **Wool cap**: Saturnina Poma said she could sell you one, usually 45 copper.
 - **Filled fat lamp**: Veronka Salas said a lamp is 25 copper, filled with llama fat.
 - **Thin wicks**: Veronka Salas said she will twist you thin wicks and would sooner have fat for them than copper, and named one lump of flamingo fat for six.; You gave Veronka Salas two lumps of flamingo fat for wicks, and she said that is twelve, six for each lump.
-- **Holding the llama's rope**: Oyelle Sabban offered 5 copper, paid when it is done, for about an hour tomorrow morning holding her llama's rope without talking while Ilario Penhale ties the foot rafts on.; Oyelle Sabban raised her offer from 5 copper to 10 copper, paid when the last raft is on, for one hour tomorrow morning, and said you could set off for Chakiri after that.
+- **Holding the llama's rope**: Oyelle Sabban offered 5 copper, paid when it is done, for about an hour tomorrow morning holding her llama's rope without talking while Ilario Penhale ties the foot rafts on.; Oyelle Sabban raised her offer from 5 copper to 10 copper, paid when the last raft is on, for one hour tomorrow morning, and said you could set off for Chakiri after that.; Oyelle Sabban offered 10 copper and, on top of it, the loan of the water jar you have from her, filled for nothing when Ilario is done, with the jar to come back tomorrow evening.
 
 ## Timber
 

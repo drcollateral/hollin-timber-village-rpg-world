@@ -3,12 +3,11 @@
 
 ## Belongings
 
-- **In hand**: crust pick: poor quality, sound.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 3 silver 12 copper.
-- **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 8:30 am; bundle of pink feathers (x3), last seen 13th of Nutting, 8:30 am; salted raw flamingo (x2), last seen 13th of Nutting, 8:30 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 8:30 am; mirror board, last seen 13th of Nutting, 8:30 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am.
+- **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 10:45 am; bundle of pink feathers (x3), last seen 13th of Nutting, 10:45 am; salted raw flamingo (x2), last seen 13th of Nutting, 10:45 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 10:45 am; mirror board, last seen 13th of Nutting, 10:45 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 10:45 am; bone dart, last seen 13th of Nutting, 10:45 am; bone dart, last seen 13th of Nutting, 10:45 am; crust pick, last seen 13th of Nutting, 10:45 am.
 
 ## People
 

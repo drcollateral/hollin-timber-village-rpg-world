@@ -853,3 +853,11 @@ Maite Lerin: "There it is, the whole stuck heap in bits and my own cut in, and t
 **I say to Maite: "None today unfortunately. Thanks for filling up my day, it was enjoyable, I always appreciate messing with the other trades. This salt will go to good use, gotta preserve the birds. Take care Maite, come by after 8 pm when my stove is on and we can chat."**
 
 Maite Lerin: "Maybe, Juna, and that's the honest of it. I've nine households to get round about that stack, my wrists are done with sawing and I'm up early for more. If I'm still on my feet after eight I'll come and sit by your stove a bit, but don't keep it burning on my account."
+
+## Turn 82, 4:19 pm
+
+**I say to Maite: "Hey Maite, I just meant in general, any night. Zero pressure to come tonight, don't worry."**
+
+Ruperto Sagarra's wedges knock into the bed one after another while Pascual Rocha sets block on block and counts them over under his breath. The sun is still warm on your face under a clear sky, and the light breeze carries the grit and scrape of the work across the flat.
+
+Maite Lerin: "Any night, is it? Good, that's easier on my wrists. Some evening when I'm not sawn to bits, then, and you can tell me how the catching goes."

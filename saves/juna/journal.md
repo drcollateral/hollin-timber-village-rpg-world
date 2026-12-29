@@ -58,6 +58,7 @@
 - **Nazario**: Veronka Salas said that if she sees him first she will tell him you are after him and which door is yours, but she will not go up and down the rows looking for you.
 - **Fat from your next birds**: Veronka Salas asked you to bring it to her before you show it to anybody else, and said she would give wicks for it at the same rate as today.
 - **Water jar**: Veronka Salas said she has no water jar to sell, and to ask Nazario for one when you see him about the lamp.
+- **Apolonia Tintaya**: Oyelle Sabban said to ask her before you pay for the stone, because she may not have a beast that will take it all in one lump.
 
 ## Places
 
@@ -134,6 +135,7 @@
 - **The slaughter**: Veronka Salas said it has been put off twice now, and that Evaristo shouts at her if she so much as asks.
 - **Cooking flamingo on a salt slab**: Fermin Achard said that skin down on the low slab the skin came up crisp and a bit salty and the breast dark and soft, but the legs were still tough by the bone, and that next time he would take the legs off and start them a good hour sooner.
 - **Apolonia Tintaya**: Oyelle Sabban said her llamas come over from Chakiri every second or third day, and to ask what she would want to bring the stone if it is too heavy for you.
+- **Stone table top**: Oyelle Sabban said that if Apolonia says no, two thinner pieces would load a lot easier on a llama, and you could lay them side by side at home.
 
 ## Encyclopedia
 

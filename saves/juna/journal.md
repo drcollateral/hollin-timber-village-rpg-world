@@ -7,7 +7,7 @@
 - **Worn**: canvas bag: plain quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 11:45 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 11:45 pm; salted raw flamingo (x2), last seen 12th of Nutting, 11:45 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 11:45 pm; wool coat, last seen 12th of Nutting, 11:45 pm; leather boots, last seen 12th of Nutting, 11:45 pm; mirror board, last seen 12th of Nutting, 11:45 pm; small bunch of black flamingo feathers, last seen 12th of Nutting, 11:45 pm; bone dart, last seen 12th of Nutting, 11:45 pm; bone dart, last seen 12th of Nutting, 11:45 pm.
+- **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 1:38 am; bundle of pink feathers (x3), last seen 13th of Nutting, 1:38 am; salted raw flamingo (x2), last seen 13th of Nutting, 1:38 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 1:38 am; wool coat, last seen 13th of Nutting, 1:38 am; leather boots, last seen 13th of Nutting, 1:38 am; mirror board, last seen 13th of Nutting, 1:38 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 1:38 am; bone dart, last seen 13th of Nutting, 1:38 am; bone dart, last seen 13th of Nutting, 1:38 am.
 
 ## People
 
@@ -97,6 +97,7 @@
 - **Working the board's edge**: With Quiteria Dorn beside me, where the knife tried to dig I turned the board about and cut the other way, and the shavings came long and whole.
 - **Letting in a piece**: Where the grey went too deep it was cut out square, and a thin fitted piece was set in with warm hide glue, pegged and pared level.
 - **Bone darts**: My bone darts slide loosely along the open hollow of the split lower leg bone, with a little room all round.
+- **Opening a bone pipe**: While I was scoring the ends of the flamingo leg bone by the stove, it split and half of what had been done had to be done again, with about an hour of work still remaining.
 
 ## Hearsay
 

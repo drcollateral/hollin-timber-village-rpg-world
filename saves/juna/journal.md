@@ -3,11 +3,12 @@
 
 ## Belongings
 
+- **In hand**: crust pick: poor quality, sound.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
-- **Worn**: canvas bag: plain quality, sound.
+- **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 8:30 am; bundle of pink feathers (x3), last seen 13th of Nutting, 8:30 am; salted raw flamingo (x2), last seen 13th of Nutting, 8:30 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 8:30 am; wool coat, last seen 13th of Nutting, 8:30 am; leather boots, last seen 13th of Nutting, 8:30 am; mirror board, last seen 13th of Nutting, 8:30 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am.
+- **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 8:30 am; bundle of pink feathers (x3), last seen 13th of Nutting, 8:30 am; salted raw flamingo (x2), last seen 13th of Nutting, 8:30 am; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 8:30 am; mirror board, last seen 13th of Nutting, 8:30 am; small bunch of black flamingo feathers, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am; bone dart, last seen 13th of Nutting, 8:30 am.
 
 ## People
 
@@ -64,6 +65,7 @@
 - **Fuel**: Nothing that burns grows out here and it all comes in by llama or off the backs of llamas, with dung cakes stacked under covers against the wet and guarded like food.
 - **Lying board**: The underside has a long raised splinter, one that would hiss and catch on water.
 - **Flamingo bones**: In my two sets, the longest bones are the lower and upper legs, ten to nearly twelve inches and a quarter inch through; the first bird's left upper leg and left shoulder strut are fine, the second's right thigh, right upper wing bone and right leg splint are fine, and both its lower legs are good.; Of the four I took out for darts, the first bird's right leg splint is good, its left lower leg bone is plain and ten inches by a quarter inch, and both left leg splints are poor.
+- **Digging out logs**: I dug the salt from under both of Quiteria Dorn's sunk logs with a crust pick, and both came free.
 
 ## Feats
 

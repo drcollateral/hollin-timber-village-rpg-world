@@ -6,7 +6,7 @@
 - **In hand**: water jar: half full of fresh water, good quality, sound, belongs to Oyelle Sabban.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
-- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
+- **In the canvas bag**: nearly empty. tinderbox: plain quality, sound.
 - **The load**: easily carried. Purse: 3 silver 10 copper.
 - **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 4:39 pm; bundle of pink feathers (x3), last seen 13th of Nutting, 4:39 pm; salted raw flamingo (x2), last seen 13th of Nutting, 4:39 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 4:39 pm; mirror board, last seen 13th of Nutting, 4:39 pm; small bunch of black flamingo feathers, last seen 13th of Nutting, 4:39 pm; bone dart, last seen 13th of Nutting, 4:39 pm; bone dart, last seen 13th of Nutting, 4:39 pm; crust pick, last seen 13th of Nutting, 4:39 pm; stamped salt block, last seen 13th of Nutting, 4:39 pm.
 
@@ -53,6 +53,9 @@
 - **Flamingo fat for lamps**: Veronka Salas said it will burn but is soft and will not last a night the way llama fat does, and that raw it would spit and stink the house out.
 - **Making flamingo fat fit for a lamp**: Veronka Salas said to cut it small, melt it slow, strain it through a cloth till there is no skin in it and use a thin wick, and that she would sooner stir it in with llama fat to stiffen it.
 - **A lamp for bird fat**: Veronka Salas said she cannot shape a new sort of lamp out of clay, and to ask Nazario when he is next over from the kiln for one that is small and deep, closed in at the top, with a narrow spout that holds a thin wick upright, and not a wide open one.
+- **Borrowed lamp**: Veronka Salas said you can borrow a filled lamp till you have found Nazario, and that she wants it back whole and wiped out, with no bird fat put in it.
+- **Nazario**: Veronka Salas said that if she sees him first she will tell him you are after him and which door is yours, but she will not go up and down the rows looking for you.
+- **Fat from your next birds**: Veronka Salas asked you to bring it to her before you show it to anybody else, and said she would give wicks for it at the same rate as today.
 
 ## Places
 
@@ -101,7 +104,7 @@
 - **Jar of sweet water**: You paid Oyelle Sabban 2 copper for a jar of sweet water, with the jar lent and to come back.
 - **Wool cap**: Saturnina Poma said she could sell you one, usually 45 copper.
 - **Filled fat lamp**: Veronka Salas said a lamp is 25 copper, filled with llama fat.
-- **Thin wicks**: Veronka Salas said she will twist you thin wicks and would sooner have fat for them than copper, and named one lump of flamingo fat for six.
+- **Thin wicks**: Veronka Salas said she will twist you thin wicks and would sooner have fat for them than copper, and named one lump of flamingo fat for six.; You gave Veronka Salas two lumps of flamingo fat for wicks, and she said that is twelve, six for each lump.
 
 ## Timber
 

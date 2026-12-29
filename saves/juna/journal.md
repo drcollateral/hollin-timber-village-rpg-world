@@ -12,23 +12,42 @@
 
 ## People
 
+- **Anselma Choque**: 53, layer-out of the dead, who takes them to the salt and keeps the place. A round-shouldered woman in a clean grey apron, carrying a pair of worn boots by the laces.
 - **Benat Urrutz**: 19, raft freer. A long-armed young man, white to the knees, carries a pick over one shoulder and a flat cake in his other hand.
+- **Benigna Etxarri**: 67, wool spinner. A small woman with a spindle in one hand and a very large bunch of keys that fit nothing on her belt.
+- **Bruno Alcaraz**: 33, beer brewer, who works from the back of the stove house. A plump man with a wet apron and a high giggle carries a tub with both arms round it.
+- **Candelaria Vilca**: 47, keeper of the salt squares. A tall woman with a wide rake stands in a rimmed square of wet salt.
 - **Casilda Umbert**: 37, rope splicer. A quick, thin woman sits astride the rope between two rafts, working strands apart with a wooden spike.
+- **Crispina Tolaba**: 39, fire watcher by night, and sweeper of flues. A short woman grey with soot to the elbows, with a long hair brush strapped across her back and a clapper at her belt.
 - **Domitila Huanca**: 34, ox driver, who drives the log carts and looks after the oxen's feet and rawhide boots. A broad freckled woman in a leather apron, with rawhide laces looped round her neck and an awl stuck in her hat band.
+- **Estefana Goiri**: 27, player of the rope harp, and wool washer. A solemn young woman with raw red hands and one long glove tucked under her arm.
+- **Evaristo Cusi**: 50, slaughterer and meat drier. A big red-faced man in a stiff leather apron, with a scale beam hung over his shoulder.
 - **Fermin Achard**: 52, cake baker. A heavy man with floured forearms turns flat cakes on a slab of salt with his fingers. Fermin Achard, the baker, was at a meal in his bakehouse.; He asked Juna if he could spare him an hour, saying he had not half the dung cakes he wanted under cover and would dearly like to keep the slab hot right through the wet.; He said he gets his quinoa from Salt Gate and pays for it in salt, whatever the carrier tells him it comes to.; He asked Juna to stand the dung cakes lying outside along the wall on edge under the cover, up off the ground, with a finger's room between so the air gets through, and to set any that feel damp apart at the open side so they don't spoil the dry ones.; He said rain on a plank roof sends him off to sleep every rest day.; He said flamingo is a good bird, dark and rich, and that he would give it a low slab and most of a morning, skin down first so it sits in its own fat.; He said I may have the bird's bill and feet now, the bones when he has eaten it if I come by tomorrow evening, and whatever fat is left in the pan along with the bones.; He said he has no use for the leg strings himself, and that if Juna comes by this evening when he has eaten, they will be put by with the bones.
+- **Florian Arnedo**: 44, keeper of the salt huts, where people with bad lungs sleep. An upright man with oiled black hair parted exactly in the middle, wearing a spotless white coat.
+- **Gaspar Mendia**: 41, raft carpenter, who changes logs, caulks seams and hangs doors. A loose-limbed man with wooden pegs held in his teeth and shreds of wool stuck all over his coat.
 - **Heriberto Quilca**: 43, far logger, who goes with the caravan, chooses the trees in the forest, fells them and cuts them to raft length. A tall stooping man with thick forearms, bark stains on his sleeves and a cloth wrapped round the head of his axe. He said he has watched men stand on a floating trunk down in the forest while the water took them off round the bend.
+- **Hilaria Zubiri**: 58, keeper of the stove house. A stout woman with rolled sleeves and a cracked, carrying voice stands at the door with a basket on her hip.
+- **Idoia Poma**: 28, felter of boot liners, and Saturnina Poma's younger sister. A tall woman with a child on her hip and wool fluff in her hair laughs at something nobody else has heard.
 - **Ilario Penhale**: 34, maker of llama foot rafts. A neat, stiff-backed man kneels by a llama, holding its foot up and tying a small square frame under it.
+- **Isidro Valcarce**: 36, teacher of the children. A thin stooping man with a loop of knotted cord on each wrist and chalky salt on his cuffs.
 - **Jacinto Belaunde**: 19, caravan hand, who loads and ropes the logs, gathers firewood and walks beside the carts. A wiry youth with peeling cheeks, a coil of bark rope over one shoulder and boots worn through at both heels.
 - **Leocadia Arrieta**: 56, caravan leader, who takes the log carts to the forest, settles the price with the forest people and decides whose raft gets each log. A small upright woman with a white plait, a tally stick pushed through her belt and salt cracks across her knuckles.
+- **Matias Etxarri**: 35, sawyer on a salt cutting gang. A square-shouldered man with salt in his eyebrows holds something very small up to the light between finger and thumb.
+- **Melchor Copa**: 62, rope reel turner by day, and reckoner of Skim. An old man with a crooked nose sits with his back to the stove and a pole across his knees.
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
 - **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.
-- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.
+- **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
+- **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.
 - **Rosenda Mayta**: 49, healer and midwife. A heavy woman with a brown blanket over her shoulders and a row of little leather bags hung from her belt.
+- **Ruperto Sagarra**: 55, head of a sawing gang that cuts salt blocks. A lean man with cracked lips and a wet rag tied round his neck leans on the handle of a long saw.
 - **Sabela Ormaechea**: 22, dung gatherer and drier, who supplies the stoves. A young woman with sleeves pushed to the shoulder slaps flat cakes of dung onto a plank wall.
 - **Saturnina Poma**: 31, trader with the carts, and sewer of wool coats and hide boots. A thin woman in a coat too big for her sits on a sack with a curved needle stuck through her collar.
+- **Severo Luque**: 64, cutter of dead cactus stems, and maker of doors and cradles. A bent man with a short saw on his back and old scratches all over his forearms.
+- **Tadea Larrun**: 29, llama herder, who minds the beasts that are not working. A sunburnt woman with a sling round her waist and straw caught in her shawl walks at the front of a string of llamas.
 - **Ulises Paredes**: 45, fuel cutter, who grubs the hard green cushion plants off the brown ridges and brings them in to burn. A thickset man with a mattock over his shoulder leads two llamas loaded with lumps of grey-green turf.
 - **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight. She said bird fat is soft, burns quick and runs, so she would not put it in a lamp that has to last a night, but it would do for a short one.
 - **Wenceslao Ticona**: 57, smith who makes and mends picks, salt saws and knives. A short bald man with a white moustache turns a half made pick this way and that, frowning at its shape. He asked to see what the salt had done to the underside of the board and said its edge would not be right, whoever shaped it.; He said he has no old pick to lend, and that what is on his bench is other people's, waiting on him.; He said to bring the board in and he would turn it over and look.
+- **Ximena Apaza**: 24, ground tester, who sounds the crust and stakes the safe ways. A young woman with a long iron-shod pole and a bundle of short stakes on her back walks with her eyes on the ground.
 
 ## Places
 
@@ -61,6 +80,8 @@
 - **Mirror board**: Quiteria Dorn said putting the front edge right is an evening's work, fifteen copper if it is no worse than it looks.
 - **Learning the knife**: Quiteria Dorn said that for ten copper I can sit by her with my own knife and she will show me how to go with the wood.; Juna paid Quiteria Dorn 10 copper to sit by her and put the board's front edge right with his own knife.
 - **Black feathers**: Nuria Castell offered three copper for the small bunch of black feathers and said I could keep them if that was not worth parting with them.
+- **Flamingo feet**: Quiteria Dorn said she would give a copper a foot if I bring them by and they are not stinking.
+- **Digging out logs**: Quiteria Dorn offered twenty copper to take a pick to her two sunk logs, paid when they are free.
 
 ## Timber
 

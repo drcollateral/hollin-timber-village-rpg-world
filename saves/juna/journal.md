@@ -7,6 +7,7 @@
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: nearly empty. tinderbox: plain quality, sound.
+- **In the pockets**: cup: plain quality, sound; twist of twelve thin wool wicks: poor quality, sound; filled fat lamp: plain quality, sound, belongs to Veronka Salas.
 - **The load**: easily carried. Purse: 3 silver 10 copper.
 - **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 4:39 pm; bundle of pink feathers (x3), last seen 13th of Nutting, 4:39 pm; salted raw flamingo (x2), last seen 13th of Nutting, 4:39 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 4:39 pm; mirror board, last seen 13th of Nutting, 4:39 pm; small bunch of black flamingo feathers, last seen 13th of Nutting, 4:39 pm; bone dart, last seen 13th of Nutting, 4:39 pm; bone dart, last seen 13th of Nutting, 4:39 pm; crust pick, last seen 13th of Nutting, 4:39 pm; stamped salt block, last seen 13th of Nutting, 4:39 pm.
 
@@ -47,7 +48,7 @@
 - **Severo Luque**: 64, cutter of dead cactus stems, and maker of doors and cradles. A bent man with a short saw on his back and old scratches all over his forearms.
 - **Tadea Larrun**: 29, llama herder, who minds the beasts that are not working. A sunburnt woman with a sling round her waist and straw caught in her shawl walks at the front of a string of llamas.
 - **Ulises Paredes**: 45, fuel cutter, who grubs the hard green cushion plants off the brown ridges and brings them in to burn. A thickset man with a mattock over his shoulder leads two llamas loaded with lumps of grey-green turf.
-- **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight. She said bird fat is soft, burns quick and runs, so she would not put it in a lamp that has to last a night, but it would do for a short one.
+- **Veronka Salas**: 63, lamp maker, who renders llama fat, twists wicks and keeps the lamps lit for night work. A tiny old woman with greasy shining fingers carries a lit clay lamp in broad daylight. She said bird fat is soft, burns quick and runs, so she would not put it in a lamp that has to last a night, but it would do for a short one.; She asked you to go to Evaristo Cusi and ask what day they will kill the llamas and whether she can have fat from it, and said she has only thanks to give you for it.
 - **Wenceslao Ticona**: 57, smith who makes and mends picks, salt saws and knives. A short bald man with a white moustache turns a half made pick this way and that, frowning at its shape. He asked to see what the salt had done to the underside of the board and said its edge would not be right, whoever shaped it.; He said he has no old pick to lend, and that what is on his bench is other people's, waiting on him.; He said to bring the board in and he would turn it over and look.
 - **Ximena Apaza**: 24, ground tester, who sounds the crust and stakes the safe ways. A young woman with a long iron-shod pole and a bundle of short stakes on her back walks with her eyes on the ground.
 - **Flamingo fat for lamps**: Veronka Salas said it will burn but is soft and will not last a night the way llama fat does, and that raw it would spit and stink the house out.
@@ -56,6 +57,7 @@
 - **Borrowed lamp**: Veronka Salas said you can borrow a filled lamp till you have found Nazario, and that she wants it back whole and wiped out, with no bird fat put in it.
 - **Nazario**: Veronka Salas said that if she sees him first she will tell him you are after him and which door is yours, but she will not go up and down the rows looking for you.
 - **Fat from your next birds**: Veronka Salas asked you to bring it to her before you show it to anybody else, and said she would give wicks for it at the same rate as today.
+- **Water jar**: Veronka Salas said she has no water jar to sell, and to ask Nazario for one when you see him about the lamp.
 
 ## Places
 

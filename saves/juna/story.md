@@ -953,3 +953,11 @@ The strands for the wick lie across her knee. From outside, under the eaves, com
 Veronka Salas: "So I've to wait till the wicks are gone before I hear if lots is lots, and I'll be counting too, Juna, because I know how long a wick lasts. Twelve, that is, six for each lump, and they're the thin ones, so don't go putting two in together to make it brighter. Yes, you can borrow a lamp, a filled one, till you've found Nazario, but it's a loan, and I want it back whole and wiped out, with no bird fat put in it. If I see him first I'll tell him you're after him and which door is yours, but I'll not go up and down the rows looking for you, not with this pot on the stove. And will you bring me the fat off your next birds before you show it to anybody else? I'd give you wicks for it, same as today, because I can't get a straight answer out of anyone about the slaughter."
 
 She leans over and looks into the rendering pot.
+
+## Turn 92, 5:18 pm
+
+**I say to Veronka: "Sure thing, I really appreciate this. Come by anytime if you need anything I can help with that others can't. Oh, and you wouldn't have a spare water jar you'd sell me, would you?"**
+
+Veronka Salas: "No, I've no water jar to sell you, Juna. The only jar in here has fat in it, so ask Nazario for one when you see him about the lamp. But there is a thing you could do for me, since you say so. Would you go to Evaristo Cusi and ask him what day they'll kill the llamas, and whether I can have fat from it? I ask him politely and he shouts at me that there is none, and he might talk to you. I've nothing to give you for it but my thanks, so say no if you'd rather not."
+
+She lays the finished wick on her knee and starts twisting another.

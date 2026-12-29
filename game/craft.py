@@ -146,7 +146,7 @@ def before(w):
     """How things stand as a stretch of work begins."""
     me = w.me
     return dict(edges=w.get("edge", 40) >= 50, light=rules.light(w, w.minute) == "daylight",
-                clear=me["fatigue"] < 50 and me["hunger"] < 40 and me.get("cold", 0) < 20 and me.get("stage", -1) < 0)
+                clear=me["fatigue"] < 50 and me["hunger"] < 40 and me["thirst"] < 60 and me.get("cold", 0) < 20 and me.get("stage", -1) < 0)
 
 
 def worked(w, jid, hours, was, careful, cuts=True):

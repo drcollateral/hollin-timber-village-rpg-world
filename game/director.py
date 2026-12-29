@@ -2,7 +2,7 @@
 import asyncio
 import re
 
-from . import actions, callings, carry, config, crowd, jobs, leaders, life, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, wild
+from . import actions, callings, carry, config, crowd, jobs, leaders, life, lives, owners, prompts, rules, shop, sim, social, table, vectors, view, water, wild
 from .actions import record
 from .db import asleep, in_hollin
 from .llm import Declined, TurnError, PLAN
@@ -116,6 +116,7 @@ class Director:
         wild.outskirts(w)
         life.arrive(w)
         crowd.arrive(w)
+        water.settle(w)
         try:
             ruling = await self.llm.ask(Ruling, config.REFEREE_MODEL, *prompts.referee_messages(w, text), effort=config.REFEREE_EFFORT)
         except Declined:

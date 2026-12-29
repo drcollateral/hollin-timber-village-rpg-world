@@ -5,7 +5,7 @@ A sort may have a first, a second and a third, if that is how it runs itself. Th
 import json
 import math
 
-from . import rules
+from . import rules, water
 from .db import in_hollin
 
 FOLK = dict(one="townsperson", many="people going by", slots=9, shifts=((7, 11), (9, 13), (12, 16), (15, 19), (17, 21)), rest=True, does=("going by with a basket", "talking to a neighbour", "waiting for somebody", "looking at the sky"),
@@ -50,16 +50,16 @@ def at_home(w, key):
 
 
 def sort_of(t, g):
-    return FOLK if g == "folk" else t["sorts"][g]
+    return FOLK if g == "folk" else water.SORTS[g] if g in water.SORTS else t["sorts"][g]
 
 
 def sorts(w, p):
     """Which sorts are to be met with out of doors in one place."""
     key, t = town(w, p["id"])
     if not t or p["indoor"]:
-        return []
+        return water.about(w, p)
     now = set(inside(w, key, t))
-    return [g for g, s in t.get("sorts", {}).items() if p["id"] in s["where"] and (not s.get("caravan") or g in now)] + ["folk"]
+    return [g for g, s in t.get("sorts", {}).items() if p["id"] in s["where"] and (not s.get("caravan") or g in now)] + water.about(w, p) + ["folk"]
 
 
 def inside(w, key, t):
@@ -95,7 +95,7 @@ def about(w, pid=None):
     t, rest, out = rules.tod(w.minute) / 60, rules.is_rest(w.minute), []
     for sort in sorts(w, p):
         s = sort_of(town(w, p["id"])[1], sort)
-        for i in range(s["slots"] if p["kind"] == "town" else (s["slots"] + 2) // 3):
+        for i in range(water.slots(w, p, sort) if sort in water.SORTS else s["slots"] if p["kind"] == "town" else (s["slots"] + 2) // 3):
             x = _who(w, p, sort, s, i)
             if (x["a"] <= t < x["b"] if x["a"] < x["b"] else t >= x["a"] or t < x["b"]) and (s["rest"] or not rest) and not w.npc(x["id"]):
                 out.append(x)
@@ -117,7 +117,7 @@ def _count(n):
 
 def refs(w):
     here = about(w)
-    seen = "; the player has known them by sight for years" if here and at_home(w, town(w)[0]) else ""
+    seen = "; the player has known them by sight for years" if here and at_home(w, town(w)[0] or water.home_of(w, w.here)) else ""
     return [f"{x['ref']} = {x['epithet']}; {x['look']}{seen}" for x in here][:14]
 
 
@@ -133,6 +133,7 @@ def person(w, ref):
 def meet(w, x):
     from . import actions
     here, (key, t) = w.here, town(w)
+    key = key or water.home_of(w, here)
     s, home = sort_of(t, x["sort"]), at_home(w, key)
     taken = {n["name"].split()[0].lower() for n in w.all("SELECT name FROM npcs")}
     first = next((f for f in FIRST[x["first"]:] + FIRST[:x["first"]] if f.lower() not in taken), FIRST[x["first"]])
@@ -140,7 +141,7 @@ def meet(w, x):
     sched = "; ".join(f"{h} {where}" for h, where in sorted(((x["a"], f"{here} {x['doing']}"), (x["b"], f"{away} elsewhere"))))
     w.x("INSERT INTO npcs(id,name,age,pronouns,trade,roles,home,look,epithet,persona,voice,wants,private,bounds,sched,rest_sched,variants,talk,is_local,coin,known_name,knows_player,place,doing) "
         "VALUES(?,?,?,?,?,'[]',?,?,?,?,?,?,'[]',?,?,?,'[]',4,0,?,0,?,?,?)",
-        x["id"], f"{first} {LAST[x['last']]}", x["age"], x["pronouns"], s["one"], here, f"{x['face'].capitalize()}. {x['look'][0].upper() + x['look'][1:]}.", x["epithet"], f"{s['self']} {x['trait']}" + ("" if home else " You owe a stranger nothing."), s["voice"], s["wants"],
+        x["id"], f"{first} {LAST[x['last']]}", x["age"], x["pronouns"], s["one"], here if t else key or here, f"{x['face'].capitalize()}. {x['look'][0].upper() + x['look'][1:]}.", x["epithet"], f"{s['self']} {x['trait']}" + ("" if home else " You owe a stranger nothing."), s["voice"], s["wants"],
         "You know your own work, the people you do it with, and what everybody hereabouts says. You know no secrets, and nothing of far places but what is said.", sched, sched if s["rest"] else f"0 {away} elsewhere", x["coin"], int(home), here, x["doing"])
     if home and not s.get("caravan"):  # they have passed each other for years
         w.set("neighbours", [*w.get("neighbours"), x["id"]])

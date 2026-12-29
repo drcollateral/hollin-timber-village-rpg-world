@@ -16,7 +16,8 @@ CREATE TABLE npcs(id TEXT PRIMARY KEY, name TEXT, age INT, pronouns TEXT, trade 
   place TEXT, doing TEXT, held_until INT DEFAULT 0, seeded_at INT DEFAULT 0);
 CREATE TABLE secrets(id INTEGER PRIMARY KEY, npc_id TEXT, text TEXT, sens INT);
 CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, kind TEXT, tags TEXT, holder_type TEXT, holder_id TEXT, slot TEXT,
-  rest_type TEXT, rest_id TEXT, rest_slot TEXT, owner TEXT, material TEXT, qty REAL DEFAULT 1, cond INT DEFAULT 100, notes TEXT, hidden INT DEFAULT 0, inside INT DEFAULT 0);
+  rest_type TEXT, rest_id TEXT, rest_slot TEXT, owner TEXT, material TEXT, qty REAL DEFAULT 1, cond INT DEFAULT 100, notes TEXT, hidden INT DEFAULT 0, inside INT DEFAULT 0,
+  litres REAL DEFAULT 0, salt REAL DEFAULT 0, foul REAL DEFAULT 0, holds REAL DEFAULT 0);
 CREATE TABLE lore(entry_id TEXT PRIMARY KEY, category TEXT, title TEXT, keywords TEXT, objective_truth TEXT, hollin_common_knowledge TEXT,
   specialist_roles TEXT, specialist_knowledge TEXT, distance_from_woodshop_miles REAL, discovered_by_player INT, place_id TEXT);
 CREATE TABLE relations(a TEXT, b TEXT, trust REAL, debt REAL, note TEXT, PRIMARY KEY(a,b));
@@ -69,14 +70,16 @@ class World:
         except Exception:
             pass  # some Python builds cannot load extensions; vectors.py falls back to numpy
         if self.val("SELECT 1 FROM main.sqlite_master WHERE name='meta'") and self.get("player"):
-            from . import bodies, carry, coins, crafts, life, looks, parts, shop, skills
+            from . import bodies, carry, coins, crafts, life, looks, parts, shop, skills, water
             money, rows = coins.old(self), not self.val("SELECT 1 FROM main.sqlite_master WHERE name='packet_rows'")
             bags = not self.val("SELECT 1 FROM pragma_table_info('items') WHERE name='inside'")
-            if money or rows or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or bodies.old(self) or crafts.old(self) or life.old(self) or looks.old(self) or skills.old(self):
+            if money or rows or water.old(self) or bags or not self.get("makers") or self.get("neighbours") is None or shop.old(self) or parts.old(self) or bodies.old(self) or crafts.old(self) or life.old(self) or looks.old(self) or skills.old(self):
                 self.begin()
                 try:
                     if skills.old(self):  # first, before anything looks for a skill by name
                         skills.rename(self)
+                    if water.old(self):
+                        water.upgrade(self)
                     if money:
                         coins.convert(self)
                     if rows:

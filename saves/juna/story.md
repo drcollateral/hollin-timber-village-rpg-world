@@ -995,3 +995,11 @@ She has stopped counting, and the last few coins lie loose on top of the salt bo
 Oyelle Sabban: "You've really worked that out, Juna! Three when it's dry I could say to people's faces, I think, and I sell about thirty jars a day, so that would be thirty copper more. But some at the far end have stopped buying already because I come so late, and I don't want to lose the rest. And twelve, no, I couldn't ask that. The ones who'd have to pay it are the old ones who can't walk to the seep, and I'd be standing at the door looking at them. Would you still buy a jar from me every day at three, even if I don't get to you till dusk? And you haven't said about the rope tomorrow."
 
 She drops the lid of the salt box shut and leans one hand on it.
+
+## Turn 96, 6:13 pm
+
+**I say to Oyelle, joking, as a friend: "Oyelle, with a nice hug added on in the mornings I'd go up to three copper, yes."**
+
+The daylight comes in low at the door and lies across the swept floor as far as the foot of the jar rack. Oyelle Sabban is at the salt box with the coins, and they scrape on the wood as she counts. The half-full water jar is cool and heavy in your right hand.
+
+Oyelle Sabban: "A hug every morning, Juna! You can have that from my girl, she'll lean on you for nothing and very likely stand on your foot. But three it is, and it'll be the same for everybody from tomorrow: three copper a jar while it's dry, one after heavy rain, and never more than five, however dry it gets. I'll fill your jar every day at that. Now, will you hold her rope tomorrow morning while Ilario ties the rafts on, yes or no? It's five copper when it's done, for about an hour, and you mustn't talk to her."

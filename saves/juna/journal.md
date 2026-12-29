@@ -60,6 +60,8 @@
 - **Water jar**: Veronka Salas said she has no water jar to sell, and to ask Nazario for one when you see him about the lamp.
 - **Apolonia Tintaya**: Oyelle Sabban said to ask her before you pay for the stone, because she may not have a beast that will take it all in one lump.
 - **Glue from your flamingo feet**: Quiteria Dorn said it goes on the stove in the morning and needs most of the day, so not to hurry home from Chakiri for it.
+- **Slotted goggles tried on**: Quiteria Dorn tried a finished pair on you, shaved a little off inside the nose where they rubbed, and said they now sit well, are close all the way round and have the right slots for your eyes.
+- **Tying goggles**: Quiteria Dorn said to tie the cord at the back of your head, above your ears, just tight enough that they do not slip when you look down.
 
 ## Places
 
@@ -112,7 +114,7 @@
 - **Filled fat lamp**: Veronka Salas said a lamp is 25 copper, filled with llama fat.
 - **Thin wicks**: Veronka Salas said she will twist you thin wicks and would sooner have fat for them than copper, and named one lump of flamingo fat for six.; You gave Veronka Salas two lumps of flamingo fat for wicks, and she said that is twelve, six for each lump.
 - **Holding the llama's rope**: Oyelle Sabban offered 5 copper, paid when it is done, for about an hour tomorrow morning holding her llama's rope without talking while Ilario Penhale ties the foot rafts on.; Oyelle Sabban raised her offer from 5 copper to 10 copper, paid when the last raft is on, for one hour tomorrow morning, and said you could set off for Chakiri after that.; Oyelle Sabban offered 10 copper and, on top of it, the loan of the water jar you have from her, filled for nothing when Ilario is done, with the jar to come back tomorrow evening.; You agreed with Oyelle Sabban on 5 copper instead of 10, paid once the last raft is on, with the lent jar filled to the top for your walk and brought back to her in the evening.
-- **Slotted goggles**: Quiteria Dorn said she asks 90 copper, but you can have a pair for 80 because you had both her logs loose in two hours, and to try them on there before you pay so she can shave the nose if it rubs.
+- **Slotted goggles**: Quiteria Dorn said she asks 90 copper, but you can have a pair for 80 because you had both her logs loose in two hours, and to try them on there before you pay so she can shave the nose if it rubs.; Quiteria Dorn said the pair she fitted to you is 80 copper and stays hers until it is paid for.
 - **Making your own goggles**: Quiteria Dorn said no to showing you how with her wood for 40 copper, because a thin slot is no beginner's cut and the wood is dear, and said her finished pair is still 80 copper and can be tried on first.
 
 ## Timber
@@ -129,6 +131,7 @@
 - **Opening a bone pipe**: While I was scoring the ends of the flamingo leg bone by the stove, it split and half of what had been done had to be done again, with about an hour of work still remaining.
 - **What makes good goggles**: Quiteria Dorn said the slot should be thin and run along the grain, because a wide one lets the glare in and a crooked one soon splits, and the wood has to lie close all the way round and snug over the nose.
 - **Dead cactus wood**: Quiteria Dorn said her goggles are made of it and are light enough to wear all day, and that one in three splits when she pares the slots so fine.
+- **Looking after dead cactus wood**: Quiteria Dorn said to wipe the salt off goggles with a dry cloth, and if they get wet to let them dry slowly away from the fire, or the wood will split at the slot.
 
 ## Hearsay
 

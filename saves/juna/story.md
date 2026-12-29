@@ -881,3 +881,9 @@ Picks knock under the logs. The breeze is light and mild under a clear sky. Llam
 Oyelle Sabban: "Ask away, Juna, I like a string. My day's been all doors, and my girl has stopped at every one and some she picked herself. A jar to sell I haven't got, the ones on her I need for lending, and I don't know of a spare anywhere. Nazario walks over every ten days or so while it's dry, but which day he's next due I don't know. And yes, I'll fill yours every day, two copper the jar, same as anybody, only you're at the end of your row, so don't scold me if it's dusk before we get there, and how was your own day?"
 
 Oyelle Sabban tugs the llama's rope as she talks and checks the stopper on one of the jars.
+
+## Turn 85, 4:43 pm
+
+**I say to Oyelle: "Dusk is fine, I won't scold. My day? I dug Quiteria's two sunk logs free this morning, and she's making me glue out of my flamingo feet. Then I went out on the flat, no water and not one flamingo, so I split set blocks for Maite and got a good block and a lunch out of it. Now I'll tell you my dream. One day I want a whole outfit made out of the pinkest flamingos I can find, coat, trousers and hat. It might take me years and thirty birds. And I'd like a proper stone table at home to make things on. What do you think, and have you got a dream of your own?"**
+
+Oyelle Sabban: "Pink from your hat to your ankles, Juna! I think the fox would take you for one of your own birds and you'd catch the rest just standing among them, but thirty is thirty, and feathers moult, and who's to sew it? Me, I want my girl shod on all four before the rain so I'm still walking my round when the flat's under, that's as far as I dream, and has Ilario got to anybody's beast yet, only if he hasn't half of you will go dry, and how is your mother keeping, or no, tell me when I bring the jar."

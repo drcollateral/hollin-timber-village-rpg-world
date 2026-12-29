@@ -1037,3 +1037,9 @@ The light in the doorway has gone grey, and the empty jars in the rack are losin
 Oyelle Sabban: "I can, Juna, I walk on salt all day long. Bring that jar in the morning and I'll fill it and tie a sling on it, so it hangs on your back and leaves your hands free. Drink a little and often, and keep half of it for coming home, because I don't know what water they'd give you in Chakiri. Shake the salt out of your boots whenever you stop, before it rubs, and tie a cloth low over your forehead against the glare. You won't get away from here till about half past nine, so be there by half past twelve and start home by two, because you'll be slower with a stone and you don't want to be out on the flat in the dark. I don't know what they ask for a stone or a blanket, so take more coin than you hope to spend. But a whole table top, three hours on your own back? Lift it and walk about with it before you pay, and if it's too heavy, ask Apolonia Tintaya what she'd want to bring it, her llamas come over from Chakiri every second or third day. How big a stone were you thinking of?"
 
 She nods at the jar in Juna's hand and looks over its neck, where the sling will have to sit.
+
+## Turn 101, 6:28 pm
+
+**I say to Oyelle: "About a foot and a half by two feet, and two inches thick. Big enough to take a flamingo apart on, and for small crafts. I reckon that's eighty pounds, so it'd be one for Apolonia's llamas and not my back."**
+
+Oyelle Sabban: "Eighty pounds is about what my girl carries in water, but I can hang half on each side of her, and you can't do that with one stone. So yes, leave it to Apolonia's llamas, and ask her before you pay for it, because she may not have a beast that'll take it all in one lump. If she says no, two thinner pieces would load a lot easier, and you could lay them side by side at home. Now I've got to finish counting this before the light goes, so I'll see you here at about eight, Juna."

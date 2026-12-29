@@ -3,12 +3,11 @@
 
 ## Belongings
 
-- **In hand**: mirror board: plain quality, sound; small bunch of black flamingo feathers.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound.
-- **In the canvas bag**: nearly full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat; left leg splint bone of a flamingo: poor quality, sound.
-- **The load**: carrying a good deal. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 9:54 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 9:54 pm; salted raw flamingo (x2), last seen 12th of Nutting, 9:54 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 9:54 pm; wool coat, last seen 12th of Nutting, 9:54 pm; leather boots, last seen 12th of Nutting, 9:54 pm.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
+- **The load**: easily carried. Purse: 2 silver 92 copper.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 11:37 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 11:37 pm; salted raw flamingo (x2), last seen 12th of Nutting, 11:37 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 11:37 pm; wool coat, last seen 12th of Nutting, 11:37 pm; leather boots, last seen 12th of Nutting, 11:37 pm; mirror board, last seen 12th of Nutting, 11:37 pm; small bunch of black flamingo feathers, last seen 12th of Nutting, 11:37 pm.
 
 ## People
 
@@ -102,6 +101,7 @@
 
 - **Flamingos**: Fermin said flamingos are taken lying down once the flat is wet.
 - **Black feathers**: Nuria Castell said it is the pink that sells and she does not get much asking for black.
+- **Making bone darts**: Scraping with my belt knife by the stove, the darts from one poor leg splint and the good leg splint came off, while those from the other poor splint, the sliver of lower leg bone and the thin forewing bone went wrong.
 
 ## Encyclopedia
 

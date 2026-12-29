@@ -1,132 +1,116 @@
-# Quillamar Salt-Pan Basin: Ecology, Hydrology, and Economy
+# Quillamar and the Salt Flat: Notes of a Factor from Salt Gate
 
-Field survey of the high-plateau salt pan worked by the Level of Quillamar, covering a roughly thirty-mile working radius around the mid-pan raft mooring together with the eastern timber descent that keeps the town afloat. Written for surveyors, traders, and game design reference.
+Kept during eleven days in late Nutting, as the dry wind held and the first dark clouds began building behind the eastern ridge. I came up from Salt Gate to weigh salt blocks for my employer's house, ask after the price of feathers and glassmakers' liquor, and learn whether the toll lease below is likely to drive trade off this road. Every figure below is either what I measured or paid myself, or what a named hand told me. Where I could not go or did not see a thing with my own eyes, I say so.
 
-All prices follow standard reckoning: 100 copper to 1 silver, 100 silver to 1 gold, with 40 copper representing an ordinary day's labouring wage. Salt Gate toll prices align with the existing gate ledger (flour 1 silver 20 copper a sack, day portering 5 copper, sound pack camel 14 silver).
-
----
-
-## 1. Basin Geometry, Altitude, and Lifeline Economics
-
-Quillamar occupies a closed, high-altitude basin left by a vanished inland sea. The flat stretches 40 to 80 miles across with less than a yard of total elevation change from rim to rim. Beneath the white surface lies a layered deposit of 95 percent common halite and 5 percent gypsum mixed with fine mineral mud: only a few inches thick along the wet outer margins, swelling to 20 to 35 feet thick directly beneath the central pan.
-
-Around eleven hundred Level moor roughly two hundred tied log rafts directly in the middle of the flat rather than on dry rim ground. The midpoint yields the cleanest, thickest salt for sawing into uniform stamped blocks and the richest sub-crust mineral brine free of shoreline silt. Mooring there also puts every household clear of rim-mud flooding during the rains.
-
-That position carries a strict operational cost. The town produces no drinking water, no heavy timber, no staple flour, and very little standing fuel. Every household depends on three off-pan lifelines:
-1. **Freshwater rim springs:** Spring-fed peat wetlands along the surrounding volcanic foothills supply the drinking water hauled onto the dry pan in leather skins.
-2. **The Salt Gate toll road:** A southeast corridor climbing toward the market town of Salt Gate, where the Hegemony of Sarrac leases the road toll every three years (200 silver a year to Garin Holt; a Sarrac contractor from the capital is rumoured to bid 300 silver next spring). Flour, tea, iron, wool goods, and firewood move up this gate; stamped salt, casks of mineral brine, and graded flamingo plumes move down.
-3. **The eastern timber caravan:** A seven-week ox-drawn haul (three weeks out, four weeks back) descending the dry eastern escarpment into wet mountain timber forests. Loggers cut replacement nine-log beams themselves and pay forest residents in salt blocks.
-
-Unlike an unregulated free-port crossing, Quillamar is a resource choke-point sitting squarely under a competent empire's eye. Sarrac takes one salt block in ten and has no need to storm the rafts; controlling the rim wells, the eastern log road, or the Salt Gate toll lease can dry out the pan without drawing a blade.
+All money is reckoned at 100 copper to 1 silver and 100 silver to 1 gold.
 
 ---
 
-## 2. Brine Chemistry, Salt-Bursting Wood Decay, and Four Pan Surfaces
+## I. The road up from Salt Gate
 
-### Mirror Brine Chemistry and Industrial Value
-Filling the pore spaces directly beneath the hard halite crust is dense, blue-green brine saturated with common salt alongside unusually high concentrations of soda ash, borax, potash, and magnesium salts, washed down from surrounding volcanic rock over centuries and concentrated by dry plateau sun.
+I left Garin Holt's striped toll pole on the morning of the third with two pack mules, six skins of tea, and a ledger. Salt Gate lives by passing things from hand to hand: flour stands at 1 silver 20 copper a sack, a porter carries all day for 5 copper, and a sound pack camel fetches 14 silver. Holt pays the Hegemony of Sarrac 200 silver a year for the gate lease and clears perhaps 60 when caravans keep regular hours. In the tea house two post riders said a contractor out of the capital means to bid 300 silver at the spring auction. Holt laughed it off, though his ledger keeper stayed quiet behind the beam.
 
-In pre-industrial workshops this liquor (called *mirror brine*) commands high prices far beyond ordinary table salt:
-- **Glassmaking:** Soda ash and borax lower the melting point of furnace sand, turning brittle clouded melts into clearer, more workable glass.
-- **Dyeing:** Mineral salts act as reliable mordants that fix vegetable and insect dyes firmly into wool and linen.
-- **Long-voyage curing:** Heavy saturated brine preserves beef and hides for up to three years without greying or spoiling.
+The track climbs northwest over stony wash ground until the flat opens white ahead of you. From rim to rim it runs some forty miles wide and twice as long in places, and in all that breadth I judged no more than a yard of rise between edge and middle. The Level count roughly two hundred tied log rafts moored out near the centre, housing about eleven hundred people.
 
-### Salt-Bursting: Why Timber Still Dies on a Salt Pan
-Common fungal rot cannot survive in strong brine, which fools first-time visitors into assuming the raft logs last forever. Instead, brine creeps up the grain, evaporates at the dry sunlit face, and deposits expanding salt crystals deep inside the wood cells. Over sixty to eighty years that internal wedging splits cellulose fibres apart from the core outward, leaving beams spongy and hollow while their outer skin looks firm. Every household must therefore replace raft timbers continually, one log at a time, tying the whole town permanently to the seven-week ox caravan.
+They live out in the middle rather than on firm bank for plain reasons of trade. Salt near the shore is browned by silt washed off the hills; out at the moorings the crust stands cleaner, harder, and twenty feet thick or more, with the clearest liquor pooling underneath. In dry months no ground floods there. When rain comes off the hills, the whole raft row lifts together and keeps above the brown wash at the margin.
 
-### Radiation, Cold, and Night Frost
-High elevation, dry air, and unbroken white salt reflect intense glare straight upward into faces and eyes. Unprotected cutters develop painful snow-like eye burns by midday and permanent salt blindness before thirty, making slotted wooden goggles mandatory gear. Because dry salt holds little evening heat and skies stay clear, daytime warmth drops rapidly after sunset into hard freezing wind, turning un-sheltered flat nights lethal to any stranded carter lacking dry wool and drinking water.
-
-### Four Pan Surfaces
-
-| Surface Type | Formation and Appearance | Physical Notes and Working Role |
-|---|---|---|
-| **Dry-season polygonal crust** | Halite recrystallizes under fierce dry wind into raised hexagonal ridges across a flat white floor. | Hardest freight surface of the year. Carries heavy ox wagons and light sail carts running thirty miles in an afternoon; sawn directly into standard salt bricks. |
-| **Wet-season shallow mirror flood** | Runoff from surrounding volcanic ridges covers the flat 6 to 18 inches deep across dead-level crust. | Halts wheeled carts and lifts the tied rafts free of the floor. Traffic switches to poled flat barges; still water dissolves minor surface spills and crystallizes a fresh white layer during drying. |
-| **Brine dissolution shafts (*eyes*)** | Subterranean mineral springs rise from deeper rock fractures and dissolve vertical pockets straight up through the halite slab. | Covered by thin brittle salt skins indistinguishable at cart pace from solid crust. Swallows wagons, oxen, and careless riders instantly into cold, dense, caustic brine. |
-| **Hypersaline red-stained edge pans** | Shallow rim basins fed by mineral-rich runoff and warm volcanic seeps, concentrating salts past saturation under intense sun. | Glow brick-red to dark rose during algal blooms; too soft for carts, too caustic for livestock hooves. Forms the narrow biological engine behind the deep-pink luxury plume trade. |
+Still, the mooring pays dearly for three things it cannot grow or dig itself: sweet water from a rock seep fifty minutes off, flour and tea up the Salt Gate road, and heavy pine beams hauled seven weeks out and back from forests below the eastern rim.
 
 ---
 
-## 3. Six Ecological Zones (30-Mile Basin Cross-Section and Timber Descent)
+## II. The flat, the crust, and the eyes
 
-1. **Open Salt Pan (Dry Crust / Wet Mirror).** Nearly sterile white floor of halite polygons during Down and shallow sheet-brine during Up. Vascular plants cannot root here; life reduces to salt-tolerant microscopic organisms sealed inside crystal pores and transient migrating birds, foxes, and condors crossing overhead. Houses the raft mooring, salt-sawing squares, and dry-season sail-cart lanes marked with sighting poles.
-2. **Sub-Crust Mineral Brine and Dissolution Eyes.** Brine-soaked mud and porous halite cavities directly beneath the crust, tapped by cut wells for glass-flux brine and opening dangerously at warm dissolution eyes along fracture belts. Constant sounding with long iron-shod poles guards haul roads whenever runoff shifts subterranean flow.
-3. **Volcanic Rock Islands (Cactus Outcrops).** Steep ancient volcanic summits rising out of the salt floor like dry stone islands, ringed by pale terraces of fossilized algae deposited forty feet above the present pan when the basin still held deep water. Free of flooding brine, they shelter centuries-old columnar giant cacti, crevices of rock hares, rock lizards, and hillstar hummingbirds.
-4. **Red-Algae Hypersaline Margin Lagoons.** Shallow rim flats tinted brick-red by dense blooms of pigment-rich brine algae. Separate from the dry central crust, these warm mineral sheets swarm with brine shrimp and brine flies, drawing breeding flocks of three highland flamingo species during wet and shoulder months.
-5. **Freshwater Rim Springs and Cushion-Peat Wetlands.** Narrow emerald marsh strips emerging where sweet groundwater breaks out along the volcanic foothills. The true biological and human lifeline of the basin: provides drinking water, hardy bunchgrasses, small terraced quinoa strips, stone-nesting horned coots, upland geese, wild vicunas, wet-season llama and alpaca pastures, and rock-hard resinous cushion plants burned for fuel.
-6. **High Steppe Scrub and Eastern Descent Timberline.** Dry gravelly aprons studded with brittle resinous brush dropping steadily down the eastern escarpment. Three weeks out by shod ox team, dry scrub gives way to moist cloud-fed timber stands where Level logging crews fell replacement raft logs, cut spare poles, and trade salt directly to hill forest communities.
+The dry crust breaks into six-sided pans with low raised ridges between them, white enough in clear sun that by midday my eyes watered even under a hat brim. Below the hard top sits mixed mud and salt bed left by an older lake, thicker towards the middle and thinning to a few inches near the wet shore. Ximena Apaza, who walks the roads with an iron-shod pole sounding the floor, struck a good patch beside my boot and brought back a short high knock; three paces left of a red-rag stake it gave a dull hollow thump that came up through my soles.
 
----
+The Level mark the safe roads with short stakes carrying white bands, and danger with a red rag hanging on the side to shun. The worst danger is what they call an eye: a round hole where warm water rises from deep rock and eats straight up through the crust until only a thin brittle skin remains over cold biting brine. I saw the broken wheel hub of a Salt Gate cart sticking out of one half a mile southwest of the mooring. Apaza says new eyes shift every wet season, so nobody trusts last year's stake.
 
-## 4. Complete Multi-Tier Food Web
+When the rain holds for four hours on this flat, a hand's depth of still water turns the floor smooth enough to double every post and ridge. Cart wheels stop dead then, and the town switches to poled flat barges. In the drying months the shallow water settles the dust and lays a clean white skin over worked cutting squares.
 
-### Base: Salt-Tolerant Microbes and Primary Producers
-- **Halophilic microbes inside crystal pores:** Salt-loving single-cell organisms survive dormant inside microscopic fluid inclusions within solid halite, persisting through dry heat and extreme brine concentration.
-- **Red brine algae:** Single-cell green algae inhabiting hypersaline rim lagoons flood their cells with heavy crimson-orange pigment as protection against intense high-altitude sunlight, turning shallow pans brick-red. They supply almost the entire primary carbon and energy base of the mineral lagoons.
-- **Pennate diatoms and wetland sedges:** Diatoms carpet fresher seasonal lagoon edges and rim meltwater margins, while dense sedge turfs and hardy grasses bind the freshwater peat marshes.
+Two nights after I arrived, clear sky fell cold fast once the sun cleared the ridge, and water spilled in my basin froze hard inside an hour. Nobody stays out on the unshaded salt overnight without dry wool and water.
 
-### Saline Invertebrates
-- **Brine shrimp:** Tiny grazing crustaceans that explode in number during warm wet blooms, feeding exclusively on red brine algae and diatoms while concentrating crimson carotenoid pigments inside their bodies.
-- **Brine flies:** Swarm thick along warm lagoon banks and crust cracks; their larvae graze microbial mats underwater and furnish secondary protein for wading and shore birds.
-
-### Birds, Island Mammals, and Grazers
-- **Three highland flamingo species:** Filter-feeding specialists divided cleanly across shallow niches so all three share the basin without starving one another out:
-  - *Deep-channel filterers:* Take coarser crustaceans and brine shrimp in slightly deeper lagoon margins.
-  - *Small diatom skimmers:* Sweep fine diatoms from fresher shallow edges and muddy seeps.
-  - *Red-lagoon specialists:* Feed heavily in the strongest, brick-red hypersaline lagoons, absorbing concentrated algal pigment through brine shrimp until their wing and breast feathers deepen to intense **crimson-pink**. This biological link explains why Quillamar plumes grade far deeper than pale coastal feathers and command gold per handful from southern courts and Sarrac officers.
-- **Stone-nesting horned coots and upland geese:** Hold the freshwater rim marshes; horned coots build conical nesting platforms by piling hundreds of shoreline pebbles just above marsh depth to keep eggs dry and safe from bank predators.
-- **Hillstar hummingbirds and rock lizards:** Cluster around sunny rock faces and cactus blooms on the volcanic islands, surviving cold nights by dropping body heat inside deep stone clefts.
-- **Rock hare colonies:** Long-tailed rabbit-sized rodents dwelling in dense family groups inside lava cracks across the cactus islands, feeding on scrub shoots and lichens. Snared by Level crews for winter meat and warm pelts.
-- **Wild vicunas:** Slender, swift wild kin of the llama grazing open freshwater marsh edges and dry plateau slopes. Never successfully penned in large numbers, their ultra-fine tawny fleece fetches extreme prices beyond Sarrac.
-- **Domestic llamas, alpacas, goats, and shod caravan oxen:** Llamas haul dry-season salt blocks and provide coarse wool laid into brine-soaked mooring rope; goats furnish milk and cheese along rim camps. During wet flooding, herders move flocks off the pan into freshwater peat wetlands rather than exposing split hooves to caustic brine. Rawhide-booted oxen pull the heavy two-wheeled timber wagons on the eastern forest road.
-
-### Complete Apex Predator Layer
-- **Highland puma:** The dominant terrestrial predator across the basin rim and eastern slope. Stalks wild vicunas, rim-pastured llamas, goats, rock hares, and occasionally crosses dry salt margins at night to hit tethered oxen or straggling pack animals along the Salt Gate track.
-- **Highland condor:** Nine- to ten-foot wingspan aerial scavenger soaring off cliff thermals above the white flat. Spots dead pack beasts, lost sheep, and carts swallowed in brine eyes from miles overhead, drawing hunters and salvage crews to carcasses.
-- **Mountain cat:** Rare, stocky cliff-and-island ambush hunter living along volcanic outcrops and rocky gullies, preying on rock hares and nesting marsh birds.
-- **Highland fox:** Bold, opportunistic scavenger-predator raiding flamingo mud-cone nests for eggs and chicks, stalking rock hares on the islands, and chewing dry meat or rawhide harness out of unguarded salt camps.
-- **Mountain caracaras, variable hawks, and great highland owls:** Patrol wetland margins, rock islands, and dry steppe slopes, trimming wounded birds, lizards, and island rodents day and night.
-
-### Flora, Fuel, and Structural Materials
-- **Columnar giant cacti (volcanic islands):** Grow roughly half an inch a year in thin mineral soil, living centuries. Fallen dead trunks leave light, tough wooden cores pierced with lace-like slots, prized for lightweight raft-cabin doors, shutters, and cradles.
-- **Resinous wetland cushion plants (rim foothills):** Dense rock-hard emerald domes growing only millimeters a year. When dried, their high resin content burns slowly and hotter than wood like dense coal, making them dangerously tempting fuel when camel and llama dung runs short.
-- **Dry steppe scrub:** Brittle aromatic brush harvested across gravel margins for quick tea-boiling fires.
-- **Llama and ox dung:** The real everyday hearth fuel across both Quillamar and Salt Gate, hauled by the basket once wood is scarce.
-- **Quinoa strips:** Frost-hardy grain cultivated on sheltered rim terraces beside freshwater seeps, ground for flatbread baked over heated salt slabs.
-- **Eastern slope timber:** Straight mountain softwoods and durable hardwoods three weeks down the eastern road, supplying nine-log raft hulls, plank walls, barge poles, ox wagons, and spare cart axles.
+What surprised me most sits underneath the houses. Salt stops rot completely, so visitors think a nine-log raft lasts forever. Gaspar Mendia, the raft carpenter, split an old discarded beam with his axe to show me. Brine had crept up the grain, dried out at the sunlit top, and packed the heart of the log with white grit that pushed the wood apart from inside. A beam stays firm for sixty or seventy years, then turns soft and stringy as damp chalk. Because of that slow splitting, every household keeps replacing logs one at a time for as long as it stands on the flat.
 
 ---
 
-## 5. Annual Hydrological and Commercial Cycle
+## III. Water from the seep, fuel, and the timber road
 
-1. **Early Down (Dry Crust Hardening):** Floodwaters retreat under cold dry sun and steady wind, locking down fresh polygonal halite crusts over worked pans. Teams sound fracture belts for new dissolution eyes, set sighting poles, bring llama flocks back onto dry flats, and launch sail carts. The annual seven-week ox caravan departs down the eastern slope for replacement raft beams.
-2. **Peak Down (Heavy Haul and Sawing):** Unshaded crust reaches maximum hardness. Crews saw standard stamped salt blocks, ladle blue-green mineral brine from cut shafts, and haul salt trains southeast toward Salt Gate and onward to Hualcay. Freshwater skins carry top priority on every return cart; salt blindness and dry windburn peak among careless cutters.
-3. **Lifting Night / Early Up (Runoff Flood):** Mountain rains spill out across the flat, covering the crust ankle- to knee-deep in hours. Tied rafts groan and lift together off the salt floor, marking the turn of the year. Wheeled carts halt; flocks shift completely off the brine into freshwater rim peat marshes. Poled flat barges handle town traffic while red-algae blooms thicken across shallow mineral edge lagoons and highland flamingos build conical mud nests.
-4. **Late Up / Recrystallization (Plume Harvest and Audit):** Shallow lagoons peak in crimson pigment while adult flamingos shed worn plumes around nesting flats. Careful plume collectors gather shed feathers or set dawn slip-nooses and soft bolas in shallow channels to keep deep-pink flight plumes blood-free. As evaporation begins crystallizing bright new crust across worked squares, Sarrac assessors tally the one-in-ten block tax and audit roof and child counts ahead of Salt Gate's spring toll-lease auction.
+Nothing sweet flows through Quillamar itself; the water dipped up between two rafts stings every cut on your knuckles. Sweet water comes out by drops and a thin thread at the foot of the cactus rock, roughly fifty minutes' walk from the mooring, gathering in a worn stone basin. They call it the seep. It has never gone dry in living memory, though Oyelle Sabban says it slows badly at the tail of a long dry spell.
 
----
+Sabban runs a string of clay jars slung on a llama and sells about thirty jars a day along the rows at 3 copper each while it is dry. She told me it drops to 1 copper after heavy rain and has never risen past 5 copper. The morning I walked with her she was waiting on Ilario Penhale to lace four square wooden foot-rafts beneath her llama's hooves before the flat flooded. Penhale charges 2 silver 60 copper a set and will not be hurried or laughed at while he ties them; if a beast is not shod before the rains, Sabban would have to haul thirty jars on her own back or leave the far row dry.
 
-## 6. Ecological and Economic Feedback Loops
+Nothing that burns grows on the salt either, so dung and turf are guarded like meal. Sabela Ormaechea slaps flat cakes of llama and ox dung onto the plank walls of the drying yard and sells them at 12 copper a basket from the fuel house. Ulises Paredes goes farther, grubbing hard green cushion mounds off the brown rocky ridges at the rim. Those cushions feel like stone, grow no thicker than a fingernail in a year, and burn slow and hot when dried. Paredes himself admitted the nearest ridge is nearly stripped bare since his father's day, so he leads his two llamas two miles farther each trip now. Once the ridges go naked, every kitchen stove will lean harder on dung and Salt Gate firewood.
 
-- **Salt-Bursting Timber Dependence:** Because internal crystal wedging destroys even unrotted raft beams within 60 to 80 years, Quillamar can never cut off the eastern slope road. Any embargo, border tariff, or bandit breakdown along that seven-week ox haul slowly strands the town on softening rafts over the following decades.
-- **Red-Lagoon Disturbance vs. Plume Gold:** Deep-pink luxury plumes exist solely because specific hypersaline lagoons produce dense red-algae and brine-shrimp blooms during quiet breeding months. Over-hunting nesting cones or driving carts and foxes through the flats flushes flocks elsewhere, wiping out next season's top-margin export. Careful shed-feather collection and blood-free live-capture (slip-nooses, soft bolas) preserve both feather price and breeding return.
-- **Non-Renewable Fuel Depletion:** Burning centuries-old cushion plants and slow-growing island cacti leaves bare rock and wind-scoured peat behind for generations. Once near-rim cushion stands vanish, fuel cost shifts directly onto llama dung and firewood imported through Salt Gate, tightening Sarrac's economic lever over every raft kitchen.
-- **Freshwater Rim Chokepoint:** Sweet springs sit off the pan along volcanic slopes exposed to puma predation, overgrazing, and camp fouling. A single fouled spring or dry rain year forces water hauling miles further along the rim, slashing dry-season salt output faster than any tax rise.
-- **Salt Gate Auction and Resettlement Pressure:** With a capital contractor threatening to outbid local leaseholder Garin Holt from 200 silver to 300 silver a year at Salt Gate, higher gate tolls risk driving trade away onto longer bypass routes while Sarrac's surveyors count Level children and roofs. In Sarrac governance, counting households precedes planned mass resettlement onto new imperial works.
+For house beams, poles, and cart axles, the town fits out its own ox caravan under Leocadia Arrieta once a year. Heriberto Quilca chooses the trees, Domitila Huanca keeps the rawhide boots on the oxen's hooves, and young hands like Jacinto Belaunde rope the carts. They spend three weeks walking down the dry eastern scrub slope to mountain woods where cloud hangs daily, fell the timber themselves, pay the forest people in stamped salt blocks, and spend four weeks dragging the long two-wheeled carts back up. One ox dropped on the ridge last year, Huanca told me, and a fresh axle still sat leaning against the drying wall in case the next train broke one.
 
 ---
 
-## 7. Basin Reference Table (Harvest, Economy, and Risk)
+## IV. What lives on the flat, the lagoons, and the rim
 
-| Zone / Target | Active Season | Typical Yield and Pan Value | Distant Market Value | Operational Risk / Notes |
-|---|---|---|---|---|
-| **Stamped salt blocks** *(open pan)* | Down (dry crust) | Standard bulk staple; 1 in 10 paid to Sarrac | Higher inland past Salt Gate | Glare blindness without goggles; brittle crust near fracture belts; Salt Gate toll takes 1c in 10. |
-| **Mirror brine (flux / dye / cure)** *(sub-crust shafts)* | Year-round (peaks Down) | Heavy cask yields high silver from glassmakers, dyers, curers | Premium in port & glass towns | Caustic skin ulcers; soft edges near dissolution eyes; water-heavy cart haulage. |
-| **Deep-pink flamingo plumes** *(red-algae lagoons)* | Up / breeding & moult | Loose shed feathers in silver; matched blood-free sets in gold | Up to 20 gold for a grandmaster noble ensemble | High disturbance penalty; foxes raid nests; blood-stained or damaged vanes cut price sharply. |
-| **Rock hare & pelt** *(volcanic cactus islands)* | Down and Up | Steady local meat and light fur supplement | Minor rim trade | Island cliffs patrolled by mountain cats and highland foxes; long wet-season barge pole. |
-| **Brine-soaked llama rope** *(moored rafts)* | Year-round | Essential working gear; prized export cordage | Sold along rim & Salt Gate | Single parted mooring in wet-season gales sends whole rows adrift. |
-| **Replacement raft logs** *(eastern slope forest)* | Down (7-week ox train) | Traded for stamped salt with forest cutters | Internal town survival | Salt-bursting ruins beams every 60 to 80 years; pumas & axle breaks on escarpment road. |
-| **Freshwater skins** *(rim peat springs)* | Peak Down | High daily carriage cost | Not exported | Fouling springs sickens the whole camp; dry years double haulage distance. |
-| **Wild vicuna fleece** *(rim wetlands / steppe)* | Dry cool months | Rare, extremely fine luxury wool | High silver to gold per fleece | Wary rim herds stalked by highland pumas; scarce and hard to take intact. |
-| **Cushion-plant fuel / dung / scrub** *(rim foothills)* | Year-round (stockpiled) | Hearth fuel when wood runs short | Sold by basket at Salt Gate | Cushion plants grow millimeters per year; over-cutting permanently strips fuel reserves. |
+On the white central crust itself I saw nothing rooted and scarcely any living thing save birds passing over and the occasional track dried hard into salt crystals. All real life crowds round four edges of the basin: the rocky cactus islands, the red lagoons to the west, the sweet marshes below the rim, and the stony brush leading down east.
+
+### The cactus outcrops
+Steep knobs of dark rock rise out of the pan here and there, free of flood water. High on their flanks, forty feet above the salt floor, runs a pale crusted ring like old coral stone. Severo Luque, who saws dead cactus stems on the outcrops, says older men hold that a great sea once sat to that mark; no clerk I asked in Salt Gate agrees where the water went. On those ledges tall thick cacti grow maybe half an inch a year and stand longer than any granddad remembers. When one falls, its dry core turns hollow and full of lace holes. Luque makes doors and cradles from the pale stuff, and Quiteria Dorn shaves it into slotted goggles.
+
+In the cracked rock under the cacti live colonies of long-tailed hares the size of fat rabbits, barking at shadows on sunny stones. Catchers snare them for stew and thin grey pelts. Small bright darting birds feed at cactus flowers by day and hide deep inside stone cracks against the night frost. A cat the size of a spaniel hunts those ledges; Luque saw one carry off a hare twice this dry season, though I saw only its round pug marks in dust.
+
+### The red western lagoons and the birds
+I rode a mule out to the western flats one clear morning with Nuria Castell, who lives by catching flamingos and scraping mirror boards. The water there is bitter and warm from hidden seeps, stained the colour of wet brick by thick red scum floating just below the skin. Small red shrimp cloud the shallows so densely a scooped bowl crawls with them, and black flies gather black along the warm mud rim.
+
+Three sorts of flamingos work those lagoons, keeping mostly to separate water so they do not crowd one another. The tallest wade belly-deep after coarser shrimp; a smaller flock skims fine mud-slime at the freshwater edge; and the third keeps to the thickest red pools. The birds are palest where the water is clear and reddest at the western lagoons, where the brick-coloured water runs thick with shrimp. Castell told me the shrimp dye them. She had seen a caged bird kept by a Salt Gate innkeeper go nearly white inside a single year once it ate grain and pond snails instead of lagoon shrimp.
+
+Breeding birds build blunt mud cones out across the soft pools where foxes can scarcely reach them without belly-dragging. Every catcher I spoke to cursed anyone who walks through sitting birds, since a flushed flock leaves eggs to gulls and hawks and shifts to some far shore next season.
+
+### The rim marshes and the hills
+Where sweet springs break beneath the foothills, green turf strips hug the stone. Small terraced patches of quinoa grow beside them, hardy enough to stand frost; the seed is beaten free, toasted to kill its bitterness, and ground for Fermin Achard's flat cakes. Along the same marsh edges grow the three wild plants the town gathers for greens and nibbling: fat jointed stems of brine finger in damp salt margins, round red cradle plums set high among cactus spines, and tight brown-green cushions called penny loaf whose blunt scales smell faintly of meal when rubbed between the fingers.
+
+Horned coots pile heaps of shoreline pebbles into little stone islands to hold their eggs dry above the marsh, and upland geese graze in pairs. Wild tan beasts akin to smaller llamas watch from the slope beyond sling range; their fine fleece sells dear down in Sarrac when a hunter manages one, though nobody has penned them for long. Domestic llamas stay off the flat during deep flooding and graze these same wet grass strips, coming back to town only once fitted with foot-rafts if their owners work the wet rows.
+
+### Hunters and carrion birds
+The Level talk little of the big beasts until you ask about lost stock. High pumas come down out of the rim crags and eastern woods to take vicunas, strayed llamas, and once a season a tethered ox along the timber road. Rim foxes are bold nuisances: they dig into flamingo mud mounds when water falls, hunt rock hares on the islands, and chew leather harness left out overnight. Twice in my stay I watched broad black-and-white condors riding cliff thermals miles out above the flat, dropping straight towards a dead mule or a cart caught in an eye long before a rider spotted it. Hawks, brown ground-hunting caracaras, and great horned owls clean up rodents and lame birds along the banks.
+
+---
+
+## V. Salt, brine, feathers, and a sawyer's week
+
+A man on a cutting gang under Ruperto Sagarra or Maite Lerin wakes before smoke shows at the bakehouse. Most saws work from clear first light till the wind drops or wrists give out, clearing roughly 15 copper a day in coin or one stamped block of salt worth 15 copper for a long heavy haul. Carrying cut blocks and mending square rims pay less for short shifts, 4 to 6 copper for three or four hours. Down at Salt Gate a porter earns 5 copper a day, which tells you why hands still walk up here despite raw lips and cracked thumbs.
+
+Here is what one ordinary week came to for a sawyer's household I sat with on the far row, husband sawing and wife mending sacks and fetching dung:
+
+- **Coming in:** about 90 copper from six days on the flat, plus 10 to 15 copper occasionally for evening sack work.
+- **Sweet water:** 3 copper a day from Oyelle Sabban while dry, 21 copper a week.
+- **Fuel:** a basket of Sabela Ormaechea's dung cakes every five or six days, about 14 copper a week.
+- **Food:** quinoa cakes at 4 to 6 copper from Fermin Achard, a share of dried llama meat, goat cheese, and salt-flat greens, roughly 40 to 50 copper a week.
+- **Upkeep and tools:** 4 copper to Wenceslao Ticona when a belt knife goes dull, a lump of grease or wick from Veronka Salas (her filled llama-fat lamp costs 25 copper), and putting by slowly towards Quiteria Dorn's slotted cactus-wood goggles at 80 to 90 copper. Dorn loses one pair in three when the thin grain splits at the slot, which explains why she refuses to teach beginners her cut for 40 copper.
+
+That leaves very little margin when the wind stops work or a block breaks wrong, and almost nothing if a family owes for a rotted raft beam.
+
+### The brine and the bird trade
+Below the crust sits heavy blue-green liquor, cold and oily to the touch, scooped from cut shafts into lidded wooden buckets and casks. Glassmakers downriver buy it because it helps furnace sand run clear without blistering; dyers use it to hold colour fast in wool; ship-victuallers pay well because one barrel keeps beef sound for three years. I did not see the glassworks myself, so I take the Salt Gate merchant's word on how much a barrel saves on firewood.
+
+Flamingo catching works two ways. After rain lays a thin film over the flat, catchers like Nuria Castell lie face down on wetted wooden mirror boards, pull themselves forward by the fingertips, and take a bird by the leg; standing up flushes the whole sheet for miles. Along the red western lagoons, where feathers take their deepest pink, others set dawn slip-nooses in shallow channels so wing plumes stay free of blood.
+
+In Quillamar itself prices are blunt. Fermin Achard pays 30 copper for a whole flamingo plucked and gutted the same day, though he told me the legs stay tough unless started an hour before the breast. Nuria Castell sells a bundle of pink feathers for 25 copper in town and offers only 3 copper for a small bunch of black ones, which nobody much asks for. Veronka Salas gives six twisted thin wicks for a lump of bird fat, though she grumbles that flamingo fat burns soft and quick and smells bad unstrained.
+
+The great mark-up happens far away, and I was careful to check where. The same pink bundle worth 25 copper on the flat sells for silver in Sarrac and Colt Fair, where officers trim parade hats with it. A merchant in Salt Gate showed me a factor's letter from Portmain across the Rift Sea pricing clean matched bundles at a gold piece or more, and claiming that a full matched court set sewn for a great noble fetched twenty gold. I cannot swear to twenty gold with my own eyes; I only saw the letter and noted how swiftly every Salt Gate trader tries to buy pink feathers on credit.
+
+---
+
+## VI. Evenings on the rafts
+
+By eight o'clock on most dry evenings, half the two hundred houses let their clay stoves die down to save dung, leaving only a thin thread of smoke from the Achard bakehouse and small yellow squares beneath tight doors. People sit indoors by clay llama-fat lamps, doors wedged against draft, scraping salt fur off wooden mirror boards, splicing brine-soaked llama wool rope under Osk's nose, or twisting wicks.
+
+The stove house at the back of town is the loud place once wind turns cold. Bruno Alcaraz brews a sharp thin beer in tubs behind the chimney while Hilaria Zubiri hands bowls across the plank. On calm nights Estefana Goiri stretches a long waxed wet cord between two moored rafts and draws a gloved hand along it. Every shift in the timber changes the note, and older men argue warmly that moving rafts keep the only honest tuning; they bring it up with sour pride whenever a cousin arrives from Duulang, where the bronze tuning peg still sits.
+
+What people here are proud of surprises a townsman. Nobody boasts of a broad house or fine coat. They boast of a straight knife bevel that peels long curls off salt-softened wood, a thin goggle slot that shuts out glare without splitting, nine knots tied blind behind a child's back, and a smooth mirror board with no raised splinter to hiss in shallow water. In the wet season, teams sweep forty paces of flooded crust beside the fuel yard for Skim, pushing dressed salt bricks with raft poles towards a stake for dried meat, beer, or staked copper.
+
+Not all quarrels stay polite. Right now half the street is muttering because the Knot wardens and Evaristo Cusi have put off the annual llama slaughter twice already, leaving Veronka Salas short of hard lamp fat and snapping at anyone who asks. Maite Lerin spent my fourth evening walking nine households to straighten out whose stamped blocks stood in a split stack. Quiteria Dorn still fumes over young Benat Urrutz taking her coin in spring and digging only one side of her two sunk raft logs. And when two houses fall out cleanly, like widow Anza and neighbour Pio over a cut mooring, the wardens make both saw, haul, and stack a full raftload of salt together before listening to another word. It shuts a quarrel fast, though Anza's sons swear Pio leaned light on the saw.
+
+---
+
+## VII. The four near villages and Sarrac's counting
+
+Quillamar does not sit wholly alone on the plateau. Four small rim settlements lie two and a half to four hours' walk off the flat: **Chakiri**, **Toyomi**, **Huayrani**, and **Iscuma**. Traders like Apolonia Tintaya bring strings of llamas over from Chakiri every second or third day carrying stone slabs, coarse grain, and clay pots made at the rim kilns. The clay lamps and water jars every raft leans on come down those short paths rather than from Salt Gate; when a kiln hand like Nazario delays his walk by ten days, half the town goes begging for a spare jar.
+
+Farther out, cousins from Duulang visit often enough to trade cheese and argue about tuning pegs. Caravans from Hualcay come through for stamped salt blocks. Everything else passes down through Salt Gate, where the spring toll-lease auction hangs over every ledger. If the capital contractor bids 300 silver and raises the copper-in-ten gate toll to cover it, carters warn they will swing round by longer rim tracks instead of stopping at Holt's pole.
+
+What weighs heaviest at the stove house this month is not the price of dung or Holt's auction. A Sarrac surveyor rode up from Salt Gate last month, stayed five nights counting roofs, and walked these rows writing down children's names on wax tablets. Older Level still remember what happened three villages down the lower river when Sarrac counted heads before moving the whole parish to dig new works: loaves tripled at Salt Gate, and those houses still stand empty along the north wall. For now the Hegemony takes its one block in ten and leaves the rafts tied where they sit. Nobody I drank beer with expects that quiet to last once the ink dries.

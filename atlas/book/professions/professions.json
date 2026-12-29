@@ -2769,13 +2769,13 @@
     },
     "kit": [
      {
-      "name": "slip noose",
+      "name": "mirror board",
       "kind": "tool",
       "tags": [],
       "qty": 1
      },
      {
-      "name": "soft bola",
+      "name": "slip noose",
       "kind": "tool",
       "tags": [],
       "qty": 1
@@ -2870,28 +2870,30 @@
     "knows": ""
    },
    {
-    "name": "water carter",
+    "name": "llama shoe lacer",
     "skills": {
-     "labour": 2,
-     "footing": 2,
-     "fieldcraft": 1,
-     "notice": 1
+     "fieldcraft": 2,
+     "notice": 1,
+     "needlework": 2,
+     "footing": 1
     },
     "kit": [
      {
-      "name": "water skin",
+      "name": "little rafts",
       "kind": "tool",
       "tags": [],
       "qty": 1
      },
      {
-      "name": "yoke pole",
-      "kind": "tool",
-      "tags": [],
+      "name": "cord",
+      "kind": "material",
+      "tags": [
+       "rope"
+      ],
       "qty": 1
      }
     ],
-    "knows": ""
+    "knows": "beasts"
    },
    {
     "name": "sail cart runner",

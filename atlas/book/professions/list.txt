@@ -1,4 +1,4 @@
-skyfloor;*brine herb picker:HHCCNF:gathering bag,pot of salve;salt cutter:LLLNFF:salt pick;~flamingo catcher:CCNFFS:slip noose,soft bola;raft roper:DDLLFN:fathom of rope
+skyfloor;*brine herb picker:HHCCNF:gathering bag,pot of salve;salt cutter:LLLNFF:salt pick;~flamingo catcher:CCNFFS:mirror board,slip noose;raft roper:DDLLFN:fathom of rope
 ringstead;*ring bank gatherer:HHCCNN:gathering bag,water gourd;dry waller:LLYYNF:stone hammer;~gazelle driver:CCFFSN:throwing stick;camel leader:LLCNFG:camel stick
 brimwell;*burn healer:HHHCNN:pot of salve,roll of bandage;sulphur digger:LLLFNF:iron bar;~burrow trapper:CCCNNF:wire snare;acid potter:YYNNLH:bone smoother
 underchimney;*seed and root gatherer:HHCCNL:gathering bag,pot of salve;tunnel digger:LLLFNG:short pick;~pigeon netter:CCNFFS:net on a pole;millstone dresser:LLYYNN:stone hammer

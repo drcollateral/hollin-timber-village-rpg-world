@@ -696,73 +696,73 @@ College of calendar scholars. A college of astronomers and clerks who say when a
 
 
 ## Quillamar
-Raft town. Two hundred tied log rafts sit mid-pan on a forty-mile highland salt flat, resting on hard dry crust in winter and floating on shallow rainwater in the wet months. Eleven hundred Level cut salt blocks, scoop mineral glass-flux brine, harvest crimson flamingo plumes from red-algae lagoons, and haul replacement logs seven weeks from eastern woods under Sarrac's watchful tax surveyors.
+Raft town. Two hundred tied log rafts sit mid-pan on a forty-mile highland salt flat, resting on hard dry crust in the dry months and floating on shallow rainwater when the rains come. Eleven hundred Level saw salt blocks, scoop glassmakers' brine, hunt flamingos on wetted mirror boards and haul replacement logs seven weeks from eastern woods while Sarrac's surveyors count the town.
 
 **Their own map, "Where the Floor Holds".** Raft masters sounded and paced the flat through forty dry seasons, then stitched it. Stitch length shows crust thickness, so a carter can feel safe ground with her fingers in the dark. It marks no shade anywhere, because the Level have stopped expecting any.
 
-**Who lives here.** Early rains trapped migrating herders on the flat in 231, cutting off dry ground for five months until half the flocks died. Survivors hauled eastern timber onto the crust and built tied rafts. Roughly eleven hundred Level now work the pan, with horn cores still marking the first camp.
+**Who lives here.** Early rains trapped migrating herders on the flat in 231, cutting off dry ground for five months until half the flocks died. Those who stayed hauled eastern timber onto the crust and built rafts. Eleven hundred Level now live here, with horn cores still marking the first camp.
 
-**How they use the land.** Forty miles of level salt crust fill a dried highland basin, inches thick at the margins and twenty feet deep mid-pan. In the dry months crews saw standard salt bricks; during the rains, shallow runoff floods the flat and grows clean white crust over worked squares.
+**How they use the land.** Forty miles of salt crust fill a flat high basin, thin at the edges and twenty feet deep in the middle. In dry months gangs saw it into blocks. When rain floods the flat, clean new crust grows over the worked ground.
 
-**Their houses.** Each household lives in a plank cabin atop a nine-log timber raft roped to neighbouring rafts. Salt blocks fungal rot, yet crystallizing brine splits wood fibers from within after seventy years, forcing constant log replacement one beam at a time. Doors hang loose so frames never jam when water lifts the town.
+**Their houses.** Each household lives in a plank house on a raft of nine logs, roped to its neighbours. Salt stops rot, yet splits the grain from inside after seventy years, so beams are changed one at a time. Doors hang loose so they never jam when water lifts the town.
 
-**Everyday food.** Flat quinoa cakes baked on heated salt slabs, goat cheese, dried llama meat, stewed rock hare and tea hauled up from Salt Gate form daily fare. Because preserved meat carries heavy cure already, households keep freshwater skins guarded beside every hearth and set no salt bowl at table.
+**Everyday food.** Flat quinoa cakes baked on a heated salt slab cost four to six copper. People eat goat cheese, dried llama and stewed rock hare beside them, and buy sweet water at three copper a clay jar from carriers who fetch it fifty minutes out at the cactus seep.
 
-**The great dish.** When the first heavy rains lift the tied rafts off the crust, neighbouring households pool dried llama, root greens, quinoa and pepper into one shared kettle passed raft to raft across timber planks. Every family contributes from its winter store before wet-season poling begins.
+**The great dish.** When the rains lift the rafts off the crust, neighbouring houses pool dried llama, quinoa cakes, root greens and pepper into one pot passed across planks from raft to raft. Every family puts in from its dry-season store before wet work begins.
 
-**How they hunt.** Plume hunters work the red-algae rim lagoons in breeding months, gathering shed crimson feathers near mud nesting cones or laying dawn slip-nooses and soft bolas in shallow feeding channels so deep-pink flight plumes stay clear of blood. Island parties also snare rock hares among the cactus ledges.
+**How they hunt.** After rain leaves a thin film over the flat, catchers lie face down on wetted mirror boards and pull themselves by the fingertips to seize a flamingo by the leg; standing up flushes every bird for miles. Others set dawn slip-nooses along the western lagoons where feathers run reddest.
 
-**Their weapons.** Guards on the eastern log caravan and salt trains carry long ash raft poles shod with iron spikes, heavy rawhide slings and short copper or iron belt knives. On open flat ground, mounted raiders are met with braced pole lines and volleyed sling stones.
+**Their weapons.** Caravan guards on the eastern timber road carry long ash raft poles shod with iron, leather slings and belt knives. On open crust they meet mounted raiders by bracing a pole line and throwing sling stones before horses close.
 
-**What is only found here.** Beneath the halite crust sits dense blue-green mirror brine rich in soda ash, borax and potash. Glassmakers buy casks of it as kiln flux, dyers use it as mineral mordant, and curers pack beef in it for three-year voyages. Deep-pink flamingo plumes from the red lagoons bring gold per handful.
+**What is only found here.** Under the salt crust lies heavy clear brine that glassmakers buy to help sand melt cleanly in the furnace, and dyers use to hold colour. One barrel cures beef for three years. Bundled pink flamingo feathers bring twenty-five copper in town, yet fetch silver in Sarrac and gold in Portmain.
 
-**Buying and selling.** Stamped salt blocks, casks of mirror brine and graded crimson plumes move out through Salt Gate and Hualcay; flour, tea, firewood, iron and fresh timber come in. Quillamar sends its own ox caravan in rawhide boots three weeks down the eastern slope for logs, paying forest cutters in salt.
+**Buying and selling.** Stamped salt blocks leave at fifteen copper each, with mirror brine and pink feathers going south through Salt Gate and Hualcay. Flour, tea and dung fuel come back. For logs, the town's own ox caravan walks three weeks down the eastern slope and four weeks back, paying forest cutters in salt.
 
-**What they make best.** Brine-soaked llama-wool rope is the Level's prized manufacture, laid tight so drying salt locks every strand against slip and wear. Master ropemakers like Osk grade fibre strength by pull and smell alone, since one parted mooring during a wet-season gale can send a whole raft row adrift.
+**What they make best.** Llama wool laid tight and soaked in brine makes rope that hardens as it dries and holds without slipping. The ropemaker Osk can judge a length by pull and smell alone, which matters when a wet-season gale tests every mooring between two hundred rafts.
 
-**Clothes.** Slotted wooden glare goggles prevent salt blindness before thirty on the unshaded white crust. Workers wear wide-brimmed felt hats, heavy brown wool coats against freezing plateau nights, rawhide wraps over cracked ankles and thick tallow-greased boots that turn chalk white within a week of dry hauling.
+**Clothes.** Slotted goggles pared from dead cactus wood cost eighty to ninety copper and keep the glare from taking a worker's sight by thirty. People wear wide felt hats, heavy wool coats against freezing nights and greased hide boots that whiten to the knees in a week.
 
-**Getting about.** Sail carts run thirty miles in a dry afternoon across the flat crust, while rawhide-shod ox trains haul slow timber and salt freight. During the flooded months crews pole flat barges across ankle-deep brine. Drivers steer strictly by fixed rim peaks and staked sighting poles, never by bare horizon.
+**Getting about.** Sail carts make thirty miles in a dry afternoon along white-banded way stakes, while shod oxen pull the slow timber wagons. Once the flat floods, work moves to poled barges. Drivers steer by the rim hills and stakes, never by the flat sky line.
 
-**Their animals.** Llamas pack salt blocks across dry flats and yield coarse rope wool, then move off the caustic brine onto freshwater peat marshes along the rim when rains flood the pan. Shod oxen in rawhide boots pull the heavy two-wheeled timber carts seven weeks out and back from eastern woods.
+**Their animals.** Working llamas carry salt sacks and clay water jars, and before rain makers lace square wooden foot-rafts beneath their hooves at two silver and sixty copper a set so they can still walk flooded rows. Idle herds graze rim marshes, while rawhide-booted oxen haul the eastern log carts.
 
-**In the wild.** Shallow red-algae edge lagoons swarm with brine shrimp that tint three highland flamingo species crimson-pink. Rocky volcanic islands hold colonies of rock hares, while freshwater rim marshes feed wild vicunas and stone-nesting coots. Highland pumas, mountain cats, highland foxes and wide-winged condors patrol the rim and salt margins.
+**In the wild.** Flamingos are palest on clear water and reddest at the western lagoons, where brick-red scum feeds thick clouds of small shrimp. A catcher who kept one caged saw it turn white in a year. Rock hares nest on the cactus outcrops, while pumas, foxes and condors work the rim.
 
-**A plant to know.** Columnar giant cacti on the volcanic rock islands grow half an inch a year; dead trunks yield light, perforated timber for cabin doors and cradles. Along freshwater rim springs, slow-growing resinous cushion plants burn hot like coal when dung runs short, while dry steppe scrub supplies kindling.
+**A plant to know.** Giant cactus on the rocky outcrops grows half an inch a year; dead stems give light, pierced wood for doors, cradles and goggles, though one goggle in three splits in the cutting. Green cushion plants grubbed off the rim ridges burn slow and hot when dung cakes run short.
 
-**A cure.** Dry salt huts cut from clean blocks ease chronic lung coughs after a month of rest inside. Cracked skin and slow-healing brine ulcers on hands and feet are washed in scarce fresh spring water and sealed with llama tallow; unchecked salt-rot cripples careless cutters within two seasons.
+**A cure.** Bad lungs ease after a month sleeping in dry huts built of clean salt blocks. Cracked hands and brine sores are washed in scarce sweet water and greased with llama tallow; cutters who ignore them lose the use of their fingers inside two seasons.
 
-**Who decides.** Three Knot wardens chosen yearly by drawing rope ends set salt-cutting plots, water rations and block prices; unmarked newcomer rafts hold no draw. The Hegemony of Sarrac takes one salt block in ten and controls the Salt Gate toll road. Its surveyor has begun counting children, signalling future resettlement.
+**Who decides.** Three Knot wardens chosen yearly by drawing rope ends set cutting plots, prices and the day of the llama slaughter; unmarked rafts have no draw. The Hegemony of Sarrac takes one block in ten and holds the Salt Gate road. Its surveyor has begun counting children, which usually precedes resettlement.
 
-**An odd law.** Disputes between two rafts require a shared chore: both households must saw, haul and stack one full raftload of salt together before wardens hear the claim. This spring widow Anza and neighbour Pio stacked a load over a cut mooring, though Anza's sons insist Pio shirked and owed silver.
+**An odd law.** Quarrels between two rafts stop at a shared chore: both households saw, haul and stack one raftload of salt together before wardens hear them again. This spring widow Anza and neighbour Pio stacked a load over a cut mooring, though Anza's sons say Pio carried less and owed coin.
 
-**Saying hello.** Caravans arriving across the pan are asked for crust and water news first: "Dry to the Gate?" or "Where are the eyes?" Giving a careless report that sends the next team into a soft sink or dry rim spring ruins a driver's credit across every raft.
+**Saying hello.** Drivers coming off the flat are asked for track news first: "Dry to the Gate?" or "Where are the eyes?" Sending the next cart into a soft sink or a slow seep costs a man his credit along every row.
 
-**A saying.** "Drown in two inches" describes a proud factor or official who ignores local warnings and ruins himself over a small obstacle, like a driver who tips a laden salt cart in shallow flooded brine.
+**A saying.** "Drown in two inches" names a proud buyer or clerk who brushes off plain advice and ruins himself on a small hazard, like a carter tipping a salt load into shallow water.
 
-**What they believe.** Most Level households keep a quiet Still Church room on one moored raft, while merchants dealing down through Salt Gate sometimes pay Lamp Church dues. On the flat itself, survival rests on dry rope, sound logs, rim water rights and keeping clear of Sarrac tally books.
+**What they believe.** Most households keep a quiet Still meeting room on one moored raft, while traders dealing down through Salt Gate sometimes pay Lamp dues. Out on the pan, people put more faith in dry rope, sound beams and clean water jars than in promises.
 
-**Never done.** Nobody dumps camp waste, ash or animal dung into the freshwater rim springs, and nobody disturbs flamingo mud-cones in the red lagoons during nesting weeks. Fouling a spring sickens the whole dry-season haul, and flushing breeding flocks ruins the next year's crimson plume harvest.
+**Never done.** Nobody washes rags or empties ash near the sweet seep at the cactus rock, and nobody walks through the western mud-cones while flamingos are sitting. Fouling the seep dries up thirty jars a day, and flushing nesting flocks spoils next year's red feathers.
 
-**A tall tale.** During the dry year before the last Sarrac audit, a sharp Salt Gate buyer bought forty stacked blocks from an unmarked outer raft at half price without checking the salt weight or crust seam. Trying to dodge the Gate toll after dusk, he drove his three overloaded carts straight across an unmarked warm brine eye near the southwest rim. Two wagons dropped axle-deep before the oxen broke trace, and the brine dissolved half his cheap blocks before dawn. He walked into Salt Gate white to the waist and paid double for dry tea.
+**A tall tale.** In the dry year before the last audit, a Salt Gate buyer took forty cheap salt blocks off an unmarked outer raft without checking their weight. Trying to dodge the Gate toll after dusk, he drove three overloaded carts past the red-rag stakes near the southwest rim and dropped two axles straight into a warm brine eye. His oxen broke trace and bolted. By dawn the brine had eaten half his salt, and he walked into Salt Gate white to the waist to pay double for dry tea.
 
-**Music.** Long brine-soaked wool cords stretched between moored rafts form the rope harp, stroked with a waxed glove as wind and shifting timber alter the pitch. Level players insist that moving timber sets the only honest tuning, a long-standing quarrel with their Duulang cousins who kept the bronze tuning peg.
+**Music.** Long brine-soaked wool cords stretched between two rafts make the rope harp, stroked with a waxed glove in the evening while wind and shifting timber move the pitch. Level players hold that moving rafts keep the only honest tuning, a long quarrel with their Duulang cousins who kept the bronze peg.
 
-**A game.** Skim matches two teams sliding dressed salt bricks across flooded shallow crust with raft poles along an open marked course. Points go to the stone pushed farthest past the sighting stake without cracking on a ridge, settling evening wagers in dried meat and tea.
+**A game.** Skim sets two teams sliding dressed salt bricks across flooded crust with raft poles along a staked course. Whoever pushes a block farthest past the mark without cracking it on a ridge takes the pot of dried meat, beer or copper.
 
-**Growing up.** Children wear a short waist tether on the rafts until they can tie nine working mooring knots behind their backs, then cut their own cord. Older youths haul freshwater skins from rim springs, scrape salt off boots and tend rim llama herds before joining cutting crews or timber caravans.
+**Growing up.** Children wear a short waist cord on the rafts until they can tie nine working mooring knots behind their backs, then cut it themselves. Older youths walk beside the jar llamas, scrape salt fur off boards and tend rim herds before joining sawing gangs or log carts.
 
-**Weddings.** Newly married couples untie two small rafts from their parent rows at noon during the wet weeks, pole them side by side and lash them with fresh brine-soaked wool rope. Each partner finishes the final binding knot one-handed before witnesses record the new raft mark for cutting rights.
+**Weddings.** Couples untie two small rafts from their parents' rows at noon in the wet months, pole them side by side and lash them with fresh wool rope. Each ties the last knot one-handed before witnesses enter the new mark on the cutting tally.
 
-**The dead.** Dead workers are laid in dry salt trenches along the far western margin fully booted and wrapped in brown wool, where dry crust preserves bodies without decay. Families haul stone markers from the volcanic outcrops and check the mounds after heavy wet seasons so runoff does not expose them.
+**The dead.** Bodies are laid fully booted in dry salt trenches along the western edge, where dry crust keeps them from decay. The layer-out checks the stone mounds after heavy rains so runoff does not uncover them, and families walk out once a year to straighten the markers.
 
-**The year.** Two working seasons govern the pan: Down, when dry crust carries sail carts, ox trains and salt saws, and Up, when shallow rainwater lifts the tied rafts and turns traffic to poled barges. The year turns on the night the first flood water floats every timber frame together.
+**The year.** Two seasons divide the year: Down, when hard crust carries carts, saws and the seven-week log caravan, and Up, when rain floats the rafts and shifts work to barges. The year turns on the night the tied timber groans and lifts together.
 
-**What will kill you.** Brine eyes where subterranean springs dissolve hidden vertical shafts beneath thin salt crust swallow carts and oxen without warning. Beyond the pan, un-goggled glare blinds workers, freezing night winds kill stalled carters lacking water, and highland pumas stalk livestock along the rim marshes and timber road.
+**What will kill you.** Brine eyes where springs eat vertical holes under a thin skin of salt swallow carts without warning; red rags on short stakes mark ground to keep clear of. Unprotected glare blinds cutters, night frost kills stranded drivers, and pumas hunt stock along the rim and timber road.
 
-**The neighbours.** Duulang herders split from Quillamar over harp tuning and still hold the bronze peg, though cousins trade cheese and wool. Hualcay caravans buy stamped salt regularly. Flour and tea pass through Sarrac-tolled Salt Gate southeast, where a capital contractor plans to outbid the local tollkeeper and squeeze Level trade.
+**The neighbours.** Chakiri, Toyomi, Huayrani and Iscuma lie two and a half to four hours' walk off the flat, sending stone, pottery and rim grain. Farther off, Duulang cousins trade cheese and wool, Hualcay sends salt trains, and Sarrac-tolled Salt Gate takes flour and tea through a toll lease up for auction.
 
-**Nobody knows why.** Along the dry western rim, buried terraces of fossilized white coral-like algae rings encircle every volcanic island forty feet above the salt floor, marking a vanished inland sea older than any calendar. No clerk in Sarrac or the House of Reckoning agrees on where all that water went.
+**Nobody knows why.** High up the volcanic outcrops, forty feet above the salt floor, rings of white stony crust mark where a vanished sea once washed the rock. No clerk in Sarrac or the House of Reckoning agrees on where that water drained, or why the flat never fills back to that line.
 
 
 ## Tezerat

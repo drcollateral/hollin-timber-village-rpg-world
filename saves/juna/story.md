@@ -861,3 +861,11 @@ Maite Lerin: "Maybe, Juna, and that's the honest of it. I've nine households to 
 Ruperto Sagarra's wedges knock into the bed one after another while Pascual Rocha sets block on block and counts them over under his breath. The sun is still warm on your face under a clear sky, and the light breeze carries the grit and scrape of the work across the flat.
 
 Maite Lerin: "Any night, is it? Good, that's easier on my wrists. Some evening when I'm not sawn to bits, then, and you can tell me how the catching goes."
+
+## Turn 83, 4:22 pm
+
+**I carry the salt block home across the flat and set it down inside my house.**
+
+You take the salt block home. It is a quarter of an hour over the white plates to Quillamar, flat and heavy to carry, under a clear sky with a light breeze and the late sun still on the salt.
+
+From there it is only a minute to your house, the small plank house on the last raft of its row. The loose door lets you in to the one room, where the stove stands cold and the sleeping mat lies along the wall. You put the stamped salt block down. You are tired.

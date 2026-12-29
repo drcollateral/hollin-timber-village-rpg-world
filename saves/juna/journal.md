@@ -3,10 +3,11 @@
 
 ## Belongings
 
+- **In hand**: water jar: half full of fresh water, good quality, sound, belongs to Oyelle Sabban.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound; wool coat: plain quality, sound; leather boots: poor quality, sound.
 - **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
-- **The load**: easily carried. Purse: 3 silver 12 copper.
+- **The load**: easily carried. Purse: 3 silver 10 copper.
 - **Left at your house**: basket of dung cakes, last seen 13th of Nutting, 4:39 pm; bundle of pink feathers (x3), last seen 13th of Nutting, 4:39 pm; salted raw flamingo (x2), last seen 13th of Nutting, 4:39 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 13th of Nutting, 4:39 pm; mirror board, last seen 13th of Nutting, 4:39 pm; small bunch of black flamingo feathers, last seen 13th of Nutting, 4:39 pm; bone dart, last seen 13th of Nutting, 4:39 pm; bone dart, last seen 13th of Nutting, 4:39 pm; crust pick, last seen 13th of Nutting, 4:39 pm; stamped salt block, last seen 13th of Nutting, 4:39 pm.
 
 ## People
@@ -27,7 +28,7 @@
 - **Heriberto Quilca**: 43, far logger, who goes with the caravan, chooses the trees in the forest, fells them and cuts them to raft length. A tall stooping man with thick forearms, bark stains on his sleeves and a cloth wrapped round the head of his axe. He said he has watched men stand on a floating trunk down in the forest while the water took them off round the bend.
 - **Hilaria Zubiri**: 58, keeper of the stove house. A stout woman with rolled sleeves and a cracked, carrying voice stands at the door with a basket on her hip.
 - **Idoia Poma**: 28, felter of boot liners, and Saturnina Poma's younger sister. A tall woman with a child on her hip and wool fluff in her hair laughs at something nobody else has heard.
-- **Ilario Penhale**: 34, maker of llama foot rafts. A neat, stiff-backed man kneels by a llama, holding its foot up and tying a small square frame under it. Oyelle Sabban asked whether he has got to anybody's beast yet, and said that if he has not, half of the town will go dry.
+- **Ilario Penhale**: 34, maker of llama foot rafts. A neat, stiff-backed man kneels by a llama, holding its foot up and tying a small square frame under it. Oyelle Sabban asked whether he has got to anybody's beast yet, and said that if he has not, half of the town will go dry.; Oyelle Sabban said that if he does not get to her llama's feet before the rain, she will be carrying the jars on her own back.
 - **Isidro Valcarce**: 36, teacher of the children. A thin stooping man with a loop of knotted cord on each wrist and chalky salt on his cuffs.
 - **Jacinto Belaunde**: 19, caravan hand, who loads and ropes the logs, gathers firewood and walks beside the carts. A wiry youth with peeling cheeks, a coil of bark rope over one shoulder and boots worn through at both heels.
 - **Leocadia Arrieta**: 56, caravan leader, who takes the log carts to the forest, settles the price with the forest people and decides whose raft gets each log. A small upright woman with a white plait, a tally stick pushed through her belt and salt cracks across her knuckles.
@@ -35,7 +36,7 @@
 - **Matias Etxarri**: 35, sawyer on a salt cutting gang. A square-shouldered man with salt in his eyebrows holds something very small up to the light between finger and thumb.
 - **Melchor Copa**: 62, rope reel turner by day, and reckoner of Skim. An old man with a crooked nose sits with his back to the stove and a pole across his knees.
 - **Nuria Castell**: 24, flamingo hunter. A wiry woman with scabbed fingertips is scraping the underside of a long flat board.
-- **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.; She said she has no jar to sell, needs the ones on her llama for lending, and does not know of a spare anywhere.; She said she will fill your jar every day, and that it may be dusk before she reaches the end of your row.; She said her dream is to have her girl shod on all four before the rain, so that she is still walking her round when the flat is under.
+- **Oyelle Sabban**: 46, sweet water carrier. A broad woman in a wide brown hat walks beside a llama hung with stoppered clay jars. She said the last time her girl sat down for something, Oyelle lost four jars at a stroke.; She said she has no jar to sell, needs the ones on her llama for lending, and does not know of a spare anywhere.; She said she will fill your jar every day, and that it may be dusk before she reaches the end of your row.; She said her dream is to have her girl shod on all four before the rain, so that she is still walking her round when the flat is under.; She lent you a jar and said to let her have it back when it is empty, and that she knows where your door is.
 - **Pascual Rocha**: 23, salt cutter. A lanky young man with a short saw over his shoulder and goggles tied on with blue wool.
 - **Primitiva Olazar**: 60, keeper of the meal loft, who buys in quinoa and flour and measures it out. A straight-backed woman with a flat stick in her hand and a large key on a cord round her neck.
 - **Quiteria Dorn**: 71, goggle carver. A small old woman sits on an upturned block, shaving a narrow strip of pale wood held close in her lap. Wenceslao Ticona said that wood is not his trade and that it is Quiteria Dorn who carves.; Quiteria Dorn said Benat has dug only one side of her two sunk logs.; She says she cannot swing a pick and wants her two sunk logs, which Benat has left, dug free.; She said she fetched Benat's crust pick to my door herself, further than her knees have cared to go since the dry began.; She said she has no glue to spare today, boiling takes most of a day on the stove, and to come for it tomorrow evening.; I gave her all three pairs of flamingo feet and said I would come by tomorrow evening for the glue.
@@ -75,6 +76,7 @@
 
 ## Prices
 
+- **Jar of sweet water**: 2 copper.
 - **Basket of dung cakes**: 12 copper.
 - **Quinoa flat cake**: 4 copper.
 - **Quinoa flat cake**: Juna paid 6 copper for one quinoa flat cake at the Achard bakehouse.
@@ -93,6 +95,7 @@
 - **Work on the flat**: Ruperto Sagarra offered 6 copper for about four hours of carrying cut blocks home under cover, paid when they are in.; Candelaria Vilca offered 5 copper for about four hours of mending square rims with wet salt, paid when done.; Maite Lerin offered 4 copper for about three hours of splitting apart the set stack at the cutting ground, and Pascual Rocha had 4 copper work for about three hours of stacking cut blocks.; Candelaria Vilca offered a bag of fine white square salt for about six hours of mending square rims and packing again any that leak.
 - **A block for work**: Ruperto Sagarra said a block is fifteen copper, and offered one stamped block and no coin for about ten hours: carrying home and stacking the cut blocks, and the next cut after.; Maite Lerin offered a block of her own cutting and no coin if I split the whole set stack and carry her day's cut in.
 - **Water delivered**: Oyelle Sabban named two copper the jar to fill yours every day.
+- **Jar of sweet water**: You paid Oyelle Sabban 2 copper for a jar of sweet water, with the jar lent and to come back.
 
 ## Timber
 

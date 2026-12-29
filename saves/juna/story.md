@@ -887,3 +887,15 @@ Oyelle Sabban tugs the llama's rope as she talks and checks the stopper on one o
 **I say to Oyelle: "Dusk is fine, I won't scold. My day? I dug Quiteria's two sunk logs free this morning, and she's making me glue out of my flamingo feet. Then I went out on the flat, no water and not one flamingo, so I split set blocks for Maite and got a good block and a lunch out of it. Now I'll tell you my dream. One day I want a whole outfit made out of the pinkest flamingos I can find, coat, trousers and hat. It might take me years and thirty birds. And I'd like a proper stone table at home to make things on. What do you think, and have you got a dream of your own?"**
 
 Oyelle Sabban: "Pink from your hat to your ankles, Juna! I think the fox would take you for one of your own birds and you'd catch the rest just standing among them, but thirty is thirty, and feathers moult, and who's to sew it? Me, I want my girl shod on all four before the rain so I'm still walking my round when the flat's under, that's as far as I dream, and has Ilario got to anybody's beast yet, only if he hasn't half of you will go dry, and how is your mother keeping, or no, tell me when I bring the jar."
+
+## Turn 86, 4:47 pm
+
+**I say to Oyelle: "Can you help me quench my thirst, Quelle?" I buy one jar of sweet water from her for 2 copper and drink until I'm not thirsty any more, standing there beside the llama, and give her jar back.**
+
+Oyelle Sabban's jar is poured out into your cup until the cup is full of fresh water. The jar is lent, and is to come back. You pay 2 copper for it, which leaves you 3 silver 10 copper.
+
+Standing on the damp ground, you lift the water jar and drink. It is good water, cool in the mouth, and when you lower the jar it is still half full. The jar cannot be handed over as it is, and it stays in your right hand, its weight shifting with the water inside.
+
+Meanwhile you drink the last of the water in the cup, while picks knock under the logs and the light breeze comes down the row.
+
+Oyelle Sabban: "Quelle will quench, Juna, two copper and done, and you drink what you like and let me have my jar back when it's empty, I know where your door is. Now have you seen Ilario, because if he doesn't get to my girl's feet before the rain I'll be carrying these on my own back, and how is your mother, no, you drink first."

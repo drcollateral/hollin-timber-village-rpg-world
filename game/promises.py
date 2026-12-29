@@ -62,6 +62,9 @@ def _stock(w, who, orders):
 
 
 def agree(w, n, text, price):
+    if text.startswith(("promise lend ", "promise meet ", "promise daily ", "promise stop ")) and price == 0:
+        from . import agreements
+        return agreements.agree(w, n, text[8:])
     match = re.fullmatch(r"promise (i[0-9]{1,12}|[prm]:[\w-]+) ([0-9]{1,3})", text)
     if asleep(n) or n["doing"] == "gone" or not match or not 0 <= price <= 24000 or not 1 <= int(match[2]) <= 720:
         return "", "No date or terms agreed. Do not promise anything."
@@ -186,6 +189,6 @@ def lines(w, n):
     if refs:
         lines.append("Only when agreeing directly with the player on a later pickup, use take_order "
                      "with deed_ref 'promise REF HOURS' (whole hours from now, 1 to 720, rounded up to the hour) "
-                     "and deed_copper the balance due, zero if already paid or a gift. No loans or repeat orders. "
+                     "and deed_copper the balance due, zero if already paid or a gift. Use separate terms for loans and daily refills. "
                      "Choose REF from " + ", ".join(refs))
     return lines

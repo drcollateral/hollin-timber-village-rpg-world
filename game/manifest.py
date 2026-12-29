@@ -107,6 +107,8 @@ def scene(world, viewer="player"):
     here = lying(world, p["id"], v is None)
     if here:
         L.append("Things here: " + "; ".join(said + (f" [{world.npc(i['owner'])['name']}'s]" if i["owner"] and world.npc(i["owner"]) and (v or world.npc(i["owner"])["known_name"]) else "") for i, said in here) + ".")
+    from . import agreements
+    L += agreements.lines(world, v)
     return "\n".join(L)
 
 

@@ -66,6 +66,9 @@ def saw(w, c, kind, r=None, made_by="", **facts):
     """Something has just happened. If it is on the list and has not been done in this life, it is a feat."""
     if not c:
         return
+    if kind == "hired":
+        from . import agreements
+        agreements.hired(w, c)
     done, rolled = w.get("feats") or [], dict(margin=r["margin"], dice=sum(r["dice"]), dc=r["dc"]) if r else {}
     facts, had = {**stands(w), **rolled, **{k: int(v) if isinstance(v, bool) else v for k, v in facts.items()}}, {x["id"] for x in done}
     best = {}

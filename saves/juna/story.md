@@ -833,3 +833,17 @@ Maite Lerin: "Ten hours for Ruperto's! Well, mine's a block too, Juna, one of my
 **I say to Maite: "Okay Maite, will you get me lunch? Then it's a deal."**
 
 Maite Lerin: "Lunch on top, is it? Yes, go on then. It's only dry quinoa cake, a bit of hard cheese and water, but you can have half of mine. Sit and get it down you, and then that stack, eh, before the water comes."
+
+## Turn 80, 12:01 pm
+
+**I sit with Maite, eat my half of the cake and cheese and drink the water. Then I do her job: split the whole set stack apart, and carry in her cut from today, until it is done.**
+
+*(Splitting the whole set stack apart, then carrying in her day's cut: labour, 3+5+0 = 8 against 10)*
+
+You sit with Maite Lerin on the salt and finish your half of the lunch: quinoa cake, dry and crumbling, and hard cheese that takes some chewing. The water in the cup is good. You drink until it is empty.
+
+Then the set stack. The blocks have to be parted one from another, gritty and hard-edged under your hands, and after them comes Maite's cut for the day, to be carried in toward the dark row of rafts. The white plates crack and grate under your boots while the work goes on through the afternoon.
+
+By a little after four, under a clear sky, the stack is split and the cut is in. It is done well enough. Maite Lerin pays you one stamped salt block, square and heavy in your right hand.
+
+Maite Lerin: "There it is, the whole stuck heap in bits and my own cut in, and that's your block well got, Juna! Now I've nine households to face about whose is which, and I'd sooner saw till dark than do it. Are your flamingo about yet, or was that all finger on the ground this morning?"

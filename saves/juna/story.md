@@ -701,3 +701,11 @@ It is late now, and colder. The wind has eased to a steady breeze at the loose d
 You draw the left upper leg bone out of the first set. It is eleven and a quarter inches long, a quarter inch thick and straight, fine and smooth under your thumb. Each end is a closed knuckle, and the bone is still uncut.
 
 You lay each bone dart in turn in the open hollow of the split lower leg bone. Each one slides easily along it with a faint dry click, loose, with a little room all round.
+
+## Turn 67, 11:41 pm
+
+**I put the darts down, sit by the stove with the left upper leg bone and my knife, and open up both ends very slowly and carefully, scoring round and round, no rush. First one end, then the other.**
+
+You set the two darts down and sit by the stove with your knife and the fine leg bone, meaning to open it into a flamingo leg bone with both ends clear. No one has shown you how, so you are guessing.
+
+The stove gives nothing now, neither glow nor warmth. You can feel the knuckle at one end under your thumb and the cool edge of the blade, but you cannot see where one meets the other. It is too dark to work without a light.

@@ -3,12 +3,11 @@
 
 ## Belongings
 
-- **In hand**: bone dart: plain quality, sound; left upper leg bone of a flamingo: fine quality, sound.
 - **At the belt**: 1 of 3. belt knife: poor quality, sound, keen edge.
 - **Worn**: canvas bag: plain quality, sound.
-- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat; bone dart: plain quality, sound.
+- **In the canvas bag**: part full. tinderbox: plain quality, sound; lump of flamingo fat; lump of flamingo fat.
 - **The load**: easily carried. Purse: 2 silver 92 copper.
-- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 11:41 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 11:41 pm; salted raw flamingo (x2), last seen 12th of Nutting, 11:41 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 11:41 pm; wool coat, last seen 12th of Nutting, 11:41 pm; leather boots, last seen 12th of Nutting, 11:41 pm; mirror board, last seen 12th of Nutting, 11:41 pm; small bunch of black flamingo feathers, last seen 12th of Nutting, 11:41 pm.
+- **Left at your house**: basket of dung cakes, last seen 12th of Nutting, 11:43 pm; bundle of pink feathers (x3), last seen 12th of Nutting, 11:43 pm; salted raw flamingo (x2), last seen 12th of Nutting, 11:43 pm; set of flamingo bones, but it was gone when you last looked; flamingo bill, but it was gone when you last looked; pair of flamingo feet, but it was gone when you last looked; salted raw flamingo, 12th of Nutting (x2), last seen 12th of Nutting, 11:43 pm; wool coat, last seen 12th of Nutting, 11:43 pm; leather boots, last seen 12th of Nutting, 11:43 pm; mirror board, last seen 12th of Nutting, 11:43 pm; small bunch of black flamingo feathers, last seen 12th of Nutting, 11:43 pm; bone dart, last seen 12th of Nutting, 11:43 pm; bone dart, last seen 12th of Nutting, 11:43 pm.
 
 ## People
 

@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 Verb = Literal["say", "go", "look", "search", "take", "put_down", "give", "show", "hold", "stow", "wear", "buy", "sell", "pay",
                "eat", "work", "sharpen", "wait", "sleep", "attempt", "hold_flame_low", "gesture",
-               "attack", "hunt", "catch", "gather", "butcher", "cook", "tend", "coat", "wash", "fit", "take_apart", "alter"]
+               "attack", "hunt", "catch", "gather", "butcher", "cook", "tend", "coat", "wash", "drink", "fill", "pour", "catch_rain", "fit", "take_apart", "alter"]
 
 
 class Act(BaseModel):

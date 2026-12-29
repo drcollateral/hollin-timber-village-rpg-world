@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import carry, craft, crowd, harm, land, life, looks, owners, people, rules, social, vectors, wares
+from . import carry, craft, crowd, harm, land, life, looks, owners, people, rules, social, vectors, wares, water
 from .db import asleep, in_hollin
 
 STEP = 10  # minutes
@@ -59,12 +59,13 @@ def move_people(world, seen):
     now, here = world.minute, world.here
     awake_player = not world.get("asleep", False)
     level, hurt = _worst_level(world), world.get("hurt", {})
+    carry_it = set(water.carriers(world))
     town, here_ = json.dumps(sorted(world.near(1))), f" {here} "  # everybody of the town the player is in goes about their own day, wherever in it they live and work
     for n in world.all("""SELECT * FROM npcs WHERE is_local=1 OR id NOT GLOB 'k[0-9]*' OR variants<>'[]' OR home IN (SELECT value FROM json_each(?)) OR place=?
                           OR instr(sched,?)>0 OR instr(rest_sched,?)>0 ORDER BY id""", town, here, here_, here_):
         if n["held_until"] > now:
             continue
-        place, doing, tool = scheduled(n, now)
+        place, doing, tool = n["id"] in carry_it and water.errand(world, n, now) or scheduled(n, now)
         if n["is_local"] and level["level"] >= 1 and place != n["home"]:
             p = world.place(place)
             if set(p["tags"]) & level["tags"] and not p["indoor"] and rules.light(world, now) != "daylight":
@@ -222,7 +223,7 @@ def collapse(world, seen, cause=None):
         saviours = [n for n in world.all("SELECT * FROM npcs WHERE is_local=1 AND age BETWEEN 15 AND 62") if not asleep(n)][:1]
     if saviours:
         who = saviours[0]
-        me.update(exposure=0, stage=-1, fog_mod=-1, fatigue=60, cold=0, poison=[], blood=min(me.get("blood", 0), 50), fever=min(me.get("fever", 0), 60))
+        me.update(exposure=0, stage=-1, fog_mod=-1, fatigue=60, cold=0, thirst=30, poison=[], blood=min(me.get("blood", 0), 50), fever=min(me.get("fever", 0), 60))
         for x in me.get("wounds", []):
             x.update(dressed=True, care=max(x["care"], 3))
         world.set("player", me)
@@ -317,6 +318,9 @@ def body(world, minutes, seen, activity):
     looks.wear_on(me, minutes, activity)
     p, w = world.place(world.here), world.get("weather")
     t = rules.temperature(world, world.minute, w)
+    me["thirst"] = min(water.FULL, me["thirst"] + water.dries(world, minutes, activity, p, t, w))
+    if not sleeping:
+        water.sip(world, me, p, seen)
     warm = world.val("SELECT COUNT(*) FROM items WHERE holder_type='player' AND slot='worn' AND tags LIKE '%\"warm\"%'")
     chill = 0
     if not p["indoor"]:
@@ -326,6 +330,7 @@ def body(world, minutes, seen, activity):
         me["cold"] = max(0, me.get("cold", 0) - minutes * 1.2)
     world.set("player", me)
     for key, marks in (("hunger", ((60, "Your stomach is complaining."), (88, "You are weak with hunger."))),
+                       ("thirst", water.FELT),
                        ("fatigue", ((72, "You are tired."), (93, "You can hardly keep your eyes open."))),
                        ("cold", ((45, "You are chilled through and your fingers are clumsy."), (85, "You have stopped shivering, which is not a good sign.")))):
         for limit, text in marks:
@@ -339,6 +344,8 @@ def body(world, minutes, seen, activity):
     world.set("player", me)
     if me["cold"] >= 100 and not seen.dead:
         collapse(world, seen, "of cold")
+    if me["thirst"] >= water.FULL and not seen.dead and seen.cut != "rescued":
+        collapse(world, seen, "of thirst")
 
 
 def _shop_wood(world):
@@ -388,6 +395,7 @@ def _step(world, minutes, seen, activity, resting):
         social.gossip_hour(world)
         owners.hour(world)
         crowd.arrive(world)
+        water.hour(world, sky, rules.temperature(world, new, sky))
         wares.hour(world)
     if rules.day(new) != rules.day(old):
         plan_day(world, rules.day(new))

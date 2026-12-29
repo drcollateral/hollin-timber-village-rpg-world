@@ -329,6 +329,8 @@ def _brief(w, p, near, pid, kind, new):
         L.append("[PRICES, for measure, in copper; 100 to the silver, 100 silver to the gold, and there are no other coins] " + "; ".join(f"{r['name']} {r['copper']:g}" for r in w.all("SELECT name,copper FROM prices WHERE seller IN (SELECT id FROM npcs WHERE is_local=1) LIMIT 24")))
         L.append("[RUMOURS, which nobody here explains] " + "; ".join(e["title"] for e in w.all("SELECT title FROM lore WHERE category LIKE '%azard%'")) + "; the grey")
         L.append(f"Write {max(3, 4 - len(folk))} people, 2 or 3 goods, 3 or 4 things (usable timber counts), 2 or 3 details, 3 or 4 happenings, and 3 or 4 encyclopedia entries.")
+        if p["kind"] in ("town", "village", "hamlet"):
+            L.append("Where people have to walk for their water, say in the description how many minutes, and from what. Whoever sells it can bring about 40 litres on their own back in a day, or 100 with a small beast, so their stock is no more than that comes to.")
     else:
         L.append("[BEASTS THERE ARE ALREADY] " + ", ".join(b["name"] for b in w.all("SELECT name FROM beasts ORDER BY rowid DESC LIMIT 60")))
         L.append("[PLANTS THERE ARE ALREADY] " + ", ".join(b["name"] for b in w.all("SELECT name FROM plants ORDER BY rowid DESC LIMIT 80")))

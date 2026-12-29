@@ -975,3 +975,15 @@ It is just past six now, and still daylight. Fermin Achard is mixing meal and wa
 Fermin Achard: "Evening, Juna. It's cooked and eaten this time, and your bones, the leg tendons and the pan fat are all ready, so they're yours to take tonight. I did it this afternoon on the low slab, skin down, and the skin came up crisp and a bit salty from the block. The breast was lovely, dark and soft, with a taste of the flat about it. The legs I got wrong, I'm sorry to say, because the slab only heats from below and they were still tough by the bone when the breast was done. Next time I'd take the legs off and start them a good hour sooner. I would like another, yes, though not this week, it's a lot of bird for one man. Do you think you'll have more soon, or are they still scarce out there?"
 
 He works a dry lump of meal loose from the side of the mix and presses it flat with his thumb.
+
+## Turn 94, 6:03 pm
+
+**I say to Fermin: "If the rain comes soon, yes." Then I leave and go to Oyelle at the Sabban house to tell her the news: "Oyelle, I found Ilario. He'll do your girl tomorrow morning, all four feet, at his usual price. He only asks that nobody talks while she makes up her mind."**
+
+You leave the warmth of the bakehouse and take the lane through Quillamar, two minutes from one door to the other. The air is cool and still, the sky clear, and there is daylight left yet. The water knocks softly against the side of the jar as you walk.
+
+The Sabban house is one small room, swept clean. Empty jars stand in a rack, and sling cords hang looped over a peg. Just inside the door, Oyelle Sabban is counting coins into the salt box, and each one goes in with a small dull click.
+
+Oyelle Sabban: "All four, and tomorrow! Oh, that's good, Juna, thank you. I caught a bit of him saying it from down the row, but I didn't dare believe it till now. But me, not talk? I talk to that llama all day long, and the last time she stopped to listen to me she sat down and I lost four jars. Would you come and hold her rope while Ilario ties the rafts on? It's about an hour, and I'd give you five copper when it's done, and I'll stand well off where she can't hear me. Or do you think I could keep quiet for a whole hour?"
+
+She has stopped counting, and the last few coins lie loose on top of the salt box.

@@ -1027,3 +1027,13 @@ Oyelle Sabban picks a chipped coin out of the pile and puts it to one side.
 **I say to Oyelle: "Five copper is fine, and the full jar for the road. I'll do it. I'll be there in the morning."**
 
 Oyelle Sabban: "Five! I said ten, Juna, and I'd have paid it, but I won't argue, because I've still got Ilario to pay. So it's five copper for about an hour of holding her rope and not talking to her, and I'll pay you once the last raft is on. Then I'll fill that jar to the top for your walk, and you bring it back to me in the evening. Come here to my door at about eight. Ilario only told you morning, he never gave an hour, so we may have to wait for him a bit."
+
+## Turn 100, 6:25 pm
+
+**I say to Oyelle: "Can you just help me prepare for my trip tomorrow? I'm walking to Chakiri for a good flat stone, a table top, and a plain wool blanket."**
+
+The light in the doorway has gone grey, and the empty jars in the rack are losing their edges against the wall. Oyelle Sabban drops coins into the salt box a few at a time, and between them the room is quiet enough to hear the water shift in your jar.
+
+Oyelle Sabban: "I can, Juna, I walk on salt all day long. Bring that jar in the morning and I'll fill it and tie a sling on it, so it hangs on your back and leaves your hands free. Drink a little and often, and keep half of it for coming home, because I don't know what water they'd give you in Chakiri. Shake the salt out of your boots whenever you stop, before it rubs, and tie a cloth low over your forehead against the glare. You won't get away from here till about half past nine, so be there by half past twelve and start home by two, because you'll be slower with a stone and you don't want to be out on the flat in the dark. I don't know what they ask for a stone or a blanket, so take more coin than you hope to spend. But a whole table top, three hours on your own back? Lift it and walk about with it before you pay, and if it's too heavy, ask Apolonia Tintaya what she'd want to bring it, her llamas come over from Chakiri every second or third day. How big a stone were you thinking of?"
+
+She nods at the jar in Juna's hand and looks over its neck, where the sling will have to sit.

@@ -869,3 +869,15 @@ Maite Lerin: "Any night, is it? Good, that's easier on my wrists. Some evening w
 You take the salt block home. It is a quarter of an hour over the white plates to Quillamar, flat and heavy to carry, under a clear sky with a light breeze and the late sun still on the salt.
 
 From there it is only a minute to your house, the small plank house on the last raft of its row. The loose door lets you in to the one room, where the stove stands cold and the sleeping mat lies along the wall. You put the stamped salt block down. You are tired.
+
+## Turn 84, 4:39 pm
+
+**I walk over to Oyelle where she sells her water. I greet her and ask how her day has been, and I let her talk. Then I say: "Sorry, Oyelle, I've a whole string of questions for you, stop me any time. I want a water jar of my own, to buy, not to borrow. Have you got a spare one you'd sell, or do you know who has? Do you know when Nazario is next due over from Toyomi with his pots? And if I had a jar at home, would you fill it for me every day, and what would you want for that?"**
+
+You come from your house to Quillamar, a minute's walk. The rafts stand in their rows on the hard white salt, roped side to side, their plank houses on top, and the ground is damp underfoot.
+
+Picks knock under the logs. The breeze is light and mild under a clear sky. Llamas stand about between the rows, and Oyelle Sabban is leading hers from raft to raft, stopping to talk.
+
+Oyelle Sabban: "Ask away, Juna, I like a string. My day's been all doors, and my girl has stopped at every one and some she picked herself. A jar to sell I haven't got, the ones on her I need for lending, and I don't know of a spare anywhere. Nazario walks over every ten days or so while it's dry, but which day he's next due I don't know. And yes, I'll fill yours every day, two copper the jar, same as anybody, only you're at the end of your row, so don't scold me if it's dusk before we get there, and how was your own day?"
+
+Oyelle Sabban tugs the llama's rope as she talks and checks the stopper on one of the jars.

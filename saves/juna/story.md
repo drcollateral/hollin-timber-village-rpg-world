@@ -1043,3 +1043,15 @@ She nods at the jar in Juna's hand and looks over its neck, where the sling will
 **I say to Oyelle: "About a foot and a half by two feet, and two inches thick. Big enough to take a flamingo apart on, and for small crafts. I reckon that's eighty pounds, so it'd be one for Apolonia's llamas and not my back."**
 
 Oyelle Sabban: "Eighty pounds is about what my girl carries in water, but I can hang half on each side of her, and you can't do that with one stone. So yes, leave it to Apolonia's llamas, and ask her before you pay for it, because she may not have a beast that'll take it all in one lump. If she says no, two thinner pieces would load a lot easier, and you could lay them side by side at home. Now I've got to finish counting this before the light goes, so I'll see you here at about eight, Juna."
+
+## Turn 102, 6:31 pm
+
+**I leave and walk to the Dorn house to see Quiteria. I say to her: "Evening, Quitty. I'm walking to Chakiri and back tomorrow, six hours of glare, and I've never owned a pair of goggles. Would you show me what you've got and tell me what makes a good pair?"**
+
+You step out into the lane with the jar in your right hand. The sky is clear and the colour is going out of it, and there is hardly a breath of wind. It is a minute through Quillamar to the Dorn house, where the loose plank door gives at a push.
+
+Inside it is warm, and it smells of toasted quinoa and hot salt. Sorted wood and goggle blanks lie by the entrance, pale in the half light, and benches stand round a low stove. Quiteria Dorn is baking quinoa cakes on a hot salt slab, with the flamingo feet still in her right hand, and the cakes tick and hiss as they brown. Casilda Umbert is here taking tea. Nuria Castell is rubbing grease into her fingertips, one after another.
+
+Quiteria Dorn: "Never owned a pair, and you out on that salt for your living? That's plain foolish, Juna, and I'd have told you so years ago if you'd asked me. Look at the slot first. It should be thin and run along the grain, because a wide one lets the glare in and a crooked one soon splits. Then see how they sit: the wood has to lie close all the way round and snug over the nose, or the light comes in at the edges and you may as well not bother. Mine are dead cactus wood, so they're light enough to wear all day, and I pare the slots so fine that one in three splits on me and goes in the stove. I ask ninety copper, but you had both my logs loose in two hours, so you can have a pair for eighty. Try them on here before you pay, so I can shave the nose if it rubs. Your glue goes on the stove in the morning and it needs most of the day, so don't hurry home from Chakiri for it. Which way will you be facing in the morning, into the sun or away from it?"
+
+Quiteria Dorn nods toward the goggle blanks by the entrance.

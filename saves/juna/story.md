@@ -633,3 +633,11 @@ You step out of the Dorn house into the dark, the strong wind pushing at your co
 Inside, the low plank walls shut off the wind, and the air is warm and smells of quinoa. The meal sacks sit up on their blocks away from the wet. By the broad slab of the stove, Fermin Achard is mixing meal and water for the morning.
 
 Fermin Achard: He wipes the meal from his fingers. "Juna, I'm so very sorry, I told you this evening and I haven't cooked the bird. It's still whole, so there are no bones and no fat in the pan yet, and the leg strings are still in the legs. If you'd be good enough to come by tomorrow evening, I'll see it's done and everything put by for you."
+
+## Turn 61, 9:21 pm
+
+**I say to Fermin: "Hey, don't worry about it, you're doing me a favor, I don't get to be picky. Have a great night." Then I head home to my house.**
+
+You leave the warm smell of the bakehouse for Quillamar, where the strong wind pulls at your coat and leans on the long mirror board in your left hand. You keep the black feathers closed in your right. A minute along the lane, and another after it, bring you to the last raft of your row.
+
+The loose door lets you in. Inside it is dark, and the little stove stands cold in the middle of the one room. Your sleeping mat lies along the wall, and by the door the long clear stretch of floor waits where the board goes.

@@ -641,3 +641,13 @@ Fermin Achard: He wipes the meal from his fingers. "Juna, I'm so very sorry, I t
 You leave the warm smell of the bakehouse for Quillamar, where the strong wind pulls at your coat and leans on the long mirror board in your left hand. You keep the black feathers closed in your right. A minute along the lane, and another after it, bring you to the last raft of your row.
 
 The loose door lets you in. Inside it is dark, and the little stove stands cold in the middle of the one room. Your sleeping mat lies along the wall, and by the door the long clear stretch of floor waits where the board goes.
+
+## Turn 62, 9:24 pm
+
+**I eat the quinoa flat cake from my bag, then look over my salted meat and smell it to see how it is keeping.**
+
+You finish the quinoa flat cake in the dark room while the wind knocks at the loose door. Then you turn to the meat, feeling down through the dry salt and bringing it close to smell.
+
+The batch you sliced on the night of the 11th, packed again by the wall, is sound. It is nearly right, and most of it will keep for weeks if it stays dry. Three or four thick slices, and two that lie touching, will turn first, within a few days.
+
+The batch from this evening, the 12th, is sound too. It is cleanly done, every piece thin and buried, none touching. It will keep for weeks if it stays dry.

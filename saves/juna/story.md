@@ -793,3 +793,15 @@ You gather up your three pairs of flamingo feet and step out into Quillamar, whe
 Quiteria Dorn is still by the entrance among the sorted wood and goggle blanks, tapping each piece as she goes. You hold out a pair of the feet for her to see.
 
 Quiteria Dorn: "Glue, is it? Put them under my nose first, Juna, for they're two days off the bird and it's me that sits over the pot." She laughs. "If they're sweet, leave me all six and I'll boil them, and you'll have a little pot of it, about an egg cup full, and the rest stays with me for my goggles. I've none to spare you today, it's most of a day on the stove, so come for it tomorrow evening."
+
+## Turn 76, 10:54 am
+
+**I give Quiteria all three pairs of feet: "All of them. I will come by tomorrow evening for the glue." Then I walk out to the salt flat, crouch and measure the water with my finger, and look all round for a flamingo nearby.**
+
+*(Crouching to see how much water lies on the flat: notice, 8+8+1 = 17 against 8: done)*
+
+You give Quiteria Dorn all three pairs of feet. It is a minute out to Quillamar, then fifteen more to the salt flat, where the white plates run level in every direction and the town's rafts are a dark row behind you. The breeze is cool under patchy cloud.
+
+You crouch to see how much water lies here, and you manage it cleanly. None is standing. The ground is damp, no more. A few spotted sandgrouse go over, fast and straight.
+
+Looking closely, you learn the voice of the crust. Struck hard, sound salt gives back a short high knock. Thin salt gives a dull note that seems to come from beside your foot. On the way stakes, each rag hangs on the side where the ground is safe.

@@ -671,3 +671,25 @@ They are not all of a kind. Under your thumb, the first bird's left upper leg is
 By the door you brush down the wool coat and bang your boots clean, the knocks loud on the planks. The tinderbox and one dung cake are enough. The spark takes, the cake begins to glow and hiss faintly, and a low orange light spreads across the one room. You put down the coat and the leather boots by the stove to dry.
 
 Now you can see the bones. You take the left leg splint from the first bird, small and flat and poor, then the right one, just as small but good. The left lower leg bone follows, ten inches long, a quarter inch across at the middle, plain, and light as a dry reed between your fingers. Last comes the left leg splint from the second bird, small, flat and poor. Outside, the strong wind goes on knocking the loose door.
+
+## Turn 65, 9:54 pm
+
+**I lay the board and the feathers down, take the right thin forewing bone from the first set as well, and sit by the stove with my knife to make five darts, one from each bone: the three leg splints, a sliver split from the lower leg bone, and one from the thin forewing.**
+
+*(Scraping a dart from the first poor leg splint: bonework, 8+10-2 = 16 against 11: done)*
+
+*(Scraping a dart from the other poor leg splint: bonework, 2+7-2 = 7 against 11: not done)*
+
+*(Scraping a dart from the good leg splint: bonework, 8+5-2 = 11 against 11: done)*
+
+*(Splitting a sliver from the lower leg bone and scraping it to a dart: bonework, 7+3-2 = 8 against 14: not done)*
+
+*(Scraping a dart from the thin forewing bone: bonework, 3+7-2 = 8 against 14: not done)*
+
+You lay down the mirror board and the black feathers, and take the right thin forewing bone from the first set: seven and an eighth inches long, three sixteenths across at the middle, crudely made by nature and light in your right hand. Then you sit by the stove with the belt knife.
+
+The first poor leg splint takes the edge well. Thin white curls come away, and the dart comes out cleanly, better than you hoped. The other poor splint goes plainly wrong under the blade. The good one comes off.
+
+Next you split a sliver from the lower leg bone and scrape at it, and that one goes plainly wrong. So does the thin forewing bone, for all your care in turning it to the light.
+
+It is late now, and colder. The wind has eased to a steady breeze at the loose door.
